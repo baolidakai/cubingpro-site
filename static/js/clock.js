@@ -1,4 +1,4 @@
-const render = (clocks, flip, adjuster_id, canvas_id, text_matrix = null, change_pin = null, plot_pointer = true) => {
+const render = (clocks, flip, adjuster_id, canvas_id, text_matrix = null, change_pin = null, plot_pointer = true, label_matrix = null) => {
     const elmAdjuster = document.getElementById(adjuster_id);
     const elmCanvas = document.getElementById(canvas_id);
     const ctx = elmCanvas.getContext("2d");
@@ -42,15 +42,54 @@ const render = (clocks, flip, adjuster_id, canvas_id, text_matrix = null, change
 
         for (let y = 0; y < 2; y++) {
             for (let x = 0; x < 2; x++) {
-                ctx.beginPath();
-                // 30 mm, 3.35 mm
-                ctx.arc(x * .29 + .355, y * .29 + .355, .032, 0, 2 * Math.PI);
-                if (change_pin) {
-                    ctx.fillStyle = (f == 0) ^ change_pin[f > 0 ? 1 - y : y][x] ? "#fff" : "#111";
+                const px = x * .29 + .355;
+                const py = y * .29 + .355;
+                const pr = .042;
+                // White pin on this face = sticking out (raised); black = pressed in.
+                const up = change_pin
+                    ? !!((f == 0) ^ change_pin[f > 0 ? 1 - y : y][x])
+                    : (f == 0);
+                if (up) {
+                    // Raised peg: drop shadow + spherical shading (bright
+                    // top-left, shaded bottom-right), clipped to the peg.
+                    ctx.beginPath();
+                    ctx.arc(px + .007, py + .008, pr, 0, 2 * Math.PI);
+                    ctx.fillStyle = "rgba(0,0,0,0.30)";
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.arc(px, py, pr, 0, 2 * Math.PI);
+                    ctx.fillStyle = "#e6e6e6";
+                    ctx.fill();
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(px, py, pr, 0, 2 * Math.PI);
+                    ctx.clip();
+                    ctx.beginPath();
+                    ctx.arc(px - pr * .3, py - pr * .3, pr * .65, 0, 2 * Math.PI);
+                    ctx.fillStyle = "#ffffff";
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.arc(px + pr * .45, py + pr * .45, pr * .7, 0, 2 * Math.PI);
+                    ctx.fillStyle = "rgba(0,0,0,0.14)";
+                    ctx.fill();
+                    ctx.restore();
+                    ctx.beginPath();
+                    ctx.arc(px, py, pr, 0, 2 * Math.PI);
+                    ctx.lineWidth = 1 / height / .9;
+                    ctx.strokeStyle = "#9a9a9a";
+                    ctx.stroke();
                 } else {
-                    ctx.fillStyle = f == 0 ? "#fff" : "#111";
+                    // Pressed pin: flat dark disc, faint rim light on top.
+                    ctx.beginPath();
+                    ctx.arc(px, py, pr, 0, 2 * Math.PI);
+                    ctx.fillStyle = "#111";
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.arc(px, py, pr, Math.PI * 1.1, Math.PI * 1.9);
+                    ctx.lineWidth = 1 / height / .9;
+                    ctx.strokeStyle = "rgba(255,255,255,0.22)";
+                    ctx.stroke();
                 }
-                ctx.fill();
             }
         }
 
@@ -118,6 +157,22 @@ const render = (clocks, flip, adjuster_id, canvas_id, text_matrix = null, change
                     ctx.textBaseline = "middle";
                     ctx.fillText(`${text_matrix[f][x][y]}`, 0.5, 0.5);
                     ctx.translate(-.1, -.1);
+                }
+
+                // Optionally, add a small action label (e.g. "C=D", "M1", "U=L").
+                // The clock face is a circle, so the label radiates outward from
+                // the face centre: each dial's label sits on the side facing away
+                // from the centre, outside the tick ring and clear of the centre
+                // number and pointer. Same 2x3x3 layout as text_matrix.
+                if (label_matrix && label_matrix.length > 0 && label_matrix[f][x][y]) {
+                    ctx.font = "0.18px Arial";
+                    ctx.fillStyle = "#c22";
+                    ctx.textAlign = "center";
+                    ctx.textBaseline = "middle";
+                    const dx = x - 1, dy = y - 1;
+                    const len = Math.hypot(dx, dy) || 1;
+                    const R = 0.65;
+                    ctx.fillText(`${label_matrix[f][x][y]}`, 0.5 + dx / len * R, 0.5 + dy / len * R);
                 }
 
                 if (plot_pointer) {

@@ -389,12 +389,13 @@
             const operations = row.operations ? row.operations.split(",").map(Number) : null;
             const annotation = row.annotation || null;
             const changePins = row.change_pins || null;
+            const labels = row.labels || null;
             const clocks = makeClocks2(scramble, operations);
             let plot_pointer = true;
             if (annotation && annotation.startsWith("UL")) {
                 plot_pointer = false;
             }
-            render(clocks, "x2", adj.id, canvas.id, convert_to_matrix(annotation), convert_to_change_pin_matrix(changePins), plot_pointer);
+            render(clocks, "x2", adj.id, canvas.id, convert_to_matrix(annotation), convert_to_change_pin_matrix(changePins), plot_pointer, convert_to_matrix(labels));
         }
     }
 
