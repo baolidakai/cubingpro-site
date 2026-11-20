@@ -18,190 +18,323 @@
   <a class="site-title" href="../">Cubing Pro</a>
 </header>
 <div class="layout">
-  <nav id="site-nav" aria-label="Tutorials"><ul class="nav-cats"><li><details><summary>Timer</summary><ul><li><a href="../timer">Rubik&#x27;s Cube Timer</a></li></ul></details></li><li><details><summary>3x3x3 Rubik&#x27;s Cube</summary><ul><li><a href="../fmc/dr.html">FMC Domino Reduction</a></li><li><a href="../fmc/recon.html">FMC Recon</a></li><li><a href="../fmc/theory.html">FMC Theory</a></li><li><a href="../3x3x3/oh_pll">OH PLL algorithms</a></li><li><a href="../3x3x3/beginner">Beginner tutorial</a></li><li><a href="../3x3x3/cfop">CFOP method</a></li><li><a href="../3x3x3/cfop_basics">CFOP basics</a></li><li><a href="../3x3x3/cross">Cross tutorial</a></li><li><a href="../3x3x3/f2l">F2L algorithms</a></li><li><a href="../3x3x3/oll">OLL algorithms</a></li><li><a href="../3x3x3/roadmap">Progression roadmap</a></li><li><a href="../3x3x3/pll">PLL algorithms</a></li><li><a href="../3x3x3/oh_cmll">OH CMLL algorithms</a></li><li><a href="../3x3x3/cll_vs_cmll">CLL vs CMLL comparison</a></li><li><a href="../3x3x3/roux">Roux Method</a></li><li><a href="../3x3x3/zb_stepping_stone">VHLS + COLL</a></li><li><a href="../fmc/dr_htr_trainer">FMC DR HTR Trainer</a></li></ul></details></li><li><details><summary>2x2x2</summary><ul><li><a href="../2x2x2/eg_intro">EG method</a></li><li><a href="../2x2x2/eg_alg">EG algorithms</a></li><li><a href="../2x2x2/eg_trainer">EG trainer</a></li></ul></details></li><li><details><summary>Big Cube</summary><ul><li><a href="../big_cube/yau.html">Yau method</a></li><li><a href="../big_cube/l2c_6x6.html">6x6 Last Two Centers</a></li></ul></details></li><li><details><summary>Blindfolded</summary><ul><li><a href="../3bld/memo.html">3x3x3 blindfolded memo</a></li><li><a href="../3bld/exec_trainer.html">3x3x3 blindfolded exec trainer</a></li><li><a href="../3bld/m2op.html">3x3x3 blindfolded with M2 and OP</a></li><li><a href="../3bld/orozco.html">3x3x3 blindfolded with Orozco</a></li><li><a href="../4bld/u2r2.html">4x4x4 blindfolded with U2 and r2</a></li><li><a href="../5bld/u2r2.html">5x5x5 blindfolded with U2 and r2</a></li><li><a href="../5bld/trainer.html">5x5x5 blindfolded trainer</a></li></ul></details></li><li><details><summary>Clock</summary><ul><li><a href="../clock/7simul_intro.html">Tommy&#x27;s 7 Simul</a></li><li><a href="../clock/7simul_simplified.html">7 Simul Simplified (4 Memo)</a></li><li><a href="../clock/bowens_7simul.html">Bowen&#x27;s 7 Simul (5 Memo)</a></li><li><a href="../clock/7simul_flip_intro.html">7 Simul Flip</a></li><li><a href="../clock/7simul_flip_improved.html">7sf+ and speed BLD</a></li><li><a href="../clock/7simul_flip_theory.html">Math Theory</a></li><li><a href="../clock/7simul_flip_tool.html">7 Simul Flip Tool</a></li></ul></details></li><li><details><summary>Pyraminx</summary><ul><li><a href="../pyraminx/corner_first_intro.html">Corner First method</a></li><li><a href="../pyraminx/corner_first_alg.html">Corner First algorithms</a></li><li><a href="../pyraminx/v_first_alg.html">V-first algorithms</a></li></ul></details></li><li><details><summary>Skewb</summary><ul><li><a href="../skewb/sarah_beginner.html">Sarah&#x27;s Beginner</a></li><li><a href="../skewb/sarah_intermediate.html">Sarah&#x27;s Intermediate</a></li><li><a href="../skewb/sarah_advanced.html">Sarah&#x27;s Advanced with Trainer</a></li></ul></details></li><li><details><summary>Face-Turning Octahedron (FTO)</summary><ul><li><a href="../fto/tutorial">FTO Beginner Tutorial</a></li><li><a href="../fto/algorithms">FTO Algorithms</a></li><li><a href="../fto/bencisco.html">Bencisco Method &amp; Hardware</a></li></ul></details></li><li><details><summary>Square-1</summary><ul><li><a href="../sq1/cube_shape">Cube Shape (WIP)</a></li><li><a href="../sq1/eo">EO</a></li><li><a href="../sq1/obl">OBL</a></li><li><a href="../sq1/trainer">SQ1 Trainer</a></li></ul></details></li><li><details><summary>Competition Tools</summary><ul><li><a href="../comp_visualization.html">WCA visualization</a></li></ul></details></li><li><details open><summary>Misc</summary><ul><li><a href="../game/geoguesser.html">GeoGuesser Tips</a></li><li><a href="../game/flag_trainer.html">Flag Trainer</a></li><li><a href="../game/turtle_soup.html" aria-current="page">海龟汤题库</a></li></ul></details></li></ul></nav>
+  <nav id="site-nav" aria-label="Tutorials"><ul class="nav-cats"><li><details><summary>Timer</summary><ul><li><a href="../timer">Rubik&#x27;s Cube Timer</a></li></ul></details></li><li><details><summary>3x3x3 Rubik&#x27;s Cube</summary><ul><li><a href="../fmc/dr.html">FMC Domino Reduction</a></li><li><a href="../fmc/recon.html">FMC Recon</a></li><li><a href="../fmc/theory.html">FMC Theory</a></li><li><a href="../3x3x3/oh_pll">OH PLL algorithms</a></li><li><a href="../3x3x3/beginner">Beginner tutorial</a></li><li><a href="../3x3x3/cfop">CFOP method</a></li><li><a href="../3x3x3/cfop_basics">CFOP basics</a></li><li><a href="../3x3x3/cross">Cross tutorial</a></li><li><a href="../3x3x3/f2l">F2L algorithms</a></li><li><a href="../3x3x3/oll">OLL algorithms</a></li><li><a href="../3x3x3/roadmap">Progression roadmap</a></li><li><a href="../3x3x3/pll">PLL algorithms</a></li><li><a href="../3x3x3/oh_cmll">OH CMLL algorithms</a></li><li><a href="../3x3x3/cll_vs_cmll">CLL vs CMLL comparison</a></li><li><a href="../3x3x3/roux">Roux Method</a></li><li><a href="../3x3x3/zb_stepping_stone">VHLS + COLL</a></li><li><a href="../fmc/dr_htr_trainer">FMC DR HTR Trainer</a></li></ul></details></li><li><details><summary>2x2x2</summary><ul><li><a href="../2x2x2/eg_intro">EG method</a></li><li><a href="../2x2x2/eg_alg">EG algorithms</a></li><li><a href="../2x2x2/eg_trainer">EG trainer</a></li></ul></details></li><li><details><summary>Big Cube</summary><ul><li><a href="../big_cube/yau.html">Yau method</a></li><li><a href="../big_cube/l2c_6x6.html">6x6 Last Two Centers</a></li></ul></details></li><li><details><summary>Blindfolded</summary><ul><li><a href="../3bld/memo.html">3x3x3 blindfolded memo</a></li><li><a href="../3bld/exec_trainer.html">3x3x3 blindfolded exec trainer</a></li><li><a href="../3bld/m2op.html">3x3x3 blindfolded with M2 and OP</a></li><li><a href="../3bld/orozco.html">3x3x3 blindfolded with Orozco</a></li><li><a href="../4bld/u2r2.html">4x4x4 blindfolded with U2 and r2</a></li><li><a href="../5bld/u2r2.html">5x5x5 blindfolded with U2 and r2</a></li><li><a href="../5bld/trainer.html">5x5x5 blindfolded trainer</a></li></ul></details></li><li><details><summary>Clock</summary><ul><li><a href="../clock/7simul_intro.html">Tommy&#x27;s 7 Simul</a></li><li><a href="../clock/7simul_simplified.html">7 Simul Simplified (4 Memo)</a></li><li><a href="../clock/bowens_7simul.html">Bowen&#x27;s 7 Simul (5 Memo)</a></li><li><a href="../clock/7simul_flip_intro.html">7 Simul Flip</a></li><li><a href="../clock/7simul_flip_2letter.html">7sf 2-Letter Memo</a></li><li><a href="../clock/7simul_flip_improved.html">7sf+ and speed BLD</a></li><li><a href="../clock/7simul_flip_theory.html">Math Theory</a></li><li><a href="../clock/7simul_flip_tool.html">7 Simul Flip Tool</a></li></ul></details></li><li><details><summary>Pyraminx</summary><ul><li><a href="../pyraminx/corner_first_intro.html">Corner First method</a></li><li><a href="../pyraminx/corner_first_alg.html">Corner First algorithms</a></li><li><a href="../pyraminx/v_first_alg.html">V-first algorithms</a></li></ul></details></li><li><details><summary>Skewb</summary><ul><li><a href="../skewb/sarah_beginner.html">Sarah&#x27;s Beginner</a></li><li><a href="../skewb/sarah_intermediate.html">Sarah&#x27;s Intermediate</a></li><li><a href="../skewb/sarah_advanced.html">Sarah&#x27;s Advanced with Trainer</a></li></ul></details></li><li><details><summary>Face-Turning Octahedron (FTO)</summary><ul><li><a href="../fto/tutorial">FTO Beginner Tutorial</a></li><li><a href="../fto/algorithms">FTO Algorithms</a></li><li><a href="../fto/bencisco.html">Bencisco Method &amp; Hardware</a></li></ul></details></li><li><details><summary>Square-1</summary><ul><li><a href="../sq1/cube_shape">Cube Shape (WIP)</a></li><li><a href="../sq1/eo">EO</a></li><li><a href="../sq1/obl">OBL</a></li><li><a href="../sq1/trainer">SQ1 Trainer</a></li></ul></details></li><li><details><summary>Competition Tools</summary><ul><li><a href="../comp_visualization.html">WCA visualization</a></li></ul></details></li><li><details open><summary>Misc</summary><ul><li><a href="../game/geoguesser.html">GeoGuesser Tips</a></li><li><a href="../game/flag_trainer.html">Flag Trainer</a></li><li><a href="../game/turtle_soup.html" aria-current="page">海龟汤题库</a></li></ul></details></li></ul></nav>
   <main class="content">
     
 
 <h1>海龟汤题库</h1>
-<p class="lede">海龟汤就是"情境猜谜"：先看一碗"汤面"（奇怪的事件），靠提问/推理还原"汤底"（真相）。下面 60 碗，点击看提示、看汤底。先猜，再看答案。</p>
+<p class="lede">海龟汤就是“情境猜谜”：先看一碗“汤面”（一件奇怪的事），再看“汤底”（背后的真相）。下面 60 碗，题目和答案都在页面上，直接看，不用点、不用搜、不用输 key。悬疑13碗、生活12碗、职场8碗、趣味6碗、爱情5碗、恐怖4碗、校园4碗、搞笑3碗、科技3碗、日常2碗。</p>
 
 <style>
-.soup-toolbar { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
-.soup-toolbar input, .soup-toolbar select { padding:10px 12px; font-size:15px; border:1px solid #ccc; border-radius:10px; }
-.soup-toolbar input { flex:1 1 160px; }
-.bigbtn { padding:12px 18px; font-size:16px; border:0; border-radius:12px; background:#1a73e8; color:#fff; cursor:pointer; }
-.bigbtn:disabled { opacity:.6; }
 .soup { border:1px solid #e0e0e0; border-radius:12px; padding:14px 16px; margin:12px 0; background:#fff; }
-.soup.flash { border-color:#1a73e8; box-shadow:0 0 0 3px rgba(26,115,232,.15); }
 .soup h3 { margin:0 0 8px; font-size:18px; }
 .soup .q { font-size:16px; margin:6px 0 10px; }
-.soup .meta { font-size:13px; color:#777; }
 .tag { display:inline-block; font-size:12px; background:#e8f0fe; color:#1a73e8; border-radius:10px; padding:2px 10px; margin-left:8px; vertical-align:middle; }
-.lvl { color:#f9ab00; font-size:13px; margin-left:6px; }
-.sbtn { border:1px solid #ccc; background:#fff; border-radius:20px; padding:8px 14px; font-size:14px; cursor:pointer; margin-right:8px; }
-.hintbox, .answerbox { margin-top:10px; padding:10px 12px; border-radius:8px; font-size:15px; }
-.hintbox { background:#fef7e0; }
-.answerbox { background:#e6f4ea; }
-.ai-box { border:1px dashed #1a73e8; border-radius:12px; padding:14px 16px; margin:16px 0; }
-.ai-box input { width:100%; box-sizing:border-box; padding:10px 12px; font-size:14px; border:1px solid #ccc; border-radius:8px; margin:6px 0; }
-.ai-row { display:flex; gap:8px; }
-.ai-row input { flex:1; }
-.note { font-size:13px; color:#666; }
-.delbtn { border:1px solid #d93025; color:#d93025; background:#fff; border-radius:16px; padding:6px 12px; font-size:13px; cursor:pointer; }
-.err { color:#d93025; font-size:14px; margin-top:8px; }
-.howto { background:#f8f9fa; border-radius:12px; padding:14px 16px; margin:16px 0; font-size:14px; color:#444; }
-.howto li { margin:6px 0; }
-.countline { color:#666; font-size:13px; }
+.answerbox { margin-top:10px; padding:10px 12px; border-radius:8px; font-size:15px; background:#e6f4ea; }
 </style>
 
-<div class="soup-toolbar">
-  <button class="bigbtn" id="randomBtn">🎲 随机来一碗</button>
-  <input id="searchInput" type="search" placeholder="搜索题目 / 汤底关键词…">
-  <select id="catSel">
-    <option value="">全部分类</option>
-    <option>悬疑</option><option>生活</option><option>职场</option><option>爱情</option><option>校园</option><option>科技</option><option>本格</option><option>趣味</option>
-  </select>
-  <select id="lvlSel">
-    <option value="">全部难度</option>
-    <option value="1">★ 入门</option>
-    <option value="2">★★ 进阶</option>
-  </select>
-</div>
-<p class="countline" id="countLine"></p>
-<div id="randomSpot"></div>
-<div id="soupList"></div>
+<article class="soup">
+<h3>1. 沙漠里死去的男人，手里攥着半根火柴<span class="tag">悬疑</span></h3>
+<p class="q">汤面：一名男子死在沙漠里，身边没有任何食物和水。他的手里紧紧攥着半根火柴，脸上却带着一丝解脱的表情。</p>
+<p class="answerbox"><b>汤底：</b>他和同伴乘热气球飞行时出了故障，气球不断下坠。两人扔掉了所有能扔的东西，还是不够轻。最后他们决定抽签——抽到短签的人跳下去，换另一个人生存的机会。那半根火柴，就是他抽到的短签。他跳下去之前，把半根火柴攥在手里，作为自己兑现承诺的证明。</p>
+</article>
+<article class="soup">
+<h3>2. 姐姐喝了两杯没事，妹妹喝了一杯却死了<span class="tag">悬疑</span></h3>
+<p class="q">汤面：姐妹俩去酒吧，姐姐点了两杯加冰威士忌，妹妹点了一杯。当晚，妹妹死了，姐姐却安然无恙。酒里没有毒。</p>
+<p class="answerbox"><b>汤底：</b>毒下在冰块里。姐姐喝得很快，冰块还没来得及融化，毒还没溶进酒里。妹妹喝得很慢，冰块化了，毒溶进了酒里。姐姐喝得多却没事，妹妹喝得少却中了毒，关键不在酒，而在冰块融化的时间。</p>
+</article>
+<article class="soup">
+<h3>3. 晴天只能到7楼，雨天却能直达10楼<span class="tag">搞笑</span></h3>
+<p class="q">汤面：一名男子住在10楼。晴天他乘电梯到7楼，再走楼梯回家；雨天他却直达10楼。电梯没有故障。</p>
+<p class="answerbox"><b>汤底：</b>他个子太矮，够不着10楼的按钮，只能按到7楼。雨天他带了伞，可以用伞柄去按10楼的按钮。晴天没带伞，他就只能按到7楼，再爬三层楼梯回家。</p>
+</article>
+<article class="soup">
+<h3>4. 他要点一杯水，酒保却掏出了猎枪<span class="tag">搞笑</span></h3>
+<p class="q">汤面：一名男子走进酒吧，对酒保说&#x27;请给我一杯水&#x27;。酒保二话不说，掏出一把猎枪对准他。男子说了声&#x27;谢谢&#x27;，转身走了。</p>
+<p class="answerbox"><b>汤底：</b>男子打嗝不止，想喝水压一压。酒保一眼看出他是在打嗝，掏出枪来吓他一跳。这一吓，嗝果然止住了。男子道谢后离开，连水都不用喝了。</p>
+</article>
+<article class="soup">
+<h3>5. 葬礼上对他一见钟情，一周后她杀了自己的姐姐<span class="tag">悬疑</span></h3>
+<p class="q">汤面：一位年轻女子在葬礼上对一名男子一见钟情，可惜没来得及要联系方式。一周后，她杀了自己的亲姐姐。</p>
+<p class="answerbox"><b>汤底：</b>她并不是出于嫉妒或仇恨杀人。她想再次见到那个男子，而她唯一能想到的办法，就是再办一场葬礼——只有葬礼，才能让那个男子再次出现。她杀害姐姐，就是为了制造下一场葬礼。</p>
+</article>
+<article class="soup">
+<h3>6. 草地上的胡萝卜、煤炭和围巾，没有脚印<span class="tag">搞笑</span></h3>
+<p class="q">汤面：草地上有一堆煤炭、一根胡萝卜和一条围巾，周围却没有任何脚印。没有人来过这里。</p>
+<p class="answerbox"><b>汤底：</b>昨天这里下过雪，有人堆了一个雪人：煤炭是眼睛，胡萝卜是鼻子，围巾是装饰。今天雪化了，雪人&#x27;消失&#x27;了，只剩下这些东西。没有脚印，是因为堆雪人的人早就走了，雪化后脚印也被冲掉了。</p>
+</article>
+<article class="soup">
+<h3>7. 他喝了一碗海龟汤，回家后自杀了<span class="tag">恐怖</span></h3>
+<p class="q">汤面：一名男子走进餐厅，点了一碗海龟汤。他喝了一口，脸色大变，结账后回到家，便自杀了。汤没有问题。</p>
+<p class="answerbox"><b>汤底：</b>他曾经在海难中漂流多日，获救时喝过一碗&#x27;海龟汤&#x27;。这次他喝到了真正的海龟汤，味道完全不同。他这才明白，当年在海上喝的那碗&#x27;汤&#x27;，根本不是海龟做的——那是遇难同伴的肉。这个真相让他无法承受，选择了自杀。</p>
+</article>
+<article class="soup">
+<h3>8. 火车刚进隧道，他突然跳车自杀<span class="tag">悬疑</span></h3>
+<p class="q">汤面：一名男子乘坐火车，列车驶入一条漆黑的隧道。几秒钟后，他突然拉开车门跳了下去，当场身亡。</p>
+<p class="answerbox"><b>汤底：</b>他不久前刚做完复明手术，重新获得了光明。火车进入隧道后，车厢里一片漆黑，他以为手术失败了，自己再次失明。在巨大的绝望中，他选择了跳车。事实上，只要等几秒钟，火车出隧道后就会重见光明。</p>
+</article>
+<article class="soup">
+<h3>9. 密室里的录音带，为什么停在开头？<span class="tag">悬疑</span></h3>
+<p class="q">汤面：一名男子死在反锁的密室里，桌上放着一台录音机。警察播放录音带，听到死者亲口说&#x27;我要自杀&#x27;。可警察听完却说：&#x27;这是他杀，不是自杀。&#x27;</p>
+<p class="answerbox"><b>汤底：</b>录音带的磁带停在开头。如果死者真是录完遗言后自杀，磁带应该停在末尾。磁带停在开头，说明有人在他死后把带子倒了回去，伪造了这段&#x27;自杀遗言&#x27;。真正的凶手，正是那个倒带的人。</p>
+</article>
+<article class="soup">
+<h3>10. 山顶上看到灯灭了，他立刻开枪自杀<span class="tag">悬疑</span></h3>
+<p class="q">汤面：一名男子站在山顶，看到远处的一盏灯熄灭了。他脸色煞白，掏出手枪，对准自己的太阳穴扣下了扳机。</p>
+<p class="answerbox"><b>汤底：</b>他是一名灯塔看守。那天夜里他值班时睡着了，灯灭了也没有及时点亮。一艘满载乘客的船因为看不到灯塔而触礁沉没。当他意识到自己的一次疏忽害死了整船的人，内疚让他选择了自杀。</p>
+</article>
+<article class="soup">
+<h3>11. 空房间里吊死的人，脚下只有一滩水<span class="tag">恐怖</span></h3>
+<p class="q">汤面：一名男子被发现吊死在空房间里，脚下有一滩水。房间里没有任何桌椅，也没有任何可以垫脚的东西。门窗都从里面反锁着。</p>
+<p class="answerbox"><b>汤底：</b>他站在一个大冰块上上吊。冰块融化后，他就悬空了。脚下的那滩水，就是冰块化成的。房间里不需要桌椅，冰块就是他的&#x27;垫脚石&#x27;，只不过这块垫脚石会自己消失。</p>
+</article>
+<article class="soup">
+<h3>12. 搬进新公寓当晚，她砸碎了所有的镜子<span class="tag">恐怖</span></h3>
+<p class="q">汤面：一位女子搬进新公寓的当晚，把屋里所有的镜子都砸碎了，第二天立刻退租。房东检查后发现，镜子本身没有任何问题。</p>
+<p class="answerbox"><b>汤底：</b>她用指尖测试发现，那些镜子全都是双面镜。从另一面可以清楚地看到屋里的一切。有人在镜子的另一面偷窥她。意识到自己的一举一动都在别人的监视之下，她连夜砸碎镜子逃离了这间公寓。</p>
+</article>
+<article class="soup">
+<h3>13. 出门倒个垃圾回来，门虚掩着，他立刻报警<span class="tag">悬疑</span></h3>
+<p class="q">汤面：独居男子出门倒垃圾，没带钥匙。几分钟后回来，他发现门虚掩着。屋里一切正常，什么都没丢，他却立刻报了警。</p>
+<p class="answerbox"><b>汤底：</b>他出门时确实用力带上了门，门是锁好的。回来时门却虚掩着，说明在他倒垃圾的短短几分钟里，有人进过他家。屋里东西没丢，不代表没人来过——那个人可能还在屋里，或者已经离开。他报警，是因为他知道家里进过陌生人。</p>
+</article>
+<article class="soup">
+<h3>14. 聋人点外卖，备注&#x27;敲三下就走&#x27;，她却投诉了<span class="tag">悬疑</span></h3>
+<p class="q">汤面：一位聋人女子点外卖，备注写着&#x27;放门口，敲三下就走&#x27;。外卖员照做后，她却投诉了这家店。外卖员什么都没做错。</p>
+<p class="answerbox"><b>汤底：</b>她是聋人，根本听不见敲门声。这条备注不可能是她写的。有人登录了她的外卖账号，冒充她下单，还特意写了&#x27;敲三下就走&#x27;——那个人在试探她家门口的情况，想确认她是不是一个人住、听不听得见声音。她投诉，是为了让平台去查这个异常订单。</p>
+</article>
+<article class="soup">
+<h3>15. 闹钟显示6点半，他又睡了过去，结果迟到了<span class="tag">日常</span></h3>
+<p class="q">汤面：男子把闹钟定在早上7点。某天他6点半自然醒，看了一眼闹钟又睡了，结果上班迟到了。</p>
+<p class="answerbox"><b>汤底：</b>闹钟昨晚就没电了，停在6点半。他6点半被生物钟叫醒，看到闹钟显示&#x27;6点半&#x27;，以为时间还早，就又睡了过去。其实那只是闹钟死去的时间，真正的时间早就过了7点。</p>
+</article>
+<article class="soup">
+<h3>16. 每晚床头的半杯水，早上总是不翼而飞<span class="tag">悬疑</span></h3>
+<p class="q">汤面：独居男子每晚睡前在床头放半杯水。某天早上醒来，杯子空了，门窗却都完好无损，也没有被撬过的痕迹。他立刻搬了家。</p>
+<p class="answerbox"><b>汤底：</b>他独居，门从里面反锁，窗户也都关得好好的。半杯水不翼而飞，说明这个&#x27;只有他一个人&#x27;的房子里，还有第二个人。那个人趁他睡着时喝了那半杯水。意识到家里藏着一个陌生人，他当即决定搬家。</p>
+</article>
+<article class="soup">
+<h3>17. 他在山谷里大喊，听到了两声回音<span class="tag">恐怖</span></h3>
+<p class="q">汤面：一名男子在雪山山谷里大喊，听到了两声回音。他脸色大变，转身就跑，可惜已经来不及了。</p>
+<p class="answerbox"><b>汤底：</b>这个山谷的地形只能产生一声回音。第二声&#x27;回音&#x27;根本不是回音，而是雪崩的声音。他那一声大喊震松了山顶的积雪，引发了雪崩。等他反应过来时，雪崩已经到了眼前。</p>
+</article>
+<article class="soup">
+<h3>18. 她按错了楼层，电梯却救了她一命<span class="tag">悬疑</span></h3>
+<p class="q">汤面：女子走进电梯，想按1楼，手一抖按成了3楼。电梯却直接下到了1楼，她长舒了一口气。</p>
+<p class="answerbox"><b>汤底：</b>3楼最近刚发生过命案，整层楼都被封锁了，她害怕去3楼。电梯出了故障，直接下到了1楼。按错楼层反而救了她——她不用面对那个让她害怕的楼层了。</p>
+</article>
+<article class="soup">
+<h3>19. 停电夜里，他点起蜡烛又迅速吹灭<span class="tag">日常</span></h3>
+<p class="q">汤面：停电的夜里，男子点起一根蜡烛，几秒后又迅速吹灭，然后摸黑逃出了家门。</p>
+<p class="answerbox"><b>汤底：</b>他闻到了煤气味——家里煤气泄漏了。点燃的蜡烛随时可能引发爆炸，他吹灭蜡烛，摸黑逃了出去。蜡烛点亮的那几秒，他闻到的不是烛光的味道，而是煤气的味道。</p>
+</article>
+<article class="soup">
+<h3>20. 绿灯亮了她不动，红灯亮了她才过马路<span class="tag">悬疑</span></h3>
+<p class="q">汤面：女子过马路，绿灯亮了她一动不动。等红灯亮起，她才快步通过马路。她没有闯红灯，信号灯也没有故障。</p>
+<p class="answerbox"><b>汤底：</b>她发现这个路口的信号灯被人恶作剧调换了方向——&#x27;绿灯&#x27;亮起时，横向的车流根本没有停下。她等的不是灯的颜色，而是车流真正停下的时机。红灯亮起时，横向车流停了，她才能安全通过。</p>
+</article>
+<article class="soup">
+<h3>21. 中了五百万，他哭着去自首<span class="tag">悬疑</span><span class="tag">本站原创</span></h3>
+<p class="q">汤面：男子刮开一张彩票，中了头奖。他把号码核对了三遍，然后哭着拨打了110。</p>
+<p class="answerbox"><b>汤底：</b>他是网上通缉的逃犯，躲了三年。兑奖必须本人持身份证实名登记，还要联网核验身份——领奖那天就是被抓那天。他哭着报警，是决定先自首：自首可以减刑，奖金也能留给家人。</p>
+</article>
+<article class="soup">
+<h3>22. 她每天准时下班，从没离开公司<span class="tag">职场</span><span class="tag">本站原创</span></h3>
+<p class="q">汤面：女白领每天18点准时打卡下班，同事却说，她一次也没离开过公司。</p>
+<p class="answerbox"><b>汤底：</b>公司大楼顶层就是员工宿舍。她下班后直接乘电梯上楼回宿舍——人是下班了，但一步也没走出过这栋楼。</p>
+</article>
+<article class="soup">
+<h3>23. 他每晚给妻子发晚安，却从没结过婚<span class="tag">爱情</span><span class="tag">本站原创</span></h3>
+<p class="q">汤面：男子每晚11点准时给妻子发“晚安”，朋友却说他单身一辈子，从没结过婚。</p>
+<p class="answerbox"><b>汤底：</b>妻子三年前就去世了，那个手机号早已注销。他每晚仍给那个号码发晚安，短信根本发不出去——他只是在和回忆说话。</p>
+</article>
+<article class="soup">
+<h3>24. 他的手机每天凌晨三点准时亮屏<span class="tag">科技</span><span class="tag">本站原创</span></h3>
+<p class="q">汤面：男子的手机放在床头，每天凌晨三点准时亮一下屏，他却从没设过闹钟。</p>
+<p class="answerbox"><b>汤底：</b>他家路由器每天凌晨三点自动重启。手机断网重连，屏幕亮起显示“已连接 Wi-Fi”——吵醒他的不是手机，是路由器。</p>
+</article>
+<article class="soup">
+<h3>25. 她把戒指扔进海里，第二天又戴上了<span class="tag">爱情</span><span class="tag">本站原创</span></h3>
+<p class="q">汤面：女子和男友吵架，一气之下把戒指扔进了海里。第二天早上，戒指又戴在了她手上。</p>
+<p class="answerbox"><b>汤底：</b>男友整夜没睡，在海边找了一夜。退潮时，戒指被海浪冲回了沙滩——他天没亮就找到了，趁她睡着又给她戴上了。</p>
+</article>
+<article class="soup">
+<h3>26. 空电梯里，他对着空气说了你好<span class="tag">趣味</span><span class="tag">本站原创</span></h3>
+<p class="q">汤面：男子走进空无一人的电梯，按下楼层，轻声说了句“你好”。</p>
+<p class="answerbox"><b>汤底：</b>他戴着蓝牙耳机，正在和电话那头的客户打招呼——“你好”是对着电话说的，不是跟电梯说的。</p>
+</article>
+<article class="soup">
+<h3>27. 他十年从不迟到，今天却迟到三小时<span class="tag">职场</span><span class="tag">本站原创</span></h3>
+<p class="q">汤面：男子工作十年从不迟到，今天却迟到了整整三个小时，老板却没扣他工资。</p>
+<p class="answerbox"><b>汤底：</b>公司周末搬了新址，他按老地址去了旧楼，扑空后才赶过来。老板没扣钱，是因为全公司一半人都走错了地方。</p>
+</article>
+<article class="soup">
+<h3>28. 全班都交了作业，只有他被表扬<span class="tag">校园</span><span class="tag">本站原创</span></h3>
+<p class="q">汤面：老师布置作业，全班都按时交了，只有他一个人被表扬。</p>
+<p class="answerbox"><b>汤底：</b>全班其他人的作业都是 AI 代写的，只有他是手写的——有错别字，有涂改，但是真的。老师一眼就看出来了。</p>
+</article>
+<article class="soup">
+<h3>29. 她每天给花浇水，花却越长越小<span class="tag">生活</span><span class="tag">本站原创</span></h3>
+<p class="q">汤面：女子每天给阳台的花浇水，花却一天比一天小。</p>
+<p class="answerbox"><b>汤底：</b>她每天用刚烧开的水浇花——她以为“热水能杀菌”，其实是把花活活烫死了，越浇缩得越小。</p>
+</article>
+<article class="soup">
+<h3>30. 他买了最贵的保险，却一分钱都赔不到<span class="tag">生活</span><span class="tag">本站原创</span></h3>
+<p class="q">汤面：男子买了最贵的一档重疾险，生病住院后，保险公司一分钱都不赔。</p>
+<p class="answerbox"><b>汤底：</b>投保时他隐瞒了三年的高血压病史。理赔时保险公司调出他的体检记录，以“未如实告知”为由拒赔，合同直接作废。</p>
+</article>
+<article class="soup">
+<h3>31. 她赢了比赛，奖金却发给了第二名<span class="tag">职场</span><span class="tag">本站原创</span></h3>
+<p class="q">汤面：女子在比赛中得了第一名，奖金却发给了第二名。</p>
+<p class="answerbox"><b>汤底：</b>她是比赛赞助商的员工，按规则内部人员不能领奖。第一名的奖金顺延，第二名白捡了一个冠军奖。</p>
+</article>
+<article class="soup">
+<h3>32. 他每天准时到健身房，却一次也没练过<span class="tag">生活</span><span class="tag">本站原创</span></h3>
+<p class="q">汤面：男子办了年卡，每天准时到健身房打卡，却一次器械也没碰过。</p>
+<p class="answerbox"><b>汤底：</b>他家热水器坏了三个月，健身房年卡比修热水器便宜。他每天去健身房，只为洗个热水澡。</p>
+</article>
+<article class="soup">
+<h3>33. 雨下得越大，他越往外跑<span class="tag">趣味</span><span class="tag">本站原创</span></h3>
+<p class="q">汤面：下雨天，所有人都往屋里躲，只有一个男子越下越大越往外跑。</p>
+<p class="answerbox"><b>汤底：</b>他是卖雨伞的小贩。雨越大，伞越好卖——他跑出去不是躲雨，是抢生意。</p>
+</article>
+<article class="soup">
+<h3>34. 她把密码告诉了所有人，账户却更安全了<span class="tag">科技</span><span class="tag">本站原创</span></h3>
+<p class="q">汤面：女子把自己的银行卡密码告诉了所有同事，账户反而比以前更安全了。</p>
+<p class="answerbox"><b>汤底：</b>她告诉大家密码的当天就改了新密码。同事们记住的，全是已经作废的旧密码——等于什么都没告诉。</p>
+</article>
+<article class="soup">
+<h3>35. 他每天第一个到公司，最后一个离开，却被开除了<span class="tag">职场</span><span class="tag">本站原创</span></h3>
+<p class="q">汤面：男子每天第一个到公司、最后一个离开，考勤全满，试用期结束时却被开除了。</p>
+<p class="answerbox"><b>汤底：</b>他根本不是这家公司的员工。他是楼下公司的，前公司倒闭了，他每天来这栋楼蹭工位、蹭 Wi-Fi、蹭免费咖啡——保安一直以为他是员工。</p>
+</article>
+<article class="soup">
+<h3>36. 她从没出过国，却会说八国语言<span class="tag">趣味</span><span class="tag">本站原创</span></h3>
+<p class="q">汤面：女子从没出过国，却能流利地说八种语言。</p>
+<p class="answerbox"><b>汤底：</b>她是一名游戏本地化翻译，每天的工作就是和八个国家的玩家打交道——八种语言全是在网上跟网友学会的。</p>
+</article>
+<article class="soup">
+<h3>37. 她每天给陌生人发红包，对方却从不领<span class="tag">爱情</span><span class="tag">本站原创</span></h3>
+<p class="q">汤面：女子每天给一个陌生人发微信红包，对方从来不领，红包每天都原路退回。</p>
+<p class="answerbox"><b>汤底：</b>那个“陌生人”是她去世父亲的微信号，账号早已注销。红包发过去没人领，24 小时后自动退回——她只是想每天跟爸爸说句话。</p>
+</article>
+<article class="soup">
+<h3>38. 他住在顶楼，却从没见过阳光<span class="tag">生活</span><span class="tag">本站原创</span></h3>
+<p class="q">汤面：男子住在顶楼大平层，落地窗朝南，却说自己从没见过阳光。</p>
+<p class="answerbox"><b>汤底：</b>他上夜班。白天他拉着遮光窗帘睡觉，晚上出门时天已经黑了——住在顶楼也没用，他的生活里根本没有白天。</p>
+</article>
+<article class="soup">
+<h3>39. 他的闹钟每天响八次，他却从没起床<span class="tag">生活</span><span class="tag">本站原创</span></h3>
+<p class="q">汤面：男子手机里设了八个闹钟，每天都响，他却一次也没被吵醒过。</p>
+<p class="answerbox"><b>汤底：</b>他是早餐摊主，每天凌晨四点就起床去菜市场进货。八个闹钟是留给妻子的——闹钟响的时候，他早就出门了。</p>
+</article>
+<article class="soup">
+<h3>40. 她考了全校第一，却哭着退了学<span class="tag">校园</span><span class="tag">本站原创</span></h3>
+<p class="q">汤面：女子考了全校第一名，站在领奖台上，却哭着宣布退学。</p>
+<p class="answerbox"><b>汤底：</b>奶奶病重需要人照顾，第一名的出国留学名额她用不上。她退学去打工，要留在国内守着奶奶。</p>
+</article>
+<article class="soup">
+<h3>41. 他每天给公司省一万块，公司却亏了一百万<span class="tag">职场</span><span class="tag">本站原创</span></h3>
+<p class="q">汤面：男子每天想方设法给公司省钱，一年省了三百多万，公司年底却亏了一百万。</p>
+<p class="answerbox"><b>汤底：</b>他为了省电费，每天晚上把公司服务器全部关机。结果第二天网站打不开，丢了一个百万大单——省下的电费还不够赔零头。</p>
+</article>
+<article class="soup">
+<h3>42. 她把家里的灯全换了，电费却涨了一倍<span class="tag">生活</span><span class="tag">本站原创</span></h3>
+<p class="q">汤面：女子把家里所有灯泡换成节能灯，电费不降反升，涨了一倍。</p>
+<p class="answerbox"><b>汤底：</b>换了节能灯后她觉得“开灯不花钱”，改掉了随手关灯的习惯，开始整夜开着所有灯——电费反而翻倍了。</p>
+</article>
+<article class="soup">
+<h3>43. 她每天跑步五公里，却越来越胖<span class="tag">生活</span><span class="tag">本站原创</span></h3>
+<p class="q">汤面：女子每天跑步五公里，饮食也没变，三个月胖了十斤。</p>
+<p class="answerbox"><b>汤底：</b>她跑完步每天奖励自己一杯奶茶。奶茶的热量比跑步消耗的还多——跑得越多，喝得越多。</p>
+</article>
+<article class="soup">
+<h3>44. 她把钥匙藏在门口的地垫下，小偷却找不到<span class="tag">悬疑</span><span class="tag">本站原创</span></h3>
+<p class="q">汤面：女子把备用钥匙藏在门口地垫下，家里进贼那天，小偷翻遍了全屋也没找到钥匙。</p>
+<p class="answerbox"><b>汤底：</b>她把钥匙藏在了楼下邻居家的地垫下——她记错了门。小偷翻的是她家，当然找不到。</p>
+</article>
+<article class="soup">
+<h3>45. 他每天准时打卡，却从没上过班<span class="tag">职场</span><span class="tag">本站原创</span></h3>
+<p class="q">汤面：男子每天准时在公司打卡，却一次也没上过班。</p>
+<p class="answerbox"><b>汤底：</b>他是公司的夜班保安。白天来打卡是下班打卡——他上的班都在夜里，白天来公司的人一次也没见过他上班。</p>
+</article>
+<article class="soup">
+<h3>46. 她从没谈过恋爱，却写了十本言情小说<span class="tag">爱情</span><span class="tag">本站原创</span></h3>
+<p class="q">汤面：女子从没谈过恋爱，却出版了十本畅销言情小说。</p>
+<p class="answerbox"><b>汤底：</b>十本书的素材全是闺蜜和读者的真实恋爱投稿。她自己是母胎单身，专门替别人写爱情。</p>
+</article>
+<article class="soup">
+<h3>47. 她每天给狗喂三顿饭，狗却越来越瘦<span class="tag">生活</span><span class="tag">本站原创</span></h3>
+<p class="q">汤面：女子每天给狗喂三顿饭，狗却越来越瘦。</p>
+<p class="answerbox"><b>汤底：</b>她每天喂的“三顿饭”全被家里的猫抢走了。狗一口都没吃到——瘦的不是狗，是猫的胃口太好了。</p>
+</article>
+<article class="soup">
+<h3>48. 他赢了马拉松，却没跑完全程<span class="tag">趣味</span><span class="tag">本站原创</span></h3>
+<p class="q">汤面：男子在马拉松比赛中得了第一名，却没有跑完全程。</p>
+<p class="answerbox"><b>汤底：</b>当天突降暴雨，组委会临时把路线缩短了一半。所有选手都没跑完全程——他依然是第一名。</p>
+</article>
+<article class="soup">
+<h3>49. 她把所有的衣服都洗了，却一件也没干净<span class="tag">生活</span><span class="tag">本站原创</span></h3>
+<p class="q">汤面：女子把所有衣服放进洗衣机洗了一遍，拿出来却一件也没洗干净。</p>
+<p class="answerbox"><b>汤底：</b>她把衣服放进洗衣机，却忘了按启动键。衣服只是在洗衣机里泡了一晚上——水都没换过。</p>
+</article>
+<article class="soup">
+<h3>50. 她每天准时睡觉，却每天都做噩梦<span class="tag">生活</span><span class="tag">本站原创</span></h3>
+<p class="q">汤面：女子每天十点准时睡觉，却每天晚上都做噩梦。</p>
+<p class="answerbox"><b>汤底：</b>她每晚睡前都要看一集恐怖片当“助眠”。噩梦全是片里的剧情——她是自己吓自己。</p>
+</article>
+<article class="soup">
+<h3>51. 他从不看新闻，却比谁都知道得多<span class="tag">职场</span><span class="tag">本站原创</span></h3>
+<p class="q">汤面：男子从不看新闻，公司的八卦、行业的动态，他却比谁都知道得早。</p>
+<p class="answerbox"><b>汤底：</b>他是公司楼下的保安，每天听进进出出的人聊天。全公司的消息都在他这儿汇总——他不是看新闻，他就是新闻的源头。</p>
+</article>
+<article class="soup">
+<h3>52. 她把手机调成静音，却总被吵醒<span class="tag">生活</span><span class="tag">本站原创</span></h3>
+<p class="q">汤面：女子把手机调成静音放在床头，却每天半夜都被吵醒。</p>
+<p class="answerbox"><b>汤底：</b>她把手机放在床头柜的玻璃杯上。静音的振动让玻璃杯整夜嗡嗡响——吵醒她的不是铃声，是振动。</p>
+</article>
+<article class="soup">
+<h3>53. 他每天喝八杯水，却总是口渴<span class="tag">生活</span><span class="tag">本站原创</span></h3>
+<p class="q">汤面：男子每天喝八杯水，还是总觉得口渴。</p>
+<p class="answerbox"><b>汤底：</b>他喝的八杯全是咖啡和奶茶。咖啡因利尿，越喝越渴——他喝的根本不是水。</p>
+</article>
+<article class="soup">
+<h3>54. 她把所有的照片都删了，却一张也没少<span class="tag">科技</span><span class="tag">本站原创</span></h3>
+<p class="q">汤面：女子把手机里的照片全删了，打开相册却发现一张也没少。</p>
+<p class="answerbox"><b>汤底：</b>她删的是手机本地的照片，云端相册自动同步，又把它们全下载回来了——删了个寂寞。</p>
+</article>
+<article class="soup">
+<h3>55. 他每天准时下班，却每天都加班<span class="tag">职场</span><span class="tag">本站原创</span></h3>
+<p class="q">汤面：男子每天18点准时离开公司，却每天都加班到半夜。</p>
+<p class="answerbox"><b>汤底：</b>他把工作带回家做，在家加班到半夜——准时下班和天天加班，都是真的。</p>
+</article>
+<article class="soup">
+<h3>56. 她从没去过健身房，却有一身肌肉<span class="tag">趣味</span><span class="tag">本站原创</span></h3>
+<p class="q">汤面：女子从没去过健身房，却练出了一身肌肉。</p>
+<p class="answerbox"><b>汤底：</b>她是快递员，每天搬上百件包裹。健身房练的肌肉，她搬快递练出来了。</p>
+</article>
+<article class="soup">
+<h3>57. 他每天给妻子打电话，妻子却从没接过<span class="tag">爱情</span><span class="tag">本站原创</span></h3>
+<p class="q">汤面：男子每天给妻子打电话，妻子一次也没接过，他却从不生气。</p>
+<p class="answerbox"><b>汤底：</b>妻子在远洋科考船上，没有信号。他每天打电话是给她留语音，让她靠岸后一次听完——接不接不重要，重要的是她回来能听到。</p>
+</article>
+<article class="soup">
+<h3>58. 她把试卷藏起来，成绩却提高了<span class="tag">校园</span><span class="tag">本站原创</span></h3>
+<p class="q">汤面：女子把每次考试的试卷都藏起来不给父母看，成绩却一次比一次好。</p>
+<p class="answerbox"><b>汤底：</b>她藏试卷不是怕挨骂，是为了留着反复做错题。错题本越做越厚，成绩自然越来越好。</p>
+</article>
+<article class="soup">
+<h3>59. 他每天第一个到教室，却从没听过课<span class="tag">校园</span><span class="tag">本站原创</span></h3>
+<p class="q">汤面：男子每天第一个到教室，却一节课也没听过。</p>
+<p class="answerbox"><b>汤底：</b>他是班长，每天第一个到教室是来给全班占座的。占完座他就去图书馆自习——课从来不在教室上。</p>
+</article>
+<article class="soup">
+<h3>60. 他从不吃辣，却开了一家火锅店<span class="tag">趣味</span><span class="tag">本站原创</span></h3>
+<p class="q">汤面：男子一点辣都吃不了，却在市中心开了一家火锅店，生意还特别好。</p>
+<p class="answerbox"><b>汤底：</b>他的店主打清汤锅和番茄锅，辣锅是给客人准备的——他自己只吃清汤那一半。</p>
+</article>
 
-<script>
-(function () {
-  var SOUPS = [
-    {t:"半根火柴", q:"一名男子死在沙漠里，手中紧紧攥着半根火柴。", h:"他不是渴死的，也不是被谋杀的。", a:"他和同伴乘热气球遇险，扔掉所有负重仍不够，最后决定抽签——抽到短签的人跳下去。半根火柴就是那支短签。", c:"悬疑", l:1},
-    {t:"毒冰块", q:"姐妹俩去酒吧，姐姐喝了两杯加冰威士忌，妹妹喝了一杯。当晚妹妹死了，姐姐却安然无恙。", h:"酒没有问题。", a:"毒下在冰块里。姐姐喝得快，冰块还没化完；妹妹喝得慢，冰化了，毒就溶进了酒里。", c:"悬疑", l:1},
-    {t:"电梯", q:"男子住在10楼。晴天他乘电梯到7楼，再走楼梯回家；雨天他却直达10楼。", h:"电梯没有故障。", a:"他个子太矮，够不着10楼的按钮，只能按到7楼。雨天他带了伞，可以用伞柄去按10楼。", c:"生活", l:1},
-    {t:"打嗝与猎枪", q:"男子走进酒吧说“请给我一杯水”，酒保掏出一把猎枪对准他。男子说了声“谢谢”，转身走了。", h:"酒保不是想杀他。", a:"男子打嗝不止，想喝水压一压。酒保看出他是打嗝，用枪吓他一跳——嗝果然止住了。", c:"生活", l:1},
-    {t:"葬礼", q:"女子在葬礼上对一名男子一见钟情。一周后，她杀了自己的姐姐。", h:"她不是情杀。", a:"她想在葬礼上再见到那个男子——而能让他出现的办法，就是再办一场葬礼。", c:"悬疑", l:1},
-    {t:"融化的雪人", q:"草地上有一堆煤炭、一根胡萝卜和一条围巾，周围却没有任何脚印。", h:"昨天这里下过雪。", a:"昨天有人堆了雪人：煤炭是眼睛，胡萝卜是鼻子，围巾是装饰。今天雪化了，雪人“消失”了，只剩下这些东西。", c:"趣味", l:1},
-    {t:"海龟汤", q:"男子在餐厅喝了一碗海龟汤，结账后回到家便自杀了。", h:"汤没有问题。", a:"他曾在海难中漂流，获救时喝过“海龟汤”。这次他喝到了真正的海龟汤，味道完全不同——他这才明白，当年在海上喝的“汤”，是遇难同伴的肉。", c:"悬疑", l:2},
-    {t:"隧道", q:"男子乘坐火车，经过一条隧道时突然跳车自杀。", h:"他不久前做过眼部手术。", a:"他刚做完复明手术重见光明。火车进入隧道后一片漆黑，他以为手术失败、自己再次失明，绝望之下跳了车。", c:"悬疑", l:2},
-    {t:"录音机", q:"男子死在反锁的密室里，桌上有一台录音机。警察听完录音带，立刻说：“这是他杀，不是自杀。”", h:"录音内容是死者亲口说的“我要自杀”。", a:"磁带停在开头。死者如果真是录完音自杀，磁带应该停在末尾——有人在他死后把带子倒了回去，伪造了自杀现场。", c:"本格", l:2},
-    {t:"灯塔", q:"男子在山顶看到远处的灯灭了，随即开枪自杀。", h:"那盏灯是他负责的。", a:"他是灯塔看守，值班时睡着了，灯灭了也没有及时点亮。一艘船因此触礁——他意识到自己害死了整船的人。", c:"悬疑", l:2},
-    {t:"冰上吊", q:"男子被发现吊死在空房间里，脚下有一滩水。房间里没有任何可以垫脚的东西。", h:"水不是凶手留下的。", a:"他站在大冰块上上吊，冰块融化后，他就悬空了。脚下的水，是冰化成的。", c:"本格", l:2},
-    {t:"双面镜", q:"女子搬进新公寓的当晚，把屋里所有的镜子都砸碎了，第二天立刻退租。", h:"镜子本身没有问题，是“镜子”有问题。", a:"她用指尖测试发现那些都是双面镜——从另一面可以清楚地看到她。有人在偷窥，她连夜逃离。", c:"悬疑", l:2, o:1},
-    {t:"反锁的门", q:"独居男子出门倒垃圾没带钥匙，回来发现门虚掩着，屋里一切正常，他却立刻报了警。", h:"他出门时确实用力带上了门。", a:"他独居，门锁完好。门是从外面被带上的，现在却虚掩着——说明在他倒垃圾的几分钟里，有人进过他家。", c:"悬疑", l:1, o:1},
-    {t:"外卖备注", q:"聋人女子点外卖，备注写着“放门口，敲三下就走”。外卖员照做后，她却投诉了这家店。", h:"问题不在外卖员，而在备注本身。", a:"她是聋人，根本听不见敲门——这条备注不可能是她写的。她的账号一定被别人登录过，有人在试探她家的情况。", c:"悬疑", l:2, o:1},
-    {t:"停摆的闹钟", q:"男子把闹钟定在早上7点。某天他6点半自然醒，看了一眼闹钟又睡了，结果上班迟到。", h:"闹钟没有响过。", a:"闹钟昨晚就没电了，停在6点半。他6点半被生物钟叫醒，看到闹钟显示“6点半”，以为时间还早——其实那只是闹钟死去的时间。", c:"生活", l:1, o:1},
-    {t:"半杯水", q:"独居男子每晚睡前在床头放半杯水。某天早上杯子空了，门窗却都完好无损，他立刻搬了家。", h:"水不是他喝的，也不是蒸发的。", a:"他独居，门从里面反锁。半杯水不翼而飞——说明这个“只有他一个人”的房子里，还有第二个人。", c:"悬疑", l:2, o:1},
-    {t:"山谷回音", q:"男子在雪山山谷里大喊，听到了两声回音，他脸色大变，转身就跑。", h:"第二声不是回音。", a:"山谷地形只能产生一声回音。第二声是雪崩的声音——他喊出的声波震松了积雪，大喊引发了雪崩。", c:"悬疑", l:2, o:1},
-    {t:"按错的电梯", q:"女子进电梯想按1楼，手一抖按成了3楼。电梯却直接下到1楼，她长舒了一口气。", h:"3楼最近出过事。", a:"3楼刚发生过命案，整层被封锁，她害怕去3楼。电梯故障直接下到1楼——按错楼层反而救了她一命。", c:"悬疑", l:1, o:1},
-    {t:"煤气与蜡烛", q:"停电的夜里，男子点起一根蜡烛，几秒后又迅速吹灭，然后摸黑逃出了家门。", h:"他闻到了味道。", a:"他闻到了煤气味——家里煤气泄漏了。点燃的蜡烛随时可能引发爆炸，他吹灭蜡烛逃了出去。", c:"生活", l:1},
-    {t:"颠倒的红绿灯", q:"女子过马路，绿灯亮了她一动不动，等红灯亮起她才快步通过。", h:"她不闯红灯，信号灯也没有故障。", a:"她发现这个路口的信号灯被人恶作剧调了方向——“绿灯”时横向车流根本没停。她等的是车流真正停下的时机，而不是灯的颜色。", c:"悬疑", l:2, o:1},
-    {t:"中了五百万，他哭着去自首", q:"男子刮开一张彩票，中了头奖。他把号码核对了三遍，然后哭着拨打了110。", h:"彩票是真的，他也确实是中奖人。", a:"他是网上通缉的逃犯，躲了三年。兑奖必须本人持身份证实名登记，还要联网核验身份——领奖那天就是被抓那天。他哭着报警，是决定先自首：自首可以减刑，奖金也能留给家人。", c:"悬疑", l:2, o:1},
-    {t:"她每天准时下班，从没离开公司", q:"女白领每天18点准时打卡下班，同事却说，她一次也没离开过公司。", h:"打卡记录是真的，她也确实每天都“下班”了。", a:"公司大楼顶层就是员工宿舍。她下班后直接乘电梯上楼回宿舍——人是下班了，但一步也没走出过这栋楼。", c:"职场", l:1, o:1},
-    {t:"他每晚给妻子发晚安，却从没结过婚", q:"男子每晚11点准时给妻子发“晚安”，朋友却说他单身一辈子，从没结过婚。", h:"短信是真的，他也确实每天都发。", a:"妻子三年前就去世了，那个手机号早已注销。他每晚仍给那个号码发晚安，短信根本发不出去——他只是在和回忆说话。", c:"爱情", l:2, o:1},
-    {t:"他的手机每天凌晨三点准时亮屏", q:"男子的手机放在床头，每天凌晨三点准时亮一下屏，他却从没设过闹钟。", h:"不是闹钟，也不是来电。", a:"他家路由器每天凌晨三点自动重启。手机断网重连，屏幕亮起显示“已连接 Wi-Fi”——吵醒他的不是手机，是路由器。", c:"科技", l:1, o:1},
-    {t:"她把戒指扔进海里，第二天又戴上了", q:"女子和男友吵架，一气之下把戒指扔进了海里。第二天早上，戒指又戴在了她手上。", h:"戒指是真的扔进了海里。", a:"男友整夜没睡，在海边找了一夜。退潮时，戒指被海浪冲回了沙滩——他天没亮就找到了，趁她睡着又给她戴上了。", c:"爱情", l:1, o:1},
-    {t:"空电梯里，他对着空气说了你好", q:"男子走进空无一人的电梯，按下楼层，轻声说了句“你好”。", h:"电梯里确实只有他一个人。", a:"他戴着蓝牙耳机，正在和电话那头的客户打招呼——“你好”是对着电话说的，不是跟电梯说的。", c:"趣味", l:1, o:1},
-    {t:"他十年从不迟到，今天却迟到三小时", q:"男子工作十年从不迟到，今天却迟到了整整三个小时，老板却没扣他工资。", h:"他确实迟到了三个小时。", a:"公司周末搬了新址，他按老地址去了旧楼，扑空后才赶过来。老板没扣钱，是因为全公司一半人都走错了地方。", c:"职场", l:1, o:1},
-    {t:"全班都交了作业，只有他被表扬", q:"老师布置作业，全班都按时交了，只有他一个人被表扬。", h:"他的作业不是写得最好的。", a:"全班其他人的作业都是 AI 代写的，只有他是手写的——有错别字，有涂改，但是真的。老师一眼就看出来了。", c:"校园", l:1, o:1},
-    {t:"她每天给花浇水，花却越长越小", q:"女子每天给阳台的花浇水，花却一天比一天小。", h:"花是真的，水也是真的。", a:"她每天用刚烧开的水浇花——她以为“热水能杀菌”，其实是把花活活烫死了，越浇缩得越小。", c:"生活", l:1, o:1},
-    {t:"他买了最贵的保险，却一分钱都赔不到", q:"男子买了最贵的一档重疾险，生病住院后，保险公司一分钱都不赔。", h:"保单是真的，病也是真的。", a:"投保时他隐瞒了三年的高血压病史。理赔时保险公司调出他的体检记录，以“未如实告知”为由拒赔，合同直接作废。", c:"生活", l:2, o:1},
-    {t:"她赢了比赛，奖金却发给了第二名", q:"女子在比赛中得了第一名，奖金却发给了第二名。", h:"成绩没错，奖金也没发错。", a:"她是比赛赞助商的员工，按规则内部人员不能领奖。第一名的奖金顺延，第二名白捡了一个冠军奖。", c:"职场", l:1, o:1},
-    {t:"他每天准时到健身房，却一次也没练过", q:"男子办了年卡，每天准时到健身房打卡，却一次器械也没碰过。", h:"他确实每天都去了。", a:"他家热水器坏了三个月，健身房年卡比修热水器便宜。他每天去健身房，只为洗个热水澡。", c:"生活", l:1, o:1},
-    {t:"雨下得越大，他越往外跑", q:"下雨天，所有人都往屋里躲，只有一个男子越下越大越往外跑。", h:"他不是在躲雨，也不是疯了。", a:"他是卖雨伞的小贩。雨越大，伞越好卖——他跑出去不是躲雨，是抢生意。", c:"趣味", l:1, o:1},
-    {t:"她把密码告诉了所有人，账户却更安全了", q:"女子把自己的银行卡密码告诉了所有同事，账户反而比以前更安全了。", h:"密码是真的，账户也没被盗。", a:"她告诉大家密码的当天就改了新密码。同事们记住的，全是已经作废的旧密码——等于什么都没告诉。", c:"科技", l:2, o:1},
-    {t:"他每天第一个到公司，最后一个离开，却被开除了", q:"男子每天第一个到公司、最后一个离开，考勤全满，试用期结束时却被开除了。", h:"考勤是真的，他也确实每天都在。", a:"他根本不是这家公司的员工。他是楼下公司的，前公司倒闭了，他每天来这栋楼蹭工位、蹭 Wi-Fi、蹭免费咖啡——保安一直以为他是员工。", c:"职场", l:2, o:1},
-    {t:"她从没出过国，却会说八国语言", q:"女子从没出过国，却能流利地说八种语言。", h:"她确实没出过国，八种语言也确实都会。", a:"她是一名游戏本地化翻译，每天的工作就是和八个国家的玩家打交道——八种语言全是在网上跟网友学会的。", c:"趣味", l:2, o:1},
-    {t:"她每天给陌生人发红包，对方却从不领", q:"女子每天给一个陌生人发微信红包，对方从来不领，红包每天都原路退回。", h:"红包是真的发了，对方也确实没领。", a:"那个“陌生人”是她去世父亲的微信号，账号早已注销。红包发过去没人领，24 小时后自动退回——她只是想每天跟爸爸说句话。", c:"爱情", l:2, o:1},
-    {t:"他住在顶楼，却从没见过阳光", q:"男子住在顶楼大平层，落地窗朝南，却说自己从没见过阳光。", h:"房子是真的，窗户也是真的。", a:"他上夜班。白天他拉着遮光窗帘睡觉，晚上出门时天已经黑了——住在顶楼也没用，他的生活里根本没有白天。", c:"生活", l:2, o:1},
-    {t:"他的闹钟每天响八次，他却从没起床", q:"男子手机里设了八个闹钟，每天都响，他却一次也没被吵醒过。", h:"闹钟是真的响了。", a:"他是早餐摊主，每天凌晨四点就起床去菜市场进货。八个闹钟是留给妻子的——闹钟响的时候，他早就出门了。", c:"生活", l:1, o:1},
-    {t:"她考了全校第一，却哭着退了学", q:"女子考了全校第一名，站在领奖台上，却哭着宣布退学。", h:"成绩是真的，退学也是真的。", a:"奶奶病重需要人照顾，第一名的出国留学名额她用不上。她退学去打工，要留在国内守着奶奶。", c:"校园", l:2, o:1},
-    {t:"他每天给公司省一万块，公司却亏了一百万", q:"男子每天想方设法给公司省钱，一年省了三百多万，公司年底却亏了一百万。", h:"省的钱是真的，亏的钱也是真的。", a:"他为了省电费，每天晚上把公司服务器全部关机。结果第二天网站打不开，丢了一个百万大单——省下的电费还不够赔零头。", c:"职场", l:2, o:1},
-    {t:"她把家里的灯全换了，电费却涨了一倍", q:"女子把家里所有灯泡换成节能灯，电费不降反升，涨了一倍。", h:"灯泡是真的节能灯。", a:"换了节能灯后她觉得“开灯不花钱”，改掉了随手关灯的习惯，开始整夜开着所有灯——电费反而翻倍了。", c:"生活", l:1, o:1},
-    {t:"她每天跑步五公里，却越来越胖", q:"女子每天跑步五公里，饮食也没变，三个月胖了十斤。", h:"跑步是真的，饮食也没变。", a:"她跑完步每天奖励自己一杯奶茶。奶茶的热量比跑步消耗的还多——跑得越多，喝得越多。", c:"生活", l:1, o:1},
-    {t:"她把钥匙藏在门口的地垫下，小偷却找不到", q:"女子把备用钥匙藏在门口地垫下，家里进贼那天，小偷翻遍了全屋也没找到钥匙。", h:"钥匙确实在地垫下。", a:"她把钥匙藏在了楼下邻居家的地垫下——她记错了门。小偷翻的是她家，当然找不到。", c:"悬疑", l:1, o:1},
-    {t:"他每天准时打卡，却从没上过班", q:"男子每天准时在公司打卡，却一次也没上过班。", h:"打卡记录是真的。", a:"他是公司的夜班保安。白天来打卡是下班打卡——他上的班都在夜里，白天来公司的人一次也没见过他上班。", c:"职场", l:1, o:1},
-    {t:"她从没谈过恋爱，却写了十本言情小说", q:"女子从没谈过恋爱，却出版了十本畅销言情小说。", h:"她确实没谈过恋爱，书也确实是她写的。", a:"十本书的素材全是闺蜜和读者的真实恋爱投稿。她自己是母胎单身，专门替别人写爱情。", c:"爱情", l:1, o:1},
-    {t:"她每天给狗喂三顿饭，狗却越来越瘦", q:"女子每天给狗喂三顿饭，狗却越来越瘦。", h:"饭是真的喂了，狗也确实吃了……吗？", a:"她每天喂的“三顿饭”全被家里的猫抢走了。狗一口都没吃到——瘦的不是狗，是猫的胃口太好了。", c:"生活", l:1, o:1},
-    {t:"他赢了马拉松，却没跑完全程", q:"男子在马拉松比赛中得了第一名，却没有跑完全程。", h:"成绩有效，没有作弊。", a:"当天突降暴雨，组委会临时把路线缩短了一半。所有选手都没跑完全程——他依然是第一名。", c:"趣味", l:2, o:1},
-    {t:"她把所有的衣服都洗了，却一件也没干净", q:"女子把所有衣服放进洗衣机洗了一遍，拿出来却一件也没洗干净。", h:"洗衣机是好的，洗衣液也放了。", a:"她把衣服放进洗衣机，却忘了按启动键。衣服只是在洗衣机里泡了一晚上——水都没换过。", c:"生活", l:1, o:1},
-    {t:"她每天准时睡觉，却每天都做噩梦", q:"女子每天十点准时睡觉，却每天晚上都做噩梦。", h:"睡眠时间是真的，噩梦也是真的。", a:"她每晚睡前都要看一集恐怖片当“助眠”。噩梦全是片里的剧情——她是自己吓自己。", c:"生活", l:1, o:1},
-    {t:"他从不看新闻，却比谁都知道得多", q:"男子从不看新闻，公司的八卦、行业的动态，他却比谁都知道得早。", h:"他确实不看新闻。", a:"他是公司楼下的保安，每天听进进出出的人聊天。全公司的消息都在他这儿汇总——他不是看新闻，他就是新闻的源头。", c:"职场", l:1, o:1},
-    {t:"她把手机调成静音，却总被吵醒", q:"女子把手机调成静音放在床头，却每天半夜都被吵醒。", h:"手机确实静音了。", a:"她把手机放在床头柜的玻璃杯上。静音的振动让玻璃杯整夜嗡嗡响——吵醒她的不是铃声，是振动。", c:"生活", l:1, o:1},
-    {t:"他每天喝八杯水，却总是口渴", q:"男子每天喝八杯水，还是总觉得口渴。", h:"水是真的喝了。", a:"他喝的八杯全是咖啡和奶茶。咖啡因利尿，越喝越渴——他喝的根本不是水。", c:"生活", l:1, o:1},
-    {t:"她把所有的照片都删了，却一张也没少", q:"女子把手机里的照片全删了，打开相册却发现一张也没少。", h:"她确实点了删除。", a:"她删的是手机本地的照片，云端相册自动同步，又把它们全下载回来了——删了个寂寞。", c:"科技", l:1, o:1},
-    {t:"他每天准时下班，却每天都加班", q:"男子每天18点准时离开公司，却每天都加班到半夜。", h:"他确实18点就走了，加班也是真的。", a:"他把工作带回家做，在家加班到半夜——准时下班和天天加班，都是真的。", c:"职场", l:1, o:1},
-    {t:"她从没去过健身房，却有一身肌肉", q:"女子从没去过健身房，却练出了一身肌肉。", h:"她确实没去过健身房。", a:"她是快递员，每天搬上百件包裹。健身房练的肌肉，她搬快递练出来了。", c:"趣味", l:1, o:1},
-    {t:"他每天给妻子打电话，妻子却从没接过", q:"男子每天给妻子打电话，妻子一次也没接过，他却从不生气。", h:"电话是真的打了，妻子也确实一次没接。", a:"妻子在远洋科考船上，没有信号。他每天打电话是给她留语音，让她靠岸后一次听完——接不接不重要，重要的是她回来能听到。", c:"爱情", l:2, o:1},
-    {t:"她把试卷藏起来，成绩却提高了", q:"女子把每次考试的试卷都藏起来不给父母看，成绩却一次比一次好。", h:"试卷是真的藏了，成绩也是真的提高了。", a:"她藏试卷不是怕挨骂，是为了留着反复做错题。错题本越做越厚，成绩自然越来越好。", c:"校园", l:1, o:1},
-    {t:"他每天第一个到教室，却从没听过课", q:"男子每天第一个到教室，却一节课也没听过。", h:"他确实每天第一个到。", a:"他是班长，每天第一个到教室是来给全班占座的。占完座他就去图书馆自习——课从来不在教室上。", c:"校园", l:1, o:1},
-    {t:"他从不吃辣，却开了一家火锅店", q:"男子一点辣都吃不了，却在市中心开了一家火锅店，生意还特别好。", h:"他确实不能吃辣，店也确实是他的。", a:"他的店主打清汤锅和番茄锅，辣锅是给客人准备的——他自己只吃清汤那一半。", c:"趣味", l:1, o:1},
-  ];
 
-  var $ = function (id) { return document.getElementById(id); };
-  function esc(s) {
-    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  }
-  function stars(l) { return l === 1 ? "★" : "★★"; }
-  function cardHTML(s, idx, showDel) {
-    var del = showDel ? '<div style="margin-top:8px"><button class="delbtn" data-del="' + idx + '">删除</button></div>' : "";
-    return '<article class="soup" data-idx="' + idx + '">' +
-      '<h3>' + esc(s.t) + '<span class="tag">' + esc(s.c) + '</span><span class="lvl">' + stars(s.l) + '</span>' +
-      (s.o ? '<span class="tag" style="background:#fef7e0;color:#b06000">本站原创</span>' : "") + '</h3>' +
-      '<p class="q">' + esc(s.q) + '</p>' +
-      '<div><button class="sbtn" data-hint>💡 提示</button><button class="sbtn" data-ans>🍲 看汤底</button></div>' +
-      '<div class="hintbox" hidden>' + esc(s.h) + '</div>' +
-      '<div class="answerbox" hidden><b>汤底：</b>' + esc(s.a) + '</div>' + del + '</article>';
-  }
-  function bindToggles(root) {
-    root.addEventListener("click", function (e) {
-      var art = e.target.closest(".soup"); if (!art) return;
-      if (e.target.hasAttribute("data-hint")) {
-        var h = art.querySelector(".hintbox"); h.hidden = !h.hidden;
-      } else if (e.target.hasAttribute("data-ans")) {
-        var a = art.querySelector(".answerbox"); a.hidden = !a.hidden;
-      } else if (e.target.hasAttribute("data-del")) {
-        var i = parseInt(e.target.getAttribute("data-del"), 10);
-        var mine = loadMine(); mine.splice(i, 1); saveMine(mine); renderMine();
-      }
-    });
-  }
-
-  function filtered() {
-    var kw = $("searchInput").value.trim();
-    var c = $("catSel").value, l = $("lvlSel").value;
-    return SOUPS.filter(function (s) {
-      if (c && s.c !== c) return false;
-      if (l && String(s.l) !== l) return false;
-      if (kw && (s.t + s.q + s.a).indexOf(kw) < 0) return false;
-      return true;
-    });
-  }
-  function renderList() {
-    var list = filtered();
-    $("countLine").textContent = "共 " + list.length + " 碗汤";
-    $("soupList").innerHTML = list.map(function (s) {
-      return cardHTML(s, SOUPS.indexOf(s), false);
-    }).join("");
-  }
-  ["searchInput", "catSel", "lvlSel"].forEach(function (id) {
-    $(id).addEventListener("input", renderList);
-  });
-
-  $("randomBtn").addEventListener("click", function () {
-    var list = filtered();
-    if (!list.length) return;
-    var s = list[Math.floor(Math.random() * list.length)];
-    var spot = $("randomSpot");
-    spot.innerHTML = cardHTML(s, SOUPS.indexOf(s), false);
-    var art = spot.querySelector(".soup");
-    art.classList.add("flash");
-    art.scrollIntoView({ behavior: "smooth", block: "center" });
-  });
-
-  bindToggles(document);
-
-  renderList();
-})();
-</script>
 
 
   </main>

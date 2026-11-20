@@ -1,0 +1,586 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cubing Pro</title>
+<meta name="description" content="Home for competitive speedcubers.">
+<meta name="keywords" content="rubik's cube, cubing, speedcubing, algorithms, algs">
+<!-- Baidu site verification: replace with your code from zhanjiang.baidu.com -->
+<!-- <meta name="baidu-site-verification" content="YOUR_CODE_HERE"> -->
+<link rel="stylesheet" href="../static/css/main.css">
+<script src="../static/js/clock.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <button id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">&#9776;</button>
+  <a class="site-title" href="../">Cubing Pro</a>
+</header>
+<div class="layout">
+  <nav id="site-nav" aria-label="Tutorials"><ul class="nav-cats"><li><details><summary>Timer</summary><ul><li><a href="../timer">Rubik&#x27;s Cube Timer</a></li></ul></details></li><li><details><summary>3x3x3 Rubik&#x27;s Cube</summary><ul><li><a href="../fmc/dr.html">FMC Domino Reduction</a></li><li><a href="../fmc/recon.html">FMC Recon</a></li><li><a href="../fmc/theory.html">FMC Theory</a></li><li><a href="../3x3x3/oh_pll">OH PLL algorithms</a></li><li><a href="../3x3x3/beginner">Beginner tutorial</a></li><li><a href="../3x3x3/cfop">CFOP method</a></li><li><a href="../3x3x3/cfop_basics">CFOP basics</a></li><li><a href="../3x3x3/cross">Cross tutorial</a></li><li><a href="../3x3x3/f2l">F2L algorithms</a></li><li><a href="../3x3x3/oll">OLL algorithms</a></li><li><a href="../3x3x3/roadmap">Progression roadmap</a></li><li><a href="../3x3x3/pll">PLL algorithms</a></li><li><a href="../3x3x3/oh_cmll">OH CMLL algorithms</a></li><li><a href="../3x3x3/cll_vs_cmll">CLL vs CMLL comparison</a></li><li><a href="../3x3x3/roux">Roux Method</a></li><li><a href="../3x3x3/zb_stepping_stone">VHLS + COLL</a></li><li><a href="../fmc/dr_htr_trainer">FMC DR HTR Trainer</a></li></ul></details></li><li><details><summary>2x2x2</summary><ul><li><a href="../2x2x2/eg_intro">EG method</a></li><li><a href="../2x2x2/eg_alg">EG algorithms</a></li><li><a href="../2x2x2/eg_trainer">EG trainer</a></li></ul></details></li><li><details><summary>Big Cube</summary><ul><li><a href="../big_cube/yau.html">Yau method</a></li><li><a href="../big_cube/l2c_6x6.html">6x6 Last Two Centers</a></li></ul></details></li><li><details><summary>Blindfolded</summary><ul><li><a href="../3bld/memo.html">3x3x3 blindfolded memo</a></li><li><a href="../3bld/exec_trainer.html">3x3x3 blindfolded exec trainer</a></li><li><a href="../3bld/m2op.html">3x3x3 blindfolded with M2 and OP</a></li><li><a href="../3bld/orozco.html">3x3x3 blindfolded with Orozco</a></li><li><a href="../4bld/u2r2.html">4x4x4 blindfolded with U2 and r2</a></li><li><a href="../5bld/u2r2.html">5x5x5 blindfolded with U2 and r2</a></li><li><a href="../5bld/trainer.html">5x5x5 blindfolded trainer</a></li></ul></details></li><li><details open><summary>Clock</summary><ul><li><a href="../clock/7simul_intro.html">Tommy&#x27;s 7 Simul</a></li><li><a href="../clock/7simul_simplified.html">7 Simul Simplified (4 Memo)</a></li><li><a href="../clock/bowens_7simul.html">Bowen&#x27;s 7 Simul (5 Memo)</a></li><li><a href="../clock/7simul_flip_intro.html">7 Simul Flip</a></li><li><a href="../clock/7simul_flip_2letter.html" aria-current="page">7sf 2-Letter Memo</a></li><li><a href="../clock/7simul_flip_improved.html">7sf+ and speed BLD</a></li><li><a href="../clock/7simul_flip_theory.html">Math Theory</a></li><li><a href="../clock/7simul_flip_tool.html">7 Simul Flip Tool</a></li></ul></details></li><li><details><summary>Pyraminx</summary><ul><li><a href="../pyraminx/corner_first_intro.html">Corner First method</a></li><li><a href="../pyraminx/corner_first_alg.html">Corner First algorithms</a></li><li><a href="../pyraminx/v_first_alg.html">V-first algorithms</a></li></ul></details></li><li><details><summary>Skewb</summary><ul><li><a href="../skewb/sarah_beginner.html">Sarah&#x27;s Beginner</a></li><li><a href="../skewb/sarah_intermediate.html">Sarah&#x27;s Intermediate</a></li><li><a href="../skewb/sarah_advanced.html">Sarah&#x27;s Advanced with Trainer</a></li></ul></details></li><li><details><summary>Face-Turning Octahedron (FTO)</summary><ul><li><a href="../fto/tutorial">FTO Beginner Tutorial</a></li><li><a href="../fto/algorithms">FTO Algorithms</a></li><li><a href="../fto/bencisco.html">Bencisco Method &amp; Hardware</a></li></ul></details></li><li><details><summary>Square-1</summary><ul><li><a href="../sq1/cube_shape">Cube Shape (WIP)</a></li><li><a href="../sq1/eo">EO</a></li><li><a href="../sq1/obl">OBL</a></li><li><a href="../sq1/trainer">SQ1 Trainer</a></li></ul></details></li><li><details><summary>Competition Tools</summary><ul><li><a href="../comp_visualization.html">WCA visualization</a></li></ul></details></li><li><details><summary>Misc</summary><ul><li><a href="../game/geoguesser.html">GeoGuesser Tips</a></li><li><a href="../game/flag_trainer.html">Flag Trainer</a></li><li><a href="../game/turtle_soup.html">海龟汤题库</a></li></ul></details></li></ul></nav>
+  <main class="content">
+    
+<div id="lang-toggle" role="group" aria-label="Language toggle"
+     data-title-en="7 Simul Flip: 2-Letter Memo | Cubing Pro" data-title-zh-cn="7 Simul Flip：2 字母记忆法 | Cubing Pro" data-title-zh-tw="7 Simul Flip：2 字母記憶法 | Cubing Pro" data-title-ja="7 Simul Flip：2レターメモ | Cubing Pro" data-title-de="7 Simul Flip: 2-Buchstaben-Memo | Cubing Pro" data-title-fr="7 Simul Flip : mémo à 2 lettres | Cubing Pro" data-title-it="7 Simul Flip: memo a 2 lettere | Cubing Pro" data-title-ko="7 Simul Flip: 2글자 메모 | Cubing Pro">
+  <button id="btn-en" aria-pressed="false">English</button>
+  <button id="btn-zh-cn" aria-pressed="false">简体</button>
+  <button id="btn-zh-tw" aria-pressed="false">繁體</button>
+  <button id="btn-ja" aria-pressed="false">日本語</button>
+  <button id="btn-de" aria-pressed="false">Deutsch</button>
+  <button id="btn-fr" aria-pressed="false">Français</button>
+  <button id="btn-it" aria-pressed="false">Italiano</button>
+  <button id="btn-ko" aria-pressed="false">한국어</button>
+</div>
+
+<div id="content-en" style="display:none;">
+<h1>
+    7 Simul Flip: 2-Letter Memo
+</h1>
+<p>
+    A 7-simul flip variant whose entire inspection memo is just <b>two values</b>, by Davian (developed together
+    with former ER holder Mick Boekema and others). The two values are read on the back face; execution then starts
+    on the front face, and only two of the fourteen turns come from memory — everything else is intuitive matching.<br>
+    Original thread:
+    <a href="https://www.speedsolving.com/threads/possibly-good-7-simul-clock-method-variant.95784/">Possibly Good
+        7-Simul Clock Method Variant (SpeedSolving)</a>
+</p>
+<h2>
+    Method
+</h2>
+<p>
+    In 7 simul flip, we use a fixed pin order to solve the clock.
+</p>
+<p>
+    Then we memorize 2 numbers based on modulo arithmetics of 12 (e.g. 5 = -7, 3 + 8 = 11 = -1, 5 + 8 = 13 = 1, 2 - 3 =
+    -1, 2 - 8 = -6 = 6).<br>
+    You will have the flexibility on how to memorize them. But we recommend several common strategies:
+<ol>
+    <li>Remember numbers as-is in your native language.</li>
+    <li>Encode numbers into A for 1, B for 2, ..., K for 11.</li>
+    <li>Combine both, e.g. 1-6 with native language, and E for 7, D for 8, etc.</li>
+    <li>Similarly, but instead of native language, use a language (e.g. Japanese/Korean/Chinese) which has low syllabus
+        count for numbers.</li>
+</ol>
+</p>
+<p>
+    After memorizing these 2 numbers, we will solve the clock with the aforementioned pin order.<br>
+    Each time, you will adjust two dials simultaneously (unless the adjustment required is 0), either based on the
+    memorized number, or based on intuitively matching two clock faces (similar to flip method).
+</p>
+<p>
+    The best way to illustrate this method is to use a
+    demo example.<br>
+</p>
+</div>
+
+<div id="content-zh-cn" style="display:none;">
+<h1>
+    7 Simul Flip：2 字母记忆法
+</h1>
+<p>
+    一个 7-simul 翻面变种，整个观察记忆只有<b>两个值</b>，由 Davian 提出（与前 ER 保持者 Mick Boekema 等人共同开发）。两个值在背面读取；然后从正面开始执行，14 个转动中只有两个来自记忆——其余全是直觉对齐。<br>
+    原帖：
+    <a href="https://www.speedsolving.com/threads/possibly-good-7-simul-clock-method-variant.95784/">Possibly Good
+        7-Simul Clock Method Variant (SpeedSolving)</a>
+</p>
+<h2>
+    方法
+</h2>
+<p>
+    在 7 Simul Flip 中，我们用固定的针的顺序来解时钟魔方。
+</p>
+<p>
+    然后我们根据模 12 运算记住 2 个数（例如 5 = -7，3 + 8 = 11 = -1，5 + 8 = 13 = 1，2 - 3 = -1，2 - 8 = -6 = 6）。<br>
+    具体怎么记可以自己灵活选择，但我们推荐几种常见策略：
+<ol>
+    <li>直接用母语记住数字。</li>
+    <li>把数字编码成字母：1 是 A，2 是 B，……，11 是 K。</li>
+    <li>两者结合，例如 1-6 用母语，7 用 E，8 用 D，等等。</li>
+    <li>类似地，不用母语，而用一种数字音节少的语言（例如日语/韩语/中文）。</li>
+</ol>
+</p>
+<p>
+    记住这 2 个数之后，我们就按上面说的针的顺序解时钟魔方。<br>
+    每次要同时转动两个表盘（除非需要转动的量是 0），依据可以是记住的数，也可以是凭直觉对齐两个钟面（和翻面法类似）。
+</p>
+<p>
+    说明这个方法的最好方式是看一个演示。<br>
+</p>
+</div>
+
+<div id="content-zh-tw" style="display:none;">
+<h1>
+    7 Simul Flip：2 字母記憶法
+</h1>
+<p>
+    一個 7-simul 翻面變種，整個觀察記憶只有<b>兩個值</b>，由 Davian 提出（與前 ER 保持者 Mick Boekema 等人共同開發）。兩個值在背面讀取；然後從正面開始執行，14 個轉動中只有兩個來自記憶——其餘全是直覺對齊。<br>
+    原帖：
+    <a href="https://www.speedsolving.com/threads/possibly-good-7-simul-clock-method-variant.95784/">Possibly Good
+        7-Simul Clock Method Variant (SpeedSolving)</a>
+</p>
+<h2>
+    方法
+</h2>
+<p>
+    在 7 Simul Flip 中，我們用固定的針的順序來解時鐘魔方。
+</p>
+<p>
+    然後我們根據模 12 運算記住 2 個數（例如 5 = -7，3 + 8 = 11 = -1，5 + 8 = 13 = 1，2 - 3 = -1，2 - 8 = -6 = 6）。<br>
+    具體怎麼記可以自己靈活選擇，但我們推薦幾種常見策略：
+<ol>
+    <li>直接用母語記住數字。</li>
+    <li>把數字編碼成字母：1 是 A，2 是 B，……，11 是 K。</li>
+    <li>兩者結合，例如 1-6 用母語，7 用 E，8 用 D，等等。</li>
+    <li>類似地，不用母語，而用一種數字音節少的語言（例如日語/韓語/中文）。</li>
+</ol>
+</p>
+<p>
+    記住這 2 個數之後，我們就按上面說的針的順序解時鐘魔方。<br>
+    每次要同時轉動兩個錶盤（除非需要轉動的量是 0），依據可以是記住的數，也可以是憑直覺對齊兩個鐘面（和翻面法類似）。
+</p>
+<p>
+    說明這個方法的最好方式是看一個演示。<br>
+</p>
+</div>
+
+<div id="content-ja" style="display:none;">
+<h1>
+    7 Simul Flip：2レターメモ
+</h1>
+<p>
+    インスペクションのメモが<b>2 つの値</b>だけという 7-simul フリップのバリアントで、Davian によるものです（前 ER 保持者 Mick Boekema らと共同開発）。2 つの値は背面から読み取ります。その後、前面から実行を開始し、14 手のうちメモから来るのは 2 手だけです——残りはすべて直感的なマッチングです。<br>
+    元のスレッド：
+    <a href="https://www.speedsolving.com/threads/possibly-good-7-simul-clock-method-variant.95784/">Possibly Good
+        7-Simul Clock Method Variant (SpeedSolving)</a>
+</p>
+<h2>
+    方法
+</h2>
+<p>
+    7 Simul Flip では、固定したピンの順番でクロックを解きます。
+</p>
+<p>
+    次に、12 での剰余演算に基づいて 2 つの数を覚えます（例：5 = -7、3 + 8 = 11 = -1、5 + 8 = 13 = 1、2 - 3 = -1、2 - 8 = -6 = 6）。<br>
+    覚え方は自由ですが、よく使われる方法をいくつか紹介します：
+<ol>
+    <li>数をそのまま母語で覚える。</li>
+    <li>数を文字に置き換える：1 は A、2 は B、……、11 は K。</li>
+    <li>両方を組み合わせる。例：1-6 は母語で、7 は E、8 は D など。</li>
+    <li>同じように、母語の代わりに数字の音節数が少ない言語（例：日本語/韓国語/中国語）を使う。</li>
+</ol>
+</p>
+<p>
+    この 2 つの数を覚えたら、前述のピンの順番でクロックを解きます。<br>
+    毎回、2 つのダイアルを同時に回します（回す量が 0 の場合を除く）。覚えた数に基づくか、2 つの時計面を直感的に合わせるか（フリップ法と同様）のどちらかです。
+</p>
+<p>
+    この方法を説明する最良の方法は、デモの例を使うことです。<br>
+</p>
+</div>
+
+<div id="content-de" style="display:none;">
+<h1>
+    7 Simul Flip: 2-Buchstaben-Memo
+</h1>
+<p>
+    Eine 7-Simul-Flip-Variante, deren gesamtes Inspektions-Memo aus nur <b>zwei Werten</b> besteht, von Davian (entwickelt zusammen mit dem ehemaligen ER-Halter Mick Boekema und anderen). Die beiden Werte werden auf der Rückseite abgelesen; die Ausführung beginnt dann auf der Vorderseite, und nur zwei der vierzehn Züge kommen aus dem Gedächtnis — alles andere ist intuitives Angleichen.<br>
+    Ursprünglicher Thread:
+    <a href="https://www.speedsolving.com/threads/possibly-good-7-simul-clock-method-variant.95784/">Possibly Good
+        7-Simul Clock Method Variant (SpeedSolving)</a>
+</p>
+<h2>
+    Methode
+</h2>
+<p>
+    Bei 7 Simul Flip lösen wir die Clock mit einer festen Pin-Reihenfolge.
+</p>
+<p>
+    Dann merken wir uns 2 Zahlen auf Basis der Modulo-12-Arithmetik (z. B. 5 = -7, 3 + 8 = 11 = -1, 5 + 8 = 13 = 1, 2 - 3 = -1, 2 - 8 = -6 = 6).<br>
+    Wie du sie dir merkst, bleibt dir überlassen. Aber wir empfehlen einige gängige Strategien:
+<ol>
+    <li>Zahlen so merken, wie sie in deiner Muttersprache heißen.</li>
+    <li>Zahlen in Buchstaben kodieren: A für 1, B für 2, …, K für 11.</li>
+    <li>Beides kombinieren, z. B. 1-6 in der Muttersprache und E für 7, D für 8 usw.</li>
+    <li>Ähnlich, aber statt der Muttersprache eine Sprache verwenden, in der Zahlen wenige Silben haben (z. B. Japanisch/Koreanisch/Chinesisch).</li>
+</ol>
+</p>
+<p>
+    Nachdem wir uns diese 2 Zahlen gemerkt haben, lösen wir die Clock mit der oben genannten Pin-Reihenfolge.<br>
+    Jedes Mal stellst du zwei Zifferblätter gleichzeitig ein (außer wenn die benötigte Anpassung 0 ist), entweder anhand der gemerkten Zahl oder indem du zwei Uhren intuitiv aneinander angleichst (ähnlich wie bei der Flip-Methode).
+</p>
+<p>
+    Der beste Weg, diese Methode zu veranschaulichen, ist ein Demo-Beispiel.<br>
+</p>
+</div>
+
+<div id="content-fr" style="display:none;">
+<h1>
+    7 Simul Flip : mémo à 2 lettres
+</h1>
+<p>
+    Une variante du 7-simul flip dont tout le mémo d'inspection ne compte que <b>deux valeurs</b>, par Davian (développée avec l'ancien détenteur du record d'Europe Mick Boekema et d'autres). Les deux valeurs se lisent sur la face arrière ; l'exécution commence ensuite sur la face avant, et seuls deux des quatorze mouvements viennent de la mémoire — tout le reste est de l'alignement intuitif.<br>
+    Fil d'origine :
+    <a href="https://www.speedsolving.com/threads/possibly-good-7-simul-clock-method-variant.95784/">Possibly Good
+        7-Simul Clock Method Variant (SpeedSolving)</a>
+</p>
+<h2>
+    Méthode
+</h2>
+<p>
+    En 7 Simul Flip, nous utilisons un ordre de picots fixe pour résoudre la Clock.
+</p>
+<p>
+    Ensuite, nous mémorisons 2 nombres basés sur l'arithmétique modulo 12 (par ex. 5 = -7, 3 + 8 = 11 = -1, 5 + 8 = 13 = 1, 2 - 3 = -1, 2 - 8 = -6 = 6).<br>
+    Vous êtes libre de choisir comment les mémoriser. Mais nous recommandons plusieurs stratégies courantes :
+<ol>
+    <li>Mémoriser les nombres tels quels dans votre langue maternelle.</li>
+    <li>Coder les nombres en lettres : A pour 1, B pour 2, …, K pour 11.</li>
+    <li>Combiner les deux, par ex. 1-6 dans la langue maternelle, et E pour 7, D pour 8, etc.</li>
+    <li>De même, mais au lieu de la langue maternelle, utiliser une langue où les nombres ont peu de syllabes (par ex. japonais/coréen/chinois).</li>
+</ol>
+</p>
+<p>
+    Après avoir mémorisé ces 2 nombres, nous résoudrons la Clock avec l'ordre de picots mentionné ci-dessus.<br>
+    À chaque fois, vous ajusterez deux cadrans simultanément (sauf si l'ajustement requis est 0), soit en vous basant sur le nombre mémorisé, soit en alignant intuitivement deux cadrans (comme dans la méthode Flip).
+</p>
+<p>
+    La meilleure façon d'illustrer cette méthode est d'utiliser un exemple de démonstration.<br>
+</p>
+</div>
+
+<div id="content-it" style="display:none;">
+<h1>
+    7 Simul Flip: memo a 2 lettere
+</h1>
+<p>
+    Una variante del 7-simul flip il cui intero memo di ispezione è di soli <b>due valori</b>, di Davian (sviluppata insieme all'ex detentore del record europeo Mick Boekema e altri). I due valori si leggono sulla faccia posteriore; l'esecuzione inizia poi sulla faccia anteriore, e solo due delle quattordici mosse vengono dalla memoria — tutto il resto è allineamento intuitivo.<br>
+    Thread originale:
+    <a href="https://www.speedsolving.com/threads/possibly-good-7-simul-clock-method-variant.95784/">Possibly Good
+        7-Simul Clock Method Variant (SpeedSolving)</a>
+</p>
+<h2>
+    Metodo
+</h2>
+<p>
+    Nel 7 Simul Flip usiamo un ordine fisso dei pin per risolvere la Clock.
+</p>
+<p>
+    Poi memorizziamo 2 numeri basati sull'aritmetica modulo 12 (es. 5 = -7, 3 + 8 = 11 = -1, 5 + 8 = 13 = 1, 2 - 3 = -1, 2 - 8 = -6 = 6).<br>
+    Puoi scegliere liberamente come memorizzarli. Ma raccomandiamo alcune strategie comuni:
+<ol>
+    <li>Ricordare i numeri così come sono nella tua lingua madre.</li>
+    <li>Codificare i numeri in lettere: A per 1, B per 2, …, K per 11.</li>
+    <li>Combinare entrambe, es. 1-6 nella lingua madre, ed E per 7, D per 8, ecc.</li>
+    <li>Allo stesso modo, ma invece della lingua madre, usare una lingua in cui i numeri hanno poche sillabe (es. giapponese/coreano/cinese).</li>
+</ol>
+</p>
+<p>
+    Dopo aver memorizzato questi 2 numeri, risolveremo la Clock con l'ordine dei pin sopra menzionato.<br>
+    Ogni volta regolerai due quadranti contemporaneamente (a meno che la regolazione richiesta sia 0), in base al numero memorizzato oppure allineando intuitivamente due facce dell'orologio (in modo simile al metodo Flip).
+</p>
+<p>
+    Il modo migliore per illustrare questo metodo è usare un esempio dimostrativo.<br>
+</p>
+</div>
+
+<div id="content-ko" style="display:none;">
+<h1>
+    7 Simul Flip: 2글자 메모
+</h1>
+<p>
+    인스펙션 메모 전체가 <b>두 값</b>뿐인 7-simul 플립 변형으로, Davian이 만들었습니다(전 ER 보유자 Mick Boekema 등과 공동 개발). 두 값은 뒷면에서 읽습니다. 그 후 앞면에서 실행을 시작하며, 14번의 움직임 중 두 번만 메모에서 오고, 나머지는 모두 직관적인 맞추기입니다.<br>
+    원본 스레드:
+    <a href="https://www.speedsolving.com/threads/possibly-good-7-simul-clock-method-variant.95784/">Possibly Good
+        7-Simul Clock Method Variant (SpeedSolving)</a>
+</p>
+<h2>
+    방법
+</h2>
+<p>
+    7 Simul Flip에서는 고정된 핀 순서를 이용해 클락을 풉니다.
+</p>
+<p>
+    그런 다음 12 모듈로 연산을 바탕으로 2개의 숫자를 외웁니다(예: 5 = -7, 3 + 8 = 11 = -1, 5 + 8 = 13 = 1, 2 - 3 = -1, 2 - 8 = -6 = 6).<br>
+    외우는 방법은 자유롭게 선택할 수 있지만, 몇 가지 일반적인 전략을 추천합니다:
+<ol>
+    <li>숫자를 모국어로 그대로 외우기.</li>
+    <li>숫자를 문자로 인코딩하기: 1은 A, 2는 B, …, 11은 K.</li>
+    <li>둘을 결합하기. 예: 1-6은 모국어로, 7은 E, 8은 D 등.</li>
+    <li>비슷하게, 모국어 대신 숫자의 음절 수가 적은 언어(예: 일본어/한국어/중국어)를 사용하기.</li>
+</ol>
+</p>
+<p>
+    이 2개의 숫자를 외운 뒤에는 위에서 언급한 핀 순서대로 클락을 풉니다.<br>
+    매번 두 개의 다이얼을 동시에 조정합니다(조정량이 0인 경우 제외). 외운 숫자를 기준으로 하거나, 두 시계 면을 직관적으로 맞추는(플립 방법과 유사한) 방식 중 하나를 사용합니다.
+</p>
+<p>
+    이 방법을 설명하는 가장 좋은 방법은 데모 예시를 사용하는 것입니다.<br>
+</p>
+</div>
+
+<div id="appendable-div">
+</div>
+
+<div id="content-after-en" style="display:none;">
+<p>End of the demo: the clock is fully solved — all 18 dials at 12.</p>
+<p>Credit: method by Davian and friends, first posted in the <a href="https://www.speedsolving.com/threads/possibly-good-7-simul-clock-method-variant.95784/">original SpeedSolving thread</a> (Nov 2025). Compare with the other variants on this site: <a href="../clock/7simul_flip_intro.html">7 Simul Flip</a> (6 memo), <a href="../clock/bowens_7simul.html">Bowen's 7 Simul</a> (5 memo), and <a href="../clock/7simul_intro.html">Tommy's 7 Simul</a>.</p>
+<h2>
+    Tips
+</h2>
+<ul>
+<li><b>Choose the best of four starting directions.</b> The clock can start facing up, down, left or right. Each direction gives a different pair of memo values, so there are four candidate (M1, M2) pairs — pick the best one: first prefer a pair with M2 = 0, and otherwise prefer both |M1| and |M2| small, because smaller turns execute faster.</li>
+<li><b>Pre-judge the first right-hand move.</b> Because the memo is only two values, there is spare time before execution — use it to pre-judge the first right-hand move.</li>
+<li><b>Note where 12 points on the final face.</b> While memorizing, also note in advance which direction 12 o'clock points on the final face — the back face named with lowercase letters, where the solve finishes. Knowing it makes the last step, aligning the slash to 12, a little faster.</li>
+</ul>
+</div>
+
+<div id="content-after-zh-cn" style="display:none;">
+<p>演示结束：时钟完全还原——18 个表盘全部指向 12 点。</p>
+<p>鸣谢：方法由 Davian 和朋友们提出，最早发布在 <a href="https://www.speedsolving.com/threads/possibly-good-7-simul-clock-method-variant.95784/">SpeedSolving 原帖</a>（2025 年 11 月）。也可以对比本站的其他变种：<a href="../clock/7simul_flip_intro.html">7 Simul Flip</a>（记 6 个）、<a href="../clock/bowens_7simul.html">Bowen's 7 Simul</a>（记 5 个）和 <a href="../clock/7simul_intro.html">Tommy's 7 Simul</a>。</p>
+<h2>
+    技巧
+</h2>
+<ul>
+<li><b>四个起始方向里挑最好的。</b>时钟可以朝上、下、左、右任意一个方向开始。每个方向读出的两个记忆值都不同，所以一共有四组候选的 (M1, M2)——挑最好的一组：优先选 M2 = 0 的；否则选 |M1| 和 |M2| 都尽量小的，因为转量小执行更快。</li>
+<li><b>预判第一个右手动作。</b>因为记忆只有两个值，执行前有多余的时间——用它来预判第一个右手动作。</li>
+<li><b>提前记下最终面的 12 点方向。</b>记忆时顺便提前记一下：最终面（用小写字母表示的背面，也就是还原结束的那一面）上 12 点指向哪个方向。知道了这一点，最后一步把斜杠对准 12 点会稍微快一些。</li>
+</ul>
+</div>
+
+<div id="content-after-zh-tw" style="display:none;">
+<p>演示結束：時鐘完全還原——18 個錶盤全部指向 12 點。</p>
+<p>鳴謝：方法由 Davian 和朋友們提出，最早發布在 <a href="https://www.speedsolving.com/threads/possibly-good-7-simul-clock-method-variant.95784/">SpeedSolving 原帖</a>（2025 年 11 月）。也可以對比本站的其他變種：<a href="../clock/7simul_flip_intro.html">7 Simul Flip</a>（記 6 個）、<a href="../clock/bowens_7simul.html">Bowen's 7 Simul</a>（記 5 個）和 <a href="../clock/7simul_intro.html">Tommy's 7 Simul</a>。</p>
+<h2>
+    技巧
+</h2>
+<ul>
+<li><b>四個起始方向裡挑最好的。</b>時鐘可以朝上、下、左、右任意一個方向開始。每個方向讀出的兩個記憶值都不同，所以一共有四組候選的 (M1, M2)——挑最好的一組：優先選 M2 = 0 的；否則選 |M1| 和 |M2| 都盡量小的，因為轉量小執行更快。</li>
+<li><b>預判第一個右手動作。</b>因為記憶只有兩個值，執行前有多餘的時間——用它來預判第一個右手動作。</li>
+<li><b>提前記下最終面的 12 點方向。</b>記憶時順便提前記一下：最終面（用小寫字母表示的背面，也就是還原結束的那一面）上 12 點指向哪個方向。知道了這一點，最後一步把斜線對準 12 點會稍微快一些。</li>
+</ul>
+</div>
+
+<div id="content-after-ja" style="display:none;">
+<p>デモの終わりです：クロックは完全に解けました——18 個すべてのダイアルが 12 時を指しています。</p>
+<p>クレジット：この方法は Davian と仲間たちによるもので、最初に <a href="https://www.speedsolving.com/threads/possibly-good-7-simul-clock-method-variant.95784/">SpeedSolving の元のスレッド</a>（2025 年 11 月）に投稿されました。このサイトの他のバリアントと比較してみてください：<a href="../clock/7simul_flip_intro.html">7 Simul Flip</a>（メモ 6）、<a href="../clock/bowens_7simul.html">Bowen's 7 Simul</a>（メモ 5）、<a href="../clock/7simul_intro.html">Tommy's 7 Simul</a>。</p>
+<h2>
+    コツ
+</h2>
+<ul>
+<li><b>4 つの開始方向から最適なものを選ぶ。</b>クロックは上・下・左・右のどの向きからでも始められます。向きごとに読み取る 2 つのメモ値が異なるため、候補となる (M1, M2) のペアが 4 組あります——最適なものを選びましょう：まず M2 = 0 のペアを優先し、そうでなければ |M1| と |M2| の両方が小さいペアを選びます。回転量が小さいほど速く実行できるからです。</li>
+<li><b>最初の右手の動きを予測する。</b>メモが 2 つの値だけなので、実行前には余裕があります——それを使って最初の右手の動きを予測しておきましょう。</li>
+<li><b>最終面の 12 時の方向を覚えておく。</b>覚えるついでに、最終面（小文字で表される背面、解き終わる面）で 12 時がどの方向を指すかも事前に把握しておきましょう。それが分かっていると、最後のステップでスラッシュを 12 時に合わせるのが少し速くなります。</li>
+</ul>
+</div>
+
+<div id="content-after-de" style="display:none;">
+<p>Ende der Demo: Die Clock ist vollständig gelöst — alle 18 Zifferblätter auf 12 Uhr.</p>
+<p>Credit: Methode von Davian und Freunden, zuerst im <a href="https://www.speedsolving.com/threads/possibly-good-7-simul-clock-method-variant.95784/">ursprünglichen SpeedSolving-Thread</a> gepostet (Nov 2025). Vergleiche mit den anderen Varianten auf dieser Seite: <a href="../clock/7simul_flip_intro.html">7 Simul Flip</a> (6 Memos), <a href="../clock/bowens_7simul.html">Bowen's 7 Simul</a> (5 Memos) und <a href="../clock/7simul_intro.html">Tommy's 7 Simul</a>.</p>
+<h2>
+    Tipps
+</h2>
+<ul>
+<li><b>Wähle die beste der vier Startrichtungen.</b> Die Clock kann nach oben, unten, links oder rechts zeigen. Jede Richtung ergibt ein anderes Paar von Memo-Werten, also gibt es vier Kandidaten-Paare (M1, M2) — wähle das beste: Bevorzuge zuerst ein Paar mit M2 = 0, und sonst eines, bei dem |M1| und |M2| beide klein sind, denn kleinere Drehungen lassen sich schneller ausführen.</li>
+<li><b>Sieh den ersten Zug der rechten Hand voraus.</b> Weil das Memo nur aus zwei Werten besteht, bleibt vor der Ausführung Zeit übrig — nutze sie, um den ersten Zug der rechten Hand vorherzusehen.</li>
+<li><b>Merke dir, wohin 12 Uhr auf der Schlussseite zeigt.</b> Notiere dir beim Merken auch im Voraus, in welche Richtung 12 Uhr auf der Schlussseite zeigt — der Rückseite mit den Kleinbuchstaben, auf der die Lösung endet. Wenn du das weißt, geht der letzte Schritt, das Ausrichten des Slash auf 12 Uhr, etwas schneller.</li>
+</ul>
+</div>
+
+<div id="content-after-fr" style="display:none;">
+<p>Fin de la démo : la Clock est complètement résolue — les 18 cadrans à 12 heures.</p>
+<p>Crédit : méthode de Davian et ses amis, publiée pour la première fois dans le <a href="https://www.speedsolving.com/threads/possibly-good-7-simul-clock-method-variant.95784/">fil SpeedSolving d'origine</a> (nov. 2025). Comparez avec les autres variantes de ce site : <a href="../clock/7simul_flip_intro.html">7 Simul Flip</a> (6 mémos), <a href="../clock/bowens_7simul.html">Bowen's 7 Simul</a> (5 mémos) et <a href="../clock/7simul_intro.html">Tommy's 7 Simul</a>.</p>
+<h2>
+    Astuces
+</h2>
+<ul>
+<li><b>Choisissez la meilleure des quatre directions de départ.</b> La Clock peut commencer orientée vers le haut, le bas, la gauche ou la droite. Chaque direction donne une paire de valeurs de mémo différente, il y a donc quatre paires (M1, M2) candidates — choisissez la meilleure : d'abord préférez une paire avec M2 = 0, sinon préférez |M1| et |M2| tous deux petits, car des rotations plus petites s'exécutent plus vite.</li>
+<li><b>Anticipez le premier mouvement de la main droite.</b> Comme le mémo ne compte que deux valeurs, il reste du temps avant l'exécution — utilisez-le pour anticiper le premier mouvement de la main droite.</li>
+<li><b>Notez où pointe 12 heures sur la face finale.</b> Pendant la mémorisation, notez aussi à l'avance dans quelle direction pointe 12 heures sur la face finale — la face arrière désignée par les lettres minuscules, celle où la résolution se termine. Le savoir rend la dernière étape, aligner le slash sur 12 heures, un peu plus rapide.</li>
+</ul>
+</div>
+
+<div id="content-after-it" style="display:none;">
+<p>Fine della demo: la Clock è completamente risolta — tutti i 18 quadranti sulle ore 12.</p>
+<p>Credito: metodo di Davian e amici, pubblicato per la prima volta nel <a href="https://www.speedsolving.com/threads/possibly-good-7-simul-clock-method-variant.95784/">thread originale su SpeedSolving</a> (nov 2025). Confronta con le altre varianti di questo sito: <a href="../clock/7simul_flip_intro.html">7 Simul Flip</a> (6 memo), <a href="../clock/bowens_7simul.html">Bowen's 7 Simul</a> (5 memo) e <a href="../clock/7simul_intro.html">Tommy's 7 Simul</a>.</p>
+<h2>
+    Consigli
+</h2>
+<ul>
+<li><b>Scegli la migliore delle quattro direzioni di partenza.</b> La Clock può iniziare rivolta in alto, in basso, a sinistra o a destra. Ogni direzione dà una coppia diversa di valori del memo, quindi ci sono quattro coppie (M1, M2) candidate — scegli la migliore: preferisci prima una coppia con M2 = 0, altrimenti una in cui |M1| e |M2| siano entrambi piccoli, perché rotazioni più piccole si eseguono più in fretta.</li>
+<li><b>Prevedi la prima mossa della mano destra.</b> Poiché il memo è di soli due valori, prima dell'esecuzione avanza tempo — usalo per prevedere la prima mossa della mano destra.</li>
+<li><b>Nota dove puntano le ore 12 sulla faccia finale.</b> Mentre memorizzi, nota in anticipo anche in quale direzione puntano le ore 12 sulla faccia finale — la faccia posteriore indicata con le lettere minuscole, quella su cui finisce la risoluzione. Saperlo rende l'ultimo passo, allineare lo slash sulle ore 12, un po' più veloce.</li>
+</ul>
+</div>
+
+<div id="content-after-ko" style="display:none;">
+<p>데모 끝: 클락이 완전히 풀렸습니다 — 18개 다이얼 모두 12시를 가리킵니다.</p>
+<p>크레딧: Davian과 친구들의 방법으로, <a href="https://www.speedsolving.com/threads/possibly-good-7-simul-clock-method-variant.95784/">SpeedSolving 원본 스레드</a>(2025년 11월)에 처음 게시되었습니다. 이 사이트의 다른 변형과 비교해 보세요: <a href="../clock/7simul_flip_intro.html">7 Simul Flip</a>(메모 6개), <a href="../clock/bowens_7simul.html">Bowen's 7 Simul</a>(메모 5개), <a href="../clock/7simul_intro.html">Tommy's 7 Simul</a>.</p>
+<h2>
+    팁
+</h2>
+<ul>
+<li><b>네 가지 시작 방향 중 최적을 고르기.</b> 클락은 위, 아래, 왼쪽, 오른쪽 중 어느 방향을 향한 채로도 시작할 수 있습니다. 방향마다 읽히는 두 메모 값이 달라지므로, 후보가 되는 (M1, M2) 쌍이 네 개 생깁니다 — 가장 좋은 것을 고르세요: 먼저 M2 = 0인 쌍을 우선하고, 그렇지 않으면 |M1|과 |M2|가 모두 작은 쌍을 고릅니다. 회전량이 작을수록 실행이 빠르기 때문입니다.</li>
+<li><b>첫 오른손 움직임을 미리 판단하기.</b> 메모가 두 값뿐이라 실행 전에 여유 시간이 있습니다 — 그 시간에 첫 오른손 움직임을 미리 판단해 두세요.</li>
+<li><b>최종 면에서 12시가 향하는 방향을 미리 기억하기.</b> 외울 때, 최종 면(소문자로 표시되는 뒷면, 즉 풀이가 끝나는 면)에서 12시가 어느 방향을 향하는지도 미리 파악해 두세요. 이를 알면 마지막 단계에서 슬래시를 12시에 맞추는 것이 조금 더 빨라집니다.</li>
+</ul>
+</div>
+
+<script>
+    // Get Django variable safely into JavaScript
+    const table_data = JSON.parse('[{\u0022scramble\u0022: \u00225, 3, 3, 2, 7, 1, 5, 1, 11, 9, 2, 3, 8, 1\u0022, \u0022operations\u0022: \u0022\u0022, \u0022change_pins\u0022: \u0022\u0022, \u0022annotation\u0022: \u0022\u0022, \u0022labels\u0022: \u0022\u0022, \u0022paragraph\u0022: \u0022\u005Cn\u003Cp\u003EScramble: UR5+ DR3+ DL3+ UL2+ U5\u002D R1+ D5+ L1+ ALL1\u002D y2 U3\u002D R2+ D3+ L4\u002D ALL1+\u003C/p\u003E\u005Cn\u003Cp\u003EThis is the same scramble as the 7 Simul Flip demo, so you can compare the two methods move by move.\u003C/p\u003E\u005Cn\u0022, \u0022paragraph_zh_cn\u0022: \u0022\u005Cn\u003Cp\u003E\u005Cu6253\u005Cu4e71\u005Cuff1aUR5+ DR3+ DL3+ UL2+ U5\u002D R1+ D5+ L1+ ALL1\u002D y2 U3\u002D R2+ D3+ L4\u002D ALL1+\u003C/p\u003E\u005Cn\u003Cp\u003E\u005Cu8fd9\u005Cu4e2a\u005Cu6253\u005Cu4e71\u005Cu548c 7 Simul Flip \u005Cu6f14\u005Cu793a\u005Cu7528\u005Cu7684\u005Cu662f\u005Cu540c\u005Cu4e00\u005Cu4e2a\u005Cuff0c\u005Cu4f60\u005Cu53ef\u005Cu4ee5\u005Cu4e00\u005Cu6b65\u005Cu4e00\u005Cu6b65\u005Cu5bf9\u005Cu6bd4\u005Cu4e24\u005Cu79cd\u005Cu65b9\u005Cu6cd5\u005Cu3002\u003C/p\u003E\u005Cn\u0022, \u0022paragraph_zh_tw\u0022: \u0022\u005Cn\u003Cp\u003E\u005Cu6253\u005Cu4e82\u005Cuff1aUR5+ DR3+ DL3+ UL2+ U5\u002D R1+ D5+ L1+ ALL1\u002D y2 U3\u002D R2+ D3+ L4\u002D ALL1+\u003C/p\u003E\u005Cn\u003Cp\u003E\u005Cu9019\u005Cu500b\u005Cu6253\u005Cu4e82\u005Cu548c 7 Simul Flip \u005Cu6f14\u005Cu793a\u005Cu7528\u005Cu7684\u005Cu662f\u005Cu540c\u005Cu4e00\u005Cu500b\u005Cuff0c\u005Cu4f60\u005Cu53ef\u005Cu4ee5\u005Cu4e00\u005Cu6b65\u005Cu4e00\u005Cu6b65\u005Cu5c0d\u005Cu6bd4\u005Cu5169\u005Cu7a2e\u005Cu65b9\u005Cu6cd5\u005Cu3002\u003C/p\u003E\u005Cn\u0022, \u0022paragraph_ja\u0022: \u0022\u005Cn\u003Cp\u003E\u005Cu30b9\u005Cu30af\u005Cu30e9\u005Cu30f3\u005Cu30d6\u005Cu30eb\u005Cuff1aUR5+ DR3+ DL3+ UL2+ U5\u002D R1+ D5+ L1+ ALL1\u002D y2 U3\u002D R2+ D3+ L4\u002D ALL1+\u003C/p\u003E\u005Cn\u003Cp\u003E\u005Cu3053\u005Cu308c\u005Cu306f 7 Simul Flip \u005Cu306e\u005Cu30c7\u005Cu30e2\u005Cu3068\u005Cu540c\u005Cu3058\u005Cu30b9\u005Cu30af\u005Cu30e9\u005Cu30f3\u005Cu30d6\u005Cu30eb\u005Cu306a\u005Cu306e\u005Cu3067\u005Cu30012\u005Cu3064\u005Cu306e\u005Cu65b9\u005Cu6cd5\u005Cu30921\u005Cu624b\u005Cu305a\u005Cu3064\u005Cu6bd4\u005Cu8f03\u005Cu3067\u005Cu304d\u005Cu307e\u005Cu3059\u005Cu3002\u003C/p\u003E\u005Cn\u0022, \u0022paragraph_de\u0022: \u0022\u005Cn\u003Cp\u003EScramble: UR5+ DR3+ DL3+ UL2+ U5\u002D R1+ D5+ L1+ ALL1\u002D y2 U3\u002D R2+ D3+ L4\u002D ALL1+\u003C/p\u003E\u005Cn\u003Cp\u003EDies ist derselbe Scramble wie in der Demo von 7 Simul Flip, sodass du die beiden Methoden Zug f\u005Cu00fcr Zug vergleichen kannst.\u003C/p\u003E\u005Cn\u0022, \u0022paragraph_fr\u0022: \u0022\u005Cn\u003Cp\u003EM\u005Cu00e9lange : UR5+ DR3+ DL3+ UL2+ U5\u002D R1+ D5+ L1+ ALL1\u002D y2 U3\u002D R2+ D3+ L4\u002D ALL1+\u003C/p\u003E\u005Cn\u003Cp\u003EC\u0027est le m\u005Cu00eame m\u005Cu00e9lange que dans la d\u005Cu00e9mo du 7 Simul Flip, tu peux donc comparer les deux m\u005Cu00e9thodes coup par coup.\u003C/p\u003E\u005Cn\u0022, \u0022paragraph_it\u0022: \u0022\u005Cn\u003Cp\u003EScramble: UR5+ DR3+ DL3+ UL2+ U5\u002D R1+ D5+ L1+ ALL1\u002D y2 U3\u002D R2+ D3+ L4\u002D ALL1+\u003C/p\u003E\u005Cn\u003Cp\u003EQuesto \u005Cu00e8 lo stesso scramble della demo del 7 Simul Flip, quindi puoi confrontare i due metodi mossa per mossa.\u003C/p\u003E\u005Cn\u0022, \u0022paragraph_ko\u0022: \u0022\u005Cn\u003Cp\u003E\u005Cuc2a4\u005Cud06c\u005Cub7a8\u005Cube14: UR5+ DR3+ DL3+ UL2+ U5\u002D R1+ D5+ L1+ ALL1\u002D y2 U3\u002D R2+ D3+ L4\u002D ALL1+\u003C/p\u003E\u005Cn\u003Cp\u003E\u005Cuc774 \u005Cuc2a4\u005Cud06c\u005Cub7a8\u005Cube14\u005Cuc740 7 Simul Flip \u005Cub370\u005Cubaa8\u005Cuc640 \u005Cub3d9\u005Cuc77c\u005Cud55c \u005Cuac83\u005Cuc73c\u005Cub85c, \u005Cub450 \u005Cubc29\u005Cubc95\u005Cuc744 \u005Cud55c \u005Cuc218\u005Cuc529 \u005Cube44\u005Cuad50\u005Cud560 \u005Cuc218 \u005Cuc788\u005Cuc2b5\u005Cub2c8\u005Cub2e4.\u003C/p\u003E\u005Cn\u0022, \u0022CLL_viz\u0022: \u0022\u0022, \u0022CLL_inv\u0022: \u0022\u0022, \u0022EG1_viz\u0022: \u0022\u0022, \u0022EG1_inv\u0022: \u0022\u0022, \u0022EG2_viz\u0022: \u0022\u0022, \u0022EG2_inv\u0022: \u0022\u0022}, {\u0022scramble\u0022: \u00225, 3, 3, 2, 7, 1, 5, 1, 11, 9, 2, 3, 8, 1\u0022, \u0022operations\u0022: \u0022\u0022, \u0022change_pins\u0022: \u0022\u0022, \u0022annotation\u0022: \u0022UL,L,DL,U,C,D,UR,R,DR,ul,l,dl,u,c,d,ur,r,dr\u0022, \u0022labels\u0022: \u0022\u0022, \u0022paragraph\u0022: \u0022\u005CnMemorize 2 numbers using aforementioned arithmetics applying modulo 12.\u005Cn\u0022, \u0022paragraph_zh_cn\u0022: \u0022\u005Cn\u005Cu7528\u005Cu4e0a\u005Cu9762\u005Cu8bf4\u005Cu7684\u005Cu6a21 12 \u005Cu8fd0\u005Cu7b97\u005Cu8bb0\u005Cu4f4f 2 \u005Cu4e2a\u005Cu6570\u005Cu3002\u005Cn\u0022, \u0022paragraph_zh_tw\u0022: \u0022\u005Cn\u005Cu7528\u005Cu4e0a\u005Cu9762\u005Cu8aaa\u005Cu7684\u005Cu6a21 12 \u005Cu904b\u005Cu7b97\u005Cu8a18\u005Cu4f4f 2 \u005Cu500b\u005Cu6578\u005Cu3002\u005Cn\u0022, \u0022paragraph_ja\u0022: \u0022\u005Cn\u005Cu524d\u005Cu8ff0\u005Cu306e 12 \u005Cu3067\u005Cu306e\u005Cu5270\u005Cu4f59\u005Cu6f14\u005Cu7b97\u005Cu3092\u005Cu4f7f\u005Cu3063\u005Cu3066 2 \u005Cu3064\u005Cu306e\u005Cu6570\u005Cu3092\u005Cu899a\u005Cu3048\u005Cu307e\u005Cu3059\u005Cu3002\u005Cn\u0022, \u0022paragraph_de\u0022: \u0022\u005CnMerke dir 2 Zahlen mit der oben beschriebenen Modulo\u002D12\u002DArithmetik.\u005Cn\u0022, \u0022paragraph_fr\u0022: \u0022\u005CnM\u005Cu00e9morisez 2 nombres avec l\u0027arithm\u005Cu00e9tique modulo 12 d\u005Cu00e9crite ci\u002Ddessus.\u005Cn\u0022, \u0022paragraph_it\u0022: \u0022\u005CnMemorizza 2 numeri usando l\u0027aritmetica modulo 12 descritta sopra.\u005Cn\u0022, \u0022paragraph_ko\u0022: \u0022\u005Cn\u005Cuc704\u005Cuc5d0\u005Cuc11c \u005Cuc124\u005Cuba85\u005Cud55c 12 \u005Cubaa8\u005Cub4c8\u005Cub85c \u005Cuc5f0\u005Cuc0b0\u005Cuc744 \u005Cuc774\u005Cuc6a9\u005Cud574 2\u005Cuac1c\u005Cuc758 \u005Cuc22b\u005Cuc790\u005Cub97c \u005Cuc678\u005Cuc6c1\u005Cub2c8\u005Cub2e4.\u005Cn\u0022, \u0022CLL_viz\u0022: \u0022\u0022, \u0022CLL_inv\u0022: \u0022\u0022, \u0022EG1_viz\u0022: \u0022\u0022, \u0022EG1_inv\u0022: \u0022\u0022, \u0022EG2_viz\u0022: \u0022\u0022, \u0022EG2_inv\u0022: \u0022\u0022}, {\u0022scramble\u0022: \u00225, 3, 3, 2, 7, 1, 5, 1, 11, 9, 2, 3, 8, 1\u0022, \u0022operations\u0022: \u00221,\u002D2,,,,,,,,,,,,\u0022, \u0022change_pins\u0022: \u00221,0,1,0\u0022, \u0022annotation\u0022: \u0022\u002D2,,,,,,1,,,,,,,,,,,\u0022, \u0022labels\u0022: \u0022M1,,,,,,U\u003DL,,,,,,,,,,,\u0022, \u0022paragraph\u0022: \u0022\u005Cn\u003Col\u003E\u005Cn\u003Cli\u003EMemo 1: memorize M1 \u003D d \u002D r. d \u003D 3, r \u003D 5 \u003D\u003E M1 \u003D \u002D2 or 10\u003C/li\u003E\u005Cn\u003Cli\u003EMemo 2: memorize M2 \u003D u \u002D l. u \u003D 0, l \u003D 8 \u003D\u003E M2 \u003D \u002D8 \u003D 4\u003C/li\u003E\u005Cn\u003C/ol\u003E\u005Cn\u003Cp\u003EThe two values are read on the back face, before the flip: lowercase letters name the back\u002Dface dials.\u003C/p\u003E\u005Cn\u003Cp\u003ENow we should execute 7 simultaneous moves (14 moves in total).\u003C/p\u003E\u005Cn\u003Cp\u003E\u003Cu\u003EIn our visualization, white pin means the pin is sticking out, otherwise it\u0027s black pin.\u003C/u\u003E\u003C/p\u003E\u005Cn\u003Cp\u003EWe will use left dial to represent the topleft dial, and right dial to represent the topright dial. Steps 2, 4, 5 and 6 also use the bottom right dial.\u003C/p\u003E\u005CnStep 1: the UR and DR pins are up. Match U to L with the right dial, and do memo M1 with the left dial.\u005Cn\u0022, \u0022paragraph_zh_cn\u0022: \u0022\u005Cn\u003Col\u003E\u005Cn\u003Cli\u003E\u005Cu8bb0\u005Cu5fc6 1\u005Cuff1a\u005Cu8bb0\u005Cu4f4f M1 \u003D d \u002D r\u005Cu3002d \u003D 3\u005Cuff0cr \u003D 5\u005Cuff0c\u005Cu6240\u005Cu4ee5 M1 \u003D \u002D2 \u005Cu6216 10\u003C/li\u003E\u005Cn\u003Cli\u003E\u005Cu8bb0\u005Cu5fc6 2\u005Cuff1a\u005Cu8bb0\u005Cu4f4f M2 \u003D u \u002D l\u005Cu3002u \u003D 0\u005Cuff0cl \u003D 8\u005Cuff0c\u005Cu6240\u005Cu4ee5 M2 \u003D \u002D8 \u003D 4\u003C/li\u003E\u005Cn\u003C/ol\u003E\u005Cn\u003Cp\u003E\u005Cu8fd9\u005Cu4e24\u005Cu4e2a\u005Cu6570\u005Cu5728\u005Cu7ffb\u005Cu9762\u005Cu4e4b\u005Cu524d\u005Cu4ece\u005Cu80cc\u005Cu9762\u005Cu8bfb\u005Cu53d6\u005Cuff1a\u005Cu5c0f\u005Cu5199\u005Cu5b57\u005Cu6bcd\u005Cu8868\u005Cu793a\u005Cu80cc\u005Cu9762\u005Cu7684\u005Cu8868\u005Cu76d8\u005Cu3002\u003C/p\u003E\u005Cn\u003Cp\u003E\u005Cu63a5\u005Cu4e0b\u005Cu6765\u005Cu6267\u005Cu884c 7 \u005Cu6b65\u005Cu540c\u005Cu8c03\u005Cuff08\u005Cu603b\u005Cu5171 14 \u005Cu6b65\u005Cuff09\u005Cu3002\u003C/p\u003E\u005Cn\u003Cp\u003E\u003Cu\u003E\u005Cu5728\u005Cu6211\u005Cu4eec\u005Cu7684\u005Cu56fe\u005Cu793a\u005Cu4e2d\u005Cuff0c\u005Cu767d\u005Cu8272\u005Cu9488\u005Cu8868\u005Cu793a\u005Cu9488\u005Cu662f\u005Cu7fd8\u005Cu8d77\u005Cu7684\u005Cuff0c\u005Cu5426\u005Cu5219\u005Cu662f\u005Cu9ed1\u005Cu8272\u005Cu9488\u005Cu3002\u003C/u\u003E\u003C/p\u003E\u005Cn\u003Cp\u003E\u005Cu4e0b\u005Cu9762\u005Cu7528\u005Cu5de6\u005Cu8868\u005Cu76d8\u005Cu8868\u005Cu793a\u005Cu5de6\u005Cu4e0a\u005Cu8868\u005Cu76d8\u005Cuff0c\u005Cu53f3\u005Cu8868\u005Cu76d8\u005Cu8868\u005Cu793a\u005Cu53f3\u005Cu4e0a\u005Cu8868\u005Cu76d8\u005Cu3002\u005Cu7b2c 2\u005Cu30014\u005Cu30015\u005Cu30016 \u005Cu6b65\u005Cu8fd8\u005Cu4f1a\u005Cu7528\u005Cu5230\u005Cu53f3\u005Cu4e0b\u005Cu8868\u005Cu76d8\u005Cu3002\u003C/p\u003E\u005Cn\u005Cu7b2c 1 \u005Cu6b65\u005Cuff1aUR \u005Cu548c DR \u005Cu9488\u005Cu7fd8\u005Cu8d77\u005Cu3002\u005Cu7528\u005Cu53f3\u005Cu8868\u005Cu76d8\u005Cu628a U \u005Cu5bf9\u005Cu51c6 L\u005Cuff0c\u005Cu7528\u005Cu5de6\u005Cu8868\u005Cu76d8\u005Cu6267\u005Cu884c\u005Cu8bb0\u005Cu5fc6 M1\u005Cu3002\u005Cn\u0022, \u0022paragraph_zh_tw\u0022: \u0022\u005Cn\u003Col\u003E\u005Cn\u003Cli\u003E\u005Cu8a18\u005Cu61b6 1\u005Cuff1a\u005Cu8a18\u005Cu4f4f M1 \u003D d \u002D r\u005Cu3002d \u003D 3\u005Cuff0cr \u003D 5\u005Cuff0c\u005Cu6240\u005Cu4ee5 M1 \u003D \u002D2 \u005Cu6216 10\u003C/li\u003E\u005Cn\u003Cli\u003E\u005Cu8a18\u005Cu61b6 2\u005Cuff1a\u005Cu8a18\u005Cu4f4f M2 \u003D u \u002D l\u005Cu3002u \u003D 0\u005Cuff0cl \u003D 8\u005Cuff0c\u005Cu6240\u005Cu4ee5 M2 \u003D \u002D8 \u003D 4\u003C/li\u003E\u005Cn\u003C/ol\u003E\u005Cn\u003Cp\u003E\u005Cu9019\u005Cu5169\u005Cu500b\u005Cu6578\u005Cu5728\u005Cu7ffb\u005Cu9762\u005Cu4e4b\u005Cu524d\u005Cu5f9e\u005Cu80cc\u005Cu9762\u005Cu8b80\u005Cu53d6\u005Cuff1a\u005Cu5c0f\u005Cu5beb\u005Cu5b57\u005Cu6bcd\u005Cu8868\u005Cu793a\u005Cu80cc\u005Cu9762\u005Cu7684\u005Cu9336\u005Cu76e4\u005Cu3002\u003C/p\u003E\u005Cn\u003Cp\u003E\u005Cu63a5\u005Cu4e0b\u005Cu4f86\u005Cu57f7\u005Cu884c 7 \u005Cu6b65\u005Cu540c\u005Cu8abf\u005Cuff08\u005Cu7e3d\u005Cu5171 14 \u005Cu6b65\u005Cuff09\u005Cu3002\u003C/p\u003E\u005Cn\u003Cp\u003E\u003Cu\u003E\u005Cu5728\u005Cu6211\u005Cu5011\u005Cu7684\u005Cu5716\u005Cu793a\u005Cu4e2d\u005Cuff0c\u005Cu767d\u005Cu8272\u005Cu91dd\u005Cu8868\u005Cu793a\u005Cu91dd\u005Cu662f\u005Cu7ff9\u005Cu8d77\u005Cu7684\u005Cuff0c\u005Cu5426\u005Cu5247\u005Cu662f\u005Cu9ed1\u005Cu8272\u005Cu91dd\u005Cu3002\u003C/u\u003E\u003C/p\u003E\u005Cn\u003Cp\u003E\u005Cu4e0b\u005Cu9762\u005Cu7528\u005Cu5de6\u005Cu9336\u005Cu76e4\u005Cu8868\u005Cu793a\u005Cu5de6\u005Cu4e0a\u005Cu9336\u005Cu76e4\u005Cuff0c\u005Cu53f3\u005Cu9336\u005Cu76e4\u005Cu8868\u005Cu793a\u005Cu53f3\u005Cu4e0a\u005Cu9336\u005Cu76e4\u005Cu3002\u005Cu7b2c 2\u005Cu30014\u005Cu30015\u005Cu30016 \u005Cu6b65\u005Cu9084\u005Cu6703\u005Cu7528\u005Cu5230\u005Cu53f3\u005Cu4e0b\u005Cu9336\u005Cu76e4\u005Cu3002\u003C/p\u003E\u005Cn\u005Cu7b2c 1 \u005Cu6b65\u005Cuff1aUR \u005Cu548c DR \u005Cu91dd\u005Cu7ff9\u005Cu8d77\u005Cu3002\u005Cu7528\u005Cu53f3\u005Cu9336\u005Cu76e4\u005Cu628a U \u005Cu5c0d\u005Cu6e96 L\u005Cuff0c\u005Cu7528\u005Cu5de6\u005Cu9336\u005Cu76e4\u005Cu57f7\u005Cu884c\u005Cu8a18\u005Cu61b6 M1\u005Cu3002\u005Cn\u0022, \u0022paragraph_ja\u0022: \u0022\u005Cn\u003Col\u003E\u005Cn\u003Cli\u003E\u005Cu30e1\u005Cu30e2 1\u005Cuff1aM1 \u003D d \u002D r \u005Cu3092\u005Cu899a\u005Cu3048\u005Cu308b\u005Cu3002d \u003D 3\u005Cu3001r \u003D 5 \u005Cu306a\u005Cu306e\u005Cu3067 M1 \u003D \u002D2 \u005Cu307e\u005Cu305f\u005Cu306f 10\u003C/li\u003E\u005Cn\u003Cli\u003E\u005Cu30e1\u005Cu30e2 2\u005Cuff1aM2 \u003D u \u002D l \u005Cu3092\u005Cu899a\u005Cu3048\u005Cu308b\u005Cu3002u \u003D 0\u005Cu3001l \u003D 8 \u005Cu306a\u005Cu306e\u005Cu3067 M2 \u003D \u002D8 \u003D 4\u003C/li\u003E\u005Cn\u003C/ol\u003E\u005Cn\u003Cp\u003E\u005Cu3053\u005Cu306e 2 \u005Cu3064\u005Cu306e\u005Cu5024\u005Cu306f\u005Cu53cd\u005Cu8ee2\u005Cu524d\u005Cu306b\u005Cu80cc\u005Cu9762\u005Cu304b\u005Cu3089\u005Cu8aad\u005Cu307f\u005Cu53d6\u005Cu308a\u005Cu307e\u005Cu3059\u005Cuff1a\u005Cu5c0f\u005Cu6587\u005Cu5b57\u005Cu306f\u005Cu80cc\u005Cu9762\u005Cu306e\u005Cu30c0\u005Cu30a4\u005Cu30a2\u005Cu30eb\u005Cu3092\u005Cu8868\u005Cu3057\u005Cu307e\u005Cu3059\u005Cu3002\u003C/p\u003E\u005Cn\u003Cp\u003E\u005Cu6b21\u005Cu306b 7 \u005Cu56de\u005Cu306e\u005Cu540c\u005Cu6642\u005Cu64cd\u005Cu4f5c\u005Cuff08\u005Cu5408\u005Cu8a08 14 \u005Cu624b\u005Cuff09\u005Cu3092\u005Cu5b9f\u005Cu884c\u005Cu3057\u005Cu307e\u005Cu3059\u005Cu3002\u003C/p\u003E\u005Cn\u003Cp\u003E\u003Cu\u003E\u005Cu56f3\u005Cu3067\u005Cu306f\u005Cu3001\u005Cu767d\u005Cu3044\u005Cu30d4\u005Cu30f3\u005Cu306f\u005Cu30d4\u005Cu30f3\u005Cu304c\u005Cu4e0a\u005Cu304c\u005Cu3063\u005Cu3066\u005Cu3044\u005Cu308b\u005Cu3053\u005Cu3068\u005Cu3092\u005Cu3001\u005Cu9ed2\u005Cu3044\u005Cu30d4\u005Cu30f3\u005Cu306f\u005Cu4e0b\u005Cu304c\u005Cu3063\u005Cu3066\u005Cu3044\u005Cu308b\u005Cu3053\u005Cu3068\u005Cu3092\u005Cu8868\u005Cu3057\u005Cu307e\u005Cu3059\u005Cu3002\u003C/u\u003E\u003C/p\u003E\u005Cn\u003Cp\u003E\u005Cu4ee5\u005Cu4e0b\u005Cu3067\u005Cu306f\u005Cu3001\u005Cu5de6\u005Cu30c0\u005Cu30a4\u005Cu30a2\u005Cu30eb\u005Cu306f\u005Cu5de6\u005Cu4e0a\u005Cu306e\u005Cu30c0\u005Cu30a4\u005Cu30a2\u005Cu30eb\u005Cu3001\u005Cu53f3\u005Cu30c0\u005Cu30a4\u005Cu30a2\u005Cu30eb\u005Cu306f\u005Cu53f3\u005Cu4e0a\u005Cu306e\u005Cu30c0\u005Cu30a4\u005Cu30a2\u005Cu30eb\u005Cu3092\u005Cu8868\u005Cu3057\u005Cu307e\u005Cu3059\u005Cu3002\u005Cu30b9\u005Cu30c6\u005Cu30c3\u005Cu30d7 2\u005Cu30014\u005Cu30015\u005Cu30016 \u005Cu3067\u005Cu306f\u005Cu53f3\u005Cu4e0b\u005Cu306e\u005Cu30c0\u005Cu30a4\u005Cu30a2\u005Cu30eb\u005Cu3082\u005Cu4f7f\u005Cu3044\u005Cu307e\u005Cu3059\u005Cu3002\u003C/p\u003E\u005Cn\u005Cu30b9\u005Cu30c6\u005Cu30c3\u005Cu30d7 1\u005Cuff1aUR \u005Cu3068 DR \u005Cu306e\u005Cu30d4\u005Cu30f3\u005Cu304c\u005Cu4e0a\u005Cu304c\u005Cu3063\u005Cu3066\u005Cu3044\u005Cu307e\u005Cu3059\u005Cu3002\u005Cu53f3\u005Cu30c0\u005Cu30a4\u005Cu30a2\u005Cu30eb\u005Cu3067 U \u005Cu3092 L \u005Cu306b\u005Cu5408\u005Cu308f\u005Cu305b\u005Cu3001\u005Cu5de6\u005Cu30c0\u005Cu30a4\u005Cu30a2\u005Cu30eb\u005Cu3067\u005Cu30e1\u005Cu30e2 M1 \u005Cu3092\u005Cu5b9f\u005Cu884c\u005Cu3057\u005Cu307e\u005Cu3059\u005Cu3002\u005Cn\u0022, \u0022paragraph_de\u0022: \u0022\u005Cn\u003Col\u003E\u005Cn\u003Cli\u003EMemo 1: M1 \u003D d \u002D r merken. d \u003D 3, r \u003D 5, also M1 \u003D \u002D2 oder 10\u003C/li\u003E\u005Cn\u003Cli\u003EMemo 2: M2 \u003D u \u002D l merken. u \u003D 0, l \u003D 8, also M2 \u003D \u002D8 \u003D 4\u003C/li\u003E\u005Cn\u003C/ol\u003E\u005Cn\u003Cp\u003EDie beiden Werte werden vor dem Flip auf der R\u005Cu00fcckseite abgelesen: Kleinbuchstaben bezeichnen die Zifferbl\u005Cu00e4tter der R\u005Cu00fcckseite.\u003C/p\u003E\u005Cn\u003Cp\u003EJetzt f\u005Cu00fchren wir 7 simultane Z\u005Cu00fcge aus (insgesamt 14 Z\u005Cu00fcge).\u003C/p\u003E\u005Cn\u003Cp\u003E\u003Cu\u003EIn unserer Darstellung bedeutet ein wei\u005Cu00dfer Pin, dass der Pin oben ist, sonst ist er schwarz.\u003C/u\u003E\u003C/p\u003E\u005Cn\u003Cp\u003EIm Folgenden steht das linke Zifferblatt f\u005Cu00fcr das obere linke Zifferblatt und das rechte Zifferblatt f\u005Cu00fcr das obere rechte Zifferblatt. Die Schritte 2, 4, 5 und 6 verwenden auch das untere rechte Zifferblatt.\u003C/p\u003E\u005CnSchritt 1: Die Pins UR und DR sind oben. Gleiche U an L mit dem rechten Zifferblatt an und f\u005Cu00fchre Memo M1 mit dem linken Zifferblatt aus.\u005Cn\u0022, \u0022paragraph_fr\u0022: \u0022\u005Cn\u003Col\u003E\u005Cn\u003Cli\u003EM\u005Cu00e9mo 1 : m\u005Cu00e9moriser M1 \u003D d \u002D r. d \u003D 3, r \u003D 5, donc M1 \u003D \u002D2 ou 10\u003C/li\u003E\u005Cn\u003Cli\u003EM\u005Cu00e9mo 2 : m\u005Cu00e9moriser M2 \u003D u \u002D l. u \u003D 0, l \u003D 8, donc M2 \u003D \u002D8 \u003D 4\u003C/li\u003E\u005Cn\u003C/ol\u003E\u005Cn\u003Cp\u003ELes deux valeurs se lisent sur la face arri\u005Cu00e8re, avant le retournement : les lettres minuscules d\u005Cu00e9signent les cadrans de la face arri\u005Cu00e8re.\u003C/p\u003E\u005Cn\u003Cp\u003ENous allons maintenant ex\u005Cu00e9cuter 7 mouvements simultan\u005Cu00e9s (14 mouvements au total).\u003C/p\u003E\u005Cn\u003Cp\u003E\u003Cu\u003EDans notre visualisation, un picot blanc signifie que le picot est relev\u005Cu00e9, sinon il est noir.\u003C/u\u003E\u003C/p\u003E\u005Cn\u003Cp\u003ECi\u002Ddessous, le cadran de gauche d\u005Cu00e9signe le cadran sup\u005Cu00e9rieur gauche, et le cadran de droite le cadran sup\u005Cu00e9rieur droit. Les \u005Cu00e9tapes 2, 4, 5 et 6 utilisent aussi le cadran inf\u005Cu00e9rieur droit.\u003C/p\u003E\u005Cn\u005Cu00c9tape 1 : les picots UR et DR sont relev\u005Cu00e9s. Alignez U sur L avec le cadran de droite, et ex\u005Cu00e9cutez le m\u005Cu00e9mo M1 avec le cadran de gauche.\u005Cn\u0022, \u0022paragraph_it\u0022: \u0022\u005Cn\u003Col\u003E\u005Cn\u003Cli\u003EMemo 1: memorizza M1 \u003D d \u002D r. d \u003D 3, r \u003D 5, quindi M1 \u003D \u002D2 oppure 10\u003C/li\u003E\u005Cn\u003Cli\u003EMemo 2: memorizza M2 \u003D u \u002D l. u \u003D 0, l \u003D 8, quindi M2 \u003D \u002D8 \u003D 4\u003C/li\u003E\u005Cn\u003C/ol\u003E\u005Cn\u003Cp\u003EI due valori si leggono sulla faccia posteriore, prima del flip: le lettere minuscole indicano i quadranti della faccia posteriore.\u003C/p\u003E\u005Cn\u003Cp\u003EOra eseguiamo 7 mosse simultanee (14 mosse in totale).\u003C/p\u003E\u005Cn\u003Cp\u003E\u003Cu\u003ENella nostra visualizzazione, un pin bianco significa che il pin \u005Cu00e8 sollevato, altrimenti \u005Cu00e8 nero.\u003C/u\u003E\u003C/p\u003E\u005Cn\u003Cp\u003EDi seguito, il quadrante sinistro rappresenta il quadrante in alto a sinistra e il quadrante destro quello in alto a destra. I passi 2, 4, 5 e 6 usano anche il quadrante in basso a destra.\u003C/p\u003E\u005CnPasso 1: i pin UR e DR sono sollevati. Allinea U a L con il quadrante destro ed esegui il memo M1 con il quadrante sinistro.\u005Cn\u0022, \u0022paragraph_ko\u0022: \u0022\u005Cn\u003Col\u003E\u005Cn\u003Cli\u003E\u005Cuba54\u005Cubaa8 1: M1 \u003D d \u002D r \u005Cuc678\u005Cuc6b0\u005Cuae30. d \u003D 3, r \u003D 5 \u005Cuc774\u005Cubbc0\u005Cub85c M1 \u003D \u002D2 \u005Cub610\u005Cub294 10\u003C/li\u003E\u005Cn\u003Cli\u003E\u005Cuba54\u005Cubaa8 2: M2 \u003D u \u002D l \u005Cuc678\u005Cuc6b0\u005Cuae30. u \u003D 0, l \u003D 8 \u005Cuc774\u005Cubbc0\u005Cub85c M2 \u003D \u002D8 \u003D 4\u003C/li\u003E\u005Cn\u003C/ol\u003E\u005Cn\u003Cp\u003E\u005Cub450 \u005Cuac12\u005Cuc740 \u005Cub4a4\u005Cuc9d1\u005Cuae30 \u005Cuc804\u005Cuc5d0 \u005Cub4b7\u005Cuba74\u005Cuc5d0\u005Cuc11c \u005Cuc77d\u005Cuc2b5\u005Cub2c8\u005Cub2e4: \u005Cuc18c\u005Cubb38\u005Cuc790\u005Cub294 \u005Cub4b7\u005Cuba74 \u005Cub2e4\u005Cuc774\u005Cuc5bc\u005Cuc744 \u005Cub098\u005Cud0c0\u005Cub0c5\u005Cub2c8\u005Cub2e4.\u003C/p\u003E\u005Cn\u003Cp\u003E\u005Cuc774\u005Cuc81c 7\u005Cubc88\u005Cuc758 \u005Cub3d9\u005Cuc2dc \u005Cuc6c0\u005Cuc9c1\u005Cuc784(\u005Cucd1d 14\u005Cuc218)\u005Cuc744 \u005Cuc2e4\u005Cud589\u005Cud569\u005Cub2c8\u005Cub2e4.\u003C/p\u003E\u005Cn\u003Cp\u003E\u003Cu\u003E\u005Cuadf8\u005Cub9bc\u005Cuc5d0\u005Cuc11c \u005Cud770\u005Cuc0c9 \u005Cud540\u005Cuc740 \u005Cud540\u005Cuc774 \u005Cuc62c\u005Cub77c\u005Cuac00 \u005Cuc788\u005Cub2e4\u005Cub294 \u005Cub73b\u005Cuc774\u005Cuace0, \u005Cuadf8\u005Cub807\u005Cuc9c0 \u005Cuc54a\u005Cuc73c\u005Cuba74 \u005Cuac80\u005Cuc740\u005Cuc0c9 \u005Cud540\u005Cuc785\u005Cub2c8\u005Cub2e4.\u003C/u\u003E\u003C/p\u003E\u005Cn\u003Cp\u003E\u005Cuc544\u005Cub798\u005Cuc5d0\u005Cuc11c\u005Cub294 \u005Cuc67c\u005Cucabd \u005Cub2e4\u005Cuc774\u005Cuc5bc\u005Cuc774 \u005Cuc67c\u005Cucabd \u005Cuc704 \u005Cub2e4\u005Cuc774\u005Cuc5bc\u005Cuc744, \u005Cuc624\u005Cub978\u005Cucabd \u005Cub2e4\u005Cuc774\u005Cuc5bc\u005Cuc774 \u005Cuc624\u005Cub978\u005Cucabd \u005Cuc704 \u005Cub2e4\u005Cuc774\u005Cuc5bc\u005Cuc744 \u005Cub098\u005Cud0c0\u005Cub0c5\u005Cub2c8\u005Cub2e4. \u005Cub2e8\u005Cuacc4 2, 4, 5, 6\u005Cuc5d0\u005Cuc11c\u005Cub294 \u005Cuc624\u005Cub978\u005Cucabd \u005Cuc544\u005Cub798 \u005Cub2e4\u005Cuc774\u005Cuc5bc\u005Cub3c4 \u005Cuc0ac\u005Cuc6a9\u005Cud569\u005Cub2c8\u005Cub2e4.\u003C/p\u003E\u005Cn\u005Cub2e8\u005Cuacc4 1: UR\u005Cuacfc DR \u005Cud540\u005Cuc774 \u005Cuc62c\u005Cub77c\u005Cuac00 \u005Cuc788\u005Cuc2b5\u005Cub2c8\u005Cub2e4. \u005Cuc624\u005Cub978\u005Cucabd \u005Cub2e4\u005Cuc774\u005Cuc5bc\u005Cub85c U\u005Cub97c L\u005Cuc5d0 \u005Cub9de\u005Cucd94\u005Cuace0, \u005Cuc67c\u005Cucabd \u005Cub2e4\u005Cuc774\u005Cuc5bc\u005Cub85c \u005Cuba54\u005Cubaa8 M1\u005Cuc744 \u005Cuc2e4\u005Cud589\u005Cud569\u005Cub2c8\u005Cub2e4.\u005Cn\u0022, \u0022CLL_viz\u0022: \u0022\u0022, \u0022CLL_inv\u0022: \u0022\u0022, \u0022EG1_viz\u0022: \u0022\u0022, \u0022EG1_inv\u0022: \u0022\u0022, \u0022EG2_viz\u0022: \u0022\u0022, \u0022EG2_inv\u0022: \u0022\u0022}, {\u0022scramble\u0022: \u00225, 3, 3, 2, 7, 1, 5, 1, 11, 9, 2, 3, 8, 1\u0022, \u0022operations\u0022: \u00221,\u002D2,\u002D3,5,,,,,,,,,,\u0022, \u0022change_pins\u0022: \u00221,1,1,0\u0022, \u0022annotation\u0022: \u00225,,,,,,,,\u002D3,,,,,,,,,\u0022, \u0022labels\u0022: \u0022UL\u003DU,,,,,,,,C\u003DU,,,,,,,,,\u0022, \u0022paragraph\u0022: \u0022\u005Cn\u003Cp\u003ERecall M1\u003D\u002D2, M2\u003D4.\u003C/p\u003E\u005CnStep 2: only the DR pin is up. Build a 2x2 block: match C to U with the bottom right dial, and match the UL corner to U with the left dial.\u005Cn\u0022, \u0022paragraph_zh_cn\u0022: \u0022\u005Cn\u003Cp\u003E\u005Cu56de\u005Cu987e\u005Cuff1aM1\u003D\u002D2\u005Cuff0cM2\u003D4\u005Cu3002\u003C/p\u003E\u005Cn\u005Cu7b2c 2 \u005Cu6b65\u005Cuff1a\u005Cu53ea\u005Cu6709 DR \u005Cu9488\u005Cu7fd8\u005Cu8d77\u005Cu3002\u005Cu505a\u005Cu4e00\u005Cu4e2a 2x2 \u005Cu5757\u005Cuff1a\u005Cu7528\u005Cu53f3\u005Cu4e0b\u005Cu8868\u005Cu76d8\u005Cu628a C \u005Cu5bf9\u005Cu51c6 U\u005Cuff0c\u005Cu7528\u005Cu5de6\u005Cu8868\u005Cu76d8\u005Cu628a UL \u005Cu89d2\u005Cu5bf9\u005Cu51c6 U\u005Cu3002\u005Cn\u0022, \u0022paragraph_zh_tw\u0022: \u0022\u005Cn\u003Cp\u003E\u005Cu56de\u005Cu9867\u005Cuff1aM1\u003D\u002D2\u005Cuff0cM2\u003D4\u005Cu3002\u003C/p\u003E\u005Cn\u005Cu7b2c 2 \u005Cu6b65\u005Cuff1a\u005Cu53ea\u005Cu6709 DR \u005Cu91dd\u005Cu7ff9\u005Cu8d77\u005Cu3002\u005Cu505a\u005Cu4e00\u005Cu500b 2x2 \u005Cu584a\u005Cuff1a\u005Cu7528\u005Cu53f3\u005Cu4e0b\u005Cu9336\u005Cu76e4\u005Cu628a C \u005Cu5c0d\u005Cu6e96 U\u005Cuff0c\u005Cu7528\u005Cu5de6\u005Cu9336\u005Cu76e4\u005Cu628a UL \u005Cu89d2\u005Cu5c0d\u005Cu6e96 U\u005Cu3002\u005Cn\u0022, \u0022paragraph_ja\u0022: \u0022\u005Cn\u003Cp\u003E\u005Cu78ba\u005Cu8a8d\u005Cuff1aM1\u003D\u002D2\u005Cu3001M2\u003D4\u005Cu3002\u003C/p\u003E\u005Cn\u005Cu30b9\u005Cu30c6\u005Cu30c3\u005Cu30d7 2\u005Cuff1a\u005Cu4e0a\u005Cu304c\u005Cu3063\u005Cu3066\u005Cu3044\u005Cu308b\u005Cu306e\u005Cu306f DR \u005Cu30d4\u005Cu30f3\u005Cu3060\u005Cu3051\u005Cu3067\u005Cu3059\u005Cu30022x2 \u005Cu30d6\u005Cu30ed\u005Cu30c3\u005Cu30af\u005Cu3092\u005Cu4f5c\u005Cu308a\u005Cu307e\u005Cu3059\u005Cuff1a\u005Cu53f3\u005Cu4e0b\u005Cu306e\u005Cu30c0\u005Cu30a4\u005Cu30a2\u005Cu30eb\u005Cu3067 C \u005Cu3092 U \u005Cu306b\u005Cu5408\u005Cu308f\u005Cu305b\u005Cu3001\u005Cu5de6\u005Cu30c0\u005Cu30a4\u005Cu30a2\u005Cu30eb\u005Cu3067 UL \u005Cu30b3\u005Cu30fc\u005Cu30ca\u005Cu30fc\u005Cu3092 U \u005Cu306b\u005Cu5408\u005Cu308f\u005Cu305b\u005Cu307e\u005Cu3059\u005Cu3002\u005Cn\u0022, \u0022paragraph_de\u0022: \u0022\u005Cn\u003Cp\u003EZur Erinnerung: M1\u003D\u002D2, M2\u003D4.\u003C/p\u003E\u005CnSchritt 2: Nur der DR\u002DPin ist oben. Baue einen 2x2\u002DBlock: Gleiche C an U mit dem unteren rechten Zifferblatt an und die UL\u002DEcke an U mit dem linken Zifferblatt.\u005Cn\u0022, \u0022paragraph_fr\u0022: \u0022\u005Cn\u003Cp\u003ERappel : M1\u003D\u002D2, M2\u003D4.\u003C/p\u003E\u005Cn\u005Cu00c9tape 2 : seul le picot DR est relev\u005Cu00e9. Formez un bloc 2x2 : alignez C sur U avec le cadran inf\u005Cu00e9rieur droit, et le coin UL sur U avec le cadran de gauche.\u005Cn\u0022, \u0022paragraph_it\u0022: \u0022\u005Cn\u003Cp\u003ERicorda: M1\u003D\u002D2, M2\u003D4.\u003C/p\u003E\u005CnPasso 2: \u005Cu00e8 sollevato solo il pin DR. Costruisci un blocco 2x2: allinea C a U con il quadrante in basso a destra e l\u0027angolo UL a U con il quadrante sinistro.\u005Cn\u0022, \u0022paragraph_ko\u0022: \u0022\u005Cn\u003Cp\u003E\u005Cubcf5\u005Cuc2b5: M1\u003D\u002D2, M2\u003D4.\u003C/p\u003E\u005Cn\u005Cub2e8\u005Cuacc4 2: DR \u005Cud540\u005Cub9cc \u005Cuc62c\u005Cub77c\u005Cuac00 \u005Cuc788\u005Cuc2b5\u005Cub2c8\u005Cub2e4. 2x2 \u005Cube14\u005Cub85d\u005Cuc744 \u005Cub9cc\u005Cub4ed\u005Cub2c8\u005Cub2e4: \u005Cuc624\u005Cub978\u005Cucabd \u005Cuc544\u005Cub798 \u005Cub2e4\u005Cuc774\u005Cuc5bc\u005Cub85c C\u005Cub97c U\u005Cuc5d0 \u005Cub9de\u005Cucd94\u005Cuace0, \u005Cuc67c\u005Cucabd \u005Cub2e4\u005Cuc774\u005Cuc5bc\u005Cub85c UL \u005Cucf54\u005Cub108\u005Cub97c U\u005Cuc5d0 \u005Cub9de\u005Cucda5\u005Cub2c8\u005Cub2e4.\u005Cn\u0022, \u0022CLL_viz\u0022: \u0022\u0022, \u0022CLL_inv\u0022: \u0022\u0022, \u0022EG1_viz\u0022: \u0022\u0022, \u0022EG1_inv\u0022: \u0022\u0022, \u0022EG2_viz\u0022: \u0022\u0022, \u0022EG2_inv\u0022: \u0022\u0022}, {\u0022scramble\u0022: \u00225, 3, 3, 2, 7, 1, 5, 1, 11, 9, 2, 3, 8, 1\u0022, \u0022operations\u0022: \u00221,\u002D2,\u002D3,5,1,4,,,,,,,,\u0022, \u0022change_pins\u0022: \u00220,1,0,1\u0022, \u0022annotation\u0022: \u00221,,,,,,4,,,,,,,,,,,\u0022, \u0022labels\u0022: \u0022D\u003DR,,,,,,M2,,,,,,,,,,,\u0022, \u0022paragraph\u0022: \u0022\u005Cn\u003Cp\u003ERecall M1\u003D\u002D2, M2\u003D4.\u003C/p\u003E\u005CnStep 3: the UL and DL pins are up. Match D to R with the left dial: D shows 0 and R shows 1, one hour apart, so the left dial turns a single click (+1) and D lands exactly on R. Then do memo M2 with the right dial. Both memo values are now used up\u003B every turn after this is a visual match.\u005Cn\u0022, \u0022paragraph_zh_cn\u0022: \u0022\u005Cn\u003Cp\u003E\u005Cu56de\u005Cu987e\u005Cuff1aM1\u003D\u002D2\u005Cuff0cM2\u003D4\u005Cu3002\u003C/p\u003E\u005Cn\u005Cu7b2c 3 \u005Cu6b65\u005Cuff1aUL \u005Cu548c DL \u005Cu9488\u005Cu7fd8\u005Cu8d77\u005Cu3002\u005Cu7528\u005Cu5de6\u005Cu8868\u005Cu76d8\u005Cu628a D \u005Cu5bf9\u005Cu51c6 R\u005Cuff1aD \u005Cu662f 0\u005Cu3001R \u005Cu662f 1\u005Cuff0c\u005Cu76f8\u005Cu5dee\u005Cu4e00\u005Cu5c0f\u005Cu65f6\u005Cuff0c\u005Cu6240\u005Cu4ee5\u005Cu5de6\u005Cu8868\u005Cu76d8\u005Cu53ea\u005Cu8f6c\u005Cu4e00\u005Cu683c\u005Cuff08+1\u005Cuff09\u005Cuff0cD \u005Cu6b63\u005Cu597d\u005Cu843d\u005Cu5728 R \u005Cu4e0a\u005Cu3002\u005Cu518d\u005Cu7528\u005Cu53f3\u005Cu8868\u005Cu76d8\u005Cu6267\u005Cu884c\u005Cu8bb0\u005Cu5fc6 M2\u005Cu3002\u005Cu4e24\u005Cu4e2a\u005Cu8bb0\u005Cu5fc6\u005Cu503c\u005Cu5230\u005Cu6b64\u005Cu5168\u005Cu90e8\u005Cu7528\u005Cu5b8c\u005Cuff1b\u005Cu4e4b\u005Cu540e\u005Cu7684\u005Cu6bcf\u005Cu4e00\u005Cu6b65\u005Cu90fd\u005Cu662f\u005Cu89c6\u005Cu89c9\u005Cu5bf9\u005Cu9f50\u005Cu3002\u005Cn\u0022, \u0022paragraph_zh_tw\u0022: \u0022\u005Cn\u003Cp\u003E\u005Cu56de\u005Cu9867\u005Cuff1aM1\u003D\u002D2\u005Cuff0cM2\u003D4\u005Cu3002\u003C/p\u003E\u005Cn\u005Cu7b2c 3 \u005Cu6b65\u005Cuff1aUL \u005Cu548c DL \u005Cu91dd\u005Cu7ff9\u005Cu8d77\u005Cu3002\u005Cu7528\u005Cu5de6\u005Cu9336\u005Cu76e4\u005Cu628a D \u005Cu5c0d\u005Cu6e96 R\u005Cuff1aD \u005Cu662f 0\u005Cu3001R \u005Cu662f 1\u005Cuff0c\u005Cu76f8\u005Cu5dee\u005Cu4e00\u005Cu5c0f\u005Cu6642\u005Cuff0c\u005Cu6240\u005Cu4ee5\u005Cu5de6\u005Cu9336\u005Cu76e4\u005Cu53ea\u005Cu8f49\u005Cu4e00\u005Cu683c\u005Cuff08+1\u005Cuff09\u005Cuff0cD \u005Cu6b63\u005Cu597d\u005Cu843d\u005Cu5728 R \u005Cu4e0a\u005Cu3002\u005Cu518d\u005Cu7528\u005Cu53f3\u005Cu9336\u005Cu76e4\u005Cu57f7\u005Cu884c\u005Cu8a18\u005Cu61b6 M2\u005Cu3002\u005Cu5169\u005Cu500b\u005Cu8a18\u005Cu61b6\u005Cu503c\u005Cu5230\u005Cu6b64\u005Cu5168\u005Cu90e8\u005Cu7528\u005Cu5b8c\u005Cuff1b\u005Cu4e4b\u005Cu5f8c\u005Cu7684\u005Cu6bcf\u005Cu4e00\u005Cu6b65\u005Cu90fd\u005Cu662f\u005Cu8996\u005Cu89ba\u005Cu5c0d\u005Cu9f4a\u005Cu3002\u005Cn\u0022, \u0022paragraph_ja\u0022: \u0022\u005Cn\u003Cp\u003E\u005Cu78ba\u005Cu8a8d\u005Cuff1aM1\u003D\u002D2\u005Cu3001M2\u003D4\u005Cu3002\u003C/p\u003E\u005Cn\u005Cu30b9\u005Cu30c6\u005Cu30c3\u005Cu30d7 3\u005Cuff1aUL \u005Cu3068 DL \u005Cu306e\u005Cu30d4\u005Cu30f3\u005Cu304c\u005Cu4e0a\u005Cu304c\u005Cu3063\u005Cu3066\u005Cu3044\u005Cu307e\u005Cu3059\u005Cu3002\u005Cu5de6\u005Cu30c0\u005Cu30a4\u005Cu30a2\u005Cu30eb\u005Cu3067 D \u005Cu3092 R \u005Cu306b\u005Cu5408\u005Cu308f\u005Cu305b\u005Cu307e\u005Cu3059\u005Cuff1aD \u005Cu306f 0\u005Cu3001R \u005Cu306f 1 \u005Cu3067\u005Cu30011 \u005Cu6642\u005Cu9593\u005Cu5206\u005Cu3060\u005Cu3051\u005Cu96e2\u005Cu308c\u005Cu3066\u005Cu3044\u005Cu308b\u005Cu306e\u005Cu3067\u005Cu3001\u005Cu5de6\u005Cu30c0\u005Cu30a4\u005Cu30a2\u005Cu30eb\u005Cu306f 1 \u005Cu30af\u005Cu30ea\u005Cu30c3\u005Cu30af\u005Cuff08+1\u005Cuff09\u005Cu3060\u005Cu3051\u005Cu56de\u005Cu308a\u005Cu3001D \u005Cu306f\u005Cu3061\u005Cu3087\u005Cu3046\u005Cu3069 R \u005Cu306e\u005Cu4e0a\u005Cu306b\u005Cu6765\u005Cu307e\u005Cu3059\u005Cu3002\u005Cu6b21\u005Cu306b\u005Cu53f3\u005Cu30c0\u005Cu30a4\u005Cu30a2\u005Cu30eb\u005Cu3067\u005Cu30e1\u005Cu30e2 M2 \u005Cu3092\u005Cu5b9f\u005Cu884c\u005Cu3057\u005Cu307e\u005Cu3059\u005Cu3002\u005Cu3053\u005Cu308c\u005Cu3067 2 \u005Cu3064\u005Cu306e\u005Cu30e1\u005Cu30e2\u005Cu306f\u005Cu4e21\u005Cu65b9\u005Cu4f7f\u005Cu3044\u005Cu5207\u005Cu308a\u005Cu307e\u005Cu3057\u005Cu305f\u005Cu3002\u005Cu3053\u005Cu306e\u005Cu5148\u005Cu306e\u005Cu30bf\u005Cu30fc\u005Cu30f3\u005Cu306f\u005Cu3059\u005Cu3079\u005Cu3066\u005Cu898b\u005Cu305f\u005Cu76ee\u005Cu306e\u005Cu30de\u005Cu30c3\u005Cu30c1\u005Cu30f3\u005Cu30b0\u005Cu3067\u005Cu3059\u005Cu3002\u005Cn\u0022, \u0022paragraph_de\u0022: \u0022\u005Cn\u003Cp\u003EZur Erinnerung: M1\u003D\u002D2, M2\u003D4.\u003C/p\u003E\u005CnSchritt 3: Die Pins UL und DL sind oben. Gleiche D an R mit dem linken Zifferblatt an: D zeigt 0 und R zeigt 1, eine Stunde auseinander, also dreht sich das linke Zifferblatt nur einen Klick (+1), und D landet genau auf R. F\u005Cu00fchre dann Memo M2 mit dem rechten Zifferblatt aus. Beide Memo\u002DWerte sind jetzt aufgebraucht\u003B jeder weitere Zug ist ein sichtbares Angleichen.\u005Cn\u0022, \u0022paragraph_fr\u0022: \u0022\u005Cn\u003Cp\u003ERappel : M1\u003D\u002D2, M2\u003D4.\u003C/p\u003E\u005Cn\u005Cu00c9tape 3 : les picots UL et DL sont relev\u005Cu00e9s. Alignez D sur R avec le cadran de gauche : D affiche 0 et R affiche 1, \u005Cu00e0 une heure d\u0027\u005Cu00e9cart, donc le cadran de gauche ne tourne que d\u0027un seul clic (+1) et D tombe exactement sur R. Ex\u005Cu00e9cutez ensuite le m\u005Cu00e9mo M2 avec le cadran de droite. Les deux valeurs du m\u005Cu00e9mo sont maintenant \u005Cu00e9puis\u005Cu00e9es \u003B chaque mouvement suivant est un alignement visuel.\u005Cn\u0022, \u0022paragraph_it\u0022: \u0022\u005Cn\u003Cp\u003ERicorda: M1\u003D\u002D2, M2\u003D4.\u003C/p\u003E\u005CnPasso 3: i pin UL e DL sono sollevati. Allinea D a R con il quadrante sinistro: D mostra 0 e R mostra 1, a un\u0027ora di distanza, quindi il quadrante sinistro gira di un solo clic (+1) e D cade esattamente su R. Poi esegui il memo M2 con il quadrante destro. Entrambi i valori del memo sono ora esauriti\u003B ogni mossa successiva \u005Cu00e8 un allineamento visivo.\u005Cn\u0022, \u0022paragraph_ko\u0022: \u0022\u005Cn\u003Cp\u003E\u005Cubcf5\u005Cuc2b5: M1\u003D\u002D2, M2\u003D4.\u003C/p\u003E\u005Cn\u005Cub2e8\u005Cuacc4 3: UL\u005Cuacfc DL \u005Cud540\u005Cuc774 \u005Cuc62c\u005Cub77c\u005Cuac00 \u005Cuc788\u005Cuc2b5\u005Cub2c8\u005Cub2e4. \u005Cuc67c\u005Cucabd \u005Cub2e4\u005Cuc774\u005Cuc5bc\u005Cub85c D\u005Cub97c R\u005Cuc5d0 \u005Cub9de\u005Cucda5\u005Cub2c8\u005Cub2e4: D\u005Cub294 0, R\u005Cuc740 1\u005Cub85c \u005Cud55c \u005Cuc2dc\u005Cuac04 \u005Cucc28\u005Cuc774\u005Cuc774\u005Cubbc0\u005Cub85c, \u005Cuc67c\u005Cucabd \u005Cub2e4\u005Cuc774\u005Cuc5bc\u005Cuc740 \u005Cud55c \u005Cuce78(+1)\u005Cub9cc \u005Cub3cc\u005Cuc544 D\u005Cuac00 \u005Cuc815\u005Cud655\u005Cud788 R \u005Cuc704\u005Cuc5d0 \u005Cuc635\u005Cub2c8\u005Cub2e4. \u005Cuadf8 \u005Cub2e4\u005Cuc74c \u005Cuc624\u005Cub978\u005Cucabd \u005Cub2e4\u005Cuc774\u005Cuc5bc\u005Cub85c \u005Cuba54\u005Cubaa8 M2\u005Cub97c \u005Cuc2e4\u005Cud589\u005Cud569\u005Cub2c8\u005Cub2e4. \u005Cuc774\u005Cuc81c \u005Cub450 \u005Cuba54\u005Cubaa8 \u005Cuac12\u005Cuc744 \u005Cubaa8\u005Cub450 \u005Cuc0ac\u005Cuc6a9\u005Cud588\u005Cuc2b5\u005Cub2c8\u005Cub2e4. \u005Cuc774\u005Cud6c4\u005Cuc758 \u005Cubaa8\u005Cub4e0 \u005Cuc6c0\u005Cuc9c1\u005Cuc784\u005Cuc740 \u005Cuc2dc\u005Cuac01\u005Cuc801 \u005Cub9de\u005Cucd94\u005Cuae30\u005Cuc785\u005Cub2c8\u005Cub2e4.\u005Cn\u0022, \u0022CLL_viz\u0022: \u0022\u0022, \u0022CLL_inv\u0022: \u0022\u0022, \u0022EG1_viz\u0022: \u0022\u0022, \u0022EG1_inv\u0022: \u0022\u0022, \u0022EG2_viz\u0022: \u0022\u0022, \u0022EG2_inv\u0022: \u0022\u0022}, {\u0022scramble\u0022: \u00225, 3, 3, 2, 7, 1, 5, 1, 11, 9, 2, 3, 8, 1\u0022, \u0022operations\u0022: \u00221,\u002D2,\u002D3,5,1,4,3,1,,,,,,\u0022, \u0022change_pins\u0022: \u00220,1,1,1\u0022, \u0022annotation\u0022: \u00223,,,,,,,,1,,,,,,,,,\u0022, \u0022labels\u0022: \u0022UL\u003DR,,,,,,,,DR\u003DR,,,,,,,,,\u0022, \u0022paragraph\u0022: \u0022\u005CnStep 4: only the UL pin is up. Match the top\u002Dleft 2x2 block to R with the left dial. Then match the DR corner to R as well, with the bottom right dial. Then do x2 \u005Cu2014 while flipping, set the pins so that on the back face only the bottom right pin is up. The remaining steps are executed on the back face.\u005Cn\u0022, \u0022paragraph_zh_cn\u0022: \u0022\u005Cn\u005Cu7b2c 4 \u005Cu6b65\u005Cuff1a\u005Cu53ea\u005Cu6709 UL \u005Cu9488\u005Cu7fd8\u005Cu8d77\u005Cu3002\u005Cu7528\u005Cu5de6\u005Cu8868\u005Cu76d8\u005Cu628a\u005Cu5de6\u005Cu4e0a\u005Cu89d2\u005Cu7684 2x2 \u005Cu5757\u005Cu5bf9\u005Cu51c6 R\u005Cuff0c\u005Cu518d\u005Cu7528\u005Cu53f3\u005Cu4e0b\u005Cu8868\u005Cu76d8\u005Cu628a DR \u005Cu89d2\u005Cu4e5f\u005Cu5bf9\u005Cu51c6 R\u005Cu3002\u005Cu7136\u005Cu540e\u005Cu505a x2\u005Cu2014\u005Cu2014\u005Cu7ffb\u005Cu9762\u005Cu65f6\u005Cu628a\u005Cu9488\u005Cu6446\u005Cu6210\u005Cu80cc\u005Cu9762\u005Cu53ea\u005Cu6709\u005Cu53f3\u005Cu4e0b\u005Cu9488\u005Cu7fd8\u005Cu8d77\u005Cu3002\u005Cu5269\u005Cu4e0b\u005Cu7684\u005Cu6b65\u005Cu9aa4\u005Cu5728\u005Cu80cc\u005Cu9762\u005Cu6267\u005Cu884c\u005Cu3002\u005Cn\u0022, \u0022paragraph_zh_tw\u0022: \u0022\u005Cn\u005Cu7b2c 4 \u005Cu6b65\u005Cuff1a\u005Cu53ea\u005Cu6709 UL \u005Cu91dd\u005Cu7ff9\u005Cu8d77\u005Cu3002\u005Cu7528\u005Cu5de6\u005Cu9336\u005Cu76e4\u005Cu628a\u005Cu5de6\u005Cu4e0a\u005Cu89d2\u005Cu7684 2x2 \u005Cu584a\u005Cu5c0d\u005Cu6e96 R\u005Cuff0c\u005Cu518d\u005Cu7528\u005Cu53f3\u005Cu4e0b\u005Cu9336\u005Cu76e4\u005Cu628a DR \u005Cu89d2\u005Cu4e5f\u005Cu5c0d\u005Cu6e96 R\u005Cu3002\u005Cu7136\u005Cu5f8c\u005Cu505a x2\u005Cu2014\u005Cu2014\u005Cu7ffb\u005Cu9762\u005Cu6642\u005Cu628a\u005Cu91dd\u005Cu64fa\u005Cu6210\u005Cu80cc\u005Cu9762\u005Cu53ea\u005Cu6709\u005Cu53f3\u005Cu4e0b\u005Cu91dd\u005Cu7ff9\u005Cu8d77\u005Cu3002\u005Cu5269\u005Cu4e0b\u005Cu7684\u005Cu6b65\u005Cu9a5f\u005Cu5728\u005Cu80cc\u005Cu9762\u005Cu57f7\u005Cu884c\u005Cu3002\u005Cn\u0022, \u0022paragraph_ja\u0022: \u0022\u005Cn\u005Cu30b9\u005Cu30c6\u005Cu30c3\u005Cu30d7 4\u005Cuff1a\u005Cu4e0a\u005Cu304c\u005Cu3063\u005Cu3066\u005Cu3044\u005Cu308b\u005Cu306e\u005Cu306f UL \u005Cu30d4\u005Cu30f3\u005Cu3060\u005Cu3051\u005Cu3067\u005Cu3059\u005Cu3002\u005Cu5de6\u005Cu30c0\u005Cu30a4\u005Cu30a2\u005Cu30eb\u005Cu3067\u005Cu5de6\u005Cu4e0a\u005Cu306e 2x2 \u005Cu30d6\u005Cu30ed\u005Cu30c3\u005Cu30af\u005Cu3092 R \u005Cu306b\u005Cu5408\u005Cu308f\u005Cu305b\u005Cu307e\u005Cu3059\u005Cu3002\u005Cu6b21\u005Cu306b\u005Cu53f3\u005Cu4e0b\u005Cu306e\u005Cu30c0\u005Cu30a4\u005Cu30a2\u005Cu30eb\u005Cu3067 DR \u005Cu30b3\u005Cu30fc\u005Cu30ca\u005Cu30fc\u005Cu3082 R \u005Cu306b\u005Cu5408\u005Cu308f\u005Cu305b\u005Cu307e\u005Cu3059\u005Cu3002\u005Cu305d\u005Cu306e\u005Cu5f8c x2 \u005Cu3092\u005Cu884c\u005Cu3044\u005Cu307e\u005Cu3059\u005Cu2014\u005Cu2014\u005Cu53cd\u005Cu8ee2\u005Cu3057\u005Cu306a\u005Cu304c\u005Cu3089\u005Cu3001\u005Cu80cc\u005Cu9762\u005Cu3067\u005Cu306f\u005Cu53f3\u005Cu4e0b\u005Cu306e\u005Cu30d4\u005Cu30f3\u005Cu3060\u005Cu3051\u005Cu304c\u005Cu4e0a\u005Cu304c\u005Cu3063\u005Cu3066\u005Cu3044\u005Cu308b\u005Cu3088\u005Cu3046\u005Cu306b\u005Cu30d4\u005Cu30f3\u005Cu3092\u005Cu30bb\u005Cu30c3\u005Cu30c8\u005Cu3057\u005Cu307e\u005Cu3059\u005Cu3002\u005Cu6b8b\u005Cu308a\u005Cu306e\u005Cu30b9\u005Cu30c6\u005Cu30c3\u005Cu30d7\u005Cu306f\u005Cu80cc\u005Cu9762\u005Cu3067\u005Cu5b9f\u005Cu884c\u005Cu3057\u005Cu307e\u005Cu3059\u005Cu3002\u005Cn\u0022, \u0022paragraph_de\u0022: \u0022\u005CnSchritt 4: Nur der UL\u002DPin ist oben. Gleiche den oberen linken 2x2\u002DBlock mit dem linken Zifferblatt an R an. Gleiche dann die DR\u002DEcke mit dem unteren rechten Zifferblatt ebenfalls an R an. Mache dann x2 \u005Cu2014 setze die Pins w\u005Cu00e4hrend des Flips so, dass auf der R\u005Cu00fcckseite nur der untere rechte Pin oben ist. Die restlichen Schritte werden auf der R\u005Cu00fcckseite ausgef\u005Cu00fchrt.\u005Cn\u0022, \u0022paragraph_fr\u0022: \u0022\u005Cn\u005Cu00c9tape 4 : seul le picot UL est relev\u005Cu00e9. Alignez le bloc 2x2 sup\u005Cu00e9rieur gauche sur R avec le cadran de gauche. Alignez ensuite le coin DR \u005Cu00e9galement sur R avec le cadran inf\u005Cu00e9rieur droit. Faites ensuite x2 \u005Cu2014 pendant le retournement, placez les picots de sorte que, sur la face arri\u005Cu00e8re, seul le picot inf\u005Cu00e9rieur droit soit relev\u005Cu00e9. Les \u005Cu00e9tapes restantes s\u0027ex\u005Cu00e9cutent sur la face arri\u005Cu00e8re.\u005Cn\u0022, \u0022paragraph_it\u0022: \u0022\u005CnPasso 4: \u005Cu00e8 sollevato solo il pin UL. Allinea il blocco 2x2 in alto a sinistra a R con il quadrante sinistro. Poi allinea anche l\u0027angolo DR a R con il quadrante in basso a destra. Poi fai x2 \u005Cu2014 durante il flip, imposta i pin in modo che sulla faccia posteriore sia sollevato solo il pin in basso a destra. I passi restanti si eseguono sulla faccia posteriore.\u005Cn\u0022, \u0022paragraph_ko\u0022: \u0022\u005Cn\u005Cub2e8\u005Cuacc4 4: UL \u005Cud540\u005Cub9cc \u005Cuc62c\u005Cub77c\u005Cuac00 \u005Cuc788\u005Cuc2b5\u005Cub2c8\u005Cub2e4. \u005Cuc67c\u005Cucabd \u005Cub2e4\u005Cuc774\u005Cuc5bc\u005Cub85c \u005Cuc67c\u005Cucabd \u005Cuc704 2x2 \u005Cube14\u005Cub85d\u005Cuc744 R\u005Cuc5d0 \u005Cub9de\u005Cucda5\u005Cub2c8\u005Cub2e4. \u005Cuadf8 \u005Cub2e4\u005Cuc74c \u005Cuc624\u005Cub978\u005Cucabd \u005Cuc544\u005Cub798 \u005Cub2e4\u005Cuc774\u005Cuc5bc\u005Cub85c DR \u005Cucf54\u005Cub108\u005Cub3c4 R\u005Cuc5d0 \u005Cub9de\u005Cucda5\u005Cub2c8\u005Cub2e4. \u005Cuadf8 \u005Cub2e4\u005Cuc74c x2\u005Cub97c \u005Cud569\u005Cub2c8\u005Cub2e4 \u005Cu2014 \u005Cub4a4\u005Cuc9d1\u005Cuc73c\u005Cuba74\u005Cuc11c \u005Cub4b7\u005Cuba74\u005Cuc5d0\u005Cuc11c\u005Cub294 \u005Cuc624\u005Cub978\u005Cucabd \u005Cuc544\u005Cub798 \u005Cud540\u005Cub9cc \u005Cuc62c\u005Cub77c\u005Cuac00 \u005Cuc788\u005Cub3c4\u005Cub85d \u005Cud540\u005Cuc744 \u005Cuc138\u005Cud305\u005Cud569\u005Cub2c8\u005Cub2e4. \u005Cub098\u005Cuba38\u005Cuc9c0 \u005Cub2e8\u005Cuacc4\u005Cub294 \u005Cub4b7\u005Cuba74\u005Cuc5d0\u005Cuc11c \u005Cuc2e4\u005Cud589\u005Cud569\u005Cub2c8\u005Cub2e4.\u005Cn\u0022, \u0022CLL_viz\u0022: \u0022\u0022, \u0022CLL_inv\u0022: \u0022\u0022, \u0022EG1_viz\u0022: \u0022\u0022, \u0022EG1_inv\u0022: \u0022\u0022, \u0022EG2_viz\u0022: \u0022\u0022, \u0022EG2_inv\u0022: \u0022\u0022}, {\u0022scramble\u0022: \u00225, 3, 3, 2, 7, 1, 5, 1, 11, 9, 2, 3, 8, 1\u0022, \u0022operations\u0022: \u00221,\u002D2,\u002D3,5,1,4,3,1,\u002D2,1,,,,\u0022, \u0022change_pins\u0022: \u00220,1,0,0\u0022, \u0022annotation\u0022: \u0022,,,,,,,,,1,,,,,,,,\u002D2\u0022, \u0022labels\u0022: \u0022,,,,,,,,,ul\u003Du,,,,,,,,c\u003Du\u0022, \u0022paragraph\u0022: \u0022\u005CnStep 5: repeat the DR step on the back face: only the bottom right pin is up. Match c to u with the bottom right dial to build the 2x2 block, then match the ul corner to the block with the left dial. In this demo that visual match is u \u002D ul \u003D 1, so the left dial turns one click.\u005Cn\u0022, \u0022paragraph_zh_cn\u0022: \u0022\u005Cn\u005Cu7b2c 5 \u005Cu6b65\u005Cuff1a\u005Cu5728\u005Cu80cc\u005Cu9762\u005Cu91cd\u005Cu590d DR \u005Cu6b65\u005Cuff1a\u005Cu53ea\u005Cu6709\u005Cu53f3\u005Cu4e0b\u005Cu9488\u005Cu7fd8\u005Cu8d77\u005Cu3002\u005Cu7528\u005Cu53f3\u005Cu4e0b\u005Cu8868\u005Cu76d8\u005Cu628a c \u005Cu5bf9\u005Cu51c6 u \u005Cu505a\u005Cu6210 2x2 \u005Cu5757\u005Cuff0c\u005Cu518d\u005Cu7528\u005Cu5de6\u005Cu8868\u005Cu76d8\u005Cu628a ul \u005Cu89d2\u005Cu5bf9\u005Cu51c6\u005Cu5757\u005Cu3002\u005Cu5728\u005Cu8fd9\u005Cu4e2a\u005Cu6f14\u005Cu793a\u005Cu91cc\u005Cuff0c\u005Cu51ed\u005Cu89c6\u005Cu89c9\u005Cu5bf9\u005Cu9f50\u005Cu7684\u005Cu91cf\u005Cu662f u \u002D ul \u003D 1\u005Cuff0c\u005Cu5de6\u005Cu8868\u005Cu76d8\u005Cu8f6c\u005Cu4e00\u005Cu683c\u005Cu3002\u005Cn\u0022, \u0022paragraph_zh_tw\u0022: \u0022\u005Cn\u005Cu7b2c 5 \u005Cu6b65\u005Cuff1a\u005Cu5728\u005Cu80cc\u005Cu9762\u005Cu91cd\u005Cu8907 DR \u005Cu6b65\u005Cuff1a\u005Cu53ea\u005Cu6709\u005Cu53f3\u005Cu4e0b\u005Cu91dd\u005Cu7ff9\u005Cu8d77\u005Cu3002\u005Cu7528\u005Cu53f3\u005Cu4e0b\u005Cu9336\u005Cu76e4\u005Cu628a c \u005Cu5c0d\u005Cu6e96 u \u005Cu505a\u005Cu6210 2x2 \u005Cu584a\u005Cuff0c\u005Cu518d\u005Cu7528\u005Cu5de6\u005Cu9336\u005Cu76e4\u005Cu628a ul \u005Cu89d2\u005Cu5c0d\u005Cu6e96\u005Cu584a\u005Cu3002\u005Cu5728\u005Cu9019\u005Cu500b\u005Cu6f14\u005Cu793a\u005Cu88e1\u005Cuff0c\u005Cu6191\u005Cu8996\u005Cu89ba\u005Cu5c0d\u005Cu9f4a\u005Cu7684\u005Cu91cf\u005Cu662f u \u002D ul \u003D 1\u005Cuff0c\u005Cu5de6\u005Cu9336\u005Cu76e4\u005Cu8f49\u005Cu4e00\u005Cu683c\u005Cu3002\u005Cn\u0022, \u0022paragraph_ja\u0022: \u0022\u005Cn\u005Cu30b9\u005Cu30c6\u005Cu30c3\u005Cu30d7 5\u005Cuff1a\u005Cu80cc\u005Cu9762\u005Cu3067 DR \u005Cu30b9\u005Cu30c6\u005Cu30c3\u005Cu30d7\u005Cu3092\u005Cu7e70\u005Cu308a\u005Cu8fd4\u005Cu3057\u005Cu307e\u005Cu3059\u005Cuff1a\u005Cu4e0a\u005Cu304c\u005Cu3063\u005Cu3066\u005Cu3044\u005Cu308b\u005Cu306e\u005Cu306f\u005Cu53f3\u005Cu4e0b\u005Cu306e\u005Cu30d4\u005Cu30f3\u005Cu3060\u005Cu3051\u005Cu3067\u005Cu3059\u005Cu3002\u005Cu53f3\u005Cu4e0b\u005Cu306e\u005Cu30c0\u005Cu30a4\u005Cu30a2\u005Cu30eb\u005Cu3067 c \u005Cu3092 u \u005Cu306b\u005Cu5408\u005Cu308f\u005Cu305b\u005Cu3066 2x2 \u005Cu30d6\u005Cu30ed\u005Cu30c3\u005Cu30af\u005Cu3092\u005Cu4f5c\u005Cu308a\u005Cu3001\u005Cu5de6\u005Cu30c0\u005Cu30a4\u005Cu30a2\u005Cu30eb\u005Cu3067 ul \u005Cu30b3\u005Cu30fc\u005Cu30ca\u005Cu30fc\u005Cu3092\u005Cu30d6\u005Cu30ed\u005Cu30c3\u005Cu30af\u005Cu306b\u005Cu5408\u005Cu308f\u005Cu305b\u005Cu307e\u005Cu3059\u005Cu3002\u005Cu3053\u005Cu306e\u005Cu30c7\u005Cu30e2\u005Cu3067\u005Cu306f\u005Cu3001\u005Cu305d\u005Cu306e\u005Cu898b\u005Cu305f\u005Cu76ee\u005Cu306e\u005Cu4e00\u005Cu81f4\u005Cu306f u \u002D ul \u003D 1 \u005Cu3067\u005Cu3059\u005Cuff08\u005Cu5de6\u005Cu30c0\u005Cu30a4\u005Cu30a2\u005Cu30eb\u005Cu306f 1 \u005Cu30af\u005Cu30ea\u005Cu30c3\u005Cu30af\u005Cu56de\u005Cu308a\u005Cu307e\u005Cu3059\u005Cuff09\u005Cu3002\u005Cn\u0022, \u0022paragraph_de\u0022: \u0022\u005CnSchritt 5: Wiederhole den DR\u002DSchritt auf der R\u005Cu00fcckseite: Nur der untere rechte Pin ist oben. Gleiche c an u mit dem unteren rechten Zifferblatt an, um den 2x2\u002DBlock zu bauen, und gleiche dann die ul\u002DEcke mit dem linken Zifferblatt an den Block an. In dieser Demo ist diese sichtbare Angleichung u \u002D ul \u003D 1 (das linke Zifferblatt dreht einen Klick).\u005Cn\u0022, \u0022paragraph_fr\u0022: \u0022\u005Cn\u005Cu00c9tape 5 : r\u005Cu00e9p\u005Cu00e9tez l\u0027\u005Cu00e9tape DR sur la face arri\u005Cu00e8re : seul le picot inf\u005Cu00e9rieur droit est relev\u005Cu00e9. Alignez c sur u avec le cadran inf\u005Cu00e9rieur droit pour former le bloc 2x2, puis alignez le coin ul sur le bloc avec le cadran de gauche. Dans cette d\u005Cu00e9mo, cet alignement visuel vaut u \u002D ul \u003D 1 (le cadran de gauche tourne d\u0027un clic).\u005Cn\u0022, \u0022paragraph_it\u0022: \u0022\u005CnPasso 5: ripeti il passo DR sulla faccia posteriore: \u005Cu00e8 sollevato solo il pin in basso a destra. Allinea c a u con il quadrante in basso a destra per costruire il blocco 2x2, poi allinea l\u0027angolo ul al blocco con il quadrante sinistro. In questa demo quell\u0027allineamento visivo \u005Cu00e8 u \u002D ul \u003D 1 (il quadrante sinistro gira di un clic).\u005Cn\u0022, \u0022paragraph_ko\u0022: \u0022\u005Cn\u005Cub2e8\u005Cuacc4 5: \u005Cub4b7\u005Cuba74\u005Cuc5d0\u005Cuc11c DR \u005Cub2e8\u005Cuacc4\u005Cub97c \u005Cubc18\u005Cubcf5\u005Cud569\u005Cub2c8\u005Cub2e4: \u005Cuc624\u005Cub978\u005Cucabd \u005Cuc544\u005Cub798 \u005Cud540\u005Cub9cc \u005Cuc62c\u005Cub77c\u005Cuac00 \u005Cuc788\u005Cuc2b5\u005Cub2c8\u005Cub2e4. \u005Cuc624\u005Cub978\u005Cucabd \u005Cuc544\u005Cub798 \u005Cub2e4\u005Cuc774\u005Cuc5bc\u005Cub85c c\u005Cub97c u\u005Cuc5d0 \u005Cub9de\u005Cucdb0 2x2 \u005Cube14\u005Cub85d\u005Cuc744 \u005Cub9cc\u005Cub4e4\u005Cuace0, \u005Cuc67c\u005Cucabd \u005Cub2e4\u005Cuc774\u005Cuc5bc\u005Cub85c ul \u005Cucf54\u005Cub108\u005Cub97c \u005Cube14\u005Cub85d\u005Cuc5d0 \u005Cub9de\u005Cucda5\u005Cub2c8\u005Cub2e4. \u005Cuc774 \u005Cub370\u005Cubaa8\u005Cuc5d0\u005Cuc11c \u005Cuadf8 \u005Cuc2dc\u005Cuac01\u005Cuc801 \u005Cuc77c\u005Cuce58\u005Cub294 u \u002D ul \u003D 1\u005Cuc785\u005Cub2c8\u005Cub2e4(\u005Cuc67c\u005Cucabd \u005Cub2e4\u005Cuc774\u005Cuc5bc\u005Cuc774 \u005Cud55c \u005Cuce78 \u005Cub3d5\u005Cub2c8\u005Cub2e4).\u005Cn\u0022, \u0022CLL_viz\u0022: \u0022\u0022, \u0022CLL_inv\u0022: \u0022\u0022, \u0022EG1_viz\u0022: \u0022\u0022, \u0022EG1_inv\u0022: \u0022\u0022, \u0022EG2_viz\u0022: \u0022\u0022, \u0022EG2_inv\u0022: \u0022\u0022}, {\u0022scramble\u0022: \u00225, 3, 3, 2, 7, 1, 5, 1, 11, 9, 2, 3, 8, 1\u0022, \u0022operations\u0022: \u00221,\u002D2,\u002D3,5,1,4,3,1,\u002D2,1,1,\u002D3,,\u0022, \u0022change_pins\u0022: \u00220,0,1,0\u0022, \u0022annotation\u0022: \u0022,,,,,,,,,1,,,,,,,,\u002D3\u0022, \u0022labels\u0022: \u0022,,,,,,,,,ul\u003Dr,,,,,,,,dr\u003Dr\u0022, \u0022paragraph\u0022: \u0022\u005CnStep 6: repeat the UL step on the back face. Only the top\u002Dleft pin is up: match the top\u002Dleft 2x2 block to r with the left dial, then match the dr corner to r with the bottom right dial.\u005Cn\u0022, \u0022paragraph_zh_cn\u0022: \u0022\u005Cn\u005Cu7b2c 6 \u005Cu6b65\u005Cuff1a\u005Cu5728\u005Cu80cc\u005Cu9762\u005Cu91cd\u005Cu590d UL \u005Cu6b65\u005Cu3002\u005Cu53ea\u005Cu6709\u005Cu5de6\u005Cu4e0a\u005Cu9488\u005Cu7fd8\u005Cu8d77\u005Cuff1a\u005Cu7528\u005Cu5de6\u005Cu8868\u005Cu76d8\u005Cu628a\u005Cu5de6\u005Cu4e0a\u005Cu89d2\u005Cu7684 2x2 \u005Cu5757\u005Cu5bf9\u005Cu51c6 r\u005Cuff0c\u005Cu518d\u005Cu7528\u005Cu53f3\u005Cu4e0b\u005Cu8868\u005Cu76d8\u005Cu628a dr \u005Cu89d2\u005Cu5bf9\u005Cu51c6 r\u005Cu3002\u005Cn\u0022, \u0022paragraph_zh_tw\u0022: \u0022\u005Cn\u005Cu7b2c 6 \u005Cu6b65\u005Cuff1a\u005Cu5728\u005Cu80cc\u005Cu9762\u005Cu91cd\u005Cu8907 UL \u005Cu6b65\u005Cu3002\u005Cu53ea\u005Cu6709\u005Cu5de6\u005Cu4e0a\u005Cu91dd\u005Cu7ff9\u005Cu8d77\u005Cuff1a\u005Cu7528\u005Cu5de6\u005Cu9336\u005Cu76e4\u005Cu628a\u005Cu5de6\u005Cu4e0a\u005Cu89d2\u005Cu7684 2x2 \u005Cu584a\u005Cu5c0d\u005Cu6e96 r\u005Cuff0c\u005Cu518d\u005Cu7528\u005Cu53f3\u005Cu4e0b\u005Cu9336\u005Cu76e4\u005Cu628a dr \u005Cu89d2\u005Cu5c0d\u005Cu6e96 r\u005Cu3002\u005Cn\u0022, \u0022paragraph_ja\u0022: \u0022\u005Cn\u005Cu30b9\u005Cu30c6\u005Cu30c3\u005Cu30d7 6\u005Cuff1a\u005Cu80cc\u005Cu9762\u005Cu3067 UL \u005Cu30b9\u005Cu30c6\u005Cu30c3\u005Cu30d7\u005Cu3092\u005Cu7e70\u005Cu308a\u005Cu8fd4\u005Cu3057\u005Cu307e\u005Cu3059\u005Cu3002\u005Cu4e0a\u005Cu304c\u005Cu3063\u005Cu3066\u005Cu3044\u005Cu308b\u005Cu306e\u005Cu306f\u005Cu5de6\u005Cu4e0a\u005Cu306e\u005Cu30d4\u005Cu30f3\u005Cu3060\u005Cu3051\u005Cu3067\u005Cu3059\u005Cuff1a\u005Cu5de6\u005Cu30c0\u005Cu30a4\u005Cu30a2\u005Cu30eb\u005Cu3067\u005Cu5de6\u005Cu4e0a\u005Cu306e 2x2 \u005Cu30d6\u005Cu30ed\u005Cu30c3\u005Cu30af\u005Cu3092 r \u005Cu306b\u005Cu5408\u005Cu308f\u005Cu305b\u005Cu3001\u005Cu53f3\u005Cu4e0b\u005Cu306e\u005Cu30c0\u005Cu30a4\u005Cu30a2\u005Cu30eb\u005Cu3067 dr \u005Cu30b3\u005Cu30fc\u005Cu30ca\u005Cu30fc\u005Cu3092 r \u005Cu306b\u005Cu5408\u005Cu308f\u005Cu305b\u005Cu307e\u005Cu3059\u005Cu3002\u005Cn\u0022, \u0022paragraph_de\u0022: \u0022\u005CnSchritt 6: Wiederhole den UL\u002DSchritt auf der R\u005Cu00fcckseite. Nur der obere linke Pin ist oben: Gleiche den oberen linken 2x2\u002DBlock mit dem linken Zifferblatt an r an und dann die dr\u002DEcke mit dem unteren rechten Zifferblatt an r an.\u005Cn\u0022, \u0022paragraph_fr\u0022: \u0022\u005Cn\u005Cu00c9tape 6 : r\u005Cu00e9p\u005Cu00e9tez l\u0027\u005Cu00e9tape UL sur la face arri\u005Cu00e8re. Seul le picot sup\u005Cu00e9rieur gauche est relev\u005Cu00e9 : alignez le bloc 2x2 sup\u005Cu00e9rieur gauche sur r avec le cadran de gauche, puis alignez le coin dr sur r avec le cadran inf\u005Cu00e9rieur droit.\u005Cn\u0022, \u0022paragraph_it\u0022: \u0022\u005CnPasso 6: ripeti il passo UL sulla faccia posteriore. \u005Cu00c8 sollevato solo il pin in alto a sinistra: allinea il blocco 2x2 in alto a sinistra a r con il quadrante sinistro, poi allinea l\u0027angolo dr a r con il quadrante in basso a destra.\u005Cn\u0022, \u0022paragraph_ko\u0022: \u0022\u005Cn\u005Cub2e8\u005Cuacc4 6: \u005Cub4b7\u005Cuba74\u005Cuc5d0\u005Cuc11c UL \u005Cub2e8\u005Cuacc4\u005Cub97c \u005Cubc18\u005Cubcf5\u005Cud569\u005Cub2c8\u005Cub2e4. \u005Cuc67c\u005Cucabd \u005Cuc704 \u005Cud540\u005Cub9cc \u005Cuc62c\u005Cub77c\u005Cuac00 \u005Cuc788\u005Cuc2b5\u005Cub2c8\u005Cub2e4: \u005Cuc67c\u005Cucabd \u005Cub2e4\u005Cuc774\u005Cuc5bc\u005Cub85c \u005Cuc67c\u005Cucabd \u005Cuc704 2x2 \u005Cube14\u005Cub85d\u005Cuc744 r\u005Cuc5d0 \u005Cub9de\u005Cucd94\u005Cuace0, \u005Cuc624\u005Cub978\u005Cucabd \u005Cuc544\u005Cub798 \u005Cub2e4\u005Cuc774\u005Cuc5bc\u005Cub85c dr \u005Cucf54\u005Cub108\u005Cub97c r\u005Cuc5d0 \u005Cub9de\u005Cucda5\u005Cub2c8\u005Cub2e4.\u005Cn\u0022, \u0022CLL_viz\u0022: \u0022\u0022, \u0022CLL_inv\u0022: \u0022\u0022, \u0022EG1_viz\u0022: \u0022\u0022, \u0022EG1_inv\u0022: \u0022\u0022, \u0022EG2_viz\u0022: \u0022\u0022, \u0022EG2_inv\u0022: \u0022\u0022}, {\u0022scramble\u0022: \u00225, 3, 3, 2, 7, 1, 5, 1, 11, 9, 2, 3, 8, 1\u0022, \u0022operations\u0022: \u00221,\u002D2,\u002D3,5,1,4,3,1,\u002D2,1,1,\u002D3,\u002D5,3\u0022, \u0022change_pins\u0022: \u00220,1,1,0\u0022, \u0022annotation\u0022: \u0022,,,,,,,,,\u002D5,,,,,,3,,\u0022, \u0022labels\u0022: \u0022,,,,,,,,,ul\u003D12,,,,,,ur\u003D12,,\u0022, \u0022paragraph\u0022: \u0022\u005CnStep 7: the slash. The top\u002Dleft and bottom\u002Dright pins are up. Align the backslash shape to 12 o\u0027clock with the left dial, and align the remaining corner to 12 o\u0027clock with the right dial at the same time. The clock is now solved.\u005Cn\u0022, \u0022paragraph_zh_cn\u0022: \u0022\u005Cn\u005Cu7b2c 7 \u005Cu6b65\u005Cuff1a\u005Cu659c\u005Cu6760\u005Cu6b65\u005Cu3002\u005Cu5de6\u005Cu4e0a\u005Cu548c\u005Cu53f3\u005Cu4e0b\u005Cu9488\u005Cu7fd8\u005Cu8d77\u005Cu3002\u005Cu7528\u005Cu5de6\u005Cu8868\u005Cu76d8\u005Cu628a\u005Cu53cd\u005Cu659c\u005Cu6760\u005Cu5f62\u005Cu5bf9\u005Cu51c6 12 \u005Cu70b9\u005Cuff0c\u005Cu540c\u005Cu65f6\u005Cu7528\u005Cu53f3\u005Cu8868\u005Cu76d8\u005Cu628a\u005Cu5269\u005Cu4e0b\u005Cu7684\u005Cu89d2\u005Cu5bf9\u005Cu51c6 12 \u005Cu70b9\u005Cu3002\u005Cu65f6\u005Cu949f\u005Cu5230\u005Cu6b64\u005Cu5b8c\u005Cu5168\u005Cu8fd8\u005Cu539f\u005Cu3002\u005Cn\u0022, \u0022paragraph_zh_tw\u0022: \u0022\u005Cn\u005Cu7b2c 7 \u005Cu6b65\u005Cuff1a\u005Cu659c\u005Cu7dda\u005Cu6b65\u005Cu3002\u005Cu5de6\u005Cu4e0a\u005Cu548c\u005Cu53f3\u005Cu4e0b\u005Cu91dd\u005Cu7ff9\u005Cu8d77\u005Cu3002\u005Cu7528\u005Cu5de6\u005Cu9336\u005Cu76e4\u005Cu628a\u005Cu53cd\u005Cu659c\u005Cu7dda\u005Cu5f62\u005Cu5c0d\u005Cu6e96 12 \u005Cu9ede\u005Cuff0c\u005Cu540c\u005Cu6642\u005Cu7528\u005Cu53f3\u005Cu9336\u005Cu76e4\u005Cu628a\u005Cu5269\u005Cu4e0b\u005Cu7684\u005Cu89d2\u005Cu5c0d\u005Cu6e96 12 \u005Cu9ede\u005Cu3002\u005Cu6642\u005Cu9418\u005Cu5230\u005Cu6b64\u005Cu5b8c\u005Cu5168\u005Cu9084\u005Cu539f\u005Cu3002\u005Cn\u0022, \u0022paragraph_ja\u0022: \u0022\u005Cn\u005Cu30b9\u005Cu30c6\u005Cu30c3\u005Cu30d7 7\u005Cuff1a\u005Cu30b9\u005Cu30e9\u005Cu30c3\u005Cu30b7\u005Cu30e5\u005Cu3067\u005Cu3059\u005Cu3002\u005Cu5de6\u005Cu4e0a\u005Cu3068\u005Cu53f3\u005Cu4e0b\u005Cu306e\u005Cu30d4\u005Cu30f3\u005Cu304c\u005Cu4e0a\u005Cu304c\u005Cu3063\u005Cu3066\u005Cu3044\u005Cu307e\u005Cu3059\u005Cu3002\u005Cu5de6\u005Cu30c0\u005Cu30a4\u005Cu30a2\u005Cu30eb\u005Cu3067\u005Cu30d0\u005Cu30c3\u005Cu30af\u005Cu30b9\u005Cu30e9\u005Cu30c3\u005Cu30b7\u005Cu30e5\u005Cu306e\u005Cu5f62\u005Cu3092 12 \u005Cu6642\u005Cu306b\u005Cu5408\u005Cu308f\u005Cu305b\u005Cu3001\u005Cu540c\u005Cu6642\u005Cu306b\u005Cu53f3\u005Cu30c0\u005Cu30a4\u005Cu30a2\u005Cu30eb\u005Cu3067\u005Cu6b8b\u005Cu308a\u005Cu306e\u005Cu30b3\u005Cu30fc\u005Cu30ca\u005Cu30fc\u005Cu3092 12 \u005Cu6642\u005Cu306b\u005Cu5408\u005Cu308f\u005Cu305b\u005Cu307e\u005Cu3059\u005Cu3002\u005Cu3053\u005Cu308c\u005Cu3067\u005Cu30af\u005Cu30ed\u005Cu30c3\u005Cu30af\u005Cu306f\u005Cu5b8c\u005Cu5168\u005Cu306b\u005Cu89e3\u005Cu3051\u005Cu307e\u005Cu3057\u005Cu305f\u005Cu3002\u005Cn\u0022, \u0022paragraph_de\u0022: \u0022\u005CnSchritt 7: der Slash. Die Pins oben links und unten rechts sind oben. Gleiche die Backslash\u002DForm mit dem linken Zifferblatt auf 12 Uhr an und gleichzeitig die verbleibende Ecke mit dem rechten Zifferblatt auf 12 Uhr. Die Clock ist jetzt vollst\u005Cu00e4ndig gel\u005Cu00f6st.\u005Cn\u0022, \u0022paragraph_fr\u0022: \u0022\u005Cn\u005Cu00c9tape 7 : le slash. Les picots sup\u005Cu00e9rieur gauche et inf\u005Cu00e9rieur droit sont relev\u005Cu00e9s. Alignez la forme en antislash sur 12 heures avec le cadran de gauche, et alignez en m\u005Cu00eame temps le coin restant sur 12 heures avec le cadran de droite. La Clock est maintenant compl\u005Cu00e8tement r\u005Cu00e9solue.\u005Cn\u0022, \u0022paragraph_it\u0022: \u0022\u005CnPasso 7: lo slash. I pin in alto a sinistra e in basso a destra sono sollevati. Allinea la forma a backslash sulle ore 12 con il quadrante sinistro e, allo stesso tempo, allinea l\u0027angolo rimanente sulle ore 12 con il quadrante destro. La Clock \u005Cu00e8 ora completamente risolta.\u005Cn\u0022, \u0022paragraph_ko\u0022: \u0022\u005Cn\u005Cub2e8\u005Cuacc4 7: \u005Cuc2ac\u005Cub798\u005Cuc2dc\u005Cuc785\u005Cub2c8\u005Cub2e4. \u005Cuc67c\u005Cucabd \u005Cuc704\u005Cuc640 \u005Cuc624\u005Cub978\u005Cucabd \u005Cuc544\u005Cub798 \u005Cud540\u005Cuc774 \u005Cuc62c\u005Cub77c\u005Cuac00 \u005Cuc788\u005Cuc2b5\u005Cub2c8\u005Cub2e4. \u005Cuc67c\u005Cucabd \u005Cub2e4\u005Cuc774\u005Cuc5bc\u005Cub85c \u005Cubc31\u005Cuc2ac\u005Cub798\u005Cuc2dc \u005Cubaa8\u005Cuc591\u005Cuc744 12\u005Cuc2dc\u005Cuc5d0 \u005Cub9de\u005Cucd94\u005Cuace0, \u005Cub3d9\u005Cuc2dc\u005Cuc5d0 \u005Cuc624\u005Cub978\u005Cucabd \u005Cub2e4\u005Cuc774\u005Cuc5bc\u005Cub85c \u005Cub0a8\u005Cuc740 \u005Cucf54\u005Cub108\u005Cub97c 12\u005Cuc2dc\u005Cuc5d0 \u005Cub9de\u005Cucda5\u005Cub2c8\u005Cub2e4. \u005Cuc774\u005Cuc81c \u005Cud074\u005Cub77d\u005Cuc774 \u005Cuc644\u005Cuc804\u005Cud788 \u005Cud480\u005Cub838\u005Cuc2b5\u005Cub2c8\u005Cub2e4.\u005Cn\u0022, \u0022CLL_viz\u0022: \u0022\u0022, \u0022CLL_inv\u0022: \u0022\u0022, \u0022EG1_viz\u0022: \u0022\u0022, \u0022EG1_inv\u0022: \u0022\u0022, \u0022EG2_viz\u0022: \u0022\u0022, \u0022EG2_inv\u0022: \u0022\u0022}]');
+
+    function renderSteps(lang) {
+        const holder = document.getElementById("appendable-div");
+        holder.innerHTML = "";
+        for (let i = 0; i < table_data.length; i++) {
+            const row = table_data[i];
+            const li = document.createElement("div");
+            // CSV columns use underscores (paragraph_zh_cn) while lang ids use
+            // hyphens (zh-cn); fall back to English when a translation is missing.
+            li.innerHTML = row["paragraph_" + lang.replace("-", "_")] || row.paragraph;
+            li.id = `item-${i}`;
+            holder.appendChild(li);
+            const viz = document.createElement("div");
+            viz.style = "max-width: 640px; margin: auto;";
+            const adj = document.createElement("div");
+            adj.id = `adjuster-${i}`;
+            adj.className = "has-text-centered";
+            const canvas = document.createElement("canvas");
+            canvas.id = `canvas-${i}`;
+            adj.appendChild(canvas);
+            viz.appendChild(adj);
+            holder.appendChild(viz);
+            const scramble = row.scramble ? row.scramble.split(",").map(Number) : null;
+            const operations = row.operations ? row.operations.split(",").map(Number) : null;
+            const annotation = row.annotation || null;
+            const changePins = row.change_pins || null;
+            const labels = row.labels || null;
+            const clocks = makeClocksDavian(scramble, operations);
+            let plot_pointer = true;
+            if (annotation && annotation.startsWith("UL")) {
+                plot_pointer = false;
+            }
+            render(clocks, "x2", adj.id, canvas.id, convert_to_matrix(annotation), convert_to_change_pin_matrix(changePins), plot_pointer, convert_to_matrix(labels));
+        }
+    }
+
+    // Language toggle: same pattern as index.html (localStorage key 'cubingpro-lang').
+    // Shows the matching content divs and re-renders the steps in that language.
+    (function () {
+        var KEY = 'cubingpro-lang';
+        var LANGS = ['en', 'zh-cn', 'zh-tw', 'ja', 'de', 'fr', 'it', 'ko'];
+        var HTML_LANG = {'en': 'en', 'zh-cn': 'zh-CN', 'zh-tw': 'zh-TW',
+                         'ja': 'ja', 'de': 'de', 'fr': 'fr', 'it': 'it', 'ko': 'ko'};
+        function defaultLang() {
+            try {
+                var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+                if (/Asia\/(Shanghai|Chongqing|Urumqi)/.test(tz)) return 'zh-cn';
+                if (/Asia\/(Taipei|Hong_Kong|Macau)/.test(tz)) return 'zh-tw';
+                if (tz === 'Asia/Seoul') return 'ko';
+                if (tz === 'Asia/Tokyo') return 'ja';
+                if (/Europe\/(Berlin|Vienna|Zurich)/.test(tz)) return 'de';
+                if (/Europe\/(Paris|Brussels|Monaco|Luxembourg)/.test(tz)) return 'fr';
+                if (/Europe\/(Rome|Vatican|San_Marino)/.test(tz)) return 'it';
+            } catch (e) {}
+            try {
+                var nav = (navigator.language || navigator.userLanguage || '').toLowerCase();
+                if (nav.indexOf('ko') === 0) return 'ko';
+                if (nav.indexOf('ja') === 0) return 'ja';
+                if (nav.indexOf('zh-tw') === 0 || nav.indexOf('zh-hk') === 0 || nav.indexOf('zh-mo') === 0) return 'zh-tw';
+                if (nav.indexOf('zh') === 0) return 'zh-cn';
+                if (nav.indexOf('de') === 0) return 'de';
+                if (nav.indexOf('fr') === 0) return 'fr';
+                if (nav.indexOf('it') === 0) return 'it';
+            } catch (e) {}
+            var off = new Date().getTimezoneOffset();
+            if (off / 60 === -8) return 'zh-cn';
+            if (off / 60 === -9) return 'ja';
+            return 'en';
+        }
+        var lang = null;
+        try { lang = localStorage.getItem(KEY); } catch (e) {}
+        if (LANGS.indexOf(lang) === -1) lang = defaultLang();
+
+        var toggle = document.getElementById('lang-toggle');
+        var btns = {};
+        LANGS.forEach(function (k) {
+            btns[k] = document.getElementById('btn-' + k);
+        });
+
+        function show(l) {
+            lang = l;
+            try { localStorage.setItem(KEY, l); } catch (e) {}
+            LANGS.forEach(function (k) {
+                var el = document.getElementById('content-' + k);
+                if (el) el.style.display = (k === l ? 'block' : 'none');
+                var aft = document.getElementById('content-after-' + k);
+                if (aft) aft.style.display = (k === l ? 'block' : 'none');
+                var b = btns[k];
+                if (b) {
+                    b.classList.toggle('active', k === l);
+                    b.setAttribute('aria-pressed', k === l ? 'true' : 'false');
+                }
+            });
+            if (toggle) {
+                var tt = toggle.getAttribute('data-title-' + l);
+                if (tt) document.title = tt;
+            }
+            document.documentElement.lang = HTML_LANG[l] || 'en';
+            renderSteps(l);
+        }
+
+        LANGS.forEach(function (k) {
+            if (btns[k]) btns[k].addEventListener('click', function () { if (lang !== k) show(k); });
+        });
+
+        show(lang);
+    })();
+</script>
+
+
+  </main>
+</div>
+<footer class="site-footer">
+  <span>&copy; 2025 Bowen Deng</span>
+  <span class="dot">&middot;</span>
+  <span>Cubing Pro</span>
+  <span class="dot">&middot;</span>
+  <span>&#129352; 5% off at TheCubicle &amp; SpeedCubeShop with code <button id="discount-code" title="Click to copy">CUBINGPRO</button></span>
+</footer>
+<script>
+(function () {
+  var toggle = document.getElementById('nav-toggle');
+  var nav = document.getElementById('site-nav');
+  toggle.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A' && window.innerWidth <= 900) {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+  var code = document.getElementById('discount-code');
+  code.addEventListener('click', function () {
+    var done = function () {
+      code.textContent = 'COPIED!';
+      setTimeout(function () { code.textContent = 'CUBINGPRO'; }, 1500);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText('CUBINGPRO').then(done, done);
+    } else { done(); }
+  });
+})();
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1397403119979850" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CK6MWC01K0"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-CK6MWC01K0');
+</script>
+</body>
+</html>
