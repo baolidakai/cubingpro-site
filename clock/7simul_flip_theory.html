@@ -19,29 +19,169 @@
   <a class="site-title" href="../">Cubing Pro</a>
 </header>
 <div class="layout">
-  <nav id="site-nav" aria-label="Tutorials"><ul class="nav-cats"><li><details><summary>Timer</summary><ul><li><a href="../timer">Rubik&#x27;s Cube Timer</a></li></ul></details></li><li><details><summary>3x3x3 Rubik&#x27;s Cube</summary><ul><li><a href="../fmc/dr.html">FMC Domino Reduction</a></li><li><a href="../fmc/recon.html">FMC Recon</a></li><li><a href="../fmc/theory.html">FMC Theory</a></li><li><a href="../3x3x3/oh_pll">OH PLL algorithms</a></li><li><a href="../3x3x3/beginner">Beginner tutorial</a></li><li><a href="../3x3x3/cfop">CFOP method</a></li><li><a href="../3x3x3/cfop_basics">CFOP basics</a></li><li><a href="../3x3x3/cross">Cross tutorial</a></li><li><a href="../3x3x3/f2l">F2L algorithms</a></li><li><a href="../3x3x3/oll">OLL algorithms</a></li><li><a href="../3x3x3/roadmap">Progression roadmap</a></li><li><a href="../3x3x3/pll">PLL algorithms</a></li><li><a href="../3x3x3/oh_cmll">OH CMLL algorithms</a></li><li><a href="../3x3x3/cll_vs_cmll">CLL vs CMLL comparison</a></li><li><a href="../3x3x3/roux">Roux Method</a></li><li><a href="../3x3x3/zb_stepping_stone">VHLS + COLL</a></li><li><a href="../fmc/dr_htr_trainer">FMC DR HTR Trainer</a></li></ul></details></li><li><details><summary>2x2x2</summary><ul><li><a href="../2x2x2/beginner">2x2 Beginner tutorial</a></li><li><a href="../2x2x2/eg_intro">EG method</a></li><li><a href="../2x2x2/eg_alg">EG algorithms</a></li><li><a href="../2x2x2/eg_trainer">EG trainer</a></li></ul></details></li><li><details><summary>Big Cube</summary><ul><li><a href="../big_cube/yau.html">Yau method</a></li><li><a href="../big_cube/l2c_6x6.html">6x6 Last Two Centers</a></li></ul></details></li><li><details><summary>Blindfolded</summary><ul><li><a href="../3bld/memo.html">3x3x3 blindfolded memo</a></li><li><a href="../3bld/exec_trainer.html">3x3x3 blindfolded exec trainer</a></li><li><a href="../3bld/m2op.html">3x3x3 blindfolded with M2 and OP</a></li><li><a href="../3bld/orozco.html">3x3x3 blindfolded with Orozco</a></li><li><a href="../4bld/u2r2.html">4x4x4 blindfolded with U2 and r2</a></li><li><a href="../5bld/u2r2.html">5x5x5 blindfolded with U2 and r2</a></li><li><a href="../5bld/trainer.html">5x5x5 blindfolded trainer</a></li></ul></details></li><li><details open><summary>Clock</summary><ul><li><a href="../clock/7simul_intro.html">Tommy&#x27;s 7 Simul</a></li><li><a href="../clock/7simul_simplified.html">7 Simul Simplified (4 Memo)</a></li><li><a href="../clock/bowens_7simul.html">Bowen&#x27;s 7 Simul (5 Memo)</a></li><li><a href="../clock/7simul_flip_intro.html">7 Simul Flip</a></li><li><a href="../clock/7simul_flip_2letter.html">7sf 2-Letter Memo</a></li><li><a href="../clock/7simul_flip_improved.html">7sf+ and speed BLD</a></li><li><a href="../clock/7simul_flip_theory.html" aria-current="page">Math Theory</a></li><li><a href="../clock/7simul_flip_tool.html">7 Simul Flip Tool</a></li></ul></details></li><li><details><summary>Pyraminx</summary><ul><li><a href="../pyraminx/corner_first_intro.html">Corner First method</a></li><li><a href="../pyraminx/corner_first_alg.html">Corner First algorithms</a></li><li><a href="../pyraminx/v_first_alg.html">V-first algorithms</a></li></ul></details></li><li><details><summary>Skewb</summary><ul><li><a href="../skewb/sarah_beginner.html">Sarah&#x27;s Beginner</a></li><li><a href="../skewb/sarah_intermediate.html">Sarah&#x27;s Intermediate</a></li><li><a href="../skewb/sarah_advanced.html">Sarah&#x27;s Advanced with Trainer</a></li></ul></details></li><li><details><summary>Face-Turning Octahedron (FTO)</summary><ul><li><a href="../fto/tutorial">FTO Beginner Tutorial</a></li><li><a href="../fto/algorithms">FTO Algorithms</a></li><li><a href="../fto/bencisco.html">Bencisco Method &amp; Hardware</a></li></ul></details></li><li><details><summary>Square-1</summary><ul><li><a href="../sq1/cube_shape">Cube Shape (WIP)</a></li><li><a href="../sq1/eo">EO</a></li><li><a href="../sq1/obl">OBL</a></li><li><a href="../sq1/trainer">SQ1 Trainer</a></li></ul></details></li><li><details><summary>Competition Tools</summary><ul><li><a href="../comp_visualization.html">WCA visualization</a></li></ul></details></li><li><details><summary>Misc</summary><ul><li><a href="../game/geoguesser.html">GeoGuesser Tips</a></li><li><a href="../game/flag_trainer.html">Flag Trainer</a></li><li><a href="../game/turtle_soup.html">海龟汤题库</a></li></ul></details></li></ul></nav>
+  <nav id="site-nav" aria-label="Tutorials"><ul class="nav-cats"><li><details><summary>Timer</summary><ul><li><a href="../timer">Rubik&#x27;s Cube Timer</a></li></ul></details></li><li><details><summary>3x3x3 Rubik&#x27;s Cube</summary><ul><li><a href="../fmc/dr.html">FMC Domino Reduction</a></li><li><a href="../fmc/recon.html">FMC Recon</a></li><li><a href="../fmc/theory.html">FMC Theory</a></li><li><a href="../3x3x3/oh_pll">OH PLL algorithms</a></li><li><a href="../3x3x3/beginner">Beginner tutorial</a></li><li><a href="../3x3x3/cfop">CFOP method</a></li><li><a href="../3x3x3/cfop_basics">CFOP basics</a></li><li><a href="../3x3x3/cross">Cross tutorial</a></li><li><a href="../3x3x3/f2l">F2L algorithms</a></li><li><a href="../3x3x3/oll">OLL algorithms</a></li><li><a href="../3x3x3/roadmap">Progression roadmap</a></li><li><a href="../3x3x3/pll">PLL algorithms</a></li><li><a href="../3x3x3/oh_cmll">OH CMLL algorithms</a></li><li><a href="../3x3x3/cll_vs_cmll">CLL vs CMLL comparison</a></li><li><a href="../3x3x3/roux">Roux Method</a></li><li><a href="../3x3x3/zb_stepping_stone">VHLS + COLL</a></li><li><a href="../fmc/dr_htr_trainer">FMC DR HTR Trainer</a></li></ul></details></li><li><details><summary>2x2x2</summary><ul><li><a href="../2x2x2/beginner">2x2 Beginner tutorial</a></li><li><a href="../2x2x2/eg_intro">EG method</a></li><li><a href="../2x2x2/eg_alg">EG algorithms</a></li><li><a href="../2x2x2/eg_trainer">EG trainer</a></li></ul></details></li><li><details><summary>Big Cube</summary><ul><li><a href="../big_cube/yau.html">Yau method</a></li><li><a href="../big_cube/l2c_6x6.html">6x6 Last Two Centers</a></li></ul></details></li><li><details><summary>Blindfolded</summary><ul><li><a href="../3bld/memo.html">3x3x3 blindfolded memo</a></li><li><a href="../3bld/exec_trainer.html">3x3x3 blindfolded exec trainer</a></li><li><a href="../3bld/m2op.html">3x3x3 blindfolded with M2 and OP</a></li><li><a href="../3bld/orozco.html">3x3x3 blindfolded with Orozco</a></li><li><a href="../4bld/u2r2.html">4x4x4 blindfolded with U2 and r2</a></li><li><a href="../5bld/u2r2.html">5x5x5 blindfolded with U2 and r2</a></li><li><a href="../5bld/trainer.html">5x5x5 blindfolded trainer</a></li></ul></details></li><li><details open><summary>Clock</summary><ul><li><a href="../clock/7simul_intro.html">Tommy&#x27;s 7 Simul</a></li><li><a href="../clock/7simul_simplified.html">7 Simul Simplified (4 Memo)</a></li><li><a href="../clock/7simul_flip_intro.html">7 Simul Flip</a></li><li><a href="../clock/7simul_flip_2letter.html">7sf 2-Letter Memo</a></li><li><a href="../clock/7simul_flip_improved.html">7sf+ and speed BLD</a></li><li><a href="../clock/7simul_flip_theory.html" aria-current="page">Why Tommy is optimal</a></li><li><a href="../clock/7simul_flip_tool.html">7 Simul Flip Tool</a></li></ul></details></li><li><details><summary>Pyraminx</summary><ul><li><a href="../pyraminx/corner_first_intro.html">Corner First method</a></li><li><a href="../pyraminx/corner_first_alg.html">Corner First algorithms</a></li><li><a href="../pyraminx/v_first_alg.html">V-first algorithms</a></li></ul></details></li><li><details><summary>Skewb</summary><ul><li><a href="../skewb/sarah_beginner.html">Sarah&#x27;s Beginner</a></li><li><a href="../skewb/sarah_intermediate.html">Sarah&#x27;s Intermediate</a></li><li><a href="../skewb/sarah_advanced.html">Sarah&#x27;s Advanced with Trainer</a></li></ul></details></li><li><details><summary>Face-Turning Octahedron (FTO)</summary><ul><li><a href="../fto/tutorial">FTO Beginner Tutorial</a></li><li><a href="../fto/algorithms">FTO Algorithms</a></li><li><a href="../fto/notation">FTO Notation Tutorial</a></li><li><a href="../fto/bencisco.html">Bencisco Method &amp; Hardware</a></li></ul></details></li><li><details><summary>Square-1</summary><ul><li><a href="../sq1/beginner">SQ1 Beginner Tutorial</a></li><li><a href="../sq1/csp">SQ1 Cube Shape Parity (CSP)</a></li><li><a href="../sq1/advanced">SQ1 Advanced Tutorial</a></li><li><a href="../sq1/ep_sarah">SQ1 EP Algorithms (Sarah)</a></li><li><a href="../sq1/ep">SQ1 EP Algorithms</a></li><li><a href="../sq1/cube_shape">Cube Shape (WIP)</a></li><li><a href="../sq1/eo">EO</a></li><li><a href="../sq1/obl">OBL</a></li><li><a href="../sq1/trainer">SQ1 Trainer</a></li></ul></details></li><li><details><summary>Competition Tools</summary><ul><li><a href="../comp_visualization.html">WCA visualization</a></li></ul></details></li><li><details><summary>Misc</summary><ul><li><a href="../game/geoguesser.html">GeoGuesser Tips</a></li><li><a href="../game/flag_trainer.html">Flag Trainer</a></li><li><a href="../game/turtle_soup.html">海龟汤题库</a></li></ul></details></li></ul></nav>
   <main class="content">
     
+
+<div id="lang-toggle" role="group" aria-label="Language toggle">
+  <button id="btn-en" aria-pressed="false">English</button>
+  <button id="btn-zh-cn" aria-pressed="false">简体</button>
+  <button id="btn-zh-tw" aria-pressed="false">繁體</button>
+  <button id="btn-ja" aria-pressed="false">日本語</button>
+  <button id="btn-de" aria-pressed="false">Deutsch</button>
+  <button id="btn-fr" aria-pressed="false">Français</button>
+  <button id="btn-it" aria-pressed="false">Italiano</button>
+  <button id="btn-ko" aria-pressed="false">한국어</button>
+</div>
+
+<div id="body-a-en" class="lang-block" data-lang="en">
 <h1>
-    7 Simul Flip Theory
+    Why Tommy is optimal in every dimension
 </h1>
 <p>
-    Here we present the proof of the above solution, by formulating the problem of solving Rubik's clock as solving a
-    linear algebra equation.<br>
-    We will explain how to formulate the problem as a matrix equation, with the example of filling only a few row
-    entries in the matrix.<br>
-    The entries could also be computed using a computer program.
+    This page proves one claim: in the no-flip 7-simul class, Tommy's scheme is optimal in every dimension at once — steps, memos, pin changes, pinky turns, and trace weight. No scheme beats it in any single dimension, so there is no trade-off to make: the Pareto frontier is a single point, (22, 6, 2). Below are the problem formulation, the five lower bounds, and the verification code.
 </p>
+<div class="tommy-summary" style="border:1px solid #d9d2f3;background:#f7f5ff;border-radius:12px;padding:12px 16px;margin:12px 0;">
+<p><b>Why Tommy is optimal — the short version.</b> Fix the class first: the scheme is fixed in advance, no-flip, reads only the front face during execution, and turns two wheels simultaneously per step. In that class every scheme has <b>steps ≥ 7</b>, <b>memos ≥ 5</b>, <b>pin changes ≥ 6</b>, <b>pinky turns ≥ 2</b>, and <b>own-rows trace weight ≥ 22</b> (each executed memo turn is itself a stored formula; stored values are not pieced together live). Tommy's fully simultaneous scheme attains all five bounds at once: 7 steps, 5 memos, 6 pin changes, 2 pinky turns, and weight 22, with memo term counts 2, 2, 4, 7, 7. Locking the first four quantities at their bounds leaves only weights 22 and 24, so the combined score <b>(22, 6, 2)</b> is unique up to clock symmetries. In other words, the Pareto frontier is a single point: improving any one dimension is impossible, and matching Tommy in all of them forces his scheme. The proof is below; the verification code reruns the computational parts. <a href="#tommy-content-en">Jump to the five bounds</a>.</p>
+</div>
+
 
 <h2>Problem formulation</h2>
 <p>
     Denote initial values of the clock as a0, b0, c0, d0, ...
 </p>
+</div>
+
+<div id="body-a-zh-cn" class="lang-block" data-lang="zh-cn" style="display:none;">
+<h1>
+    为什么 Tommy 在每个维度上都最优
+</h1>
+<p>
+    这一页只证明一件事：在无翻面 7-simul 这一类里，Tommy 的方案在每个维度上同时最优——步数、记忆值、换针、小指转动、追踪重量。没有任何方案能在任何一个维度上超过它，所以不存在取舍：Pareto 前沿只有一个点，(22, 6, 2)。下面是问题表述、五条下界和验证代码。
+</p>
+<div class="tommy-summary" style="border:1px solid #d9d2f3;background:#f7f5ff;border-radius:12px;padding:12px 16px;margin:12px 0;">
+<p><b>为什么 Tommy 最优——简版。</b>先固定类别：方案预先固定、不翻面、执行时只读正面、每步两个轮子同时转。在这一类里，任何方案都满足<b>步数 ≥ 7</b>、<b>记忆值 ≥ 5</b>、<b>换针 ≥ 6</b>、<b>小指转动 ≥ 2</b>、<b>own-rows 追踪重量 ≥ 22</b>（每个执行的 memo turn 本身都是存好的公式，不能在执行时拼凑已存值）。Tommy 的完全同时方案五条全达到：7 步、5 个记忆值、6 次换针、2 次小指转动、重量 22，五条公式的项数是 2、2、4、7、7。把前四项锁在下界后，枚举只剩重量 22 和 24，所以组合分数 <b>(22, 6, 2)</b> 在时钟对称下唯一。换句话说，Pareto 前沿只有一个点：任何一个维度都不可能再改进，而在所有维度上追平 Tommy 就只能是他本人的方案。下面是证明；验证代码可以重跑其中的计算部分。<a href="#tommy-content-zh-cn">跳到五条下界</a>。</p>
+</div>
+
+
+<h2>问题表述</h2>
+<p>
+    记时钟的初始值为 a0、b0、c0、d0、……
+</p>
+</div>
+
+<div id="body-a-zh-tw" class="lang-block" data-lang="zh-tw" style="display:none;">
+<h1>
+    為什麼 Tommy 在每個維度上都最優
+</h1>
+<p>
+    這一頁只證明一件事：在無翻面 7-simul 這一類裡，Tommy 的方案在每個維度上同時最優——步數、記憶值、換針、小指轉動、追蹤重量。沒有任何方案能在任何一個維度上超過它，所以不存在取捨：Pareto 前沿只有一個點，(22, 6, 2)。下面是問題表述、五條下界和驗證程式碼。
+</p>
+<div class="tommy-summary" style="border:1px solid #d9d2f3;background:#f7f5ff;border-radius:12px;padding:12px 16px;margin:12px 0;">
+<p><b>為什麼 Tommy 最優——簡版。</b>先固定類別：方案預先固定、不翻面、執行時只讀正面、每步兩個輪子同時轉。在這一類裡，任何方案都滿足<b>步數 ≥ 7</b>、<b>記憶值 ≥ 5</b>、<b>換針 ≥ 6</b>、<b>小指轉動 ≥ 2</b>、<b>own-rows 追蹤重量 ≥ 22</b>（每個執行的 memo turn 本身都是存好的公式，不能在執行時拼湊已存值）。Tommy 的完全同時方案五條全達到：7 步、5 個記憶值、6 次換針、2 次小指轉動、重量 22，五條公式的項數是 2、2、4、7、7。把前四項鎖在下界後，枚舉只剩重量 22 和 24，所以組合分數 <b>(22, 6, 2)</b> 在時鐘對稱下唯一。換句話說，Pareto 前沿只有一個點：任何一個維度都不可能再改進，而在所有維度上追平 Tommy 就只能是他本人的方案。下面是證明；驗證程式碼可以重跑其中的計算部分。<a href="#tommy-content-zh-tw">跳到五條下界</a>。</p>
+</div>
+
+
+<h2>問題表述</h2>
+<p>
+    記時鐘的初始值為 a0、b0、c0、d0、……
+</p>
+</div>
+
+<div id="body-a-ja" class="lang-block" data-lang="ja" style="display:none;">
+<h1>
+    なぜ Tommy はすべての次元で最適なのか
+</h1>
+<p>
+    このページが証明するのは1つの主張です。ノーフリップ 7-simul のクラスでは、Tommy の手順はすべての次元で同時に最適です——ステップ数、メモ、ピン変更、小指の回転、追跡重み。どの手順も、どの次元でも Tommy を上回れません。つまりトレードオフは存在せず、Pareto フロンティアは (22, 6, 2) の1点だけです。以下に問題の定式化、5つの下界、検証コードを示します。
+</p>
+<div class="tommy-summary" style="border:1px solid #d9d2f3;background:#f7f5ff;border-radius:12px;padding:12px 16px;margin:12px 0;">
+<p><b>なぜ Tommy が最適か——要約。</b>まずクラスを固定します：手順は事前に固定され、反転なし、実行中は前面だけを読み、各ステップで 2 つのホイールを同時に回します。このクラスでは、どの手順も<b>ステップ数 ≥ 7</b>、<b>メモ ≥ 5</b>、<b>ピン変更 ≥ 6</b>、<b>小指の回転 ≥ 2</b>、<b>own-rows の追跡重み ≥ 22</b> を満たします（実行される各メモ回転自体が保存済みの式であり、保存値を実行中に組み合わせることはしません）。Tommy の完全同時手順は 5 つの下界をすべて同時に達成します：7 ステップ、メモ 5 個、ピン変更 6 回、小指の回転 2 回、重み 22（5 式の項数は 2、2、4、7、7）。最初の 4 量を下界に固定すると、列挙に残る重みは 22 と 24 だけなので、組合せスコア <b>(22, 6, 2)</b> はクロックの対称性を除いて一意です。言い換えれば、Pareto フロンティアは1点だけです。どの次元も改善できず、すべての次元で Tommy に並ぶ手順は Tommy 本人の手順しかありません。証明は以下にあり、検証コードで計算部分を再実行できます。<a href="#tommy-content-ja">5 つの下界へ移動</a>。</p>
+</div>
+
+
+<h2>問題の定式化</h2>
+<p>
+    クロックの初期値を a0、b0、c0、d0、… と表します。
+</p>
+</div>
+
+<div id="body-a-de" class="lang-block" data-lang="de" style="display:none;">
+<h1>
+    Warum Tommy in jeder Dimension optimal ist
+</h1>
+<p>
+    Diese Seite beweist eine einzige Aussage: In der Klasse der No-Flip-7-Simul ist Tommys Verfahren in jeder Dimension zugleich optimal — Schritte, Memos, Pinwechsel, Kleinfingerdrehungen und Spurgewicht. Kein Verfahren schlägt es in irgendeiner einzelnen Dimension, also gibt es keinen Trade-off: Die Pareto-Front ist ein einziger Punkt, (22, 6, 2). Unten folgen die Problemformulierung, die fünf unteren Schranken und der Verifikationscode.
+</p>
+<div class="tommy-summary" style="border:1px solid #d9d2f3;background:#f7f5ff;border-radius:12px;padding:12px 16px;margin:12px 0;">
+<p><b>Warum Tommy optimal ist — die Kurzfassung.</b> Zuerst wird die Klasse festgelegt: Das Verfahren ist im Voraus fixiert, ohne Flip, liest während der Ausführung nur die Vorderseite und dreht pro Schritt zwei Räder gleichzeitig. In dieser Klasse gilt für jedes Verfahren <b>Schritte ≥ 7</b>, <b>Memos ≥ 5</b>, <b>Pinwechsel ≥ 6</b>, <b>Kleinfingerdrehungen ≥ 2</b> und <b>own-rows-Spurgewicht ≥ 22</b> (jede ausgeführte Memo-Drehung ist selbst eine gespeicherte Formel; gespeicherte Werte werden nicht live zusammengesetzt). Tommys vollständig simultanes Verfahren erreicht alle fünf Schranken zugleich: 7 Schritte, 5 Memos, 6 Pinwechsel, 2 Kleinfingerdrehungen und Gewicht 22, mit Termzahlen 2, 2, 4, 7, 7. Werden die ersten vier Größen auf ihren Schranken fixiert, bleiben in der Enumeration nur die Gewichte 22 und 24, also ist die kombinierte Wertung <b>(22, 6, 2)</b> bis auf Clock-Symmetrien eindeutig. Mit anderen Worten: Die Pareto-Front ist ein einziger Punkt — keine Dimension lässt sich verbessern, und wer Tommy in allen Dimensionen erreicht, muss sein Verfahren sein. Der Beweis folgt unten; der Verifikationscode führt die rechnerischen Teile erneut aus. <a href="#tommy-content-de">Zu den fünf Schranken springen</a>.</p>
+</div>
+
+
+<h2>Problemformulierung</h2>
+<p>
+    Bezeichnen wir die Anfangswerte der Clock als a0, b0, c0, d0, ...
+</p>
+</div>
+
+<div id="body-a-fr" class="lang-block" data-lang="fr" style="display:none;">
+<h1>
+    Pourquoi Tommy est optimal dans toutes les dimensions
+</h1>
+<p>
+    Cette page prouve une seule affirmation : dans la classe des 7-simul sans retournement, le schéma de Tommy est optimal dans toutes les dimensions à la fois — étapes, mémos, changements de broches, rotations du petit doigt et poids de trace. Aucun schéma ne le bat dans une seule dimension, donc il n'y a aucun compromis à faire : la frontière de Pareto est un seul point, (22, 6, 2). Ci-dessous : la formulation du problème, les cinq bornes inférieures et le code de vérification.
+</p>
+<div class="tommy-summary" style="border:1px solid #d9d2f3;background:#f7f5ff;border-radius:12px;padding:12px 16px;margin:12px 0;">
+<p><b>Pourquoi la méthode de Tommy est optimale — version courte.</b> Fixons d'abord la classe : le schéma est fixé à l'avance, sans retournement, ne lit que la face avant pendant l'exécution et tourne deux roues simultanément à chaque étape. Dans cette classe, tout schéma vérifie <b>étapes ≥ 7</b>, <b>mémos ≥ 5</b>, <b>changements de broches ≥ 6</b>, <b>rotations du petit doigt ≥ 2</b> et <b>poids de trace own-rows ≥ 22</b> (chaque rotation de mémo exécutée est elle-même une formule stockée ; les valeurs stockées ne sont pas assemblées en direct). Le schéma entièrement simultané de Tommy atteint les cinq bornes à la fois : 7 étapes, 5 mémos, 6 changements de broches, 2 rotations du petit doigt et un poids de 22, avec des nombres de termes 2, 2, 4, 7, 7. En fixant les quatre premières quantités à leurs bornes, l'énumération ne laisse que les poids 22 et 24, donc le score combiné <b>(22, 6, 2)</b> est unique aux symétries de la Clock près. Autrement dit, la frontière de Pareto est un seul point : améliorer une dimension est impossible, et égaler Tommy dans toutes force son schéma. La preuve suit ci-dessous ; le code de vérification relance les parties calculatoires. <a href="#tommy-content-fr">Aller aux cinq bornes</a>.</p>
+</div>
+
+
+<h2>Formulation du problème</h2>
+<p>
+    Notons les valeurs initiales du clock a0, b0, c0, d0, ...
+</p>
+</div>
+
+<div id="body-a-it" class="lang-block" data-lang="it" style="display:none;">
+<h1>
+    Perché Tommy è ottimale in ogni dimensione
+</h1>
+<p>
+    Questa pagina dimostra una sola affermazione: nella classe dei 7-simul senza ribaltamento, lo schema di Tommy è ottimale in ogni dimensione insieme — passi, memo, cambi di pin, rotazioni del mignolo e peso di traccia. Nessuno schema lo batte in una singola dimensione, quindi non c'è alcun compromesso da fare: la frontiera di Pareto è un solo punto, (22, 6, 2). Sotto: la formulazione del problema, i cinque limiti inferiori e il codice di verifica.
+</p>
+<div class="tommy-summary" style="border:1px solid #d9d2f3;background:#f7f5ff;border-radius:12px;padding:12px 16px;margin:12px 0;">
+<p><b>Perché il metodo di Tommy è ottimale — versione breve.</b> Fissiamo prima la classe: lo schema è fissato in anticipo, senza ribaltamento, durante l'esecuzione legge solo la faccia anteriore e a ogni passo gira due ruote simultaneamente. In questa classe ogni schema soddisfa <b>passi ≥ 7</b>, <b>memo ≥ 5</b>, <b>cambi di pin ≥ 6</b>, <b>rotazioni del mignolo ≥ 2</b> e <b>peso di traccia own-rows ≥ 22</b> (ogni rotazione memo eseguita è essa stessa una formula memorizzata; i valori memorizzati non vengono assemblati dal vivo). Lo schema completamente simultaneo di Tommy raggiunge tutti e cinque i limiti insieme: 7 passi, 5 memo, 6 cambi di pin, 2 rotazioni del mignolo e peso 22, con numeri di termini 2, 2, 4, 7, 7. Fissando le prime quattro quantità ai loro limiti, l'enumerazione lascia solo i pesi 22 e 24, quindi il punteggio combinato <b>(22, 6, 2)</b> è unico a meno delle simmetrie della Clock. In altre parole, la frontiera di Pareto è un solo punto: migliorare una dimensione è impossibile, ed eguagliare Tommy in tutte forza il suo schema. La dimostrazione segue sotto; il codice di verifica riesegue le parti computazionali. <a href="#tommy-content-it">Vai ai cinque limiti</a>.</p>
+</div>
+
+
+<h2>Formulazione del problema</h2>
+<p>
+    Denotiamo i valori iniziali del clock come a0, b0, c0, d0, ...
+</p>
+</div>
+
+<div id="body-a-ko" class="lang-block" data-lang="ko" style="display:none;">
+<h1>
+    Tommy가 모든 차원에서 최적인 이유
+</h1>
+<p>
+    이 페이지는 하나의 주장만 증명합니다. 노플립 7-simul 클래스에서 Tommy의 절차는 모든 차원에서 동시에 최적입니다——단계, 메모, 핀 변경, 새끼손가락 회전, 추적 무게. 어떤 절차도 어느 한 차원에서도 Tommy를 이기지 못하므로, 트레이드오프는 없습니다. Pareto 프론티어는 (22, 6, 2) 한 점뿐입니다. 아래에 문제 정식화, 다섯 하한, 검증 코드가 있습니다.
+</p>
+<div class="tommy-summary" style="border:1px solid #d9d2f3;background:#f7f5ff;border-radius:12px;padding:12px 16px;margin:12px 0;">
+<p><b>Tommy의 방법이 최적인 이유——요약.</b> 먼저 클래스를 고정합니다: 절차는 미리 고정되어 있고, 뒤집지 않으며, 실행 중에는 앞면만 읽고, 각 단계에서 바퀴 2개를 동시에 돌립니다. 이 클래스에서는 모든 절차가 <b>단계 ≥ 7</b>, <b>메모 ≥ 5</b>, <b>핀 변경 ≥ 6</b>, <b>새끼손가락 회전 ≥ 2</b>, <b>own-rows 추적 무게 ≥ 22</b> 를 만족합니다(실행되는 각 메모 회전 자체가 저장된 식이며, 저장된 값을 실행 중에 조합하지 않습니다). Tommy의 완전 동시 절차는 다섯 하한을 모두 동시에 달성합니다: 7단계, 메모 5개, 핀 변경 6회, 새끼손가락 회전 2회, 무게 22(다섯 식의 항 수는 2, 2, 4, 7, 7). 처음 네 양을 하한에 고정하면 열거에는 무게 22와 24만 남으므로, 결합 점수 <b>(22, 6, 2)</b> 는 클락 대칭을 제외하면 유일합니다. 다시 말해 Pareto 프론티어는 한 점뿐입니다. 어느 차원도 개선할 수 없고, 모든 차원에서 Tommy와 동등하려면 Tommy 본인의 절차여야 합니다. 증명은 아래에 있으며, 검증 코드로 계산 부분을 다시 실행할 수 있습니다. <a href="#tommy-content-ko">다섯 하한으로 이동</a>.</p>
+</div>
+
+
+<h2>문제의 정식화</h2>
+<p>
+    클락의 초기값을 a0, b0, c0, d0, ... 로 표기합니다.
+</p>
+</div>
 
 <div id="appendable-div-0">
 </div>
 
-
+<div id="body-b-en" class="lang-block" data-lang="en">
 <p>
     There are 14 operations in 7 simul flip method. In step 1, we execute left dial (operation 1), then right dial
     (operation 2). In step 2, we execute left dial (operation 3), then right dial (operation 4) ...<br>
@@ -50,26 +190,214 @@
     For example, if we turn left dial at first step by 60 degrees counterclockwise, then x1 = -2.<br>
     If we turn right dial at first step by 120 degrees clockwise, then x2 = 4.<br>
 </p>
+</div>
+
+<div id="body-b-zh-cn" class="lang-block" data-lang="zh-cn" style="display:none;">
+<p>
+    7 simul 翻面方法共有 14 个操作。第 1 步先转左轮（操作 1），再转右轮（操作 2）。第 2 步先转左轮
+    （操作 3），再转右轮（操作 4）……<br>
+    我们在每个操作上标注顺时针转动的格数。若顺时针转过 180 度以上，则记为负数。<br>
+    例如，若第一步左轮逆时针转 60 度，则 x1 = -2。<br>
+    若第一步右轮顺时针转 120 度，则 x2 = 4。<br>
+</p>
+</div>
+
+<div id="body-b-zh-tw" class="lang-block" data-lang="zh-tw" style="display:none;">
+<p>
+    7 simul 翻面方法共有 14 個操作。第 1 步先轉左輪（操作 1），再轉右輪（操作 2）。第 2 步先轉左輪
+    （操作 3），再轉右輪（操作 4）……<br>
+    我們在每個操作上標註順時針轉動的格數。若順時針轉過 180 度以上，則記為負數。<br>
+    例如，若第一步左輪逆時針轉 60 度，則 x1 = -2。<br>
+    若第一步右輪順時針轉 120 度，則 x2 = 4。<br>
+</p>
+</div>
+
+<div id="body-b-ja" class="lang-block" data-lang="ja" style="display:none;">
+<p>
+    7 simul フリップ方式には 14 回の操作があります。ステップ 1 では左ダイヤル（操作 1）を回し、次に
+    右ダイヤル（操作 2）を回します。ステップ 2 では左ダイヤル（操作 3）、次に右ダイヤル（操作 4）…<br>
+    各操作には時計回りの回転量を注記します。時計回りに 180 度を超えて回した場合は負の数として
+    注記します。<br>
+    例えば、最初のステップで左ダイヤルを反時計回りに 60 度回すと x1 = -2 です。<br>
+    最初のステップで右ダイヤルを時計回りに 120 度回すと x2 = 4 です。<br>
+</p>
+</div>
+
+<div id="body-b-de" class="lang-block" data-lang="de" style="display:none;">
+<p>
+    Die 7-Simul-Flip-Methode hat 14 Operationen. In Schritt 1 führen wir das linke Rad (Operation 1)
+    aus, dann das rechte Rad (Operation 2). In Schritt 2 führen wir das linke Rad (Operation 3) aus,
+    dann das rechte Rad (Operation 4) ...<br>
+    Wir notieren bei jeder Operation die Drehzahl im Uhrzeigersinn. Dreht man mehr als 180 Grad im
+    Uhrzeigersinn, notiert man sie als negativ.<br>
+    Beispiel: Dreht man im ersten Schritt das linke Rad um 60 Grad gegen den Uhrzeigersinn, so ist
+    x1 = -2.<br>
+    Dreht man im ersten Schritt das rechte Rad um 120 Grad im Uhrzeigersinn, so ist x2 = 4.<br>
+</p>
+</div>
+
+<div id="body-b-fr" class="lang-block" data-lang="fr" style="display:none;">
+<p>
+    La méthode 7 simul flip comporte 14 opérations. À l'étape 1, on exécute le cadran de gauche
+    (opération 1), puis le cadran de droite (opération 2). À l'étape 2, on exécute le cadran de gauche
+    (opération 3), puis le cadran de droite (opération 4) ...<br>
+    Nous annotons le nombre de tours dans le sens horaire sur chaque opération. Si l'on tourne de plus
+    de 180 degrés dans le sens horaire, on l'annote comme un négatif.<br>
+    Par exemple, si l'on tourne le cadran de gauche à la première étape de 60 degrés dans le sens
+    antihoraire, alors x1 = -2.<br>
+    Si l'on tourne le cadran de droite à la première étape de 120 degrés dans le sens horaire, alors
+    x2 = 4.<br>
+</p>
+</div>
+
+<div id="body-b-it" class="lang-block" data-lang="it" style="display:none;">
+<p>
+    Ci sono 14 operazioni nel metodo 7 simul flip. Al passo 1, eseguiamo il quadrante sinistro
+    (operazione 1), poi il quadrante destro (operazione 2). Al passo 2, eseguiamo il quadrante
+    sinistro (operazione 3), poi il quadrante destro (operazione 4) ...<br>
+    Annotiamo il conteggio dei giri in senso orario su ciascuna operazione. Se giriamo più di 180
+    gradi in senso orario, lo annotiamo come negativo.<br>
+    Per esempio, se giriamo il quadrante sinistro al primo passo di 60 gradi in senso antiorario,
+    allora x1 = -2.<br>
+    Se giriamo il quadrante destro al primo passo di 120 gradi in senso orario, allora x2 = 4.<br>
+</p>
+</div>
+
+<div id="body-b-ko" class="lang-block" data-lang="ko" style="display:none;">
+<p>
+    7 simul 플립 방법에는 14개의 조작이 있습니다. 1단계에서는 왼쪽 다이얼(조작 1)을 실행한 뒤 오른쪽
+    다이얼(조작 2)을 실행합니다. 2단계에서는 왼쪽 다이얼(조작 3)을 실행한 뒤 오른쪽 다이얼(조작 4)을
+    실행합니다...<br>
+    각 조작에는 시계 방향 회전 수를 표기합니다. 시계 방향으로 180도를 넘게 돌리면 음수로 표기합니다.<br>
+    예를 들어, 첫 단계에서 왼쪽 다이얼을 반시계 방향으로 60도 돌리면 x1 = -2입니다.<br>
+    첫 단계에서 오른쪽 다이얼을 시계 방향으로 120도 돌리면 x2 = 4입니다.<br>
+</p>
+</div>
 
 <div id="appendable-div-1">
 </div>
 
+<div id="body-c-en" class="lang-block" data-lang="en">
 <p>
     Let's consider the effect of applying x1 move(s) onto the clock value.<br>
     See the visualilzation below of how would one clockwise move affect the clocks.<br>
     We know that clock a will be incremented by 1, clock b will be incremented by 1, etc.
 </p>
+</div>
+
+<div id="body-c-zh-cn" class="lang-block" data-lang="zh-cn" style="display:none;">
+<p>
+    下面看执行 x1 次转动对时钟读数的影响。<br>
+    下图展示顺时针转一格会如何影响各个表盘。<br>
+    我们知道表盘 a 会加 1，表盘 b 会加 1，以此类推。
+</p>
+</div>
+
+<div id="body-c-zh-tw" class="lang-block" data-lang="zh-tw" style="display:none;">
+<p>
+    下面看執行 x1 次轉動對時鐘讀數的影響。<br>
+    下圖展示順時針轉一格會如何影響各個錶盤。<br>
+    我們知道錶盤 a 會加 1，錶盤 b 會加 1，以此類推。
+</p>
+</div>
+
+<div id="body-c-ja" class="lang-block" data-lang="ja" style="display:none;">
+<p>
+    x1 回の回転を適用したときのクロックの値への影響を考えます。<br>
+    時計回りに 1 目盛り回すと各クロックがどう影響を受けるかを、下の図で示します。<br>
+    クロック a は 1 増え、クロック b は 1 増え、以下同様であることが分かります。
+</p>
+</div>
+
+<div id="body-c-de" class="lang-block" data-lang="de" style="display:none;">
+<p>
+    Betrachten wir die Wirkung von x1 Drehung(en) auf den Wert der Clock.<br>
+    Siehe die Visualisierung unten, wie eine Drehung im Uhrzeigersinn die Clocks beeinflusst.<br>
+    Wir wissen, dass Clock a um 1 erhöht wird, Clock b um 1 erhöht wird usw.
+</p>
+</div>
+
+<div id="body-c-fr" class="lang-block" data-lang="fr" style="display:none;">
+<p>
+    Considérons l'effet de l'application de x1 mouvement(s) sur la valeur du clock.<br>
+    Voyez la visualisation ci-dessous de la façon dont un mouvement dans le sens horaire affecterait
+    les clocks.<br>
+    Nous savons que le clock a sera incrémenté de 1, le clock b sera incrémenté de 1, etc.
+</p>
+</div>
+
+<div id="body-c-it" class="lang-block" data-lang="it" style="display:none;">
+<p>
+    Consideriamo l'effetto dell'applicazione di x1 mossa(e) sul valore del clock.<br>
+    Guarda la visualizzazione sotto di come una mossa in senso orario influenzerebbe i clock.<br>
+    Sappiamo che il clock a verrà incrementato di 1, il clock b verrà incrementato di 1, ecc.
+</p>
+</div>
+
+<div id="body-c-ko" class="lang-block" data-lang="ko" style="display:none;">
+<p>
+    x1번의 회전을 적용했을 때 클락 값에 미치는 영향을 살펴봅니다.<br>
+    시계 방향으로 한 칸 돌리는 것이 각 클락에 어떤 영향을 주는지 아래 시각화를 보세요.<br>
+    클락 a가 1 증가하고, 클락 b가 1 증가하는 식임을 알 수 있습니다.
+</p>
+</div>
 
 <div id="appendable-div-2">
 </div>
 
+<div id="body-d-en" class="lang-block" data-lang="en">
 <p>
     Therefore, after applying x1 moves(s), the clock become:
 </p>
+</div>
+
+<div id="body-d-zh-cn" class="lang-block" data-lang="zh-cn" style="display:none;">
+<p>
+    因此，执行 x1 次转动后，时钟变为：
+</p>
+</div>
+
+<div id="body-d-zh-tw" class="lang-block" data-lang="zh-tw" style="display:none;">
+<p>
+    因此，執行 x1 次轉動後，時鐘變為：
+</p>
+</div>
+
+<div id="body-d-ja" class="lang-block" data-lang="ja" style="display:none;">
+<p>
+    したがって、x1 回の回転を適用した後、クロックは次のようになります：
+</p>
+</div>
+
+<div id="body-d-de" class="lang-block" data-lang="de" style="display:none;">
+<p>
+    Nach dem Anwenden von x1 Drehung(en) wird die Clock daher zu:
+</p>
+</div>
+
+<div id="body-d-fr" class="lang-block" data-lang="fr" style="display:none;">
+<p>
+    Par conséquent, après l'application de x1 mouvement(s), le clock devient :
+</p>
+</div>
+
+<div id="body-d-it" class="lang-block" data-lang="it" style="display:none;">
+<p>
+    Pertanto, dopo aver applicato x1 mossa(e), il clock diventa:
+</p>
+</div>
+
+<div id="body-d-ko" class="lang-block" data-lang="ko" style="display:none;">
+<p>
+    따라서 x1번의 회전을 적용한 뒤 클락은 다음과 같이 됩니다:
+</p>
+</div>
 
 <div id="appendable-div-3">
 </div>
 
+<a id="memo-lower-bound"></a>
+<div id="body-e-en" class="lang-block" data-lang="en">
 <p>
     After applying all the moves, clock a will become a0 + a linear combination of x1, x2, ...<br>
     We could either derive these linear combinations by manually tracing the effect of each move, or with a computer program.<br>
@@ -108,8 +436,7 @@ $$</p>
     The flip methods on this site memorize very little: 6 values for 7 Simul Flip, and only 2 for the
     <a href="../clock/7simul_flip_2letter.html">2-letter memo</a> variant. A natural question is whether a
     <b>no-flip</b> 7-simul &mdash; one that never turns the clock over, so the solver only ever looks at the
-    front face &mdash; can also get away with fewer memos than the 5 of
-    <a href="../clock/bowens_7simul.html">Bowen's 7 Simul</a>. The answer is no, and it is a theorem, not just
+    front face &mdash; can also get away with fewer than 5 memos. The answer is no, and it is a theorem, not just
     a failed search: no choice of pin order, wheels, or matching rules can beat 5.
 </p>
 <p>
@@ -161,20 +488,1958 @@ $$</p>
     at inspection time, since that choice is inspection information and would have to be counted toward $$k$$.
 </p>
 <p>
-    The bound is tight: <a href="../clock/bowens_7simul.html">Bowen's 7 Simul</a> achieves exactly 5 memos, so
+    The bound is tight: <a href="../clock/7simul_intro.html">Tommy's 7 Simul</a> achieves exactly 5 memos, so
     the minimum for a no-flip 7-simul is exactly 5 &mdash; while the flip variant escapes the bound by reading
     the back face, down to 2 memos.
 </p>
+</div>
 
+<div id="body-e-zh-cn" class="lang-block" data-lang="zh-cn" style="display:none;">
+<p>
+    执行所有转动后，表盘 a 将变为 a0 加上 x1、x2、……的一个线性组合。<br>
+    这些线性组合既可以手动追踪每步转动的影响推导出来，也可以用计算机程序计算。<br>
+    最终，我们要找到 x1、x2、……、x14 的一组解，使每个表盘都变为 0。
+</p>
+
+<p>
+    如果你熟悉线性代数，这可以表示为一个方程：
+</p>
+
+<p>$$
+    \begin{bmatrix} a_0 \\ b_0 \\ c_0 \\ \vdots \\ n_0 \end{bmatrix} +
+    T \cdot \begin{bmatrix} x_1 \\ x_2 \\ x_3 \\ \vdots \\ x_{14} \end{bmatrix} =  \begin{bmatrix} 0 \\ 0 \\ 0 \\ \vdots \\ 0 \end{bmatrix}
+$$</p>
+
+<p>注意 T 是一个 14×14 矩阵，并且恰好可逆。</p>
+
+<p>$$
+    \Rightarrow \begin{bmatrix} x_1 \\ x_2 \\ x_3 \\ \vdots \\ x_{14} \end{bmatrix} = -T^{-1} \cdot \begin{bmatrix} a_0 \\ b_0 \\ c_0 \\ \vdots \\ n_0 \end{bmatrix}
+$$</p>
+
+<p>若记
+    $$
+    S = -T^{-1}
+    $$，则
+    $$
+    x_1 = S_{1,1}a_0 + S_{1, 2}b_0 + \cdots + S_{1, 14}n_0
+    $$
+    换句话说，每个 $$x_i$$ 都是 $$a_0, b_0, \cdots, n_0$$ 的线性组合。
+    整理后的解就是 <a href="../clock/7simul_flip_improved.html">7sf+ 与 speed BLD</a> 中给出的结果。
+</p>
+
+<h2>为什么无翻面 7-simul 至少需要 5 个记忆值</h2>
+<p>
+    本站的翻面方法记忆量很少：7 Simul Flip 存 6 个值，
+    <a href="../clock/7simul_flip_2letter.html">双字母记忆</a>变体只存 2 个。一个自然的问题是：
+    <b>无翻面</b>的 7-simul&mdash;从不把钟翻过来、执行时只看正面&mdash;能不能也用少于 5 个
+    记忆值。答案是不能，而且这是一个定理，不只是搜索失败：无论怎样选针序、轮子和对齐规则，
+    都打不破 5。
+</p>
+<p>
+    <b>定理。</b>考虑满足以下三条假设的任意解法：
+</p>
+<ul>
+    <li><b>A1（固定的无翻面方案）。</b>轮子转动序列与针序预先固定，且方案能解出每个打乱。</li>
+    <li><b>A2（k 个记忆值）。</b>观察时，选手存下 $$k$$ 个值，每个都是模 12 的数&mdash;正如实践中
+        所有记忆公式一样。这些值可以是整个打乱的任意函数：观察时两个面都可见，且不假设线性
+        或简单性。</li>
+    <li><b>A3（只读正面的执行）。</b>执行时，选手关于打乱唯一能获得的信息是九个正面表盘的当前
+        读数。每个转动量可以是所存记忆值、迄今的正面读数与选手自己先前转动量的任意确定性
+        函数。</li>
+</ul>
+<p>
+    则 $$k \ge 5$$。
+</p>
+<p>
+    <b>证明。</b>反证：假设 4 个记忆值就够，即 $$k = 4$$ 可行。一个时钟状态由 14 个坐标描述：
+    九个正面表盘，以及五个背面非角表盘 $$u, l, c, r, d$$。（四个背面角表盘不是独立的：每个都是
+    某个正面角表盘的相反数，因此不携带额外信息。）
+</p>
+<p>
+    只考虑正面全为 0 的打乱。这样的打乱有 $$12^5$$ 个，对应五个背面坐标的每种取法&mdash;但 4 个
+    记忆值只有 $$12^4$$ 种组合。由鸽巢原理，两个不同的背面必须共用完全相同的一组记忆值。
+</p>
+<p>
+    这两个打乱会得到完全相同的转动：记忆值相同、正面读数相同&mdash;正面起始相同（全 0），之后
+    只通过转动本身改变，而一次轮子转动只是把自己的量加到一组固定的表盘上，从不把一个表盘的
+    值复制到另一个&mdash;所以两个执行在每一步得到相同的转动量。
+</p>
+<p>
+    但两个背面本来不同，相同的转动只会让它们相同地改变，所以结束时背面仍然不同：至多一个能被
+    解出。这与 A1（方案能解出每个打乱）矛盾。故 $$k \ge 5$$。&#8718;
+</p>
+<p>
+    <b>范围。</b>这个证明从不用到针序、轮子、对齐目标、记忆值的线性，甚至不用到转动次数&mdash;
+    它适用于任何只读正面的执行。把钟在平面内旋转而不翻面也逃不掉：仍然只有同样的九个表盘
+    被读到。有两件事能逃出这个下界，而两者本质上都是在执行中买回背面信息：翻面（或偷看
+    背面）&mdash;这正是翻面方法的做法，也是双字母记忆能降到 2 的原因&mdash;以及在观察时就
+    选定针序，因为那个选择本身是观察信息，必须计入 $$k$$。
+</p>
+<p>
+    这个下界是紧的：<a href="../clock/7simul_intro.html">Tommy 的 7 Simul</a> 恰好用 5 个记忆值，
+    所以无翻面 7-simul 的最小记忆数恰好是 5&mdash;而翻面变体靠读背面逃出下界，降到 2 个。
+</p>
+</div>
+
+<div id="body-e-zh-tw" class="lang-block" data-lang="zh-tw" style="display:none;">
+<p>
+    執行所有轉動後，錶盤 a 將變為 a0 加上 x1、x2、……的一個線性組合。<br>
+    這些線性組合既可以手動追蹤每步轉動的影響推導出來，也可以用電腦程式計算。<br>
+    最終，我們要找到 x1、x2、……、x14 的一組解，使每個錶盤都變為 0。
+</p>
+
+<p>
+    如果你熟悉線性代數，這可以表示為一個方程：
+</p>
+
+<p>$$
+    \begin{bmatrix} a_0 \\ b_0 \\ c_0 \\ \vdots \\ n_0 \end{bmatrix} +
+    T \cdot \begin{bmatrix} x_1 \\ x_2 \\ x_3 \\ \vdots \\ x_{14} \end{bmatrix} =  \begin{bmatrix} 0 \\ 0 \\ 0 \\ \vdots \\ 0 \end{bmatrix}
+$$</p>
+
+<p>注意 T 是一個 14×14 矩陣，並且恰好可逆。</p>
+
+<p>$$
+    \Rightarrow \begin{bmatrix} x_1 \\ x_2 \\ x_3 \\ \vdots \\ x_{14} \end{bmatrix} = -T^{-1} \cdot \begin{bmatrix} a_0 \\ b_0 \\ c_0 \\ \vdots \\ n_0 \end{bmatrix}
+$$</p>
+
+<p>若記
+    $$
+    S = -T^{-1}
+    $$，則
+    $$
+    x_1 = S_{1,1}a_0 + S_{1, 2}b_0 + \cdots + S_{1, 14}n_0
+    $$
+    換句話說，每個 $$x_i$$ 都是 $$a_0, b_0, \cdots, n_0$$ 的線性組合。
+    整理後的解就是 <a href="../clock/7simul_flip_improved.html">7sf+ 與 speed BLD</a> 中給出的結果。
+</p>
+
+<h2>為什麼無翻面 7-simul 至少需要 5 個記憶值</h2>
+<p>
+    本站的翻面方法記憶量很少：7 Simul Flip 存 6 個值，
+    <a href="../clock/7simul_flip_2letter.html">雙字母記憶</a>變體只存 2 個。一個自然的問題是：
+    <b>無翻面</b>的 7-simul&mdash;從不把鐘翻過來、執行時只看正面&mdash;能不能也用少於 5 個
+    記憶值。答案是不能，而且這是一個定理，不只是搜尋失敗：無論怎樣選針序、輪子和對齊規則，
+    都打不破 5。
+</p>
+<p>
+    <b>定理。</b>考慮滿足以下三條假設的任意解法：
+</p>
+<ul>
+    <li><b>A1（固定的無翻面方案）。</b>輪子轉動序列與針序預先固定，且方案能解出每個打亂。</li>
+    <li><b>A2（k 個記憶值）。</b>觀察時，選手存下 $$k$$ 個值，每個都是模 12 的數&mdash;正如實踐中
+        所有記憶公式一樣。這些值可以是整個打亂的任意函數：觀察時兩個面都可見，且不假設線性
+        或簡單性。</li>
+    <li><b>A3（只讀正面的執行）。</b>執行時，選手關於打亂唯一能獲得的資訊是九個正面錶盤的當前
+        讀數。每個轉動量可以是所存記憶值、迄今的正面讀數與選手自己先前轉動量的任意確定性
+        函數。</li>
+</ul>
+<p>
+    則 $$k \ge 5$$。
+</p>
+<p>
+    <b>證明。</b>反證：假設 4 個記憶值就夠，即 $$k = 4$$ 可行。一個時鐘狀態由 14 個座標描述：
+    九個正面錶盤，以及五個背面非角錶盤 $$u, l, c, r, d$$。（四個背面角錶盤不是獨立的：每個都是
+    某個正面角錶盤的相反數，因此不攜帶額外資訊。）
+</p>
+<p>
+    只考慮正面全為 0 的打亂。這樣的打亂有 $$12^5$$ 個，對應五個背面座標的每種取法&mdash;但 4 個
+    記憶值只有 $$12^4$$ 種組合。由鴿巢原理，兩個不同的背面必須共用完全相同的一組記憶值。
+</p>
+<p>
+    這兩個打亂會得到完全相同的轉動：記憶值相同、正面讀數相同&mdash;正面起始相同（全 0），之後
+    只通過轉動本身改變，而一次輪子轉動只是把自己的量加到一組固定的錶盤上，從不把一個錶盤的
+    值複製到另一個&mdash;所以兩個執行在每一步得到相同的轉動量。
+</p>
+<p>
+    但兩個背面本來不同，相同的轉動只會讓它們相同地改變，所以結束時背面仍然不同：至多一個能被
+    解出。這與 A1（方案能解出每個打亂）矛盾。故 $$k \ge 5$$。&#8718;
+</p>
+<p>
+    <b>範圍。</b>這個證明從不用到針序、輪子、對齊目標、記憶值的線性，甚至不用到轉動次數&mdash;
+    它適用於任何只讀正面的執行。把鐘在平面內旋轉而不翻面也逃不掉：仍然只有同樣的九個錶盤
+    被讀到。有兩件事能逃出這個下界，而兩者本質上都是在執行中買回背面資訊：翻面（或偷看
+    背面）&mdash;這正是翻面方法的做法，也是雙字母記憶能降到 2 的原因&mdash;以及在觀察時就
+    選定針序，因為那個選擇本身是觀察資訊，必須計入 $$k$$。
+</p>
+<p>
+    這個下界是緊的：<a href="../clock/7simul_intro.html">Tommy 的 7 Simul</a> 恰好用 5 個記憶值，
+    所以無翻面 7-simul 的最小記憶數恰好是 5&mdash;而翻面變體靠讀背面逃出下界，降到 2 個。
+</p>
+</div>
+
+<div id="body-e-ja" class="lang-block" data-lang="ja" style="display:none;">
+<p>
+    すべての回転を適用した後、クロック a は a0 に x1、x2、… の線形結合を加えたものになります。<br>
+    これらの線形結合は、各回転の影響を手作業で追跡して導くことも、コンピュータプログラムで
+    計算することもできます。<br>
+    最終的に、すべてのクロックが 0 になるような x1、x2、…、x14 の解を見つけたいのです。
+</p>
+
+<p>
+    線形代数に馴染みがあれば、これは方程式として表せます：
+</p>
+
+<p>$$
+    \begin{bmatrix} a_0 \\ b_0 \\ c_0 \\ \vdots \\ n_0 \end{bmatrix} +
+    T \cdot \begin{bmatrix} x_1 \\ x_2 \\ x_3 \\ \vdots \\ x_{14} \end{bmatrix} =  \begin{bmatrix} 0 \\ 0 \\ 0 \\ \vdots \\ 0 \end{bmatrix}
+$$</p>
+
+<p>T は 14×14 行列であり、たまたま可逆であることに注意してください。</p>
+
+<p>$$
+    \Rightarrow \begin{bmatrix} x_1 \\ x_2 \\ x_3 \\ \vdots \\ x_{14} \end{bmatrix} = -T^{-1} \cdot \begin{bmatrix} a_0 \\ b_0 \\ c_0 \\ \vdots \\ n_0 \end{bmatrix}
+$$</p>
+
+<p>次のように置くと
+    $$
+    S = -T^{-1}
+    $$、すなわち
+    $$
+    x_1 = S_{1,1}a_0 + S_{1, 2}b_0 + \cdots + S_{1, 14}n_0
+    $$
+    言い換えれば、各 $$x_i$$ は $$a_0, b_0, \cdots, n_0$$ の線形結合です。
+    整理した解が、<a href="../clock/7simul_flip_improved.html">7sf+ と speed BLD</a> で提示されている
+    結果になります。
+</p>
+
+<h2>ノーフリップ 7-simul に少なくとも 5 つのメモが必要な理由</h2>
+<p>
+    このサイトのフリップ方式は覚える量が非常に少ないです：7 Simul Flip は 6 個の値、
+    <a href="../clock/7simul_flip_2letter.html">2 文字メモ</a>バリアントはわずか 2 個です。自然な
+    疑問は、<b>ノーフリップ</b>の 7-simul&mdash;クロックを決して裏返さず、実行中は表面しか
+    見ない方式&mdash;も 5 個未満のメモで済ませられるか、です。答えは否であり、これは単なる
+    探索の失敗ではなく定理です：ピンの順序、ホイール、照合ルールをどう選んでも 5 を破ることは
+    できません。
+</p>
+<p>
+    <b>定理。</b>次の 3 つの仮定を満たす任意の解法を考えます：
+</p>
+<ul>
+    <li><b>A1（固定されたノーフリップ方式）。</b>ホイールの回転列とピンの順序は事前に固定され、
+        その方式はすべてのスクランブルを解きます。</li>
+    <li><b>A2（k 個のメモ）。</b>インスペクション時に、解く人は $$k$$ 個の値を保存します。各値は
+        12 を法とする数です&mdash;実践で使われるすべてのメモ公式がそうであるように。これらの値は
+        スクランブル全体の任意の関数で構いません：インスペクション時には両面が見えており、
+        線形性も単純さも仮定しません。</li>
+    <li><b>A3（表面のみの実行）。</b>実行中、解く人がスクランブルについて得る情報は、表面の
+        9 つのダイヤルの現在の読み取り値だけです。各回転量は、保存したメモ、これまでの表面の
+        読み取り値、そして自分自身の過去の回転量の任意の決定的関数で構いません。</li>
+</ul>
+<p>
+    このとき $$k \ge 5$$ です。
+</p>
+<p>
+    <b>証明。</b>背理法で示します：4 個のメモで十分、すなわち $$k = 4$$ が機能すると仮定します。
+    クロックの状態は 14 個の座標で記述されます：表面の 9 つのダイヤルと、裏面の非コーナー
+    ダイヤル $$u, l, c, r, d$$ の 5 つです。（裏面の 4 つのコーナーダイヤルは独立では
+    ありません：それぞれ表面のコーナーダイヤルの負数であり、追加の情報を持ちません。）
+</p>
+<p>
+    表面がすべて 0 のスクランブルに限定します。そのようなスクランブルは $$12^5$$ 通りあり、
+    裏面の 5 座標の選び方に 1 つずつ対応します&mdash;しかし 4 個のメモの組み合わせは $$12^4$$
+    通りしかありません。鳩の巣原理により、異なる 2 つの裏面がまったく同じメモを共有しなければ
+    なりません。
+</p>
+<p>
+    その 2 つのスクランブルは同一の回転を受けます：メモが同じで表面の読み取り値も同じ
+    &mdash;表面は同一（すべて 0）から始まり、その後は回転そのものによってのみ変化し、ホイールの
+    回転は固定されたダイヤルの集合に自分の量を加えるだけで、あるダイヤルの値を別のダイヤルに
+    コピーすることは決してない&mdash;ため、2 つの実行はすべてのステップで同じ回転量を得ます。
+</p>
+<p>
+    しかし 2 つの裏面はもともと異なっており、同一の回転はそれらを同一に変化させるので、終了時にも
+    裏面は異なったままです：解けるのはそのうち最大で 1 つだけです。これは A1（その方式はすべての
+    スクランブルを解く）に矛盾します。よって $$k \ge 5$$。&#8718;
+</p>
+<p>
+    <b>範囲。</b>この証明はピンの順序、ホイール、照合先、メモの線形性、さらには回転の回数すら
+    使いません&mdash;表面だけを読むあらゆる実行に適用されます。クロックを平面内で回転させる
+    （裏返さない）ことでもこの下限は逃れられません：読み取られるのは依然として同じ 9 つの
+    ダイヤルだけです。この下限を逃れるものは 2 つあり、どちらも実行中に裏面の情報を買い戻すことに
+    相当します：クロックを裏返す（または裏面を覗く）こと&mdash;フリップ方式がまさに行っている
+    ことであり、2 文字メモが 2 個まで減らせる理由です&mdash;そしてインスペクション時にピンの
+    順序自体を選ぶこと。その選択はインスペクション情報であり、$$k$$ に数え入れなければならない
+    からです。
+</p>
+<p>
+    この下限はタイトです：<a href="../clock/7simul_intro.html">Tommy の 7 Simul</a> はちょうど 5 個の
+    メモを達成するので、ノーフリップ 7-simul の最小値はちょうど 5 です&mdash;一方、フリップの
+    バリアントは裏面を読むことでこの下限を逃れ、2 個まで減ります。
+</p>
+</div>
+
+<div id="body-e-de" class="lang-block" data-lang="de" style="display:none;">
+<p>
+    Nach dem Anwenden aller Drehungen wird Clock a zu a0 plus einer Linearkombination von x1, x2, ...<br>
+    Wir könnten diese Linearkombinationen entweder durch manuelles Nachverfolgen der Wirkung jeder
+    Drehung herleiten oder mit einem Computerprogramm.<br>
+    Schließlich wollen wir eine Lösung x1, x2, ..., x14 finden, sodass jede Clock 0 wird.
+</p>
+
+<p>
+    Wenn Sie mit linearer Algebra vertraut sind, lässt sich dies als Gleichung darstellen:
+</p>
+
+<p>$$
+    \begin{bmatrix} a_0 \\ b_0 \\ c_0 \\ \vdots \\ n_0 \end{bmatrix} +
+    T \cdot \begin{bmatrix} x_1 \\ x_2 \\ x_3 \\ \vdots \\ x_{14} \end{bmatrix} =  \begin{bmatrix} 0 \\ 0 \\ 0 \\ \vdots \\ 0 \end{bmatrix}
+$$</p>
+
+<p>Beachten Sie: T ist eine 14x14-Matrix und zufällig invertierbar.</p>
+
+<p>$$
+    \Rightarrow \begin{bmatrix} x_1 \\ x_2 \\ x_3 \\ \vdots \\ x_{14} \end{bmatrix} = -T^{-1} \cdot \begin{bmatrix} a_0 \\ b_0 \\ c_0 \\ \vdots \\ n_0 \end{bmatrix}
+$$</p>
+
+<p>Wenn wir
+    $$
+    S = -T^{-1}
+    $$ bezeichnen, dann ist
+    $$
+    x_1 = S_{1,1}a_0 + S_{1, 2}b_0 + \cdots + S_{1, 14}n_0
+    $$
+    Mit anderen Worten: Jedes $$x_i$$ ist eine Linearkombination von $$a_0, b_0, \cdots, n_0$$.
+    Die aufgeräumte Lösung entspricht den Ergebnissen in
+    <a href="../clock/7simul_flip_improved.html">7sf+ und speed BLD</a>.
+</p>
+
+<h2>Warum ein No-Flip-7-Simul mindestens 5 Memos braucht</h2>
+<p>
+    Die Flip-Methoden auf dieser Seite merken sich sehr wenig: 6 Werte für 7 Simul Flip und nur 2 für
+    die <a href="../clock/7simul_flip_2letter.html">2-Buchstaben-Memo</a>-Variante. Eine natürliche Frage
+    ist, ob ein <b>No-Flip</b>-7-Simul &mdash; einer, der die Clock nie umdreht, sodass der Solver nur
+    je die Vorderseite sieht &mdash; ebenfalls mit weniger als 5 Memos auskommen kann. Die Antwort ist
+    nein, und es ist ein Satz, nicht nur eine gescheiterte Suche: Keine Wahl von Pin-Reihenfolge,
+    Rädern oder Abgleichregeln kann die 5 schlagen.
+</p>
+<p>
+    <b>Satz.</b> Betrachten Sie ein beliebiges Lösungsverfahren, das die folgenden drei Annahmen erfüllt:
+</p>
+<ul>
+    <li><b>A1 (festes No-Flip-Verfahren).</b> Die Folge der Raddrehungen und die Pin-Reihenfolge sind im
+        Voraus festgelegt, und das Verfahren löst jeden Scramble.</li>
+    <li><b>A2 (k Memos).</b> Bei der Inspektion speichert der Solver $$k$$ Werte, jeder eine Zahl modulo
+        12 &mdash; wie jede in der Praxis verwendete Memo-Formel. Die Werte dürfen beliebige Funktionen
+        des gesamten Scrambles sein: Während der Inspektion sind beide Seiten sichtbar, und weder
+        Linearität noch Einfachheit wird angenommen.</li>
+    <li><b>A3 (Ausführung nur von vorne).</b> Während der Ausführung ist die einzige Information über den
+        Scramble, die der Solver erhält, der aktuelle Stand der neun vorderen Zifferblätter. Jede
+        Drehmenge darf eine beliebige deterministische Funktion der gespeicherten Memos, der bisherigen
+        vorderen Ablesungen und der eigenen früheren Drehmengen sein.</li>
+</ul>
+<p>
+    Dann ist $$k \ge 5$$.
+</p>
+<p>
+    <b>Beweis.</b> Durch Widerspruch: Angenommen, 4 Memos genügen, d. h. $$k = 4$$ funktioniert. Ein
+    Clock-Zustand wird durch 14 Koordinaten beschrieben: die neun vorderen Zifferblätter und die fünf
+    hinteren Nicht-Eck-Zifferblätter $$u, l, c, r, d$$. (Die vier hinteren Eck-Zifferblätter sind nicht
+    unabhängig: Jedes ist das Negative eines vorderen Eck-Zifferblatts und trägt daher keine
+    zusätzliche Information.)
+</p>
+<p>
+    Beschränken wir uns auf die Scrambles, deren Vorderseite überall 0 ist. Es gibt $$12^5$$ von ihnen,
+    einen für jede Wahl der fünf hinteren Koordinaten &mdash; aber nur $$12^4$$ mögliche Kombinationen
+    der 4 Memos. Nach dem Schubfachprinzip müssen zwei verschiedene Rückseiten exakt dasselbe Memo
+    teilen.
+</p>
+<p>
+    Diese beiden Scrambles erhalten identische Drehungen: Bei gleichem Memo und gleichen vorderen
+    Ablesungen &mdash; die Vorderseite startet identisch (überall 0) und ändert sich danach nur durch
+    die Drehungen selbst, und eine Raddrehung <i>addiert</i> ihre Menge immer nur zu einer festen Menge
+    von Zifferblättern, ohne je den Wert eines Zifferblatts in ein anderes zu kopieren &mdash; erhalten
+    die beiden Ausführungen bei jedem Schritt dieselbe Drehmenge.
+</p>
+<p>
+    Aber die beiden Rückseiten waren verschieden, und identische Drehungen verändern sie identisch, also
+    unterscheiden sie sich am Ende immer noch auf der Rückseite: Höchstens eine von ihnen kann gelöst
+    enden. Dies widerspricht A1, wonach das Verfahren jeden Scramble löst. Also $$k \ge 5$$. &#8718;
+</p>
+<p>
+    <b>Geltungsbereich.</b> Der Beweis verwendet weder die Pin-Reihenfolge, die Räder, die Abgleichziele,
+    die Linearität der Memos noch die Anzahl der Drehungen &mdash; er gilt für jede Ausführung, die nur
+    die Vorderseite liest. Auch das Drehen der Clock in der Ebene, ohne sie umzudrehen, entkommt der
+    Schranke nicht: Es werden immer noch dieselben neun Zifferblätter gelesen. Zwei Dinge entkommen
+    ihr, und beide laufen darauf hinaus, während der Ausführung Rückseiten-Information zurückzukaufen:
+    das Umdrehen der Clock (oder ein Blick auf die Rückseite) &mdash; genau das, was die Flip-Methoden
+    tun und wie das 2-Buchstaben-Memo auf 2 kommt &mdash; und die Wahl der Pin-Reihenfolge selbst zur
+    Inspektionszeit, da diese Wahl Inspektionsinformation ist und auf $$k$$ angerechnet werden müsste.
+</p>
+<p>
+    Die Schranke ist scharf: <a href="../clock/7simul_intro.html">Tommys 7 Simul</a> erreicht genau 5
+    Memos, also ist das Minimum für einen No-Flip-7-Simul genau 5 &mdash; während die Flip-Variante der
+    Schranke entkommt, indem sie die Rückseite liest, bis hinunter zu 2 Memos.
+</p>
+</div>
+
+<div id="body-e-fr" class="lang-block" data-lang="fr" style="display:none;">
+<p>
+    Après l'application de tous les mouvements, le clock a deviendra a0 plus une combinaison linéaire
+    de x1, x2, ...<br>
+    Nous pourrions soit dériver ces combinaisons linéaires en traçant manuellement l'effet de chaque
+    mouvement, soit avec un programme informatique.<br>
+    Au final, nous voulons trouver une solution x1, x2, ..., x14 telle que chaque clock devienne 0.
+</p>
+
+<p>
+    Si vous êtes familier avec l'algèbre linéaire, cela peut être représenté par une équation :
+</p>
+
+<p>$$
+    \begin{bmatrix} a_0 \\ b_0 \\ c_0 \\ \vdots \\ n_0 \end{bmatrix} +
+    T \cdot \begin{bmatrix} x_1 \\ x_2 \\ x_3 \\ \vdots \\ x_{14} \end{bmatrix} =  \begin{bmatrix} 0 \\ 0 \\ 0 \\ \vdots \\ 0 \end{bmatrix}
+$$</p>
+
+<p>Remarquez que T est une matrice 14x14, et qu'elle se trouve être inversible.</p>
+
+<p>$$
+    \Rightarrow \begin{bmatrix} x_1 \\ x_2 \\ x_3 \\ \vdots \\ x_{14} \end{bmatrix} = -T^{-1} \cdot \begin{bmatrix} a_0 \\ b_0 \\ c_0 \\ \vdots \\ n_0 \end{bmatrix}
+$$</p>
+
+<p>Si l'on note
+    $$
+    S = -T^{-1}
+    $$, alors
+    $$
+    x_1 = S_{1,1}a_0 + S_{1, 2}b_0 + \cdots + S_{1, 14}n_0
+    $$
+    En d'autres termes, chaque $$x_i$$ est une combinaison linéaire de $$a_0, b_0, \cdots, n_0$$.
+    La solution, une fois simplifiée, donne les résultats présentés dans
+    <a href="../clock/7simul_flip_improved.html">7sf+ et speed BLD</a>.
+</p>
+
+<h2>Pourquoi un 7-simul sans retournement exige au moins 5 mémos</h2>
+<p>
+    Les méthodes avec retournement de ce site mémorisent très peu : 6 valeurs pour le 7 Simul Flip, et
+    seulement 2 pour la variante <a href="../clock/7simul_flip_2letter.html">mémo en 2 lettres</a>. Une
+    question naturelle est de savoir si un 7-simul <b>sans retournement</b> &mdash; qui ne retourne
+    jamais le clock, de sorte que le solveur ne regarde que la face avant &mdash; peut aussi s'en
+    sortir avec moins de 5 mémos. La réponse est non, et c'est un théorème, pas seulement une recherche
+    infructueuse : aucun choix d'ordre des pins, de roues ou de règles d'alignement ne peut battre 5.
+</p>
+<p>
+    <b>Théorème.</b> Considérons un schéma de résolution quelconque satisfaisant les trois hypothèses
+    suivantes :
+</p>
+<ul>
+    <li><b>A1 (schéma sans retournement fixe).</b> La séquence de tours de roues et l'ordre des pins sont
+        fixés à l'avance, et le schéma résout chaque mélange.</li>
+    <li><b>A2 (k mémos).</b> Lors de l'inspection, le solveur stocke $$k$$ valeurs, chacune un nombre
+        modulo 12 &mdash; comme toute formule de mémo utilisée en pratique. Les valeurs peuvent être
+        des fonctions arbitraires du mélange entier : pendant l'inspection, les deux faces sont
+        visibles, et l'on ne suppose ni linéarité ni simplicité.</li>
+    <li><b>A3 (exécution par la face avant uniquement).</b> Pendant l'exécution, la seule information sur
+        le mélange que le solveur obtient est les lectures actuelles des neuf cadrans de la face avant.
+        Chaque quantité de tour peut être n'importe quelle fonction déterministe des mémos stockés, des
+        lectures avant jusqu'ici et des propres quantités de tour précédentes du solveur.</li>
+</ul>
+<p>
+    Alors $$k \ge 5$$.
+</p>
+<p>
+    <b>Preuve.</b> Par contradiction : supposons que 4 mémos suffisent, c'est-à-dire que $$k = 4$$
+    fonctionne. Un état du clock est décrit par 14 coordonnées : les neuf cadrans avant, et les cinq
+    cadrans arrière non-coins $$u, l, c, r, d$$. (Les quatre cadrans arrière de coin ne sont pas
+    indépendants : chacun est le négatif d'un cadran avant de coin, donc ils ne portent aucune
+    information supplémentaire.)
+</p>
+<p>
+    Restreignons-nous aux mélanges dont la face avant est entièrement à 0. Il y en a $$12^5$$, un pour
+    chaque choix des cinq coordonnées arrière &mdash; mais seulement $$12^4$$ combinaisons possibles
+    des 4 mémos. Par le principe des tiroirs, deux faces arrière différentes doivent partager
+    exactement le même mémo.
+</p>
+<p>
+    Ces deux mélanges reçoivent des tours identiques : avec le même mémo et les mêmes lectures avant
+    &mdash; la face avant commence identique (tout à 0) et ne change ensuite que par les tours
+    eux-mêmes, et un tour de roue ne fait jamais qu'<i>ajouter</i> sa quantité à un ensemble fixe de
+    cadrans, sans jamais copier la valeur d'un cadran dans un autre &mdash; les deux exécutions
+    obtiennent la même quantité de tour à chaque étape.
+</p>
+<p>
+    Mais les deux faces arrière étaient différentes, et des tours identiques les changent de façon
+    identique, donc elles diffèrent encore à l'arrière à la fin : au plus une des deux peut finir
+    résolue. Cela contredit A1, qui affirme que le schéma résout chaque mélange. Donc $$k \ge 5$$.
+    &#8718;
+</p>
+<p>
+    <b>Portée.</b> La preuve n'utilise jamais l'ordre des pins, les roues, les cibles d'alignement, la
+    linéarité des mémos, ni même le nombre de tours &mdash; elle s'applique à toute exécution qui ne
+    lit que la face avant. Faire pivoter le clock dans le plan, sans le retourner, n'échappe pas non
+    plus à la borne : les mêmes neuf cadrans sont toujours les seuls lus. Deux choses y échappent, et
+    toutes deux reviennent à racheter de l'information de la face arrière pendant l'exécution :
+    retourner le clock (ou jeter un œil à l'arrière) &mdash; exactement ce que font les méthodes avec
+    retournement, et comment le mémo en 2 lettres descend à 2 &mdash; et choisir l'ordre des pins
+    lui-même au moment de l'inspection, car ce choix est une information d'inspection et devrait être
+    compté dans $$k$$.
+</p>
+<p>
+    La borne est atteinte : <a href="../clock/7simul_intro.html">la méthode 7 Simul de Tommy</a> atteint
+    exactement 5 mémos, donc le minimum pour un 7-simul sans retournement est exactement 5 &mdash;
+    tandis que la variante avec retournement échappe à la borne en lisant la face arrière, jusqu'à
+    2 mémos.
+</p>
+</div>
+
+<div id="body-e-it" class="lang-block" data-lang="it" style="display:none;">
+<p>
+    Dopo aver applicato tutte le mosse, il clock a diventerà a0 più una combinazione lineare di
+    x1, x2, ...<br>
+    Potremmo derivare queste combinazioni lineari tracciando manualmente l'effetto di ciascuna mossa,
+    oppure con un programma per computer.<br>
+    Alla fine, vogliamo trovare una soluzione x1, x2, ..., x14 tale che ogni clock diventi 0.
+</p>
+
+<p>
+    Se hai familiarità con l'algebra lineare, questo può essere rappresentato come un'equazione:
+</p>
+
+<p>$$
+    \begin{bmatrix} a_0 \\ b_0 \\ c_0 \\ \vdots \\ n_0 \end{bmatrix} +
+    T \cdot \begin{bmatrix} x_1 \\ x_2 \\ x_3 \\ \vdots \\ x_{14} \end{bmatrix} =  \begin{bmatrix} 0 \\ 0 \\ 0 \\ \vdots \\ 0 \end{bmatrix}
+$$</p>
+
+<p>Nota che T è una matrice 14x14, e risulta essere invertibile.</p>
+
+<p>$$
+    \Rightarrow \begin{bmatrix} x_1 \\ x_2 \\ x_3 \\ \vdots \\ x_{14} \end{bmatrix} = -T^{-1} \cdot \begin{bmatrix} a_0 \\ b_0 \\ c_0 \\ \vdots \\ n_0 \end{bmatrix}
+$$</p>
+
+<p>Se denotiamo
+    $$
+    S = -T^{-1}
+    $$, allora
+    $$
+    x_1 = S_{1,1}a_0 + S_{1, 2}b_0 + \cdots + S_{1, 14}n_0
+    $$
+    In altre parole, ogni $$x_i$$ è una combinazione lineare di $$a_0, b_0, \cdots, n_0$$.
+    La soluzione, una volta ripulita, sarà i risultati presentati in
+    <a href="../clock/7simul_flip_improved.html">7sf+ e speed BLD</a>.
+</p>
+
+<h2>Perché un 7-simul senza ribaltamento richiede almeno 5 memo</h2>
+<p>
+    I metodi con ribaltamento su questo sito memorizzano pochissimo: 6 valori per il 7 Simul Flip, e
+    solo 2 per la variante <a href="../clock/7simul_flip_2letter.html">memo in 2 lettere</a>. Una
+    domanda naturale è se un 7-simul <b>senza ribaltamento</b> &mdash; uno che non gira mai il clock,
+    così che il risolutore guarda solo la faccia anteriore &mdash; possa cavarsela anche con meno di
+    5 memo. La risposta è no, ed è un teorema, non solo una ricerca fallita: nessuna scelta di ordine
+    dei pin, ruote o regole di allineamento può battere 5.
+</p>
+<p>
+    <b>Teorema.</b> Considera qualsiasi schema di risoluzione che soddisfi le seguenti tre assunzioni:
+</p>
+<ul>
+    <li><b>A1 (schema senza ribaltamento fisso).</b> La sequenza di giri di ruota e l'ordine dei pin sono
+        fissati in anticipo, e lo schema risolve ogni scramble.</li>
+    <li><b>A2 (k memo).</b> All'ispezione, il risolutore memorizza $$k$$ valori, ciascuno un numero
+        modulo 12 &mdash; come ogni formula memo usata in pratica. I valori possono essere funzioni
+        arbitrarie dell'intero scramble: durante l'ispezione entrambe le facce sono visibili, e non si
+        assume né linearità né semplicità.</li>
+    <li><b>A3 (esecuzione solo frontale).</b> Durante l'esecuzione, l'unica informazione sullo scramble
+        che il risolutore ottiene sono le letture correnti dei nove quadranti della faccia anteriore.
+        Ogni quantità di giro può essere qualsiasi funzione deterministica dei memo memorizzati, delle
+        letture frontali finora e delle proprie quantità di giro precedenti.</li>
+</ul>
+<p>
+    Allora $$k \ge 5$$.
+</p>
+<p>
+    <b>Dimostrazione.</b> Per assurdo: supponi che 4 memo bastino, cioè che $$k = 4$$ funzioni. Uno
+    stato del clock è descritto da 14 coordinate: i nove quadranti anteriori, e i cinque quadranti
+    posteriori non angolari $$u, l, c, r, d$$. (I quattro quadranti posteriori angolari non sono
+    indipendenti: ciascuno è il negativo di un quadrante anteriore angolare, quindi non portano
+    informazioni extra.)
+</p>
+<p>
+    Restringiamoci agli scramble la cui faccia anteriore è tutta 0. Ce ne sono $$12^5$$, uno per ogni
+    scelta delle cinque coordinate posteriori &mdash; ma solo $$12^4$$ possibili combinazioni dei
+    4 memo. Per il principio dei cassetti, due facce posteriori diverse devono condividere esattamente
+    lo stesso memo.
+</p>
+<p>
+    Quegli due scramble ricevono giri identici: con lo stesso memo e le stesse letture frontali &mdash;
+    la faccia anteriore parte identica (tutta 0) e in seguito cambia solo attraverso i giri stessi, e
+    un giro di ruota <i>aggiunge</i> sempre solo la sua quantità a un insieme fisso di quadranti, senza
+    mai copiare il valore di un quadrante in un altro &mdash; le due esecuzioni ottengono la stessa
+    quantità di giro a ogni passo.
+</p>
+<p>
+    Ma le due facce posteriori erano diverse, e giri identici le cambiano in modo identico, quindi alla
+    fine differiscono ancora sul posteriore: al massimo una delle due può finire risolta. Questo
+    contraddice A1, che dice che lo schema risolve ogni scramble. Quindi $$k \ge 5$$. &#8718;
+</p>
+<p>
+    <b>Ambito.</b> La dimostrazione non usa mai l'ordine dei pin, le ruote, gli obiettivi di
+    allineamento, la linearità dei memo, né il numero di giri &mdash; si applica a qualsiasi esecuzione
+    che legga solo la faccia anteriore. Ruotare il clock nel piano, senza ribaltarlo, non sfugge
+    nemmeno al limite: gli stessi nove quadranti sono ancora gli unici letti. Due cose lo sfuggono, ed
+    entrambe equivalgono a riacquistare informazioni sulla faccia posteriore durante l'esecuzione:
+    ribaltare il clock (o sbirciare il retro) &mdash; che è esattamente ciò che fanno i metodi con
+    ribaltamento, e come il memo in 2 lettere scende a 2 &mdash; e scegliere l'ordine dei pin stesso
+    al momento dell'ispezione, poiché quella scelta è informazione di ispezione e dovrebbe essere
+    conteggiata in $$k$$.
+</p>
+<p>
+    Il limite è stretto: <a href="../clock/7simul_intro.html">il 7 Simul di Tommy</a> raggiunge
+    esattamente 5 memo, quindi il minimo per un 7-simul senza ribaltamento è esattamente 5 &mdash;
+    mentre la variante con ribaltamento sfugge al limite leggendo la faccia posteriore, fino a 2 memo.
+</p>
+</div>
+
+<div id="body-e-ko" class="lang-block" data-lang="ko" style="display:none;">
+<p>
+    모든 회전을 적용한 뒤 클락 a는 a0에 x1, x2, ...의 선형 결합을 더한 값이 됩니다.<br>
+    이 선형 결합들은 각 회전의 영향을 수동으로 추적해 도출할 수도 있고, 컴퓨터 프로그램으로 계산할
+    수도 있습니다.<br>
+    궁극적으로 우리는 모든 클락이 0이 되도록 하는 x1, x2, ..., x14의 해를 찾고자 합니다.
+</p>
+
+<p>
+    선형대수에 익숙하다면, 이것은 방정식으로 표현할 수 있습니다:
+</p>
+
+<p>$$
+    \begin{bmatrix} a_0 \\ b_0 \\ c_0 \\ \vdots \\ n_0 \end{bmatrix} +
+    T \cdot \begin{bmatrix} x_1 \\ x_2 \\ x_3 \\ \vdots \\ x_{14} \end{bmatrix} =  \begin{bmatrix} 0 \\ 0 \\ 0 \\ \vdots \\ 0 \end{bmatrix}
+$$</p>
+
+<p>T는 14x14 행렬이며, 우연히도 가역(역행렬이 존재)입니다.</p>
+
+<p>$$
+    \Rightarrow \begin{bmatrix} x_1 \\ x_2 \\ x_3 \\ \vdots \\ x_{14} \end{bmatrix} = -T^{-1} \cdot \begin{bmatrix} a_0 \\ b_0 \\ c_0 \\ \vdots \\ n_0 \end{bmatrix}
+$$</p>
+
+<p>다음과 같이 두면
+    $$
+    S = -T^{-1}
+    $$, 즉
+    $$
+    x_1 = S_{1,1}a_0 + S_{1, 2}b_0 + \cdots + S_{1, 14}n_0
+    $$
+    다른 말로 하면, 각 $$x_i$$는 $$a_0, b_0, \cdots, n_0$$의 선형 결합입니다.
+    정리한 해가 바로 <a href="../clock/7simul_flip_improved.html">7sf+ 및 speed BLD</a>에 제시된
+    결과입니다.
+</p>
+
+<h2>노플립 7-simul에 최소 5개의 메모가 필요한 이유</h2>
+<p>
+    이 사이트의 플립 방법들은 외우는 양이 매우 적습니다: 7 Simul Flip은 6개 값,
+    <a href="../clock/7simul_flip_2letter.html">2글자 메모</a> 변형은 단 2개입니다. 자연스러운 질문은
+    <b>노플립</b> 7-simul&mdash;클락을 절대 뒤집지 않아 실행 중 앞면만 보는 방식&mdash;도 5개
+    미만의 메모로 해낼 수 있는가 하는 것입니다. 답은 '아니오'이며, 이것은 단순한 탐색 실패가 아니라
+    정리입니다: 핀 순서, 휠, 정렬 규칙을 어떻게 선택하든 5를 깰 수 없습니다.
+</p>
+<p>
+    <b>정리.</b> 다음 세 가지 가정을 만족하는 임의의 풀이 스킴을 생각합니다:
+</p>
+<ul>
+    <li><b>A1 (고정된 노플립 스킴).</b> 휠 회전 순서와 핀 순서는 미리 고정되며, 그 스킴은 모든
+        스크램블을 풉니다.</li>
+    <li><b>A2 (k개의 메모).</b> 인스펙션 때 솔버는 $$k$$개의 값을 저장하며, 각 값은 12로 나눈
+        나머지의 수입니다&mdash;실제로 쓰이는 모든 메모 공식이 그러하듯. 값들은 스크램블 전체의
+        임의의 함수일 수 있습니다: 인스펙션 중에는 양면이 모두 보이며, 선형성이나 단순함을 가정하지
+        않습니다.</li>
+    <li><b>A3 (앞면만 읽는 실행).</b> 실행 중 솔버가 스크램블에 대해 얻는 정보는 앞면 9개 다이얼의
+        현재 읽기값뿐입니다. 각 회전량은 저장된 메모, 지금까지의 앞면 읽기값, 그리고 솔버 자신의
+        이전 회전량들의 임의의 결정적 함수일 수 있습니다.</li>
+</ul>
+<p>
+    그러면 $$k \ge 5$$입니다.
+</p>
+<p>
+    <b>증명.</b> 귀류법으로: 메모 4개로 충분하다고, 즉 $$k = 4$$가 성립한다고 가정합니다. 클락 상태는
+    14개의 좌표로 기술됩니다: 앞면 다이얼 9개와 뒷면 비모서리 다이얼 $$u, l, c, r, d$$ 5개입니다.
+    (뒷면 모서리 다이얼 4개는 독립적이지 않습니다: 각각 앞면 모서리 다이얼의 음수이므로 추가 정보를
+    담지 않습니다.)
+</p>
+<p>
+    앞면이 모두 0인 스크램블로 한정합니다. 그런 스크램블은 $$12^5$$개가 있으며, 뒷면 좌표 5개의 각
+    선택마다 하나씩 대응합니다&mdash;그러나 메모 4개의 조합은 $$12^4$$가지뿐입니다. 비둘기집 원리에
+    의해, 서로 다른 두 뒷면이 정확히 같은 메모를 공유해야 합니다.
+</p>
+<p>
+    그 두 스크램블은 동일한 회전을 받습니다: 메모가 같고 앞면 읽기값이 같으므로&mdash;앞면은
+    동일하게(모두 0) 시작하고 이후에는 회전 자체를 통해서만 변하며, 휠 회전은 고정된 다이얼 집합에
+    자신의 양을 <i>더할</i> 뿐 한 다이얼의 값을 다른 다이얼로 복사하지는 않으므로&mdash;두 실행은
+    모든 단계에서 같은 회전량을 얻습니다.
+</p>
+<p>
+    그러나 두 뒷면은 원래 달랐고, 동일한 회전은 그것들을 동일하게 바꾸므로, 끝에서도 뒷면은 여전히
+    다릅니다: 최대 하나만 풀린 상태로 끝날 수 있습니다. 이는 A1(그 스킴은 모든 스크램블을 푼다)과
+    모순됩니다. 따라서 $$k \ge 5$$입니다. &#8718;
+</p>
+<p>
+    <b>범위.</b> 이 증명은 핀 순서, 휠, 정렬 목표, 메모의 선형성, 심지어 회전 횟수조차 사용하지
+    않습니다&mdash;앞면만 읽는 모든 실행에 적용됩니다. 클락을 평면 안에서 회전시키는 것(뒤집지 않는
+    것)으로도 이 하한을 피할 수 없습니다: 여전히 같은 9개의 다이얼만이 읽힙니다. 이 하한을 피하는
+    것은 두 가지뿐이며, 둘 다 실행 중 뒷면 정보를 되사는 것에 해당합니다: 클락을 뒤집는 것(또는
+    뒷면을 엿보는 것)&mdash;플립 방법들이 정확히 하는 일이며 2글자 메모가 2개까지 내려가는
+    방법입니다&mdash;그리고 인스펙션 때 핀 순서 자체를 선택하는 것. 그 선택은 인스펙션 정보이므로
+    $$k$$에 포함해 세어야 하기 때문입니다.
+</p>
+<p>
+    이 하한은 타이트합니다: <a href="../clock/7simul_intro.html">Tommy의 7 Simul</a>은 정확히 5개의
+    메모를 달성하므로, 노플립 7-simul의 최소값은 정확히 5입니다&mdash;반면 플립 변형은 뒷면을
+    읽음으로써 이 하한을 피하고 2개까지 내려갑니다.
+</p>
+</div>
+
+<div id="tommy-content-en" class="lang-block" data-lang="en">
+<h2>Why Tommy is optimal</h2>
+<p>
+    The memo bound above is one of five lower bounds that govern the same class of schemes. Fix the class
+    once and for all: the scheme is <b>fixed in advance</b>, it is <b>no-flip</b> and execution reads
+    <b>only the front face</b>, and its turns come in steps of <b>two simultaneous wheel turns</b> &mdash;
+    the 7-simul format. For a scheme in this class, consider five quantities: the number of steps, the
+    number of memos, the number of <b>pin changes</b> (over the gaps between consecutive steps, how many
+    pins change state, counted with multiplicity), the number of <b>pinky turns</b> (turns on the two
+    bottom wheels BL and BR), and the <b>trace difficulty</b>, defined in bound 5 below. Each quantity has
+    a lower bound, and &mdash; this is the point of this section &mdash; one scheme meets all five at
+    once: <a href="../clock/7simul_intro.html">Tommy's 7 Simul</a>, in its fully simultaneous form. Each
+    bound is labelled with the kind of proof it has.
+</p>
+<p>
+    <b>1. At least 7 steps</b> <i>(elementary linear algebra)</i>. In the formulation above, solving the
+    clock means solving $$T x = -(\text{initial state})$$ for every scramble, so the columns of the turn
+    matrix $$T$$ must span all 14 dial coordinates &mdash; every coordinate has to be independently
+    controllable. A step turns 2 wheels at once, so it contributes exactly 2 turn columns. With $$s$$
+    steps there are $$2s$$ columns, and spanning a 14-dimensional space forces $$2s \ge 14$$, i.e.
+    $$s \ge 7$$. Tommy's scheme uses exactly 7 steps.
+</p>
+<p>
+    <b>2. At least 5 memos</b> <i>(counting)</i>. This is the theorem of the
+    <a href="#memo-lower-bound">previous section</a>: with the front face all 0 there are $$12^5$$
+    different back faces but only $$12^k$$ combinations of $$k$$ memos, so two different back faces would
+    have to share a memo and receive identical turns &mdash; impossible. Hence $$k \ge 5$$. Tommy's
+    simultaneous scheme stores exactly 5 values.
+</p>
+<p>
+    <b>3. At least 6 pin changes</b> <i>(structural: a lemma about the gear rules)</i>. <b>Column
+    lemma:</b> fix a pin mask; the effect column of a turn depends only on the mask and on the state of
+    that wheel's own pin, not on which corner the wheel sits at &mdash; so each mask produces at most two
+    distinct columns. (The lemma is read off the gear rules; the finitely many cases are checked
+    exhaustively: all 64 mask/wheel combinations yield 30 distinct columns, and every usable mask yields
+    two different ones.) A solving scheme has invertible $$T$$, so its 14 columns are pairwise distinct.
+    Two steps with the same mask would use the same pair of columns, which is therefore impossible; and
+    the all-up and all-down masks produce only one column each, so they can never host a step at all. The
+    7 steps thus use 7 distinct masks. Distinct masks differ in at least one pin, so each of the 6 gaps
+    between consecutive steps contributes at least 1 pin change: at least 6 in total. (Formally, the pin
+    changes are at least the length of the shortest Hamiltonian path through the 7 masks, which has 6
+    edges.) Tommy's step order changes exactly one pin at every gap &mdash; a Gray path &mdash; attaining
+    exactly 6.
+</p>
+<p>
+    <b>4. At least 2 pinky turns</b> <i>(structural: a rank argument)</i>. <b>Top-wheel identity:</b>
+    every turn of a top wheel (TL or TR), under any mask, changes the front up dial $$U$$ and the front
+    center dial $$C$$ by the same amount, and changes the back coordinates $$c$$ and $$d$$ by the same
+    amount. (Again a finite check: all 32 top-wheel columns satisfy both identities.) So every top-wheel
+    column lies in the subspace $$\{v : v_U = v_C,\ v_c = v_d\}$$, which has dimension $$14 - 2 = 12$$.
+    If a scheme makes $$b$$ bottom-wheel turns, at most $$b$$ of its columns can leave this subspace, so
+    $$\mathrm{rank}(T) \le 12 + b$$. Invertibility forces rank 14, hence $$b \ge 2$$. Tommy's scheme makes
+    exactly 2 bottom-wheel turns: the first turn on BL and the sixth turn on BR.
+</p>
+<p>
+    <b>5. Trace difficulty at least 22</b> <i>(computer-assisted: complete enumeration)</i>. The trace
+    difficulty counts what the solver actually has to memorize, under a strict accounting: each memo turn
+    must itself be one of the stored values, given by a single formula in the initial dial readings
+    &mdash; combining several stored values during execution is not allowed &mdash; and the difficulty is
+    the total number of dial terms in the 5 stored formulas. This bound is proved by complete
+    enumeration, and the enumeration can be kept small by first locking the other four quantities at
+    the values forced by bounds 1&ndash;4: exactly 7 steps, exactly 5 memos, exactly 6 pin changes and
+    exactly 2 pinky turns. Every legal fully simultaneous scheme meeting all four locked conditions has
+    been enumerated: there are only 2 essentially distinct schemes (orbits under the model's symmetries;
+    8 concrete schemes), and their trace difficulties are 22 and 24. The smaller one is Tommy's: his
+    formulas $$c - d$$, $$U - UR - L - r$$, $$d - r$$, $$-U + UR + C + DL - D + l + r$$ and
+    $$UL - L - R + DR + u - c + d$$ have 2, 2, 4, 7 and 7 terms. So with the other conditions locked at
+    their optima, the trace difficulty is at least 22, and 22 is attained by exactly one scheme. For
+    context: without locking, the minimum trace difficulty over the whole class is still 22 &mdash; the
+    complete enumeration of the class (3,948 orbits; 15,792 concrete schemes) shows 120 orbits attaining
+    weight 22 &mdash; but uniqueness holds only at the combined score (22, 6, 2). This is a proof of the
+    computer-assisted kind, unlike the analytic bounds above.
+</p>
+<p>
+    <b>The frontier scheme, concretely.</b> In execution order, its five memos are M1 = $$c - d$$
+    (2 terms), M2 = $$U - UR - L - r$$ (4 terms), M3 = $$d - r$$ (2 terms),
+    M4 = $$-U + UR + C + DL - D + l + r$$ (7 terms) and M5 = $$UL - L + DR - R + u - c + d$$
+    (7 terms) &mdash; the formulas of bound 5, in the order they are spent. All coefficients are
+    ±1, so no memo ever needs a doubled value. Tommy's published method stores a sixth value,
+    his M3 ($$L - U$$); the simultaneous form does not store it at all: at step 2, the top-right
+    wheel aligns $$U$$ to $$L$$ live, as an intuitive move. On the demo scramble used by the
+    tutorial pages, the five memos take the values M1 = -1, M2 = 3, M3 = -2, M4 = -3, M5 = 5.
+    The full step-by-step table is on the <a href="../clock/7simul_intro.html">Tommy's 7 Simul</a>
+    tutorial page.
+</p>
+<p>
+    The same census, broken down by trace difficulty, gives the best ergonomics attainable at
+    each weight (the first row is the frontier point (22, 6, 2) itself):
+</p>
+<table class="table" style="margin: auto;">
+<thead><tr><th>Trace difficulty</th><th>Pin changes</th><th>Pinky turns</th><th>Terms of the 5 memos</th></tr></thead>
+<tbody>
+<tr><td><b>22</b></td><td><b>6</b></td><td><b>2</b></td><td><b>2, 2, 4, 7, 7</b></td></tr>
+<tr><td>24</td><td>6</td><td>2</td><td>2, 4, 4, 7, 7</td></tr>
+<tr><td>26</td><td>7</td><td>2</td><td>2, 4, 5, 6, 9</td></tr>
+<tr><td>28</td><td>7</td><td>2</td><td>2, 2, 5, 9, 10</td></tr>
+<tr><td>30</td><td>8</td><td>2</td><td>2, 4, 5, 9, 10</td></tr>
+<tr><td>32</td><td>7</td><td>2</td><td>2, 5, 8, 8, 9</td></tr>
+<tr><td>34</td><td>7</td><td>2</td><td>4, 5, 8, 8, 9</td></tr>
+<tr><td>36</td><td>9</td><td>2</td><td>2, 5, 6, 9, 14</td></tr>
+<tr><td>38</td><td>7</td><td>2</td><td>2, 7, 9, 9, 11</td></tr>
+<tr><td>40</td><td>7</td><td>2</td><td>5, 8, 8, 9, 10</td></tr>
+</tbody></table>
+<p>
+    The census covers 24 weights, from 22 up to 50, and at every weight the best pinky count
+    is 2: going heavier never buys fewer pin changes. For comparison, a step-swapped
+    variant lands at (22, 7, 2): the same trace difficulty and pinky count, but one extra pin
+    change &mdash; strictly dominated by Tommy's scheme.
+</p>
+
+<p>
+    <b>Conclusion.</b> All five bounds are attained by a single scheme: Tommy's simultaneous 7-simul has
+    7 steps, 5 memos, 6 pin changes, 2 pinky turns and trace difficulty 22. Moreover, the enumeration in
+    bound 5, with the other four quantities locked at their bounds, leaves only two orbits, of trace
+    difficulties 22 and 24, so the combined score (22, 6, 2) is attained by exactly one orbit: Tommy's
+    scheme is the <b>unique optimum</b> in the no-flip 7-simul class, up to the symmetries of the clock.
+    Within this class there is nothing left to optimize: improving any one of the five numbers requires
+    breaking an assumption of the class &mdash; flipping the clock, reading the back face, choosing the
+    pin order at inspection time, or leaving the simultaneous format.
+</p>
+</div>
+
+<div id="tommy-content-zh-cn" class="lang-block" data-lang="zh-cn" style="display:none;">
+<h2>为什么 Tommy 的方案是最优的</h2>
+<p>
+    上面的记忆下界只是支配同一类方案的五条下界之一。先把这一类固定下来：方案<b>预先固定</b>、
+    <b>不翻面</b>、执行时<b>只读正面</b>，并且转动以<b>两个轮子同时转</b>为一步&mdash;即 7-simul
+    的格式。对这一类中的一个方案，考察五个量：步数、记忆个数、<b>换针次数</b>（相邻步之间状态改变
+    的针数，按重数计）、<b>尾指转动次数</b>（在下方两个轮子 BL 和 BR 上的转动次数），以及在下面第 5
+    条中定义的<b>追踪难度</b>。每个量都有一条下界，而&mdash;这正是本节的要点&mdash;有一个方案同时
+    达到全部五条下界：<a href="../clock/7simul_intro.html">Tommy 的 7 Simul</a> 的真同时版本。每条
+    下界都标明了它的证明类型。
+</p>
+<p>
+    <b>1. 至少 7 步</b><i>（初等线性代数）</i>。在上面的表述中，解钟等价于对每个打乱求解
+    $$T x = -(\text{initial state})$$，所以转动矩阵 $$T$$ 的列必须张满全部 14 个表盘坐标&mdash;
+    每个坐标都必须能被独立控制。一步同时转 2 个轮子，因此恰好贡献 2 个转动列。$$s$$ 步共有 $$2s$$
+    列，要张满 14 维空间必须 $$2s \ge 14$$，即 $$s \ge 7$$。Tommy 的方案恰好用 7 步。
+</p>
+<p>
+    <b>2. 至少 5 个记忆值</b><i>（计数）</i>。这就是<a href="#memo-lower-bound">上一节</a>的定理：
+    正面全为 0 时有 $$12^5$$ 种不同的背面，而 $$k$$ 个记忆值只有 $$12^k$$ 种组合，于是两个不同的
+    背面必然共用同一组记忆值、得到完全相同的转动&mdash;不可能。故 $$k \ge 5$$。Tommy 的同时方案
+    恰好存 5 个值。
+</p>
+<p>
+    <b>3. 至少 6 次换针</b><i>（结构性：关于齿轮规则的引理）</i>。<b>列引理：</b>固定一个针位掩码
+    后，一个转动的效应列只取决于该掩码和该轮子自身针的状态，与轮子位于哪个角无关&mdash;所以每个
+    掩码至多产生两条不同的列。（这条引理由齿轮规则直接读出；有限种情形已穷举核查：全部 64 种掩码/
+    轮子组合给出 30 条不同的列，且每个可用的掩码都给出两条不同的列。）可解方案的 $$T$$ 可逆，所以
+    它的 14 条列两两不同。两个步若使用同一掩码，就会用同一对列，因此不可能；全上和全下的掩码各自
+    只产生一条列，根本承载不了任何一步。于是 7 步使用 7 个不同的掩码。不同的掩码至少差一根针，
+    所以相邻步之间的 6 个间隔每个至少贡献 1 次换针：总共至少 6 次。（形式上，换针次数至少是穿过
+    这 7 个掩码的最短哈密顿路径的长度，该路径有 6 条边。）Tommy 的步序在每个间隔恰好改变一根
+    针&mdash;一条格雷路径&mdash;恰好达到 6。
+</p>
+<p>
+    <b>4. 至少 2 次尾指转动</b><i>（结构性：秩论证）</i>。<b>上轮恒等式：</b>任一上轮（TL 或 TR）
+    的转动，在任何掩码下，使正面 up 表盘 $$U$$ 与正面中心表盘 $$C$$ 的变化量相同，并使背面坐标
+    $$c$$ 与 $$d$$ 的变化量相同。（同样是有限核查：全部 32 条上轮列都满足这两条恒等式。）所以每条
+    上轮列都落在子空间 $$\{v : v_U = v_C,\ v_c = v_d\}$$ 内，该子空间的维数是 $$14 - 2 = 12$$。若
+    一个方案有 $$b$$ 次下轮转动，则它的列至多有 $$b$$ 条能离开这个子空间，于是
+    $$\mathrm{rank}(T) \le 12 + b$$。可逆性要求秩为 14，故 $$b \ge 2$$。Tommy 的方案恰好有 2 次
+    下轮转动：第一次转动在 BL 上，第六次转动在 BR 上。
+</p>
+<p>
+    <b>5. 追踪难度至少 22</b><i>（计算机辅助：完全枚举）</i>。追踪难度统计选手真正必须记住的
+    东西，采用严格口径：每个记忆转动本身必须是一个被存的值，由一条只含初始表盘读数的公式给出
+    &mdash;执行时把几个存值拼凑起来是不允许的&mdash;难度即 5 条所存公式中表盘项的总数。这条下界
+    由完全枚举证明；而先把其余四个量锁定在下界 1&ndash;4 所迫使的值上，枚举规模可以很小：恰好 7
+    步、恰好 5 个记忆值、恰好 6 次换针、恰好 2 次尾指转动。满足全部四个锁定条件的每个合法真同时
+    方案都已被枚举：本质上不同的方案只有 2 个（模型对称下的轨道；8 个具体方案），其追踪难度分别
+    为 22 和 24。较小的一个就是 Tommy 的：他的公式 $$c - d$$、$$U - UR - L - r$$、$$d - r$$、
+    $$-U + UR + C + DL - D + l + r$$ 与 $$UL - L - R + DR + u - c + d$$ 分别有 2、2、4、7、7 项。
+    因此，在其他条件锁定于最优值时，追踪难度至少 22，且 22 只被一个方案达到。作为背景：不加锁定
+    时，全类中的最小追踪难度同样是 22&mdash;该类的完全枚举（3,948 个轨道；15,792 个具体方案）
+    显示有 120 个轨道达到重量 22&mdash;但唯一性只在组合分数 (22, 6, 2) 处成立。这属于计算机辅助
+    型证明，不同于上面的解析下界。
+</p>
+<p>
+    <b>前沿方案的具体形态。</b>按执行顺序，它的五个记忆值是 M1 = $$c - d$$（2 项）、
+    M2 = $$U - UR - L - r$$（4 项）、M3 = $$d - r$$（2 项）、
+    M4 = $$-U + UR + C + DL - D + l + r$$（7 项）与 M5 = $$UL - L + DR - R + u - c + d$$
+    （7 项）&mdash;就是第 5 条中的公式，按用掉的顺序排列。所有系数都是 ±1，所以任何
+    记忆值都不需要翻倍。Tommy 发布的方法还存了第六个值，他的 M3（$$L - U$$）；同时版本
+    根本不存它：第 2 步由右上轮子把 $$U$$ 实时对准 $$L$$，是一个直觉步。在教程页共用的
+    演示打乱上，五个记忆值依次是 M1 = -1、M2 = 3、M3 = -2、M4 = -3、M5 = 5。完整的一步
+    一步的步表见 <a href="../clock/7simul_intro.html">Tommy 的 7 Simul</a> 教程页。
+</p>
+<p>
+    同一份普查按追踪难度拆开，得到每个重量下能达到的最好人体工学（第一行就是前沿点
+    (22, 6, 2) 本身）：
+</p>
+<table class="table" style="margin: auto;">
+<thead><tr><th>追踪难度</th><th>换针</th><th>尾指转动</th><th>5 个记忆公式的项数</th></tr></thead>
+<tbody>
+<tr><td><b>22</b></td><td><b>6</b></td><td><b>2</b></td><td><b>2, 2, 4, 7, 7</b></td></tr>
+<tr><td>24</td><td>6</td><td>2</td><td>2, 4, 4, 7, 7</td></tr>
+<tr><td>26</td><td>7</td><td>2</td><td>2, 4, 5, 6, 9</td></tr>
+<tr><td>28</td><td>7</td><td>2</td><td>2, 2, 5, 9, 10</td></tr>
+<tr><td>30</td><td>8</td><td>2</td><td>2, 4, 5, 9, 10</td></tr>
+<tr><td>32</td><td>7</td><td>2</td><td>2, 5, 8, 8, 9</td></tr>
+<tr><td>34</td><td>7</td><td>2</td><td>4, 5, 8, 8, 9</td></tr>
+<tr><td>36</td><td>9</td><td>2</td><td>2, 5, 6, 9, 14</td></tr>
+<tr><td>38</td><td>7</td><td>2</td><td>2, 7, 9, 9, 11</td></tr>
+<tr><td>40</td><td>7</td><td>2</td><td>5, 8, 8, 9, 10</td></tr>
+</tbody></table>
+<p>
+    普查覆盖 22 到 50 共 24 个重量，每个重量的最优尾指转动都是 2：记更多项并不能换来
+    更少的换针。作为对比，一个步序对调的变体落在 (22, 7, 2)：追踪难度相同、尾指转动相同，
+    但换针多 1 次&mdash;被 Tommy 的方案严格支配。
+</p>
+
+<p>
+    <b>结论。</b>五条下界被同一个方案同时达到：Tommy 的同时 7-simul 有 7 步、5 个记忆值、6 次
+    换针、2 次尾指转动、追踪难度 22。而且，第 5 条在锁定其余四个量后的枚举只留下两个轨道，追踪
+    难度分别为 22 与 24，所以组合分数 (22, 6, 2) 恰好被一个轨道达到：Tommy 的方案是无翻面
+    7-simul 类中的<b>唯一最优</b>（在钟的对称下）。在这一类中已无可优化：改进五个数中的任何一个，
+    都必须打破该类的某个假设&mdash;翻面、读背面、在观察时选定针序，或离开同时转动的格式。
+</p>
+</div>
+
+<div id="tommy-content-zh-tw" class="lang-block" data-lang="zh-tw" style="display:none;">
+<h2>為什麼 Tommy 的方案是最優的</h2>
+<p>
+    上面的記憶下界只是支配同一類方案的五條下界之一。先把這一類固定下來：方案<b>預先固定</b>、
+    <b>不翻面</b>、執行時<b>只讀正面</b>，並且轉動以<b>兩個輪子同時轉</b>為一步&mdash;即 7-simul
+    的格式。對這一類中的一個方案，考察五個量：步數、記憶個數、<b>換針次數</b>（相鄰步之間狀態改變
+    的針數，按重數計）、<b>尾指轉動次數</b>（在下方兩個輪子 BL 和 BR 上的轉動次數），以及在下面第 5
+    條中定義的<b>追蹤難度</b>。每個量都有一條下界，而&mdash;這正是本節的要點&mdash;有一個方案同時
+    達到全部五條下界：<a href="../clock/7simul_intro.html">Tommy 的 7 Simul</a> 的真同時版本。每條
+    下界都標明了它的證明類型。
+</p>
+<p>
+    <b>1. 至少 7 步</b><i>（初等線性代數）</i>。在上面的表述中，解鐘等價於對每個打亂求解
+    $$T x = -(\text{initial state})$$，所以轉動矩陣 $$T$$ 的列必須張成全部 14 個錶盤座標&mdash;
+    每個座標都必須能被獨立控制。一步同時轉 2 個輪子，因此恰好貢獻 2 個轉動列。$$s$$ 步共有 $$2s$$
+    列，要張成 14 維空間必須 $$2s \ge 14$$，即 $$s \ge 7$$。Tommy 的方案恰好用 7 步。
+</p>
+<p>
+    <b>2. 至少 5 個記憶值</b><i>（計數）</i>。這就是<a href="#memo-lower-bound">上一節</a>的定理：
+    正面全為 0 時有 $$12^5$$ 種不同的背面，而 $$k$$ 個記憶值只有 $$12^k$$ 種組合，於是兩個不同的
+    背面必然共用同一組記憶值、得到完全相同的轉動&mdash;不可能。故 $$k \ge 5$$。Tommy 的同時方案
+    恰好存 5 個值。
+</p>
+<p>
+    <b>3. 至少 6 次換針</b><i>（結構性：關於齒輪規則的引理）</i>。<b>列引理：</b>固定一個針位遮罩
+    後，一個轉動的效應列只取決於該遮罩和該輪子自身針的狀態，與輪子位於哪個角無關&mdash;所以每個
+    遮罩至多產生兩條不同的列。（這條引理由齒輪規則直接讀出；有限種情形已窮舉核查：全部 64 種遮罩/
+    輪子組合給出 30 條不同的列，且每個可用的遮罩都給出兩條不同的列。）可解方案的 $$T$$ 可逆，所以
+    它的 14 條列兩兩不同。兩個步若使用同一遮罩，就會用同一對列，因此不可能；全上和全下的遮罩各自
+    只產生一條列，根本承載不了任何一步。於是 7 步使用 7 個不同的遮罩。不同的遮罩至少差一根針，
+    所以相鄰步之間的 6 個間隔每個至少貢獻 1 次換針：總共至少 6 次。（形式上，換針次數至少是穿過
+    這 7 個遮罩的最短哈密頓路徑的長度，該路徑有 6 條邊。）Tommy 的步序在每個間隔恰好改變一根
+    針&mdash;一條格雷路徑&mdash;恰好達到 6。
+</p>
+<p>
+    <b>4. 至少 2 次尾指轉動</b><i>（結構性：秩論證）</i>。<b>上輪恆等式：</b>任一上輪（TL 或 TR）
+    的轉動，在任何遮罩下，使正面 up 錶盤 $$U$$ 與正面中心錶盤 $$C$$ 的變化量相同，並使背面座標
+    $$c$$ 與 $$d$$ 的變化量相同。（同樣是有限核查：全部 32 條上輪列都滿足這兩條恆等式。）所以每條
+    上輪列都落在子空間 $$\{v : v_U = v_C,\ v_c = v_d\}$$ 內，該子空間的維度是 $$14 - 2 = 12$$。若
+    一個方案有 $$b$$ 次下輪轉動，則它的列至多有 $$b$$ 條能離開這個子空間，於是
+    $$\mathrm{rank}(T) \le 12 + b$$。可逆性要求秩為 14，故 $$b \ge 2$$。Tommy 的方案恰好有 2 次
+    下輪轉動：第一次轉動在 BL 上，第六次轉動在 BR 上。
+</p>
+<p>
+    <b>5. 追蹤難度至少 22</b><i>（電腦輔助：完全枚舉）</i>。追蹤難度統計選手真正必須記住的
+    東西，採用嚴格口徑：每個記憶轉動本身必須是一個被存的值，由一條只含初始錶盤讀數的公式給出
+    &mdash;執行時把幾個存值拼湊起來是不允許的&mdash;難度即 5 條所存公式中錶盤項的總數。這條下界
+    由完全枚舉證明；而先把其餘四個量鎖定在下界 1&ndash;4 所迫使的值上，枚舉規模可以很小：恰好 7
+    步、恰好 5 個記憶值、恰好 6 次換針、恰好 2 次尾指轉動。滿足全部四個鎖定條件的每個合法真同時
+    方案都已被枚舉：本質上不同的方案只有 2 個（模型對稱下的軌道；8 個具體方案），其追蹤難度分別
+    為 22 和 24。較小的一個就是 Tommy 的：他的公式 $$c - d$$、$$U - UR - L - r$$、$$d - r$$、
+    $$-U + UR + C + DL - D + l + r$$ 與 $$UL - L - R + DR + u - c + d$$ 分別有 2、2、4、7、7 項。
+    因此，在其他條件鎖定於最優值時，追蹤難度至少 22，且 22 只被一個方案達到。作為背景：不加鎖定
+    時，全類中的最小追蹤難度同樣是 22&mdash;該類的完全枚舉（3,948 個軌道；15,792 個具體方案）
+    顯示有 120 個軌道達到重量 22&mdash;但唯一性只在組合分數 (22, 6, 2) 處成立。這屬於電腦輔助
+    型證明，不同於上面的解析下界。
+</p>
+<p>
+    <b>前沿方案的具體形態。</b>按執行順序，它的五個記憶值是 M1 = $$c - d$$（2 項）、
+    M2 = $$U - UR - L - r$$（4 項）、M3 = $$d - r$$（2 項）、
+    M4 = $$-U + UR + C + DL - D + l + r$$（7 項）與 M5 = $$UL - L + DR - R + u - c + d$$
+    （7 項）&mdash;就是第 5 條中的公式，按用掉的順序排列。所有係數都是 ±1，所以任何
+    記憶值都不需要翻倍。Tommy 發布的方法還存了第六個值，他的 M3（$$L - U$$）；同時版本
+    根本不存它：第 2 步由右上輪子把 $$U$$ 即時對準 $$L$$，是一個直覺步。在教程頁共用的
+    演示打亂上，五個記憶值依次是 M1 = -1、M2 = 3、M3 = -2、M4 = -3、M5 = 5。完整的一步
+    一步的步表見 <a href="../clock/7simul_intro.html">Tommy 的 7 Simul</a> 教程頁。
+</p>
+<p>
+    同一份普查按追蹤難度拆開，得到每個重量下能達到的最好人體工學（第一行就是前沿點
+    (22, 6, 2) 本身）：
+</p>
+<table class="table" style="margin: auto;">
+<thead><tr><th>追蹤難度</th><th>換針</th><th>尾指轉動</th><th>5 個記憶公式的項數</th></tr></thead>
+<tbody>
+<tr><td><b>22</b></td><td><b>6</b></td><td><b>2</b></td><td><b>2, 2, 4, 7, 7</b></td></tr>
+<tr><td>24</td><td>6</td><td>2</td><td>2, 4, 4, 7, 7</td></tr>
+<tr><td>26</td><td>7</td><td>2</td><td>2, 4, 5, 6, 9</td></tr>
+<tr><td>28</td><td>7</td><td>2</td><td>2, 2, 5, 9, 10</td></tr>
+<tr><td>30</td><td>8</td><td>2</td><td>2, 4, 5, 9, 10</td></tr>
+<tr><td>32</td><td>7</td><td>2</td><td>2, 5, 8, 8, 9</td></tr>
+<tr><td>34</td><td>7</td><td>2</td><td>4, 5, 8, 8, 9</td></tr>
+<tr><td>36</td><td>9</td><td>2</td><td>2, 5, 6, 9, 14</td></tr>
+<tr><td>38</td><td>7</td><td>2</td><td>2, 7, 9, 9, 11</td></tr>
+<tr><td>40</td><td>7</td><td>2</td><td>5, 8, 8, 9, 10</td></tr>
+</tbody></table>
+<p>
+    普查覆蓋 22 到 50 共 24 個重量，每個重量的最優尾指轉動都是 2：記更多項並不能換來
+    更少的換針。作為對比，一個步序對調的變體落在 (22, 7, 2)：追蹤難度相同、尾指轉動相同，
+    但換針多 1 次&mdash;被 Tommy 的方案嚴格支配。
+</p>
+
+<p>
+    <b>結論。</b>五條下界被同一個方案同時達到：Tommy 的同時 7-simul 有 7 步、5 個記憶值、6 次
+    換針、2 次尾指轉動、追蹤難度 22。而且，第 5 條在鎖定其餘四個量後的枚舉只留下兩個軌道，追蹤
+    難度分別為 22 與 24，所以組合分數 (22, 6, 2) 恰好被一個軌道達到：Tommy 的方案是無翻面
+    7-simul 類中的<b>唯一最優</b>（在鐘的對稱下）。在這一類中已無可優化：改進五個數中的任何一個，
+    都必須打破該類的某個假設&mdash;翻面、讀背面、在觀察時選定針序，或離開同時轉動的格式。
+</p>
+</div>
+
+<div id="tommy-content-ja" class="lang-block" data-lang="ja" style="display:none;">
+<h2>なぜ Tommy の方法が最適なのか</h2>
+<p>
+    上のメモ下限は、同じクラスの解法を支配する 5 つの下限のうちの 1 つにすぎません。まずクラスを固定
+    します：解法は<b>事前に固定</b>され、<b>ノーフリップ</b>で、実行中は<b>表面だけを読み</b>、ターン
+    は<b>2 つのホイールを同時に回す</b>ステップからなります&mdash;7-simul の形式です。このクラスの
+    解法について、5 つの量を考えます：ステップ数、メモの数、<b>ピン変化の回数</b>（連続するステップの
+    間で状態が変わるピンの数、重複込みで数えます）、<b>小指ターンの回数</b>（下側の 2 つのホイール BL
+    と BR のターン数）、そして下の第 5 の下限で定義する<b>トレース難易度</b>です。各量には下限が
+    あり&mdash;そしてこれがこの節の要点ですが&mdash;1 つの解法が 5 つすべてを同時に達成します：
+    <a href="../clock/7simul_intro.html">Tommy の 7 Simul</a> の完全同時バージョンです。各下限には
+    証明の種類を明記します。
+</p>
+<p>
+    <b>1. ステップ数は少なくとも 7</b><i>（初等的な線形代数）</i>。上の定式化では、クロックを解く
+    ことはすべてのスクランブルに対して $$T x = -(\text{initial state})$$ を解くことであり、ターンの
+    行列 $$T$$ の列は 14 個の文字盤座標すべてを張らなければなりません&mdash;すべての座標が独立に制御
+    できなければならないのです。1 ステップは 2 つのホイールを同時に回すので、ちょうど 2 本のターンの
+    列を寄与します。$$s$$ ステップでは $$2s$$ 本の列があり、14 次元空間を張るには $$2s \ge 14$$、
+    すなわち $$s \ge 7$$ が必要です。Tommy の解法はちょうど 7 ステップを使います。
+</p>
+<p>
+    <b>2. メモは少なくとも 5 個</b><i>（数え上げ）</i>。これは<a href="#memo-lower-bound">前節</a>の
+    定理です：表面がすべて 0 のとき背面は $$12^5$$ 通りありますが、$$k$$ 個のメモの組み合わせは
+    $$12^k$$ 通りしかないため、異なる 2 つの背面が同じメモを共有し、まったく同じターンを受け取る
+    ことになってしまいます&mdash;それは不可能です。よって $$k \ge 5$$。Tommy の同時解法はちょうど
+    5 個の値を保持します。
+</p>
+<p>
+    <b>3. ピン変化は少なくとも 6 回</b><i>（構造的：ギア規則に関する補題）</i>。<b>列の補題：</b>
+    ピンのマスクを固定すると、ターンの効果列はそのマスクと、そのホイール自身のピンの状態だけに依存
+    し、ホイールがどの角にあるかには依存しません&mdash;したがって各マスクは最大で 2 本の異なる列
+    しか生みません。（この補題はギア規則から読み取れます；有限個の場合はすべて調べ尽くされています：
+    64 通りのマスク/ホイールの組み合わせは 30 本の異なる列を生み、使用可能なマスクはどれも 2 本の
+    異なる列を生みます。）解ける解法では $$T$$ が可逆なので、14 本の列はすべて異なります。同じ
+    マスクを使う 2 つのステップは同じ列のペアを使うことになるため不可能です；また、すべて上向きと
+    すべて下向きのマスクはそれぞれ 1 本の列しか生まないため、ステップを担うことは決してできません。
+    したがって 7 ステップは 7 個の異なるマスクを使います。異なるマスクは少なくとも 1 本のピンが違う
+    ため、連続するステップの間の 6 つの間隔はそれぞれ少なくとも 1 回のピン変化を寄与します：合計で
+    少なくとも 6 回です。（形式的には、ピン変化の回数は 7 個のマスクを通る最短ハミルトン路の長さ
+    以上であり、その路は 6 本の辺を持ちます。）Tommy のステップ順序は各間隔でちょうど 1 本のピンを
+    変えます&mdash;グレイパスです&mdash;ちょうど 6 を達成します。
+</p>
+<p>
+    <b>4. 小指ターンは少なくとも 2 回</b><i>（構造的：階数による論証）</i>。<b>上ホイールの
+    恒等式：</b>上ホイール（TL または TR）のターンは、どのマスクの下でも、表面の up 文字盤 $$U$$ と
+    表面の中心文字盤 $$C$$ を同じ量だけ変え、背面の座標 $$c$$ と $$d$$ を同じ量だけ変えます。（これ
+    も有限チェックです：32 本の上ホイールの列すべてが両方の恒等式を満たします。）したがって上
+    ホイールの列はすべて部分空間 $$\{v : v_U = v_C,\ v_c = v_d\}$$ の中にあり、その次元は
+    $$14 - 2 = 12$$ です。解法が $$b$$ 回の下ホイールのターンを行うなら、その列のうちこの部分空間の
+    外に出られるのは最大で $$b$$ 本であり、$$\mathrm{rank}(T) \le 12 + b$$ となります。可逆性は
+    階数 14 を強制するので、$$b \ge 2$$ です。Tommy の解法の下ホイールのターンはちょうど 2 回：
+    第 1 ターンが BL、第 6 ターンが BR です。
+</p>
+<p>
+    <b>5. トレース難易度は少なくとも 22</b><i>（コンピュータ支援：完全な列挙）</i>。トレース難易度
+    は、厳密な数え方で、ソルバーが実際に覚えなければならないものを数えます：各メモターンは、それ
+    自体が保持された値の 1 つでなければならず、初期の文字盤の読み取り値による 1 本の公式で与えられ
+    ます&mdash;実行中に複数の保持値を組み合わせることは許されません&mdash;そして難易度は、保持
+    された 5 本の公式に現れる文字盤の項の総数です。この下限は完全な列挙によって証明されます。そして
+    列挙は、他の 4 つの量を下限 1&ndash;4 で強制される値に先に固定することで小さく抑えられます：
+    ちょうど 7 ステップ、ちょうど 5 個のメモ、ちょうど 6 回のピン変化、ちょうど 2 回の小指ターン
+    です。4 つの固定条件すべてを満たす合法な完全同時解法はすべて列挙されており、本質的に異なる解法
+    は 2 つだけ（モデルの対称性の下での軌道；具体的な解法は 8 つ）で、そのトレース難易度は 22 と 24
+    です。小さい方は Tommy のものです：彼の公式 $$c - d$$、$$U - UR - L - r$$、$$d - r$$、
+    $$-U + UR + C + DL - D + l + r$$、$$UL - L - R + DR + u - c + d$$ はそれぞれ 2、2、4、7、7 項を
+    持ちます。したがって、他の条件を最適値に固定した下では、トレース難易度は少なくとも 22 であり、
+    22 を達成する解法はちょうど 1 つです。参考までに：固定しなければ、クラス全体での最小のトレース
+    難易度もやはり 22 です&mdash;クラス全体の完全な列挙（3,948 軌道；15,792 個の具体的解法）に
+    よれば、重み 22 を達成する軌道は 120 個あります&mdash;しかし一意性が成り立つのは組み合わせ
+    スコア (22, 6, 2) においてのみです。これは上の解析的な下限とは異なり、コンピュータ支援型の
+    証明です。
+</p>
+<p>
+    <b>フロンティアの解法の具体的な姿。</b>実行順に、その 5 つのメモは M1 = $$c - d$$（2 項）、
+    M2 = $$U - UR - L - r$$（4 項）、M3 = $$d - r$$（2 項）、
+    M4 = $$-U + UR + C + DL - D + l + r$$（7 項）、M5 = $$UL - L + DR - R + u - c + d$$（7 項）
+    です&mdash;第 5 の下限の公式を、使われる順に並べたものです。係数はすべて ±1 なので、
+    メモを 2 倍にする必要は決してありません。Tommy の公開版は 6 つ目の値、彼の M3（$$L - U$$）
+    も保持します；同時版ではそれをまったく保持しません：第 2 ステップで右上のホイールが
+    $$U$$ を $$L$$ にライブで合わせる、直感の手です。チュートリアルページで使われている
+    デモ用スクランブルでは、5 つのメモの値は M1 = -1、M2 = 3、M3 = -2、M4 = -3、M5 = 5 と
+    なります。ステップごとの完全な表は <a href="../clock/7simul_intro.html">Tommy の 7 Simul</a>
+    のチュートリアルページにあります。
+</p>
+<p>
+    同じ全数探索をトレース難易度ごとに分けると、各重量で達成できる最良のエルゴノミクスが
+    得られます（最初の行がフロンティア点 (22, 6, 2) そのものです）：
+</p>
+<table class="table" style="margin: auto;">
+<thead><tr><th>トレース難易度</th><th>ピン変化</th><th>小指ターン</th><th>5 つのメモの項数</th></tr></thead>
+<tbody>
+<tr><td><b>22</b></td><td><b>6</b></td><td><b>2</b></td><td><b>2, 2, 4, 7, 7</b></td></tr>
+<tr><td>24</td><td>6</td><td>2</td><td>2, 4, 4, 7, 7</td></tr>
+<tr><td>26</td><td>7</td><td>2</td><td>2, 4, 5, 6, 9</td></tr>
+<tr><td>28</td><td>7</td><td>2</td><td>2, 2, 5, 9, 10</td></tr>
+<tr><td>30</td><td>8</td><td>2</td><td>2, 4, 5, 9, 10</td></tr>
+<tr><td>32</td><td>7</td><td>2</td><td>2, 5, 8, 8, 9</td></tr>
+<tr><td>34</td><td>7</td><td>2</td><td>4, 5, 8, 8, 9</td></tr>
+<tr><td>36</td><td>9</td><td>2</td><td>2, 5, 6, 9, 14</td></tr>
+<tr><td>38</td><td>7</td><td>2</td><td>2, 7, 9, 9, 11</td></tr>
+<tr><td>40</td><td>7</td><td>2</td><td>5, 8, 8, 9, 10</td></tr>
+</tbody></table>
+<p>
+    探索は 22 から 50 までの 24 通りの重量をカバーし、どの重量でも最良の小指ターンは 2
+    です：重くしてもピン変化は減りません。比較として、ステップ交換バリアントは
+    (22, 7, 2) に位置します：トレース難易度も小指ターンも同じですが、ピン変化が 1 回多く、
+    Tommy の解法に厳密に支配されます。
+</p>
+
+<p>
+    <b>結論。</b>5 つの下限はすべて 1 つの解法によって達成されます：Tommy の同時 7-simul は 7
+    ステップ、5 個のメモ、6 回のピン変化、2 回の小指ターン、トレース難易度 22 を持ちます。さらに、
+    第 5 の下限の列挙は、他の 4 つの量を固定すると軌道を 2 つだけ残し、そのトレース難易度は 22 と 24
+    です。したがって組み合わせスコア (22, 6, 2) を達成する軌道はちょうど 1 つです：Tommy の解法は、
+    クロックの対称性を除いて、ノーフリップ 7-simul クラスにおける<b>唯一の最適解</b>です。この
+    クラスの中では、もはや最適化の余地はありません：5 つの数のどれか 1 つを改善するには、クラスの
+    前提のどれかを破らなければなりません&mdash;クロックを裏返すこと、背面を読むこと、インスペクション
+    時にピン順序を選ぶこと、あるいは同時形式を離れることです。
+</p>
+</div>
+
+<div id="tommy-content-de" class="lang-block" data-lang="de" style="display:none;">
+<h2>Warum Tommys Methode optimal ist</h2>
+<p>
+    Die Memo-Untergrenze oben ist nur eine von fünf Untergrenzen, die dieselbe Klasse von Verfahren
+    beherrschen. Fixieren wir die Klasse ein für alle Mal: Das Verfahren ist <b>im Voraus
+    festgelegt</b>, es ist <b>No-Flip</b> und die Ausführung liest <b>nur die Vorderseite</b>, und seine
+    Züge kommen in Schritten von <b>zwei gleichzeitigen Rad-Drehungen</b> &mdash; das 7-Simul-Format.
+    Für ein Verfahren dieser Klasse betrachten wir fünf Größen: die Anzahl der Schritte, die Anzahl der
+    Memos, die Anzahl der <b>Pin-Wechsel</b> (über die Übergänge zwischen aufeinanderfolgenden
+    Schritten: wie viele Pins ihren Zustand ändern, mit Vielfachheit gezählt), die Anzahl der
+    <b>Kleinfinger-Züge</b> (Züge an den beiden unteren Rädern BL und BR) und die
+    <b>Trace-Schwierigkeit</b>, die in Grenze 5 unten definiert wird. Jede Größe hat eine Untergrenze,
+    und &mdash; das ist der Punkt dieses Abschnitts &mdash; ein Verfahren erreicht alle fünf
+    gleichzeitig: <a href="../clock/7simul_intro.html">Tommys 7 Simul</a> in seiner vollständig
+    simultanen Form. Jede Grenze ist mit der Art ihres Beweises gekennzeichnet.
+</p>
+<p>
+    <b>1. Mindestens 7 Schritte</b> <i>(elementare lineare Algebra)</i>. In der Formulierung oben
+    bedeutet das Lösen der Clock, $$T x = -(\text{initial state})$$ für jeden Scramble zu lösen; die
+    Spalten der Zugmatrix $$T$$ müssen also alle 14 Zifferblatt-Koordinaten aufspannen &mdash; jede
+    Koordinate muss unabhängig kontrollierbar sein. Ein Schritt dreht 2 Räder gleichzeitig und trägt
+    daher genau 2 Zugspalten bei. Mit $$s$$ Schritten gibt es $$2s$$ Spalten, und einen
+    14-dimensionalen Raum aufzuspannen erzwingt $$2s \ge 14$$, also $$s \ge 7$$. Tommys Verfahren
+    verwendet genau 7 Schritte.
+</p>
+<p>
+    <b>2. Mindestens 5 Memos</b> <i>(Abzählen)</i>. Das ist der Satz des
+    <a href="#memo-lower-bound">vorigen Abschnitts</a>: Ist die Vorderseite überall 0, gibt es $$12^5$$
+    verschiedene Rückseiten, aber nur $$12^k$$ Kombinationen von $$k$$ Memos; zwei verschiedene
+    Rückseiten müssten sich also ein Memo teilen und identische Züge erhalten &mdash; unmöglich. Daher
+    $$k \ge 5$$. Tommys simultanes Verfahren speichert genau 5 Werte.
+</p>
+<p>
+    <b>3. Mindestens 6 Pin-Wechsel</b> <i>(strukturell: ein Lemma über die Zahnradregeln)</i>.
+    <b>Spaltenlemma:</b> Fixiert man eine Pin-Maske, so hängt die Wirkungsspalte eines Zugs nur von der
+    Maske und vom Zustand des Pins des eigenen Rads ab, nicht davon, an welcher Ecke das Rad sitzt
+    &mdash; jede Maske erzeugt also höchstens zwei verschiedene Spalten. (Das Lemma liest man an den
+    Zahnradregeln ab; die endlich vielen Fälle sind erschöpfend geprüft: Alle 64 Masken/Rad-
+    Kombinationen liefern 30 verschiedene Spalten, und jede brauchbare Maske liefert zwei verschiedene.)
+    Ein lösendes Verfahren hat ein invertierbares $$T$$, seine 14 Spalten sind also paarweise
+    verschieden. Zwei Schritte mit derselben Maske würden dasselbe Spaltenpaar benutzen &mdash;
+    unmöglich; und die Masken &bdquo;alle oben&ldquo; und &bdquo;alle unten&ldquo; erzeugen jeweils nur
+    eine Spalte, können also nie einen Schritt tragen. Die 7 Schritte benutzen daher 7 verschiedene
+    Masken. Verschiedene Masken unterscheiden sich in mindestens einem Pin, so dass jeder der 6
+    Übergänge zwischen aufeinanderfolgenden Schritten mindestens 1 Pin-Wechsel beiträgt: insgesamt
+    mindestens 6. (Formal ist die Zahl der Pin-Wechsel mindestens die Länge des kürzesten Hamiltonwegs
+    durch die 7 Masken, der 6 Kanten hat.) Tommys Schrittfolge ändert an jedem Übergang genau einen Pin
+    &mdash; ein Gray-Weg &mdash; und erreicht genau 6.
+</p>
+<p>
+    <b>4. Mindestens 2 Kleinfinger-Züge</b> <i>(strukturell: ein Rang-Argument)</i>. <b>Identität der
+    oberen Räder:</b> Jeder Zug eines oberen Rads (TL oder TR) ändert unter jeder Maske das obere
+    Zifferblatt $$U$$ der Vorderseite und das mittlere Zifferblatt $$C$$ der Vorderseite um denselben
+    Betrag und ändert die Rückseiten-Koordinaten $$c$$ und $$d$$ um denselben Betrag. (Wieder eine
+    endliche Prüfung: Alle 32 Spalten der oberen Räder erfüllen beide Identitäten.) Jede Spalte eines
+    oberen Rads liegt also im Unterraum $$\{v : v_U = v_C,\ v_c = v_d\}$$, der die Dimension
+    $$14 - 2 = 12$$ hat. Macht ein Verfahren $$b$$ Züge an unteren Rädern, so können höchstens $$b$$
+    seiner Spalten diesen Unterraum verlassen, also $$\mathrm{rank}(T) \le 12 + b$$. Invertierbarkeit
+    erzwingt Rang 14, daher $$b \ge 2$$. Tommys Verfahren macht genau 2 Züge an unteren Rädern: den
+    ersten Zug an BL und den sechsten Zug an BR.
+</p>
+<p>
+    <b>5. Trace-Schwierigkeit mindestens 22</b> <i>(computerunterstützt: vollständige Aufzählung)</i>.
+    Die Trace-Schwierigkeit zählt, was der Solver tatsächlich auswendig lernen muss, nach einer strengen
+    Buchführung: Jeder Memo-Zug muss selbst einer der gespeicherten Werte sein, gegeben durch eine
+    einzige Formel in den anfänglichen Zifferblatt-Stellungen &mdash; mehrere gespeicherte Werte während
+    der Ausführung zu kombinieren ist nicht erlaubt &mdash; und die Schwierigkeit ist die Gesamtzahl der
+    Zifferblatt-Terme in den 5 gespeicherten Formeln. Diese Grenze wird durch vollständige Aufzählung
+    bewiesen, und die Aufzählung lässt sich klein halten, indem man die anderen vier Größen zuerst auf
+    die von den Grenzen 1&ndash;4 erzwungenen Werte fixiert: genau 7 Schritte, genau 5 Memos, genau 6
+    Pin-Wechsel und genau 2 Kleinfinger-Züge. Jedes legale vollständig simultane Verfahren, das alle vier
+    fixierten Bedingungen erfüllt, wurde aufgezählt: Es gibt nur 2 wesentlich verschiedene Verfahren
+    (Bahnen unter den Symmetrien des Modells; 8 konkrete Verfahren), und ihre Trace-Schwierigkeiten sind
+    22 und 24. Das kleinere ist Tommys: Seine Formeln $$c - d$$, $$U - UR - L - r$$, $$d - r$$,
+    $$-U + UR + C + DL - D + l + r$$ und $$UL - L - R + DR + u - c + d$$ haben 2, 2, 4, 7 und 7 Terme.
+    Mit den anderen Bedingungen auf ihren Optima fixiert ist die Trace-Schwierigkeit also mindestens 22,
+    und 22 wird von genau einem Verfahren erreicht. Zum Kontext: Ohne Fixierung ist die minimale
+    Trace-Schwierigkeit über die ganze Klasse ebenfalls 22 &mdash; die vollständige Aufzählung der
+    Klasse (3,948 Bahnen; 15,792 konkrete Verfahren) zeigt 120 Bahnen, die Gewicht 22 erreichen
+    &mdash; aber Eindeutigkeit gilt nur beim kombinierten Wert (22, 6, 2). Dies ist ein Beweis
+    computerunterstützter Art, anders als die analytischen Grenzen oben.
+</p>
+<p>
+    <b>Das optimale Verfahren konkret.</b> In Ausführungsreihenfolge sind seine fünf Memos
+    M1 = $$c - d$$ (2 Terme), M2 = $$U - UR - L - r$$ (4 Terme), M3 = $$d - r$$ (2 Terme),
+    M4 = $$-U + UR + C + DL - D + l + r$$ (7 Terme) und M5 = $$UL - L + DR - R + u - c + d$$
+    (7 Terme) &mdash; die Formeln aus Grenze 5, in der Reihenfolge, in der sie verbraucht
+    werden. Alle Koeffizienten sind ±1, also muss kein Memo jemals verdoppelt werden.
+    Tommys veröffentlichte Methode speichert einen sechsten Wert, sein M3 ($$L - U$$); die
+    simultane Form speichert ihn gar nicht: In Schritt 2 gleicht das obere rechte Rad $$U$$
+    live an $$L$$ an, als intuitiver Zug. Beim Demo-Scramble der Tutorial-Seiten nehmen die
+    fünf Memos die Werte M1 = -1, M2 = 3, M3 = -2, M4 = -3, M5 = 5 an. Die vollständige
+    Schritt-für-Schritt-Tabelle steht auf der Tutorial-Seite zu
+    <a href="../clock/7simul_intro.html">Tommys 7 Simul</a>.
+</p>
+<p>
+    Derselbe Zensus, aufgeschlüsselt nach Trace-Schwierigkeit, gibt die beste erreichbare
+    Ergonomie bei jedem Gewicht (die erste Zeile ist der optimale Punkt (22, 6, 2) selbst):
+</p>
+<table class="table" style="margin: auto;">
+<thead><tr><th>Trace-Schwierigkeit</th><th>Pin-Wechsel</th><th>Kleinfinger-Züge</th><th>Terme der 5 Memos</th></tr></thead>
+<tbody>
+<tr><td><b>22</b></td><td><b>6</b></td><td><b>2</b></td><td><b>2, 2, 4, 7, 7</b></td></tr>
+<tr><td>24</td><td>6</td><td>2</td><td>2, 4, 4, 7, 7</td></tr>
+<tr><td>26</td><td>7</td><td>2</td><td>2, 4, 5, 6, 9</td></tr>
+<tr><td>28</td><td>7</td><td>2</td><td>2, 2, 5, 9, 10</td></tr>
+<tr><td>30</td><td>8</td><td>2</td><td>2, 4, 5, 9, 10</td></tr>
+<tr><td>32</td><td>7</td><td>2</td><td>2, 5, 8, 8, 9</td></tr>
+<tr><td>34</td><td>7</td><td>2</td><td>4, 5, 8, 8, 9</td></tr>
+<tr><td>36</td><td>9</td><td>2</td><td>2, 5, 6, 9, 14</td></tr>
+<tr><td>38</td><td>7</td><td>2</td><td>2, 7, 9, 9, 11</td></tr>
+<tr><td>40</td><td>7</td><td>2</td><td>5, 8, 8, 9, 10</td></tr>
+</tbody></table>
+<p>
+    Der Zensus umfasst 24 Gewichte, von 22 bis 50, und bei jedem Gewicht ist die beste
+    Kleinfinger-Zahl 2: Schwerer zu werden kauft niemals weniger Pin-Wechsel. Zum Vergleich:
+    Eine schrittvertauschte Variante liegt bei (22, 7, 2) &mdash; gleiche
+    Trace-Schwierigkeit, gleiche Kleinfinger-Zahl, aber ein Pin-Wechsel mehr &mdash; also von
+    Tommys Verfahren strikt dominiert.
+</p>
+
+<p>
+    <b>Fazit.</b> Alle fünf Grenzen werden von einem einzigen Verfahren erreicht: Tommys simultanes
+    7-Simul hat 7 Schritte, 5 Memos, 6 Pin-Wechsel, 2 Kleinfinger-Züge und Trace-Schwierigkeit 22. Mehr
+    noch: Die Aufzählung in Grenze 5 lässt bei Fixierung der anderen vier Größen nur zwei Bahnen übrig,
+    mit Trace-Schwierigkeiten 22 und 24; der kombinierte Wert (22, 6, 2) wird also von genau einer Bahn
+    erreicht: Tommys Verfahren ist das <b>eindeutige Optimum</b> in der No-Flip-7-Simul-Klasse, bis auf
+    die Symmetrien der Clock. Innerhalb dieser Klasse gibt es nichts mehr zu optimieren: Einen der fünf
+    Werte zu verbessern erfordert, eine Voraussetzung der Klasse zu brechen &mdash; die Clock
+    umzudrehen, die Rückseite zu lesen, die Pin-Reihenfolge bei der Inspektion zu wählen oder das
+    simultane Format zu verlassen.
+</p>
+</div>
+
+<div id="tommy-content-fr" class="lang-block" data-lang="fr" style="display:none;">
+<h2>Pourquoi la méthode de Tommy est optimale</h2>
+<p>
+    La borne sur les mémos ci-dessus n'est qu'une des cinq bornes inférieures qui gouvernent la même
+    classe de méthodes. Fixons la classe une fois pour toutes : la méthode est <b>fixée à
+    l'avance</b>, elle est <b>sans retournement</b> (no-flip) et l'exécution ne lit <b>que la face
+    avant</b>, et ses coups se font par étapes de <b>deux rotations de molettes simultanées</b>
+    &mdash; le format 7-simul. Pour une méthode de cette classe, considérons cinq quantités : le
+    nombre d'étapes, le nombre de mémos, le nombre de <b>changements de pins</b> (sur les intervalles
+    entre étapes consécutives, combien de pins changent d'état, comptés avec multiplicité), le nombre
+    de <b>coups d'auriculaire</b> (les coups sur les deux molettes du bas, BL et BR), et la
+    <b>difficulté de traçage</b>, définie dans la borne 5 ci-dessous. Chaque quantité a une borne
+    inférieure, et &mdash; c'est le point de cette section &mdash; une méthode les atteint toutes les
+    cinq à la fois : le <a href="../clock/7simul_intro.html">7 Simul de Tommy</a>, dans sa forme
+    entièrement simultanée. Chaque borne est étiquetée par le type de preuve dont elle dispose.
+</p>
+<p>
+    <b>1. Au moins 7 étapes</b> <i>(algèbre linéaire élémentaire)</i>. Dans la formulation ci-dessus,
+    résoudre la Clock revient à résoudre $$T x = -(\text{initial state})$$ pour chaque mélange, donc
+    les colonnes de la matrice des coups $$T$$ doivent engendrer les 14 coordonnées des cadrans
+    &mdash; chaque coordonnée doit pouvoir être contrôlée indépendamment. Une étape fait tourner 2
+    molettes à la fois, donc elle contribue exactement 2 colonnes de coups. Avec $$s$$ étapes il y a
+    $$2s$$ colonnes, et engendrer un espace de dimension 14 force $$2s \ge 14$$, c'est-à-dire
+    $$s \ge 7$$. La méthode de Tommy utilise exactement 7 étapes.
+</p>
+<p>
+    <b>2. Au moins 5 mémos</b> <i>(dénombrement)</i>. C'est le théorème de la
+    <a href="#memo-lower-bound">section précédente</a> : avec la face avant entièrement à 0, il y a
+    $$12^5$$ faces arrière différentes mais seulement $$12^k$$ combinaisons de $$k$$ mémos, donc deux
+    faces arrière différentes devraient partager un même mémo et recevoir des coups identiques
+    &mdash; impossible. Donc $$k \ge 5$$. La méthode simultanée de Tommy stocke exactement 5 valeurs.
+</p>
+<p>
+    <b>3. Au moins 6 changements de pins</b> <i>(structurel : un lemme sur les règles
+    d'engrenage)</i>. <b>Lemme des colonnes :</b> fixons un masque de pins ; la colonne d'effet d'un
+    coup ne dépend que du masque et de l'état du pin de la molette elle-même, pas du coin où se trouve
+    la molette &mdash; chaque masque produit donc au plus deux colonnes distinctes. (Le lemme se lit
+    sur les règles d'engrenage ; les cas, en nombre fini, sont vérifiés exhaustivement : les 64
+    combinaisons masque/molette donnent 30 colonnes distinctes, et chaque masque utilisable en donne
+    deux différentes.) Une méthode qui résout a une matrice $$T$$ inversible, donc ses 14 colonnes
+    sont deux à deux distinctes. Deux étapes avec le même masque utiliseraient la même paire de
+    colonnes, ce qui est donc impossible ; et les masques « tous en haut » et « tous en bas » ne
+    produisent qu'une seule colonne chacun, donc ne peuvent jamais porter une étape. Les 7 étapes
+    utilisent ainsi 7 masques distincts. Deux masques distincts diffèrent par au moins un pin, donc
+    chacun des 6 intervalles entre étapes consécutives contribue au moins 1 changement de pin : au
+    moins 6 au total. (Formellement, les changements de pins sont au moins la longueur du plus court
+    chemin hamiltonien à travers les 7 masques, qui a 6 arêtes.) L'ordre des étapes de Tommy change
+    exactement un pin à chaque intervalle &mdash; un chemin de Gray &mdash; atteignant exactement 6.
+</p>
+<p>
+    <b>4. Au moins 2 coups d'auriculaire</b> <i>(structurel : un argument de rang)</i>. <b>Identité
+    des molettes du haut :</b> tout coup d'une molette du haut (TL ou TR), sous n'importe quel masque,
+    modifie le cadran avant du haut $$U$$ et le cadran avant central $$C$$ de la même quantité, et
+    modifie les coordonnées arrière $$c$$ et $$d$$ de la même quantité. (Là encore, une vérification
+    finie : les 32 colonnes des molettes du haut satisfont les deux identités.) Toute colonne de
+    molette du haut se trouve donc dans le sous-espace $$\{v : v_U = v_C,\ v_c = v_d\}$$, de
+    dimension $$14 - 2 = 12$$. Si une méthode fait $$b$$ coups de molettes du bas, au plus $$b$$ de
+    ses colonnes peuvent quitter ce sous-espace, donc $$\mathrm{rank}(T) \le 12 + b$$.
+    L'inversibilité force le rang 14, d'où $$b \ge 2$$. La méthode de Tommy fait exactement 2 coups de
+    molettes du bas : le premier coup sur BL et le sixième coup sur BR.
+</p>
+<p>
+    <b>5. Difficulté de traçage au moins 22</b> <i>(assisté par ordinateur : énumération
+    complète)</i>. La difficulté de traçage compte ce que le solver doit réellement mémoriser, selon
+    une comptabilité stricte : chaque coup mémo doit lui-même être l'une des valeurs stockées, donnée
+    par une seule formule dans les lectures initiales des cadrans &mdash; combiner plusieurs valeurs
+    stockées pendant l'exécution n'est pas permis &mdash; et la difficulté est le nombre total de
+    termes de cadrans dans les 5 formules stockées. Cette borne est prouvée par énumération complète,
+    et l'énumération peut rester petite en fixant d'abord les quatre autres quantités aux valeurs
+    forcées par les bornes 1&ndash;4 : exactement 7 étapes, exactement 5 mémos, exactement 6
+    changements de pins et exactement 2 coups d'auriculaire. Toute méthode entièrement simultanée
+    légale satisfaisant les quatre conditions fixées a été énumérée : il n'y a que 2 méthodes
+    essentiellement distinctes (orbites sous les symétries du modèle ; 8 méthodes concrètes), et
+    leurs difficultés de traçage sont 22 et 24. La plus petite est celle de Tommy : ses formules
+    $$c - d$$, $$U - UR - L - r$$, $$d - r$$, $$-U + UR + C + DL - D + l + r$$ et
+    $$UL - L - R + DR + u - c + d$$ ont 2, 2, 4, 7 et 7 termes. Donc, les autres conditions étant
+    fixées à leurs optima, la difficulté de traçage est au moins 22, et 22 n'est atteint que par une
+    seule méthode. Pour le contexte : sans fixation, la difficulté de traçage minimale sur toute la
+    classe est aussi 22 &mdash; l'énumération complète de la classe (3,948 orbites ; 15,792 méthodes
+    concrètes) montre que 120 orbites atteignent le poids 22 &mdash; mais l'unicité ne vaut qu'au
+    score combiné (22, 6, 2). C'est une preuve de type assisté par ordinateur, contrairement aux
+    bornes analytiques ci-dessus.
+</p>
+<p>
+    <b>La méthode de la frontière, concrètement.</b> Dans l'ordre d'exécution, ses cinq mémos
+    sont M1 = $$c - d$$ (2 termes), M2 = $$U - UR - L - r$$ (4 termes), M3 = $$d - r$$
+    (2 termes), M4 = $$-U + UR + C + DL - D + l + r$$ (7 termes) et
+    M5 = $$UL - L + DR - R + u - c + d$$ (7 termes) &mdash; les formules de la borne 5, dans
+    l'ordre où elles sont dépensées. Tous les coefficients sont ±1, donc aucun mémo n'a
+    jamais besoin d'être doublé. La méthode publiée de Tommy stocke une sixième valeur, son
+    M3 ($$L - U$$) ; la forme simultanée ne la stocke pas du tout : à l'étape 2, la molette
+    supérieure droite aligne $$U$$ sur $$L$$ en direct, comme un coup intuitif. Sur le mélange
+    de démonstration des pages de tutoriel, les cinq mémos valent M1 = -1, M2 = 3, M3 = -2,
+    M4 = -3, M5 = 5. Le tableau complet, étape par étape, se trouve sur la page de tutoriel
+    du <a href="../clock/7simul_intro.html">7 Simul de Tommy</a>.
+</p>
+<p>
+    Le même recensement, ventilé par difficulté de traçage, donne la meilleure ergonomie
+    atteignable à chaque poids (la première ligne est le point de frontière (22, 6, 2)
+    lui-même) :
+</p>
+<table class="table" style="margin: auto;">
+<thead><tr><th>Difficulté de traçage</th><th>Changements de pins</th><th>Coups d'auriculaire</th><th>Termes des 5 mémos</th></tr></thead>
+<tbody>
+<tr><td><b>22</b></td><td><b>6</b></td><td><b>2</b></td><td><b>2, 2, 4, 7, 7</b></td></tr>
+<tr><td>24</td><td>6</td><td>2</td><td>2, 4, 4, 7, 7</td></tr>
+<tr><td>26</td><td>7</td><td>2</td><td>2, 4, 5, 6, 9</td></tr>
+<tr><td>28</td><td>7</td><td>2</td><td>2, 2, 5, 9, 10</td></tr>
+<tr><td>30</td><td>8</td><td>2</td><td>2, 4, 5, 9, 10</td></tr>
+<tr><td>32</td><td>7</td><td>2</td><td>2, 5, 8, 8, 9</td></tr>
+<tr><td>34</td><td>7</td><td>2</td><td>4, 5, 8, 8, 9</td></tr>
+<tr><td>36</td><td>9</td><td>2</td><td>2, 5, 6, 9, 14</td></tr>
+<tr><td>38</td><td>7</td><td>2</td><td>2, 7, 9, 9, 11</td></tr>
+<tr><td>40</td><td>7</td><td>2</td><td>5, 8, 8, 9, 10</td></tr>
+</tbody></table>
+<p>
+    Le recensement couvre 24 poids, de 22 à 50, et à chaque poids le meilleur nombre de
+    coups d'auriculaire est 2 : alourdir le mémo n'achète jamais moins de changements de
+    pins. À titre de comparaison, une variante avec étapes échangées se situe à
+    (22, 7, 2) : même difficulté de traçage, même nombre de coups d'auriculaire, mais un
+    changement de pin de plus &mdash; elle est donc strictement dominée par la méthode de
+    Tommy.
+</p>
+
+<p>
+    <b>Conclusion.</b> Les cinq bornes sont atteintes par une seule méthode : le 7-simul simultané de
+    Tommy a 7 étapes, 5 mémos, 6 changements de pins, 2 coups d'auriculaire et une difficulté de
+    traçage de 22. De plus, l'énumération de la borne 5, les quatre autres quantités étant fixées, ne
+    laisse que deux orbites, de difficultés de traçage 22 et 24, donc le score combiné (22, 6, 2) est
+    atteint par exactement une orbite : la méthode de Tommy est l'<b>optimum unique</b> dans la
+    classe 7-simul sans retournement, aux symétries de la Clock près. Dans cette classe, il ne reste
+    rien à optimiser : améliorer l'un des cinq nombres exige de briser une hypothèse de la classe
+    &mdash; retourner la Clock, lire la face arrière, choisir l'ordre des pins au moment de
+    l'inspection, ou quitter le format simultané.
+</p>
+</div>
+
+<div id="tommy-content-it" class="lang-block" data-lang="it" style="display:none;">
+<h2>Perché il metodo di Tommy è ottimale</h2>
+<p>
+    Il limite inferiore sui memo qui sopra è solo uno dei cinque limiti inferiori che governano la
+    stessa classe di metodi. Fissiamo la classe una volta per tutte: il metodo è <b>fissato in
+    anticipo</b>, è <b>no-flip</b> e l'esecuzione legge <b>solo la faccia anteriore</b>, e le sue
+    mosse avvengono in passi di <b>due rotazioni di rotelle simultanee</b> &mdash; il formato
+    7-simul. Per un metodo di questa classe, consideriamo cinque quantità: il numero di passi, il
+    numero di memo, il numero di <b>cambi di pin</b> (sugli intervalli tra passi consecutivi, quanti
+    pin cambiano stato, contati con molteplicità), il numero di <b>mosse di mignolo</b> (mosse sulle
+    due rotelle inferiori BL e BR), e la <b>difficoltà di tracciamento</b>, definita nel limite 5 qui
+    sotto. Ogni quantità ha un limite inferiore, e &mdash; questo è il punto di questa sezione &mdash;
+    un metodo li raggiunge tutti e cinque insieme: il <a href="../clock/7simul_intro.html">7 Simul di
+    Tommy</a>, nella sua forma completamente simultanea. Ogni limite è etichettato con il tipo di
+    prova di cui dispone.
+</p>
+<p>
+    <b>1. Almeno 7 passi</b> <i>(algebra lineare elementare)</i>. Nella formulazione qui sopra,
+    risolvere la Clock significa risolvere $$T x = -(\text{initial state})$$ per ogni scramble,
+    quindi le colonne della matrice delle mosse $$T$$ devono generare tutte le 14 coordinate dei
+    quadranti &mdash; ogni coordinata deve essere controllabile indipendentemente. Un passo ruota 2
+    rotelle alla volta, quindi contribuisce esattamente con 2 colonne di mosse. Con $$s$$ passi ci
+    sono $$2s$$ colonne, e generare uno spazio di dimensione 14 forza $$2s \ge 14$$, cioè
+    $$s \ge 7$$. Il metodo di Tommy usa esattamente 7 passi.
+</p>
+<p>
+    <b>2. Almeno 5 memo</b> <i>(conteggio)</i>. Questo è il teorema della
+    <a href="#memo-lower-bound">sezione precedente</a>: con la faccia anteriore tutta a 0 ci sono
+    $$12^5$$ facce posteriori diverse ma solo $$12^k$$ combinazioni di $$k$$ memo, quindi due facce
+    posteriori diverse dovrebbero condividere lo stesso memo e ricevere mosse identiche &mdash;
+    impossibile. Dunque $$k \ge 5$$. Il metodo simultaneo di Tommy memorizza esattamente 5 valori.
+</p>
+<p>
+    <b>3. Almeno 6 cambi di pin</b> <i>(strutturale: un lemma sulle regole degli ingranaggi)</i>.
+    <b>Lemma delle colonne:</b> fissata una maschera di pin, la colonna di effetto di una mossa
+    dipende solo dalla maschera e dallo stato del pin della rotella stessa, non dall'angolo in cui si
+    trova la rotella &mdash; quindi ogni maschera produce al massimo due colonne distinte. (Il lemma
+    si legge dalle regole degli ingranaggi; i casi, in numero finito, sono verificati esaustivamente:
+    tutte le 64 combinazioni maschera/rotella danno 30 colonne distinte, e ogni maschera utilizzabile
+    ne dà due diverse.) Un metodo risolutivo ha $$T$$ invertibile, quindi le sue 14 colonne sono a
+    due a due distinte. Due passi con la stessa maschera userebbero la stessa coppia di colonne, il
+    che è quindi impossibile; e le maschere &laquo;tutti su&raquo; e &laquo;tutti giù&raquo;
+    producono una sola colonna ciascuna, quindi non possono mai ospitare un passo. I 7 passi usano
+    quindi 7 maschere distinte. Maschere distinte differiscono in almeno un pin, quindi ciascuno dei
+    6 intervalli tra passi consecutivi contribuisce almeno 1 cambio di pin: almeno 6 in totale.
+    (Formalmente, i cambi di pin sono almeno la lunghezza del cammino hamiltoniano più corto
+    attraverso le 7 maschere, che ha 6 archi.) L'ordine dei passi di Tommy cambia esattamente un pin
+    a ogni intervallo &mdash; un cammino di Gray &mdash; raggiungendo esattamente 6.
+</p>
+<p>
+    <b>4. Almeno 2 mosse di mignolo</b> <i>(strutturale: un argomento di rango)</i>. <b>Identità
+    delle rotelle superiori:</b> ogni mossa di una rotella superiore (TL o TR), sotto qualsiasi
+    maschera, cambia il quadrante anteriore superiore $$U$$ e il quadrante anteriore centrale $$C$$
+    della stessa quantità, e cambia le coordinate posteriori $$c$$ e $$d$$ della stessa quantità.
+    (Anche qui una verifica finita: tutte le 32 colonne delle rotelle superiori soddisfano entrambe
+    le identità.) Ogni colonna di rotella superiore giace quindi nel sottospazio
+    $$\{v : v_U = v_C,\ v_c = v_d\}$$, che ha dimensione $$14 - 2 = 12$$. Se un metodo fa $$b$$
+    mosse di rotelle inferiori, al massimo $$b$$ delle sue colonne possono lasciare questo
+    sottospazio, quindi $$\mathrm{rank}(T) \le 12 + b$$. L'invertibilità forza il rango 14, quindi
+    $$b \ge 2$$. Il metodo di Tommy fa esattamente 2 mosse di rotelle inferiori: la prima mossa su BL
+    e la sesta mossa su BR.
+</p>
+<p>
+    <b>5. Difficoltà di tracciamento almeno 22</b> <i>(assistita dal computer: enumerazione
+    completa)</i>. La difficoltà di tracciamento conta ciò che il solver deve effettivamente
+    memorizzare, con una contabilità rigorosa: ogni mossa memo deve essere essa stessa uno dei valori
+    memorizzati, dato da un'unica formula nelle letture iniziali dei quadranti &mdash; combinare più
+    valori memorizzati durante l'esecuzione non è permesso &mdash; e la difficoltà è il numero totale
+    di termini di quadrante nelle 5 formule memorizzate. Questo limite è provato per enumerazione
+    completa, e l'enumerazione può essere mantenuta piccola fissando prima le altre quattro quantità
+    ai valori forzati dai limiti 1&ndash;4: esattamente 7 passi, esattamente 5 memo, esattamente 6
+    cambi di pin ed esattamente 2 mosse di mignolo. Ogni metodo completamente simultaneo legale che
+    soddisfa tutte e quattro le condizioni fissate è stato enumerato: ci sono solo 2 metodi
+    essenzialmente distinti (orbite sotto le simmetrie del modello; 8 metodi concreti), e le loro
+    difficoltà di tracciamento sono 22 e 24. Il più piccolo è quello di Tommy: le sue formule
+    $$c - d$$, $$U - UR - L - r$$, $$d - r$$, $$-U + UR + C + DL - D + l + r$$ e
+    $$UL - L - R + DR + u - c + d$$ hanno 2, 2, 4, 7 e 7 termini. Quindi, con le altre condizioni
+    fissate ai loro ottimi, la difficoltà di tracciamento è almeno 22, e 22 è raggiunto da esattamente
+    un metodo. Per contesto: senza fissare nulla, la difficoltà di tracciamento minima sull'intera
+    classe è comunque 22 &mdash; l'enumerazione completa della classe (3,948 orbite; 15,792 metodi
+    concreti) mostra che 120 orbite raggiungono il peso 22 &mdash; ma l'unicità vale solo al
+    punteggio combinato (22, 6, 2). È una prova di tipo assistito dal computer, a differenza dei
+    limiti analitici qui sopra.
+</p>
+<p>
+    <b>Il metodo alla frontiera, concretamente.</b> In ordine di esecuzione, i suoi cinque
+    memo sono M1 = $$c - d$$ (2 termini), M2 = $$U - UR - L - r$$ (4 termini), M3 = $$d - r$$
+    (2 termini), M4 = $$-U + UR + C + DL - D + l + r$$ (7 termini) e
+    M5 = $$UL - L + DR - R + u - c + d$$ (7 termini) &mdash; le formule del limite 5,
+    nell'ordine in cui vengono spese. Tutti i coefficienti sono ±1, quindi nessun memo
+    deve mai essere raddoppiato. Il metodo pubblicato da Tommy memorizza un sesto valore, il
+    suo M3 ($$L - U$$); la forma simultanea non lo memorizza affatto: nel passo 2, la rotella
+    in alto a destra allinea $$U$$ a $$L$$ dal vivo, come mossa intuitiva. Nello scramble
+    dimostrativo usato dalle pagine tutorial, i cinque memo valgono M1 = -1, M2 = 3,
+    M3 = -2, M4 = -3, M5 = 5. La tabella completa, passo per passo, è nella pagina tutorial
+    del <a href="../clock/7simul_intro.html">7 Simul di Tommy</a>.
+</p>
+<p>
+    Lo stesso censimento, suddiviso per difficoltà di tracciamento, dà la migliore ergonomia
+    raggiungibile a ciascun peso (la prima riga è il punto di frontiera (22, 6, 2) stesso):
+</p>
+<table class="table" style="margin: auto;">
+<thead><tr><th>Difficoltà di tracciamento</th><th>Cambi di pin</th><th>Mosse di mignolo</th><th>Termini dei 5 memo</th></tr></thead>
+<tbody>
+<tr><td><b>22</b></td><td><b>6</b></td><td><b>2</b></td><td><b>2, 2, 4, 7, 7</b></td></tr>
+<tr><td>24</td><td>6</td><td>2</td><td>2, 4, 4, 7, 7</td></tr>
+<tr><td>26</td><td>7</td><td>2</td><td>2, 4, 5, 6, 9</td></tr>
+<tr><td>28</td><td>7</td><td>2</td><td>2, 2, 5, 9, 10</td></tr>
+<tr><td>30</td><td>8</td><td>2</td><td>2, 4, 5, 9, 10</td></tr>
+<tr><td>32</td><td>7</td><td>2</td><td>2, 5, 8, 8, 9</td></tr>
+<tr><td>34</td><td>7</td><td>2</td><td>4, 5, 8, 8, 9</td></tr>
+<tr><td>36</td><td>9</td><td>2</td><td>2, 5, 6, 9, 14</td></tr>
+<tr><td>38</td><td>7</td><td>2</td><td>2, 7, 9, 9, 11</td></tr>
+<tr><td>40</td><td>7</td><td>2</td><td>5, 8, 8, 9, 10</td></tr>
+</tbody></table>
+<p>
+    Il censimento copre 24 pesi, da 22 a 50, e a ogni peso il miglior conteggio del mignolo
+    è 2: appesantire il memo non compra mai meno cambi di pin. Per confronto, una variante con i passi scambiati si trova a (22, 7, 2): la stessa difficoltà di tracciamento
+    e lo stesso conteggio del mignolo, ma un cambio di pin in più &mdash; quindi è
+    strettamente dominata dal metodo di Tommy.
+</p>
+
+<p>
+    <b>Conclusione.</b> Tutti e cinque i limiti sono raggiunti da un unico metodo: il 7-simul
+    simultaneo di Tommy ha 7 passi, 5 memo, 6 cambi di pin, 2 mosse di mignolo e difficoltà di
+    tracciamento 22. Inoltre, l'enumerazione del limite 5, con le altre quattro quantità fissate,
+    lascia solo due orbite, di difficoltà di tracciamento 22 e 24, quindi il punteggio combinato
+    (22, 6, 2) è raggiunto da esattamente un'orbita: il metodo di Tommy è l'<b>ottimo unico</b> nella
+    classe 7-simul no-flip, a meno delle simmetrie della Clock. In questa classe non resta nulla da
+    ottimizzare: migliorare uno qualsiasi dei cinque numeri richiede di infrangere un'ipotesi della
+    classe &mdash; girare la Clock, leggere la faccia posteriore, scegliere l'ordine dei pin al
+    momento dell'ispezione, o lasciare il formato simultaneo.
+</p>
+</div>
+
+<div id="tommy-content-ko" class="lang-block" data-lang="ko" style="display:none;">
+<h2>Tommy의 방법이 최적인 이유</h2>
+<p>
+    위의 메모 하한은 같은 부류의 해법을 지배하는 다섯 가지 하한 중 하나에 불과합니다. 먼저 부류를
+    고정합시다: 해법은 <b>미리 고정</b>되어 있고, <b>노플립</b>이며, 실행 중에는 <b>앞면만
+    읽고</b>, 그 턴은 <b>두 바퀴를 동시에 돌리는</b> 단계들로 이루어집니다 &mdash; 7-simul
+    형식입니다. 이 부류의 해법에 대해 다섯 가지 양을 생각합니다: 단계 수, 메모 수, <b>핀 변경
+    횟수</b>(연속한 단계 사이의 간격마다 상태가 바뀌는 핀의 수, 중복을 포함해 셉니다), <b>새끼손가락
+    턴 횟수</b>(아래쪽 두 바퀴 BL과 BR에서의 턴), 그리고 아래 하한 5에서 정의하는 <b>트레이스
+    난이도</b>입니다. 각 양마다 하한이 있고 &mdash; 그리고 이것이 이 절의 요점인데 &mdash; 하나의
+    해법이 다섯 가지를 모두 동시에 달성합니다: <a href="../clock/7simul_intro.html">Tommy의 7
+    Simul</a>의 완전 동시 버전입니다. 각 하한에는 그 증명의 종류가 표시되어 있습니다.
+</p>
+<p>
+    <b>1. 최소 7단계</b> <i>(초등 선형대수)</i>. 위의 정식화에서 클락을 푼다는 것은 모든 스크램블에
+    대해 $$T x = -(\text{initial state})$$를 푸는 것이므로, 턴 행렬 $$T$$의 열들은 14개의 다이얼
+    좌표 전체를 생성해야 합니다 &mdash; 모든 좌표가 독립적으로 제어 가능해야 합니다. 한 단계는 바퀴
+    2개를 동시에 돌리므로 정확히 2개의 턴 열을 제공합니다. $$s$$단계이면 $$2s$$개의 열이 있고,
+    14차원 공간을 생성하려면 $$2s \ge 14$$, 즉 $$s \ge 7$$이 필요합니다. Tommy의 해법은 정확히
+    7단계를 사용합니다.
+</p>
+<p>
+    <b>2. 최소 5개의 메모</b> <i>(세기)</i>. 이것은 <a href="#memo-lower-bound">앞 절</a>의
+    정리입니다: 앞면이 모두 0일 때 뒷면은 $$12^5$$가지로 다를 수 있지만 $$k$$개의 메모 조합은
+    $$12^k$$가지뿐이므로, 서로 다른 두 뒷면이 같은 메모를 공유하여 완전히 같은 턴을 받게 됩니다
+    &mdash; 불가능합니다. 따라서 $$k \ge 5$$입니다. Tommy의 동시 해법은 정확히 5개의 값을
+    저장합니다.
+</p>
+<p>
+    <b>3. 최소 6회의 핀 변경</b> <i>(구조적: 기어 규칙에 대한 보조정리)</i>. <b>열 보조정리:</b> 핀
+    마스크를 고정하면, 한 턴의 효과 열은 그 마스크와 그 바퀴 자체의 핀 상태에만 의존하고, 바퀴가 어느
+    모서리에 있는지는 의존하지 않습니다 &mdash; 따라서 각 마스크는 최대 두 개의 서로 다른 열을
+    만듭니다. (이 보조정리는 기어 규칙에서 읽어낼 수 있습니다; 유한한 경우들은 모두 철저히
+    확인되었습니다: 64가지 마스크/바퀴 조합은 30개의 서로 다른 열을 만들고, 사용 가능한 마스크는 모두
+    두 개의 서로 다른 열을 만듭니다.) 풀 수 있는 해법은 $$T$$가 가역이므로 14개의 열이 모두 서로
+    다릅니다. 같은 마스크를 쓰는 두 단계는 같은 열 쌍을 쓰게 되므로 불가능합니다; 그리고 모두 위와
+    모두 아래인 마스크는 각각 하나의 열만 만들므로 단계를 담당할 수 없습니다. 따라서 7단계는 7개의
+    서로 다른 마스크를 사용합니다. 서로 다른 마스크는 최소 하나의 핀이 다르므로, 연속한 단계 사이의
+    6개 간격은 각각 최소 1회의 핀 변경을 제공합니다: 합쳐서 최소 6회입니다. (형식적으로, 핀 변경
+    횟수는 7개 마스크를 지나는 최단 해밀턴 경로의 길이 이상이며, 그 경로는 6개의 간선을 가집니다.)
+    Tommy의 단계 순서는 각 간격마다 정확히 하나의 핀을 바꿉니다 &mdash; 그레이 경로입니다 &mdash;
+    정확히 6을 달성합니다.
+</p>
+<p>
+    <b>4. 최소 2회의 새끼손가락 턴</b> <i>(구조적: 계수 논증)</i>. <b>위쪽 바퀴 항등식:</b> 위쪽
+    바퀴(TL 또는 TR)의 모든 턴은 어떤 마스크 아래에서도 앞면 위쪽 다이얼 $$U$$와 앞면 중앙 다이얼
+    $$C$$를 같은 양만큼 바꾸고, 뒷면 좌표 $$c$$와 $$d$$를 같은 양만큼 바꿉니다. (이것도 유한한
+    확인입니다: 32개의 위쪽 바퀴 열이 모두 두 항등식을 만족합니다.) 따라서 위쪽 바퀴의 모든 열은
+    부분공간 $$\{v : v_U = v_C,\ v_c = v_d\}$$ 안에 있고, 그 차원은 $$14 - 2 = 12$$입니다. 해법이
+    아래쪽 바퀴 턴을 $$b$$회 한다면, 그 열 중 이 부분공간을 벗어날 수 있는 것은 최대 $$b$$개이므로
+    $$\mathrm{rank}(T) \le 12 + b$$입니다. 가역성은 계수 14를 강제하므로 $$b \ge 2$$입니다.
+    Tommy의 해법은 아래쪽 바퀴 턴을 정확히 2회 합니다: 첫 번째 턴은 BL, 여섯 번째 턴은 BR입니다.
+</p>
+<p>
+    <b>5. 트레이스 난이도 최소 22</b> <i>(컴퓨터 보조: 완전 열거)</i>. 트레이스 난이도는 엄격한 계산
+    방식으로, 솔버가 실제로 외워야 하는 것을 셉니다: 각 메모 턴은 그 자체가 저장된 값 중 하나여야
+    하고, 초기 다이얼 눈금들로 이루어진 하나의 공식으로 주어져야 합니다 &mdash; 실행 중에 여러
+    저장값을 조합하는 것은 허용되지 않습니다 &mdash; 그리고 난이도는 저장된 5개 공식에 등장하는
+    다이얼 항의 총 개수입니다. 이 하한은 완전 열거로 증명되며, 열거는 다른 네 가지 양을 하한
+    1&ndash;4가 강제하는 값에 먼저 고정함으로써 작게 유지할 수 있습니다: 정확히 7단계, 정확히 5개의
+    메모, 정확히 6회의 핀 변경, 정확히 2회의 새끼손가락 턴입니다. 네 가지 고정 조건을 모두 만족하는
+    합법적인 완전 동시 해법은 전부 열거되었습니다: 본질적으로 서로 다른 해법은 2개뿐이며(모델 대칭
+    아래에서의 궤도; 구체적인 해법은 8개), 그 트레이스 난이도는 22와 24입니다. 더 작은 쪽이 Tommy의
+    것입니다: 그의 공식 $$c - d$$, $$U - UR - L - r$$, $$d - r$$, $$-U + UR + C + DL - D + l + r$$,
+    $$UL - L - R + DR + u - c + d$$는 각각 2, 2, 4, 7, 7개의 항을 가집니다. 따라서 다른 조건들이
+    최적값에 고정된 아래에서는 트레이스 난이도가 최소 22이며, 22는 정확히 하나의 해법에 의해
+    달성됩니다. 참고로: 고정하지 않으면 부류 전체에서의 최소 트레이스 난이도도 역시 22입니다
+    &mdash; 부류 전체의 완전 열거(3,948개의 궤도; 15,792개의 구체적 해법)에 따르면 무게 22를
+    달성하는 궤도는 120개입니다 &mdash; 그러나 유일성은 결합 점수 (22, 6, 2)에서만 성립합니다.
+    여기의 다른 세기와 마찬가지로, 이것은 위의 해석적 하한들과 달리 컴퓨터 보조 방식의 증명입니다.
+</p>
+<p>
+    <b>프런티어 해법의 구체적인 모습.</b> 실행 순서대로, 그 다섯 개의 메모는 M1 = $$c - d$$(2항),
+    M2 = $$U - UR - L - r$$(4항), M3 = $$d - r$$(2항), M4 = $$-U + UR + C + DL - D + l + r$$(7항),
+    M5 = $$UL - L + DR - R + u - c + d$$(7항)입니다 &mdash; 하한 5의 공식들을 사용되는 순서대로
+    나열한 것입니다. 모든 계수는 ±1이므로, 어떤 메모도 두 배로 만들 필요가 없습니다. Tommy의
+    공개 방법은 여섯 번째 값인 그의 M3($$L - U$$)도 저장합니다; 동시 버전은 그것을 아예 저장하지
+    않습니다: 단계 2에서 오른쪽 위 바퀴가 직관적인 움직임으로 $$U$$를 $$L$$에 실시간으로
+    맞춥니다. 튜토리얼 페이지들이 사용하는 데모 스크램블에서는 다섯 메모의 값이 M1 = -1,
+    M2 = 3, M3 = -2, M4 = -3, M5 = 5입니다. 단계별 전체 표는
+    <a href="../clock/7simul_intro.html">Tommy의 7 Simul</a> 튜토리얼 페이지에 있습니다.
+</p>
+<p>
+    같은 전수 탐색을 트레이스 난이도별로 나누면 각 무게에서 달성할 수 있는 최상의 인체공학을
+    얻을 수 있습니다(첫 번째 행이 프런티어 점 (22, 6, 2) 그 자체입니다):
+</p>
+<table class="table" style="margin: auto;">
+<thead><tr><th>트레이스 난이도</th><th>핀 변경</th><th>새끼손가락 턴</th><th>5개 메모의 항 수</th></tr></thead>
+<tbody>
+<tr><td><b>22</b></td><td><b>6</b></td><td><b>2</b></td><td><b>2, 2, 4, 7, 7</b></td></tr>
+<tr><td>24</td><td>6</td><td>2</td><td>2, 4, 4, 7, 7</td></tr>
+<tr><td>26</td><td>7</td><td>2</td><td>2, 4, 5, 6, 9</td></tr>
+<tr><td>28</td><td>7</td><td>2</td><td>2, 2, 5, 9, 10</td></tr>
+<tr><td>30</td><td>8</td><td>2</td><td>2, 4, 5, 9, 10</td></tr>
+<tr><td>32</td><td>7</td><td>2</td><td>2, 5, 8, 8, 9</td></tr>
+<tr><td>34</td><td>7</td><td>2</td><td>4, 5, 8, 8, 9</td></tr>
+<tr><td>36</td><td>9</td><td>2</td><td>2, 5, 6, 9, 14</td></tr>
+<tr><td>38</td><td>7</td><td>2</td><td>2, 7, 9, 9, 11</td></tr>
+<tr><td>40</td><td>7</td><td>2</td><td>5, 8, 8, 9, 10</td></tr>
+</tbody></table>
+<p>
+    전수 탐색은 22부터 50까지 24개의 무게를 다루며, 모든 무게에서 최상의 새끼손가락 턴은
+    2입니다: 메모를 무겁게 해도 핀 변경은 줄지 않습니다. 비교하자면, 단계 교환 변형은 (22, 7, 2)에 위치합니다: 트레이스 난이도도 새끼손가락 턴도 같지만 핀 변경이 1번
+    더 많아, Tommy의 해법에 엄격히 지배됩니다.
+</p>
+
+<p>
+    <b>결론.</b> 다섯 가지 하한은 모두 하나의 해법에 의해 달성됩니다: Tommy의 동시 7-simul은 7단계,
+    5개의 메모, 6회의 핀 변경, 2회의 새끼손가락 턴, 트레이스 난이도 22를 가집니다. 게다가 하한 5의
+    열거는 다른 네 가지 양을 고정하면 궤도를 두 개만 남기며, 그 트레이스 난이도는 22와 24이므로, 결합
+    점수 (22, 6, 2)는 정확히 하나의 궤도에 의해 달성됩니다: Tommy의 해법은 클락의 대칭을 제외하고
+    노플립 7-simul 부류에서 <b>유일한 최적해</b>입니다. 이 부류 안에서는 더 최적화할 것이 없습니다:
+    다섯 숫자 중 어느 하나를 개선하려면 부류의 가정 중 하나를 깨야 합니다 &mdash; 클락을 뒤집거나,
+    뒷면을 읽거나, 인스펙션 때 핀 순서를 선택하거나, 동시 형식을 벗어나야 합니다.
+</p>
+</div>
+
+<div id="verif-en" class="lang-block" data-lang="en">
+<h2>Verification code and data</h2>
+<p>
+    Every computational claim in the "Why Tommy is optimal" section above can be re-run from the
+    code and data here (Python 3 + numpy). The proof scripts regenerate the census of all 3,948
+    orbits, check the pin-change and pinky lower bounds, tally the own-rows weights (minimum 22),
+    enumerate the locked subspace, and recount the funnel (98,192 &rarr; 8 candidates).
+</p>
+<p>
+    <a href="../static/clock/theory_proof/theory_proof_code.zip"><b>theory_proof_code.zip</b></a>
+    &mdash; the whole package in one archive. Start with the
+    <a href="../static/clock/theory_proof/README.md">README</a>, which explains which script
+    verifies which claim and what output to expect.
+</p>
+<p>
+    Proof scripts:
+    <a href="../static/clock/theory_proof/pin_pinky_proof2.py">pin_pinky_proof2.py</a>,
+    <a href="../static/clock/theory_proof/ownrows_pareto.py">ownrows_pareto.py</a>,
+    <a href="../static/clock/theory_proof/subspace_pins6_full.py">subspace_pins6_full.py</a>,
+    <a href="../static/clock/theory_proof/funnel_counts.py">funnel_counts.py</a>.<br>
+    Libraries:
+    <a href="../static/clock/theory_proof/clock_model.py">clock_model.py</a>,
+    <a href="../static/clock/theory_proof/matrix.py">matrix.py</a>,
+    <a href="../static/clock/theory_proof/op_rule.py">op_rule.py</a>,
+    <a href="../static/clock/theory_proof/evaluate.py">evaluate.py</a>,
+    <a href="../static/clock/theory_proof/noflip_lib.py">noflip_lib.py</a>,
+    <a href="../static/clock/theory_proof/simul_diag.py">simul_diag.py</a>,
+    <a href="../static/clock/theory_proof/simul_fix1.py">simul_fix1.py</a>,
+    <a href="../static/clock/theory_proof/simul_search.py">simul_search.py</a>,
+    <a href="../static/clock/theory_proof/weight_lib.py">weight_lib.py</a>,
+    <a href="../static/clock/theory_proof/weight_proof_lib.py">weight_proof_lib.py</a>,
+    <a href="../static/clock/theory_proof/weight_proof_fast.py">weight_proof_fast.py</a>,
+    <a href="../static/clock/theory_proof/weight_proof_enum.py">weight_proof_enum.py</a>,
+    <a href="../static/clock/theory_proof/weight_proof_certify.py">weight_proof_certify.py</a>.<br>
+    Data:
+    <a href="../static/clock/theory_proof/weight_proof_enum.json">weight_proof_enum.json</a>,
+    <a href="../static/clock/theory_proof/weight_proof_certify.json">weight_proof_certify.json</a>,
+    <a href="../static/clock/theory_proof/pin_pinky_proof_data.json">pin_pinky_proof_data.json</a>,
+    <a href="../static/clock/theory_proof/ownrows_pareto.json">ownrows_pareto.json</a>,
+    <a href="../static/clock/theory_proof/subspace_pins6_full.json">subspace_pins6_full.json</a>,
+    <a href="../static/clock/theory_proof/funnel_counts.json">funnel_counts.json</a>,
+    <a href="../static/clock/theory_proof/pareto_data.json">pareto_data.json</a>,
+    <a href="../static/clock/theory_proof/pareto_key2w.json">pareto_key2w.json</a>.
+</p>
+</div>
+
+<div id="verif-zh-cn" class="lang-block" data-lang="zh-cn" style="display:none;">
+<h2>验证代码与数据</h2>
+<p>
+    上面「为什么 Tommy 的方案是最优的」一节中的每个计算性论断，都可以用这里的代码与数据重新跑一遍（Python 3 + numpy）。证明脚本会重新生成全部 3,948 个轨道的普查、核查换针与尾指下界、统计 own-rows 重量（最小 22）、枚举锁定子空间，并重数漏斗（98,192 &rarr; 8 个候选）。
+</p>
+<p>
+    <a href="../static/clock/theory_proof/theory_proof_code.zip"><b>theory_proof_code.zip</b></a>
+    &mdash; 整个包的一个压缩档。先看
+    <a href="../static/clock/theory_proof/README.md">README</a>，它说明哪个脚本验证哪个论断、预期输出是什么。
+</p>
+<p>
+    证明脚本：
+    <a href="../static/clock/theory_proof/pin_pinky_proof2.py">pin_pinky_proof2.py</a>, <a href="../static/clock/theory_proof/ownrows_pareto.py">ownrows_pareto.py</a>, <a href="../static/clock/theory_proof/subspace_pins6_full.py">subspace_pins6_full.py</a>, <a href="../static/clock/theory_proof/funnel_counts.py">funnel_counts.py</a>.<br>
+    库：
+    <a href="../static/clock/theory_proof/clock_model.py">clock_model.py</a>, <a href="../static/clock/theory_proof/matrix.py">matrix.py</a>, <a href="../static/clock/theory_proof/op_rule.py">op_rule.py</a>, <a href="../static/clock/theory_proof/evaluate.py">evaluate.py</a>, <a href="../static/clock/theory_proof/noflip_lib.py">noflip_lib.py</a>, <a href="../static/clock/theory_proof/simul_diag.py">simul_diag.py</a>, <a href="../static/clock/theory_proof/simul_fix1.py">simul_fix1.py</a>, <a href="../static/clock/theory_proof/simul_search.py">simul_search.py</a>, <a href="../static/clock/theory_proof/weight_lib.py">weight_lib.py</a>, <a href="../static/clock/theory_proof/weight_proof_lib.py">weight_proof_lib.py</a>, <a href="../static/clock/theory_proof/weight_proof_fast.py">weight_proof_fast.py</a>, <a href="../static/clock/theory_proof/weight_proof_enum.py">weight_proof_enum.py</a>, <a href="../static/clock/theory_proof/weight_proof_certify.py">weight_proof_certify.py</a>.<br>
+    数据：
+    <a href="../static/clock/theory_proof/weight_proof_enum.json">weight_proof_enum.json</a>, <a href="../static/clock/theory_proof/weight_proof_certify.json">weight_proof_certify.json</a>, <a href="../static/clock/theory_proof/pin_pinky_proof_data.json">pin_pinky_proof_data.json</a>, <a href="../static/clock/theory_proof/ownrows_pareto.json">ownrows_pareto.json</a>, <a href="../static/clock/theory_proof/subspace_pins6_full.json">subspace_pins6_full.json</a>, <a href="../static/clock/theory_proof/funnel_counts.json">funnel_counts.json</a>, <a href="../static/clock/theory_proof/pareto_data.json">pareto_data.json</a>, <a href="../static/clock/theory_proof/pareto_key2w.json">pareto_key2w.json</a>.
+</p>
+</div>
+
+<div id="verif-zh-tw" class="lang-block" data-lang="zh-tw" style="display:none;">
+<h2>驗證程式碼與資料</h2>
+<p>
+    上面「為什麼 Tommy 的方案是最優的」一節中的每個計算性論斷，都可以用這裡的程式碼與資料重新跑一遍（Python 3 + numpy）。證明腳本會重新生成全部 3,948 個軌道的普查、核查換針與尾指下界、統計 own-rows 重量（最小 22）、枚舉鎖定子空間，並重數漏斗（98,192 &rarr; 8 個候選）。
+</p>
+<p>
+    <a href="../static/clock/theory_proof/theory_proof_code.zip"><b>theory_proof_code.zip</b></a>
+    &mdash; 整個包的一個壓縮檔。先看
+    <a href="../static/clock/theory_proof/README.md">README</a>，它說明哪個腳本驗證哪個論斷、預期輸出是什麼。
+</p>
+<p>
+    證明腳本：
+    <a href="../static/clock/theory_proof/pin_pinky_proof2.py">pin_pinky_proof2.py</a>, <a href="../static/clock/theory_proof/ownrows_pareto.py">ownrows_pareto.py</a>, <a href="../static/clock/theory_proof/subspace_pins6_full.py">subspace_pins6_full.py</a>, <a href="../static/clock/theory_proof/funnel_counts.py">funnel_counts.py</a>.<br>
+    函式庫：
+    <a href="../static/clock/theory_proof/clock_model.py">clock_model.py</a>, <a href="../static/clock/theory_proof/matrix.py">matrix.py</a>, <a href="../static/clock/theory_proof/op_rule.py">op_rule.py</a>, <a href="../static/clock/theory_proof/evaluate.py">evaluate.py</a>, <a href="../static/clock/theory_proof/noflip_lib.py">noflip_lib.py</a>, <a href="../static/clock/theory_proof/simul_diag.py">simul_diag.py</a>, <a href="../static/clock/theory_proof/simul_fix1.py">simul_fix1.py</a>, <a href="../static/clock/theory_proof/simul_search.py">simul_search.py</a>, <a href="../static/clock/theory_proof/weight_lib.py">weight_lib.py</a>, <a href="../static/clock/theory_proof/weight_proof_lib.py">weight_proof_lib.py</a>, <a href="../static/clock/theory_proof/weight_proof_fast.py">weight_proof_fast.py</a>, <a href="../static/clock/theory_proof/weight_proof_enum.py">weight_proof_enum.py</a>, <a href="../static/clock/theory_proof/weight_proof_certify.py">weight_proof_certify.py</a>.<br>
+    資料：
+    <a href="../static/clock/theory_proof/weight_proof_enum.json">weight_proof_enum.json</a>, <a href="../static/clock/theory_proof/weight_proof_certify.json">weight_proof_certify.json</a>, <a href="../static/clock/theory_proof/pin_pinky_proof_data.json">pin_pinky_proof_data.json</a>, <a href="../static/clock/theory_proof/ownrows_pareto.json">ownrows_pareto.json</a>, <a href="../static/clock/theory_proof/subspace_pins6_full.json">subspace_pins6_full.json</a>, <a href="../static/clock/theory_proof/funnel_counts.json">funnel_counts.json</a>, <a href="../static/clock/theory_proof/pareto_data.json">pareto_data.json</a>, <a href="../static/clock/theory_proof/pareto_key2w.json">pareto_key2w.json</a>.
+</p>
+</div>
+
+<div id="verif-ja" class="lang-block" data-lang="ja" style="display:none;">
+<h2>検証コードとデータ</h2>
+<p>
+    上の「なぜ Tommy の方法が最適なのか」の節にある計算上の主張はすべて、ここにあるコードとデータで再実行できます（Python 3 + numpy）。証明スクリプトは、全 3,948 軌道の全数調査を再生成し、ピン変化と小指ターンの下限をチェックし、own-rows 重量（最小 22）を集計し、固定された部分空間を列挙し、漏斗（98,192 &rarr; 8 候補）を数え直します。
+</p>
+<p>
+    <a href="../static/clock/theory_proof/theory_proof_code.zip"><b>theory_proof_code.zip</b></a>
+    &mdash; パッケージ全体を 1 つのアーカイブにまとめたものです。まず
+    <a href="../static/clock/theory_proof/README.md">README</a>を読んでください。どのスクリプトがどの主張を検証し、どんな出力が得られるかが書かれています。
+</p>
+<p>
+    証明スクリプト：
+    <a href="../static/clock/theory_proof/pin_pinky_proof2.py">pin_pinky_proof2.py</a>, <a href="../static/clock/theory_proof/ownrows_pareto.py">ownrows_pareto.py</a>, <a href="../static/clock/theory_proof/subspace_pins6_full.py">subspace_pins6_full.py</a>, <a href="../static/clock/theory_proof/funnel_counts.py">funnel_counts.py</a>.<br>
+    ライブラリ：
+    <a href="../static/clock/theory_proof/clock_model.py">clock_model.py</a>, <a href="../static/clock/theory_proof/matrix.py">matrix.py</a>, <a href="../static/clock/theory_proof/op_rule.py">op_rule.py</a>, <a href="../static/clock/theory_proof/evaluate.py">evaluate.py</a>, <a href="../static/clock/theory_proof/noflip_lib.py">noflip_lib.py</a>, <a href="../static/clock/theory_proof/simul_diag.py">simul_diag.py</a>, <a href="../static/clock/theory_proof/simul_fix1.py">simul_fix1.py</a>, <a href="../static/clock/theory_proof/simul_search.py">simul_search.py</a>, <a href="../static/clock/theory_proof/weight_lib.py">weight_lib.py</a>, <a href="../static/clock/theory_proof/weight_proof_lib.py">weight_proof_lib.py</a>, <a href="../static/clock/theory_proof/weight_proof_fast.py">weight_proof_fast.py</a>, <a href="../static/clock/theory_proof/weight_proof_enum.py">weight_proof_enum.py</a>, <a href="../static/clock/theory_proof/weight_proof_certify.py">weight_proof_certify.py</a>.<br>
+    データ：
+    <a href="../static/clock/theory_proof/weight_proof_enum.json">weight_proof_enum.json</a>, <a href="../static/clock/theory_proof/weight_proof_certify.json">weight_proof_certify.json</a>, <a href="../static/clock/theory_proof/pin_pinky_proof_data.json">pin_pinky_proof_data.json</a>, <a href="../static/clock/theory_proof/ownrows_pareto.json">ownrows_pareto.json</a>, <a href="../static/clock/theory_proof/subspace_pins6_full.json">subspace_pins6_full.json</a>, <a href="../static/clock/theory_proof/funnel_counts.json">funnel_counts.json</a>, <a href="../static/clock/theory_proof/pareto_data.json">pareto_data.json</a>, <a href="../static/clock/theory_proof/pareto_key2w.json">pareto_key2w.json</a>.
+</p>
+</div>
+
+<div id="verif-de" class="lang-block" data-lang="de" style="display:none;">
+<h2>Verifikationscode und Daten</h2>
+<p>
+    Jede rechnerische Behauptung im obigen Abschnitt „Warum Tommys Methode optimal ist" kann mit dem Code und den Daten hier erneut ausgeführt werden (Python 3 + numpy). Die Beweisskripte regenerieren den Zensus aller 3,948 Bahnen, prüfen die unteren Schranken für Pin-Wechsel und Kleinfinger-Turns, zählen die Own-Rows-Gewichte (Minimum 22), enumerieren den festgelegten Unterraum und zählen den Trichter (98,192 &rarr; 8 Kandidaten) erneut.
+</p>
+<p>
+    <a href="../static/clock/theory_proof/theory_proof_code.zip"><b>theory_proof_code.zip</b></a>
+    &mdash; das ganze Paket in einem Archiv. Beginnen Sie mit der
+    <a href="../static/clock/theory_proof/README.md">README</a>, die erklärt, welches Skript welche Behauptung verifiziert und welche Ausgabe zu erwarten ist.
+</p>
+<p>
+    Beweisskripte:
+    <a href="../static/clock/theory_proof/pin_pinky_proof2.py">pin_pinky_proof2.py</a>, <a href="../static/clock/theory_proof/ownrows_pareto.py">ownrows_pareto.py</a>, <a href="../static/clock/theory_proof/subspace_pins6_full.py">subspace_pins6_full.py</a>, <a href="../static/clock/theory_proof/funnel_counts.py">funnel_counts.py</a>.<br>
+    Bibliotheken:
+    <a href="../static/clock/theory_proof/clock_model.py">clock_model.py</a>, <a href="../static/clock/theory_proof/matrix.py">matrix.py</a>, <a href="../static/clock/theory_proof/op_rule.py">op_rule.py</a>, <a href="../static/clock/theory_proof/evaluate.py">evaluate.py</a>, <a href="../static/clock/theory_proof/noflip_lib.py">noflip_lib.py</a>, <a href="../static/clock/theory_proof/simul_diag.py">simul_diag.py</a>, <a href="../static/clock/theory_proof/simul_fix1.py">simul_fix1.py</a>, <a href="../static/clock/theory_proof/simul_search.py">simul_search.py</a>, <a href="../static/clock/theory_proof/weight_lib.py">weight_lib.py</a>, <a href="../static/clock/theory_proof/weight_proof_lib.py">weight_proof_lib.py</a>, <a href="../static/clock/theory_proof/weight_proof_fast.py">weight_proof_fast.py</a>, <a href="../static/clock/theory_proof/weight_proof_enum.py">weight_proof_enum.py</a>, <a href="../static/clock/theory_proof/weight_proof_certify.py">weight_proof_certify.py</a>.<br>
+    Daten:
+    <a href="../static/clock/theory_proof/weight_proof_enum.json">weight_proof_enum.json</a>, <a href="../static/clock/theory_proof/weight_proof_certify.json">weight_proof_certify.json</a>, <a href="../static/clock/theory_proof/pin_pinky_proof_data.json">pin_pinky_proof_data.json</a>, <a href="../static/clock/theory_proof/ownrows_pareto.json">ownrows_pareto.json</a>, <a href="../static/clock/theory_proof/subspace_pins6_full.json">subspace_pins6_full.json</a>, <a href="../static/clock/theory_proof/funnel_counts.json">funnel_counts.json</a>, <a href="../static/clock/theory_proof/pareto_data.json">pareto_data.json</a>, <a href="../static/clock/theory_proof/pareto_key2w.json">pareto_key2w.json</a>.
+</p>
+</div>
+
+<div id="verif-fr" class="lang-block" data-lang="fr" style="display:none;">
+<h2>Code et données de vérification</h2>
+<p>
+    Chaque affirmation computationnelle de la section « Pourquoi la méthode de Tommy est optimale » ci-dessus peut être réexécutée à partir du code et des données ici (Python 3 + numpy). Les scripts de preuve régénèrent le recensement des 3,948 orbites, vérifient les bornes inférieures de changements de pins et de coups d'auriculaire, comptent les poids own-rows (minimum 22), énumèrent le sous-espace verrouillé et recomptent l'entonnoir (98,192 &rarr; 8 candidats).
+</p>
+<p>
+    <a href="../static/clock/theory_proof/theory_proof_code.zip"><b>theory_proof_code.zip</b></a>
+    &mdash; l'ensemble du paquet en une seule archive. Commencez par le
+    <a href="../static/clock/theory_proof/README.md">README</a>, qui explique quel script vérifie quelle affirmation et quelle sortie attendre.
+</p>
+<p>
+    Scripts de preuve :
+    <a href="../static/clock/theory_proof/pin_pinky_proof2.py">pin_pinky_proof2.py</a>, <a href="../static/clock/theory_proof/ownrows_pareto.py">ownrows_pareto.py</a>, <a href="../static/clock/theory_proof/subspace_pins6_full.py">subspace_pins6_full.py</a>, <a href="../static/clock/theory_proof/funnel_counts.py">funnel_counts.py</a>.<br>
+    Bibliothèques :
+    <a href="../static/clock/theory_proof/clock_model.py">clock_model.py</a>, <a href="../static/clock/theory_proof/matrix.py">matrix.py</a>, <a href="../static/clock/theory_proof/op_rule.py">op_rule.py</a>, <a href="../static/clock/theory_proof/evaluate.py">evaluate.py</a>, <a href="../static/clock/theory_proof/noflip_lib.py">noflip_lib.py</a>, <a href="../static/clock/theory_proof/simul_diag.py">simul_diag.py</a>, <a href="../static/clock/theory_proof/simul_fix1.py">simul_fix1.py</a>, <a href="../static/clock/theory_proof/simul_search.py">simul_search.py</a>, <a href="../static/clock/theory_proof/weight_lib.py">weight_lib.py</a>, <a href="../static/clock/theory_proof/weight_proof_lib.py">weight_proof_lib.py</a>, <a href="../static/clock/theory_proof/weight_proof_fast.py">weight_proof_fast.py</a>, <a href="../static/clock/theory_proof/weight_proof_enum.py">weight_proof_enum.py</a>, <a href="../static/clock/theory_proof/weight_proof_certify.py">weight_proof_certify.py</a>.<br>
+    Données :
+    <a href="../static/clock/theory_proof/weight_proof_enum.json">weight_proof_enum.json</a>, <a href="../static/clock/theory_proof/weight_proof_certify.json">weight_proof_certify.json</a>, <a href="../static/clock/theory_proof/pin_pinky_proof_data.json">pin_pinky_proof_data.json</a>, <a href="../static/clock/theory_proof/ownrows_pareto.json">ownrows_pareto.json</a>, <a href="../static/clock/theory_proof/subspace_pins6_full.json">subspace_pins6_full.json</a>, <a href="../static/clock/theory_proof/funnel_counts.json">funnel_counts.json</a>, <a href="../static/clock/theory_proof/pareto_data.json">pareto_data.json</a>, <a href="../static/clock/theory_proof/pareto_key2w.json">pareto_key2w.json</a>.
+</p>
+</div>
+
+<div id="verif-it" class="lang-block" data-lang="it" style="display:none;">
+<h2>Codice e dati di verifica</h2>
+<p>
+    Ogni affermazione computazionale nella sezione «Perché il metodo di Tommy è ottimale» qui sopra può essere rieseguita dal codice e dai dati qui presenti (Python 3 + numpy). Gli script di dimostrazione rigenerano il censimento di tutte le 3,948 orbite, verificano i limiti inferiori per cambi di pin e giri del mignolo, conteggiano i pesi own-rows (minimo 22), enumerano il sottospazio bloccato e ricontano l'imbuto (98,192 &rarr; 8 candidati).
+</p>
+<p>
+    <a href="../static/clock/theory_proof/theory_proof_code.zip"><b>theory_proof_code.zip</b></a>
+    &mdash; l'intero pacchetto in un unico archivio. Inizia dal
+    <a href="../static/clock/theory_proof/README.md">README</a>, che spiega quale script verifica quale affermazione e quale output aspettarsi.
+</p>
+<p>
+    Script di dimostrazione:
+    <a href="../static/clock/theory_proof/pin_pinky_proof2.py">pin_pinky_proof2.py</a>, <a href="../static/clock/theory_proof/ownrows_pareto.py">ownrows_pareto.py</a>, <a href="../static/clock/theory_proof/subspace_pins6_full.py">subspace_pins6_full.py</a>, <a href="../static/clock/theory_proof/funnel_counts.py">funnel_counts.py</a>.<br>
+    Librerie:
+    <a href="../static/clock/theory_proof/clock_model.py">clock_model.py</a>, <a href="../static/clock/theory_proof/matrix.py">matrix.py</a>, <a href="../static/clock/theory_proof/op_rule.py">op_rule.py</a>, <a href="../static/clock/theory_proof/evaluate.py">evaluate.py</a>, <a href="../static/clock/theory_proof/noflip_lib.py">noflip_lib.py</a>, <a href="../static/clock/theory_proof/simul_diag.py">simul_diag.py</a>, <a href="../static/clock/theory_proof/simul_fix1.py">simul_fix1.py</a>, <a href="../static/clock/theory_proof/simul_search.py">simul_search.py</a>, <a href="../static/clock/theory_proof/weight_lib.py">weight_lib.py</a>, <a href="../static/clock/theory_proof/weight_proof_lib.py">weight_proof_lib.py</a>, <a href="../static/clock/theory_proof/weight_proof_fast.py">weight_proof_fast.py</a>, <a href="../static/clock/theory_proof/weight_proof_enum.py">weight_proof_enum.py</a>, <a href="../static/clock/theory_proof/weight_proof_certify.py">weight_proof_certify.py</a>.<br>
+    Dati:
+    <a href="../static/clock/theory_proof/weight_proof_enum.json">weight_proof_enum.json</a>, <a href="../static/clock/theory_proof/weight_proof_certify.json">weight_proof_certify.json</a>, <a href="../static/clock/theory_proof/pin_pinky_proof_data.json">pin_pinky_proof_data.json</a>, <a href="../static/clock/theory_proof/ownrows_pareto.json">ownrows_pareto.json</a>, <a href="../static/clock/theory_proof/subspace_pins6_full.json">subspace_pins6_full.json</a>, <a href="../static/clock/theory_proof/funnel_counts.json">funnel_counts.json</a>, <a href="../static/clock/theory_proof/pareto_data.json">pareto_data.json</a>, <a href="../static/clock/theory_proof/pareto_key2w.json">pareto_key2w.json</a>.
+</p>
+</div>
+
+<div id="verif-ko" class="lang-block" data-lang="ko" style="display:none;">
+<h2>검증 코드와 데이터</h2>
+<p>
+    위의 'Tommy의 방법이 최적인 이유' 절에 있는 모든 계산 주장은 여기 있는 코드와 데이터로 다시 실행할 수 있습니다(Python 3 + numpy). 증명 스크립트는 3,948개 궤도 전체의 전수 조사를 재생성하고, 핀 변경과 새끼손가락 턴의 하한을 확인하고, own-rows 무게(최소 22)를 집계하고, 잠긴 부분공간을 열거하고, 깔때기(98,192 &rarr; 8개 후보)를 다시 셉니다.
+</p>
+<p>
+    <a href="../static/clock/theory_proof/theory_proof_code.zip"><b>theory_proof_code.zip</b></a>
+    &mdash; 전체 패키지를 하나의 아카이브로 묶은 것입니다. 먼저
+    <a href="../static/clock/theory_proof/README.md">README</a>를 보세요. 어떤 스크립트가 어떤 주장을 검증하고 어떤 출력을 기대할 수 있는지 설명합니다.
+</p>
+<p>
+    증명 스크립트:
+    <a href="../static/clock/theory_proof/pin_pinky_proof2.py">pin_pinky_proof2.py</a>, <a href="../static/clock/theory_proof/ownrows_pareto.py">ownrows_pareto.py</a>, <a href="../static/clock/theory_proof/subspace_pins6_full.py">subspace_pins6_full.py</a>, <a href="../static/clock/theory_proof/funnel_counts.py">funnel_counts.py</a>.<br>
+    라이브러리:
+    <a href="../static/clock/theory_proof/clock_model.py">clock_model.py</a>, <a href="../static/clock/theory_proof/matrix.py">matrix.py</a>, <a href="../static/clock/theory_proof/op_rule.py">op_rule.py</a>, <a href="../static/clock/theory_proof/evaluate.py">evaluate.py</a>, <a href="../static/clock/theory_proof/noflip_lib.py">noflip_lib.py</a>, <a href="../static/clock/theory_proof/simul_diag.py">simul_diag.py</a>, <a href="../static/clock/theory_proof/simul_fix1.py">simul_fix1.py</a>, <a href="../static/clock/theory_proof/simul_search.py">simul_search.py</a>, <a href="../static/clock/theory_proof/weight_lib.py">weight_lib.py</a>, <a href="../static/clock/theory_proof/weight_proof_lib.py">weight_proof_lib.py</a>, <a href="../static/clock/theory_proof/weight_proof_fast.py">weight_proof_fast.py</a>, <a href="../static/clock/theory_proof/weight_proof_enum.py">weight_proof_enum.py</a>, <a href="../static/clock/theory_proof/weight_proof_certify.py">weight_proof_certify.py</a>.<br>
+    데이터:
+    <a href="../static/clock/theory_proof/weight_proof_enum.json">weight_proof_enum.json</a>, <a href="../static/clock/theory_proof/weight_proof_certify.json">weight_proof_certify.json</a>, <a href="../static/clock/theory_proof/pin_pinky_proof_data.json">pin_pinky_proof_data.json</a>, <a href="../static/clock/theory_proof/ownrows_pareto.json">ownrows_pareto.json</a>, <a href="../static/clock/theory_proof/subspace_pins6_full.json">subspace_pins6_full.json</a>, <a href="../static/clock/theory_proof/funnel_counts.json">funnel_counts.json</a>, <a href="../static/clock/theory_proof/pareto_data.json">pareto_data.json</a>, <a href="../static/clock/theory_proof/pareto_key2w.json">pareto_key2w.json</a>.
+</p>
+</div>
+
+<div id="further-en" class="lang-block" data-lang="en">
 <h2>Further reading</h2>
 <p>
     Here are some websites with other fun theories:
-    <ul>
+</p>
+</div>
+
+<div id="further-zh-cn" class="lang-block" data-lang="zh-cn" style="display:none;">
+<h2>延伸阅读</h2>
+<p>
+    这里是一些有其他有趣理论的网站：
+</p>
+</div>
+
+<div id="further-zh-tw" class="lang-block" data-lang="zh-tw" style="display:none;">
+<h2>延伸閱讀</h2>
+<p>
+    這裡是一些有其他有趣理論的網站：
+</p>
+</div>
+
+<div id="further-ja" class="lang-block" data-lang="ja" style="display:none;">
+<h2>さらに読む</h2>
+<p>
+    他の面白い理論を扱ったウェブサイトをいくつか紹介します：
+</p>
+</div>
+
+<div id="further-de" class="lang-block" data-lang="de" style="display:none;">
+<h2>Weiterführende Links</h2>
+<p>
+    Hier sind einige Websites mit anderen interessanten Theorien:
+</p>
+</div>
+
+<div id="further-fr" class="lang-block" data-lang="fr" style="display:none;">
+<h2>Lectures complémentaires</h2>
+<p>
+    Voici quelques sites web avec d'autres théories amusantes :
+</p>
+</div>
+
+<div id="further-it" class="lang-block" data-lang="it" style="display:none;">
+<h2>Letture aggiuntive</h2>
+<p>
+    Ecco alcuni siti web con altre teorie divertenti:
+</p>
+</div>
+
+<div id="further-ko" class="lang-block" data-lang="ko" style="display:none;">
+<h2>더 읽을거리</h2>
+<p>
+    다른 재미있는 이론을 다루는 웹사이트들입니다:
+</p>
+</div>
+
+<ul>
         <li><a href="https://cube20.org/clock/">Computational solution of each clock case (under equivalence class)</a></li>
         <li><a href="https://www.speedsolving.com/threads/gods-number-for-clock-found.47822/">Proof of Rubik's clock God's number is 12</a></li>
         <li><a href="https://www.jstor.org/stable/2690928?read-now=1&seq=1#page_scan_tab_contents">General linear algebra formulation (lack a closed form solution)</a></li>
     </ul>
-</p>
+
+<script>
+    // One language toggle for the whole page: every text block exists in
+    // 8 languages (class "lang-block", id "<part>-<lang>") and this single
+    // switch shows exactly one language at a time, page-wide. Same
+    // localStorage key as the other Clock pages ('cubingpro-lang');
+    // English when nothing stored.
+    (function () {
+        var KEY = 'cubingpro-lang';
+        var LANGS = ['en', 'zh-cn', 'zh-tw', 'ja', 'de', 'fr', 'it', 'ko'];
+        var PARTS = ['body-a', 'body-b', 'body-c', 'body-d', 'body-e',
+                     'tommy-content', 'verif', 'further'];
+        var lang = null;
+        try { lang = localStorage.getItem(KEY); } catch (e) {}
+        if (LANGS.indexOf(lang) === -1) lang = 'en';
+        var btns = {};
+        LANGS.forEach(function (k) { btns[k] = document.getElementById('btn-' + k); });
+        function show(l) {
+            lang = l;
+            try { localStorage.setItem(KEY, l); } catch (e) {}
+            PARTS.forEach(function (p) {
+                LANGS.forEach(function (k) {
+                    var el = document.getElementById(p + '-' + k);
+                    if (el) el.style.display = (k === l ? 'block' : 'none');
+                });
+            });
+            LANGS.forEach(function (k) {
+                var b = btns[k];
+                if (b) {
+                    b.classList.toggle('active', k === l);
+                    b.setAttribute('aria-pressed', k === l ? 'true' : 'false');
+                }
+            });
+        }
+        LANGS.forEach(function (k) {
+            if (btns[k]) btns[k].addEventListener('click', function () { if (lang !== k) show(k); });
+        });
+        show(lang);
+    })();
+</script>
 
 <script>
 const visualizeClock = (index, clocks, annotation, change_pin = null, plot_pointer = true) => {

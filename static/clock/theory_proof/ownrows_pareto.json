@@ -1,0 +1,9583 @@
+{
+ "calibre": "own-rows: own_weight = sum of nonzero coefficients of the scheme's own 5 memo S rows; every memo turn is directly one stored value (no combos of other memos)",
+ "calibration": {
+  "tommy_simul": {
+   "own_weight": 22,
+   "dist": [
+    2,
+    2,
+    4,
+    7,
+    7
+   ],
+   "memo_turns": [
+    1,
+    2,
+    3,
+    7,
+    8
+   ],
+   "formulas": {
+    "x1": "+c-d",
+    "x2": "+U-UR-L-r",
+    "x3": "-r+d",
+    "x7": "-U+UR+C+DL-D+l+r",
+    "x8": "+UL-L-R+DR+u-c+d"
+   },
+   "pins": 6,
+   "pinky": 2,
+   "point": [
+    22,
+    6,
+    2
+   ]
+  },
+  "swapped_bowen": {
+   "own_weight": 22,
+   "dist": [
+    2,
+    2,
+    4,
+    7,
+    7
+   ],
+   "memo_turns": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "formulas": {
+    "x1": "+UL-L-R+DR+u-c+d",
+    "x2": "-U+UR+C+DL-D+l+r",
+    "x3": "+U-UR-L-r",
+    "x4": "+c-d",
+    "x5": "-r+d"
+   },
+   "pins": 7,
+   "pinky": 2,
+   "point": [
+    22,
+    7,
+    2
+   ]
+  }
+ },
+ "census": {
+  "orbits": 3948,
+  "concrete": 15792,
+  "validated_against": "weight_proof_enum.json"
+ },
+ "own_weight_distribution": {
+  "orbits": {
+   "22": 120,
+   "24": 78,
+   "26": 102,
+   "28": 484,
+   "30": 260,
+   "31": 124,
+   "32": 330,
+   "34": 314,
+   "35": 32,
+   "36": 38,
+   "37": 40,
+   "38": 858,
+   "39": 244,
+   "40": 68,
+   "41": 24,
+   "42": 308,
+   "43": 116,
+   "44": 100,
+   "45": 28,
+   "46": 40,
+   "47": 12,
+   "48": 176,
+   "49": 36,
+   "50": 16
+  },
+  "concrete": {
+   "22": 480,
+   "24": 312,
+   "26": 408,
+   "28": 1936,
+   "30": 1040,
+   "31": 496,
+   "32": 1320,
+   "34": 1256,
+   "35": 128,
+   "36": 152,
+   "37": 160,
+   "38": 3432,
+   "39": 976,
+   "40": 272,
+   "41": 96,
+   "42": 1232,
+   "43": 464,
+   "44": 400,
+   "45": 112,
+   "46": 160,
+   "47": 48,
+   "48": 704,
+   "49": 144,
+   "50": 64
+  }
+ },
+ "min_own_weight": 22,
+ "points": {
+  "(22, 6, 2)": {
+   "concrete": 4,
+   "orbits": 1
+  },
+  "(22, 6, 4)": {
+   "concrete": 4,
+   "orbits": 1
+  },
+  "(22, 7, 2)": {
+   "concrete": 28,
+   "orbits": 8
+  },
+  "(22, 7, 3)": {
+   "concrete": 10,
+   "orbits": 4
+  },
+  "(22, 7, 4)": {
+   "concrete": 24,
+   "orbits": 7
+  },
+  "(22, 7, 5)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(22, 8, 2)": {
+   "concrete": 18,
+   "orbits": 6
+  },
+  "(22, 8, 3)": {
+   "concrete": 14,
+   "orbits": 6
+  },
+  "(22, 8, 4)": {
+   "concrete": 14,
+   "orbits": 5
+  },
+  "(22, 8, 5)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(22, 9, 2)": {
+   "concrete": 60,
+   "orbits": 21
+  },
+  "(22, 9, 3)": {
+   "concrete": 58,
+   "orbits": 26
+  },
+  "(22, 9, 4)": {
+   "concrete": 40,
+   "orbits": 16
+  },
+  "(22, 9, 5)": {
+   "concrete": 10,
+   "orbits": 5
+  },
+  "(22, 10, 2)": {
+   "concrete": 26,
+   "orbits": 9
+  },
+  "(22, 10, 3)": {
+   "concrete": 28,
+   "orbits": 13
+  },
+  "(22, 10, 4)": {
+   "concrete": 10,
+   "orbits": 5
+  },
+  "(22, 10, 5)": {
+   "concrete": 8,
+   "orbits": 4
+  },
+  "(22, 11, 2)": {
+   "concrete": 34,
+   "orbits": 12
+  },
+  "(22, 11, 3)": {
+   "concrete": 38,
+   "orbits": 19
+  },
+  "(22, 11, 4)": {
+   "concrete": 14,
+   "orbits": 7
+  },
+  "(22, 11, 5)": {
+   "concrete": 10,
+   "orbits": 5
+  },
+  "(22, 12, 2)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(22, 12, 3)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(22, 12, 4)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(22, 13, 2)": {
+   "concrete": 8,
+   "orbits": 2
+  },
+  "(22, 13, 3)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(22, 13, 5)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(24, 6, 2)": {
+   "concrete": 4,
+   "orbits": 1
+  },
+  "(24, 6, 4)": {
+   "concrete": 4,
+   "orbits": 1
+  },
+  "(24, 7, 2)": {
+   "concrete": 12,
+   "orbits": 4
+  },
+  "(24, 7, 3)": {
+   "concrete": 10,
+   "orbits": 5
+  },
+  "(24, 7, 4)": {
+   "concrete": 8,
+   "orbits": 3
+  },
+  "(24, 7, 5)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(24, 8, 2)": {
+   "concrete": 28,
+   "orbits": 7
+  },
+  "(24, 8, 3)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(24, 8, 4)": {
+   "concrete": 24,
+   "orbits": 6
+  },
+  "(24, 8, 5)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(24, 9, 2)": {
+   "concrete": 36,
+   "orbits": 13
+  },
+  "(24, 9, 3)": {
+   "concrete": 38,
+   "orbits": 19
+  },
+  "(24, 9, 4)": {
+   "concrete": 24,
+   "orbits": 10
+  },
+  "(24, 9, 5)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(24, 10, 2)": {
+   "concrete": 16,
+   "orbits": 4
+  },
+  "(24, 10, 3)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(24, 10, 4)": {
+   "concrete": 8,
+   "orbits": 2
+  },
+  "(24, 10, 5)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(24, 11, 2)": {
+   "concrete": 28,
+   "orbits": 8
+  },
+  "(24, 11, 3)": {
+   "concrete": 20,
+   "orbits": 10
+  },
+  "(24, 11, 4)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(24, 11, 5)": {
+   "concrete": 12,
+   "orbits": 6
+  },
+  "(24, 13, 2)": {
+   "concrete": 8,
+   "orbits": 2
+  },
+  "(24, 13, 3)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(24, 13, 5)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(26, 7, 2)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(26, 7, 3)": {
+   "concrete": 8,
+   "orbits": 4
+  },
+  "(26, 7, 4)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(26, 8, 2)": {
+   "concrete": 14,
+   "orbits": 5
+  },
+  "(26, 8, 3)": {
+   "concrete": 16,
+   "orbits": 8
+  },
+  "(26, 8, 4)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(26, 8, 5)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(26, 9, 2)": {
+   "concrete": 22,
+   "orbits": 9
+  },
+  "(26, 9, 3)": {
+   "concrete": 32,
+   "orbits": 16
+  },
+  "(26, 9, 4)": {
+   "concrete": 14,
+   "orbits": 7
+  },
+  "(26, 9, 5)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(26, 10, 2)": {
+   "concrete": 48,
+   "orbits": 14
+  },
+  "(26, 10, 3)": {
+   "concrete": 36,
+   "orbits": 18
+  },
+  "(26, 10, 4)": {
+   "concrete": 8,
+   "orbits": 4
+  },
+  "(26, 10, 5)": {
+   "concrete": 20,
+   "orbits": 10
+  },
+  "(26, 11, 2)": {
+   "concrete": 16,
+   "orbits": 7
+  },
+  "(26, 11, 3)": {
+   "concrete": 26,
+   "orbits": 13
+  },
+  "(26, 11, 4)": {
+   "concrete": 12,
+   "orbits": 6
+  },
+  "(26, 11, 5)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(26, 12, 2)": {
+   "concrete": 28,
+   "orbits": 8
+  },
+  "(26, 12, 3)": {
+   "concrete": 20,
+   "orbits": 10
+  },
+  "(26, 12, 4)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(26, 12, 5)": {
+   "concrete": 12,
+   "orbits": 6
+  },
+  "(26, 13, 2)": {
+   "concrete": 16,
+   "orbits": 4
+  },
+  "(26, 13, 3)": {
+   "concrete": 8,
+   "orbits": 4
+  },
+  "(26, 13, 5)": {
+   "concrete": 8,
+   "orbits": 4
+  },
+  "(26, 14, 2)": {
+   "concrete": 8,
+   "orbits": 2
+  },
+  "(26, 14, 3)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(26, 14, 5)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(28, 7, 2)": {
+   "concrete": 22,
+   "orbits": 8
+  },
+  "(28, 7, 3)": {
+   "concrete": 20,
+   "orbits": 8
+  },
+  "(28, 7, 4)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(28, 7, 5)": {
+   "concrete": 8,
+   "orbits": 4
+  },
+  "(28, 8, 2)": {
+   "concrete": 18,
+   "orbits": 7
+  },
+  "(28, 8, 3)": {
+   "concrete": 16,
+   "orbits": 5
+  },
+  "(28, 8, 4)": {
+   "concrete": 10,
+   "orbits": 5
+  },
+  "(28, 8, 5)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(28, 9, 2)": {
+   "concrete": 136,
+   "orbits": 56
+  },
+  "(28, 9, 3)": {
+   "concrete": 146,
+   "orbits": 58
+  },
+  "(28, 9, 4)": {
+   "concrete": 68,
+   "orbits": 32
+  },
+  "(28, 9, 5)": {
+   "concrete": 34,
+   "orbits": 17
+  },
+  "(28, 10, 2)": {
+   "concrete": 68,
+   "orbits": 31
+  },
+  "(28, 10, 3)": {
+   "concrete": 52,
+   "orbits": 20
+  },
+  "(28, 10, 4)": {
+   "concrete": 44,
+   "orbits": 21
+  },
+  "(28, 10, 5)": {
+   "concrete": 12,
+   "orbits": 6
+  },
+  "(28, 11, 2)": {
+   "concrete": 254,
+   "orbits": 107
+  },
+  "(28, 11, 3)": {
+   "concrete": 286,
+   "orbits": 115
+  },
+  "(28, 11, 4)": {
+   "concrete": 170,
+   "orbits": 71
+  },
+  "(28, 11, 5)": {
+   "concrete": 42,
+   "orbits": 21
+  },
+  "(28, 12, 2)": {
+   "concrete": 70,
+   "orbits": 30
+  },
+  "(28, 12, 3)": {
+   "concrete": 62,
+   "orbits": 23
+  },
+  "(28, 12, 4)": {
+   "concrete": 50,
+   "orbits": 21
+  },
+  "(28, 12, 5)": {
+   "concrete": 10,
+   "orbits": 5
+  },
+  "(28, 13, 2)": {
+   "concrete": 94,
+   "orbits": 42
+  },
+  "(28, 13, 3)": {
+   "concrete": 98,
+   "orbits": 41
+  },
+  "(28, 13, 4)": {
+   "concrete": 50,
+   "orbits": 21
+  },
+  "(28, 13, 5)": {
+   "concrete": 22,
+   "orbits": 11
+  },
+  "(28, 14, 2)": {
+   "concrete": 12,
+   "orbits": 6
+  },
+  "(28, 14, 3)": {
+   "concrete": 12,
+   "orbits": 5
+  },
+  "(28, 14, 4)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(28, 14, 5)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(28, 15, 2)": {
+   "concrete": 12,
+   "orbits": 6
+  },
+  "(28, 15, 3)": {
+   "concrete": 12,
+   "orbits": 5
+  },
+  "(28, 15, 4)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(28, 15, 5)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(30, 8, 2)": {
+   "concrete": 48,
+   "orbits": 18
+  },
+  "(30, 8, 3)": {
+   "concrete": 48,
+   "orbits": 18
+  },
+  "(30, 8, 4)": {
+   "concrete": 16,
+   "orbits": 8
+  },
+  "(30, 8, 5)": {
+   "concrete": 16,
+   "orbits": 8
+  },
+  "(30, 9, 2)": {
+   "concrete": 42,
+   "orbits": 17
+  },
+  "(30, 9, 3)": {
+   "concrete": 36,
+   "orbits": 15
+  },
+  "(30, 9, 4)": {
+   "concrete": 10,
+   "orbits": 5
+  },
+  "(30, 9, 5)": {
+   "concrete": 16,
+   "orbits": 8
+  },
+  "(30, 10, 2)": {
+   "concrete": 142,
+   "orbits": 62
+  },
+  "(30, 10, 3)": {
+   "concrete": 152,
+   "orbits": 57
+  },
+  "(30, 10, 4)": {
+   "concrete": 54,
+   "orbits": 27
+  },
+  "(30, 10, 5)": {
+   "concrete": 44,
+   "orbits": 22
+  },
+  "(30, 11, 2)": {
+   "concrete": 54,
+   "orbits": 25
+  },
+  "(30, 11, 3)": {
+   "concrete": 60,
+   "orbits": 22
+  },
+  "(30, 11, 4)": {
+   "concrete": 22,
+   "orbits": 11
+  },
+  "(30, 11, 5)": {
+   "concrete": 16,
+   "orbits": 8
+  },
+  "(30, 12, 2)": {
+   "concrete": 68,
+   "orbits": 34
+  },
+  "(30, 12, 3)": {
+   "concrete": 82,
+   "orbits": 32
+  },
+  "(30, 12, 4)": {
+   "concrete": 32,
+   "orbits": 16
+  },
+  "(30, 12, 5)": {
+   "concrete": 18,
+   "orbits": 9
+  },
+  "(30, 13, 2)": {
+   "concrete": 20,
+   "orbits": 10
+  },
+  "(30, 13, 3)": {
+   "concrete": 22,
+   "orbits": 9
+  },
+  "(30, 13, 4)": {
+   "concrete": 8,
+   "orbits": 4
+  },
+  "(30, 13, 5)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(30, 14, 2)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(30, 14, 3)": {
+   "concrete": 4,
+   "orbits": 1
+  },
+  "(30, 14, 4)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(31, 8, 2)": {
+   "concrete": 4,
+   "orbits": 1
+  },
+  "(31, 8, 3)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(31, 8, 5)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(31, 9, 2)": {
+   "concrete": 18,
+   "orbits": 6
+  },
+  "(31, 9, 3)": {
+   "concrete": 18,
+   "orbits": 7
+  },
+  "(31, 9, 4)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(31, 9, 5)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(31, 10, 2)": {
+   "concrete": 32,
+   "orbits": 14
+  },
+  "(31, 10, 3)": {
+   "concrete": 20,
+   "orbits": 8
+  },
+  "(31, 10, 4)": {
+   "concrete": 24,
+   "orbits": 12
+  },
+  "(31, 10, 5)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(31, 11, 2)": {
+   "concrete": 60,
+   "orbits": 24
+  },
+  "(31, 11, 3)": {
+   "concrete": 68,
+   "orbits": 31
+  },
+  "(31, 11, 4)": {
+   "concrete": 36,
+   "orbits": 18
+  },
+  "(31, 11, 5)": {
+   "concrete": 12,
+   "orbits": 6
+  },
+  "(31, 12, 2)": {
+   "concrete": 36,
+   "orbits": 16
+  },
+  "(31, 12, 3)": {
+   "concrete": 28,
+   "orbits": 13
+  },
+  "(31, 12, 4)": {
+   "concrete": 28,
+   "orbits": 14
+  },
+  "(31, 12, 5)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(31, 13, 2)": {
+   "concrete": 24,
+   "orbits": 10
+  },
+  "(31, 13, 3)": {
+   "concrete": 20,
+   "orbits": 10
+  },
+  "(31, 13, 4)": {
+   "concrete": 16,
+   "orbits": 8
+  },
+  "(31, 13, 5)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(31, 14, 2)": {
+   "concrete": 10,
+   "orbits": 5
+  },
+  "(31, 14, 3)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(31, 14, 4)": {
+   "concrete": 10,
+   "orbits": 5
+  },
+  "(32, 7, 2)": {
+   "concrete": 14,
+   "orbits": 7
+  },
+  "(32, 7, 3)": {
+   "concrete": 10,
+   "orbits": 5
+  },
+  "(32, 7, 4)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(32, 7, 5)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(32, 8, 2)": {
+   "concrete": 32,
+   "orbits": 15
+  },
+  "(32, 8, 3)": {
+   "concrete": 34,
+   "orbits": 11
+  },
+  "(32, 8, 4)": {
+   "concrete": 12,
+   "orbits": 6
+  },
+  "(32, 8, 5)": {
+   "concrete": 10,
+   "orbits": 5
+  },
+  "(32, 9, 2)": {
+   "concrete": 92,
+   "orbits": 44
+  },
+  "(32, 9, 3)": {
+   "concrete": 94,
+   "orbits": 38
+  },
+  "(32, 9, 4)": {
+   "concrete": 32,
+   "orbits": 16
+  },
+  "(32, 9, 5)": {
+   "concrete": 30,
+   "orbits": 15
+  },
+  "(32, 10, 2)": {
+   "concrete": 70,
+   "orbits": 32
+  },
+  "(32, 10, 3)": {
+   "concrete": 74,
+   "orbits": 29
+  },
+  "(32, 10, 4)": {
+   "concrete": 42,
+   "orbits": 18
+  },
+  "(32, 10, 5)": {
+   "concrete": 14,
+   "orbits": 7
+  },
+  "(32, 11, 2)": {
+   "concrete": 106,
+   "orbits": 49
+  },
+  "(32, 11, 3)": {
+   "concrete": 134,
+   "orbits": 58
+  },
+  "(32, 11, 4)": {
+   "concrete": 54,
+   "orbits": 27
+  },
+  "(32, 11, 5)": {
+   "concrete": 26,
+   "orbits": 13
+  },
+  "(32, 12, 2)": {
+   "concrete": 78,
+   "orbits": 32
+  },
+  "(32, 12, 3)": {
+   "concrete": 72,
+   "orbits": 26
+  },
+  "(32, 12, 4)": {
+   "concrete": 54,
+   "orbits": 21
+  },
+  "(32, 12, 5)": {
+   "concrete": 12,
+   "orbits": 6
+  },
+  "(32, 13, 2)": {
+   "concrete": 66,
+   "orbits": 27
+  },
+  "(32, 13, 3)": {
+   "concrete": 64,
+   "orbits": 28
+  },
+  "(32, 13, 4)": {
+   "concrete": 42,
+   "orbits": 17
+  },
+  "(32, 13, 5)": {
+   "concrete": 12,
+   "orbits": 6
+  },
+  "(32, 14, 2)": {
+   "concrete": 8,
+   "orbits": 2
+  },
+  "(32, 14, 4)": {
+   "concrete": 8,
+   "orbits": 2
+  },
+  "(32, 15, 2)": {
+   "concrete": 8,
+   "orbits": 4
+  },
+  "(32, 15, 3)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(32, 15, 5)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(34, 7, 2)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(34, 7, 3)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(34, 7, 5)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(34, 8, 2)": {
+   "concrete": 12,
+   "orbits": 6
+  },
+  "(34, 8, 3)": {
+   "concrete": 12,
+   "orbits": 6
+  },
+  "(34, 8, 4)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(34, 8, 5)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(34, 9, 2)": {
+   "concrete": 58,
+   "orbits": 23
+  },
+  "(34, 9, 3)": {
+   "concrete": 78,
+   "orbits": 32
+  },
+  "(34, 9, 4)": {
+   "concrete": 54,
+   "orbits": 21
+  },
+  "(34, 9, 5)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(34, 10, 2)": {
+   "concrete": 40,
+   "orbits": 17
+  },
+  "(34, 10, 3)": {
+   "concrete": 46,
+   "orbits": 21
+  },
+  "(34, 10, 4)": {
+   "concrete": 28,
+   "orbits": 11
+  },
+  "(34, 10, 5)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(34, 11, 2)": {
+   "concrete": 156,
+   "orbits": 64
+  },
+  "(34, 11, 3)": {
+   "concrete": 256,
+   "orbits": 97
+  },
+  "(34, 11, 4)": {
+   "concrete": 156,
+   "orbits": 64
+  },
+  "(34, 12, 2)": {
+   "concrete": 32,
+   "orbits": 14
+  },
+  "(34, 12, 3)": {
+   "concrete": 40,
+   "orbits": 16
+  },
+  "(34, 12, 4)": {
+   "concrete": 16,
+   "orbits": 6
+  },
+  "(34, 12, 5)": {
+   "concrete": 8,
+   "orbits": 4
+  },
+  "(34, 13, 2)": {
+   "concrete": 54,
+   "orbits": 27
+  },
+  "(34, 13, 3)": {
+   "concrete": 96,
+   "orbits": 40
+  },
+  "(34, 13, 4)": {
+   "concrete": 46,
+   "orbits": 23
+  },
+  "(34, 13, 5)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(34, 14, 2)": {
+   "concrete": 14,
+   "orbits": 7
+  },
+  "(34, 14, 3)": {
+   "concrete": 16,
+   "orbits": 8
+  },
+  "(34, 14, 4)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(34, 14, 5)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(35, 8, 2)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(35, 8, 3)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(35, 8, 4)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(35, 9, 2)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(35, 9, 3)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(35, 9, 4)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(35, 10, 2)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(35, 10, 3)": {
+   "concrete": 20,
+   "orbits": 6
+  },
+  "(35, 10, 4)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(35, 11, 2)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(35, 11, 3)": {
+   "concrete": 12,
+   "orbits": 6
+  },
+  "(35, 11, 4)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(35, 12, 2)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(35, 12, 3)": {
+   "concrete": 20,
+   "orbits": 6
+  },
+  "(35, 12, 4)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(35, 13, 2)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(35, 13, 3)": {
+   "concrete": 20,
+   "orbits": 6
+  },
+  "(35, 13, 4)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(35, 14, 3)": {
+   "concrete": 16,
+   "orbits": 4
+  },
+  "(36, 9, 2)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(36, 9, 3)": {
+   "concrete": 8,
+   "orbits": 2
+  },
+  "(36, 9, 4)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(36, 10, 2)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(36, 10, 3)": {
+   "concrete": 8,
+   "orbits": 3
+  },
+  "(36, 10, 4)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(36, 11, 2)": {
+   "concrete": 20,
+   "orbits": 10
+  },
+  "(36, 11, 3)": {
+   "concrete": 22,
+   "orbits": 7
+  },
+  "(36, 11, 4)": {
+   "concrete": 8,
+   "orbits": 4
+  },
+  "(36, 11, 5)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(36, 12, 2)": {
+   "concrete": 10,
+   "orbits": 5
+  },
+  "(36, 12, 3)": {
+   "concrete": 20,
+   "orbits": 7
+  },
+  "(36, 12, 4)": {
+   "concrete": 10,
+   "orbits": 5
+  },
+  "(36, 13, 2)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(36, 13, 3)": {
+   "concrete": 8,
+   "orbits": 3
+  },
+  "(36, 13, 4)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(36, 14, 2)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(36, 14, 3)": {
+   "concrete": 4,
+   "orbits": 1
+  },
+  "(36, 14, 4)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(37, 9, 2)": {
+   "concrete": 8,
+   "orbits": 4
+  },
+  "(37, 9, 3)": {
+   "concrete": 16,
+   "orbits": 6
+  },
+  "(37, 9, 4)": {
+   "concrete": 8,
+   "orbits": 4
+  },
+  "(37, 11, 2)": {
+   "concrete": 28,
+   "orbits": 14
+  },
+  "(37, 11, 3)": {
+   "concrete": 56,
+   "orbits": 22
+  },
+  "(37, 11, 4)": {
+   "concrete": 28,
+   "orbits": 14
+  },
+  "(37, 13, 2)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(37, 13, 3)": {
+   "concrete": 8,
+   "orbits": 2
+  },
+  "(37, 13, 4)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(38, 7, 2)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(38, 7, 3)": {
+   "concrete": 12,
+   "orbits": 6
+  },
+  "(38, 7, 4)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(38, 8, 2)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(38, 8, 3)": {
+   "concrete": 12,
+   "orbits": 6
+  },
+  "(38, 8, 4)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(38, 9, 2)": {
+   "concrete": 94,
+   "orbits": 47
+  },
+  "(38, 9, 3)": {
+   "concrete": 176,
+   "orbits": 76
+  },
+  "(38, 9, 4)": {
+   "concrete": 86,
+   "orbits": 43
+  },
+  "(38, 9, 5)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(38, 10, 2)": {
+   "concrete": 108,
+   "orbits": 45
+  },
+  "(38, 10, 3)": {
+   "concrete": 196,
+   "orbits": 74
+  },
+  "(38, 10, 4)": {
+   "concrete": 100,
+   "orbits": 41
+  },
+  "(38, 10, 5)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(38, 11, 2)": {
+   "concrete": 208,
+   "orbits": 100
+  },
+  "(38, 11, 3)": {
+   "concrete": 406,
+   "orbits": 154
+  },
+  "(38, 11, 4)": {
+   "concrete": 196,
+   "orbits": 94
+  },
+  "(38, 11, 5)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(38, 12, 2)": {
+   "concrete": 176,
+   "orbits": 80
+  },
+  "(38, 12, 3)": {
+   "concrete": 402,
+   "orbits": 148
+  },
+  "(38, 12, 4)": {
+   "concrete": 172,
+   "orbits": 78
+  },
+  "(38, 12, 5)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(38, 13, 2)": {
+   "concrete": 156,
+   "orbits": 74
+  },
+  "(38, 13, 3)": {
+   "concrete": 302,
+   "orbits": 112
+  },
+  "(38, 13, 4)": {
+   "concrete": 144,
+   "orbits": 68
+  },
+  "(38, 13, 5)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(38, 14, 2)": {
+   "concrete": 66,
+   "orbits": 33
+  },
+  "(38, 14, 3)": {
+   "concrete": 134,
+   "orbits": 51
+  },
+  "(38, 14, 4)": {
+   "concrete": 62,
+   "orbits": 31
+  },
+  "(38, 14, 5)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(38, 15, 2)": {
+   "concrete": 46,
+   "orbits": 23
+  },
+  "(38, 15, 3)": {
+   "concrete": 86,
+   "orbits": 29
+  },
+  "(38, 15, 4)": {
+   "concrete": 42,
+   "orbits": 21
+  },
+  "(38, 15, 5)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(39, 8, 2)": {
+   "concrete": 6,
+   "orbits": 2
+  },
+  "(39, 8, 3)": {
+   "concrete": 6,
+   "orbits": 2
+  },
+  "(39, 8, 4)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(39, 8, 5)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(39, 9, 2)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(39, 9, 3)": {
+   "concrete": 8,
+   "orbits": 4
+  },
+  "(39, 9, 4)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(39, 10, 2)": {
+   "concrete": 14,
+   "orbits": 6
+  },
+  "(39, 10, 3)": {
+   "concrete": 16,
+   "orbits": 7
+  },
+  "(39, 10, 4)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(39, 10, 5)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(39, 11, 2)": {
+   "concrete": 60,
+   "orbits": 26
+  },
+  "(39, 11, 3)": {
+   "concrete": 78,
+   "orbits": 31
+  },
+  "(39, 11, 4)": {
+   "concrete": 32,
+   "orbits": 16
+  },
+  "(39, 11, 5)": {
+   "concrete": 14,
+   "orbits": 7
+  },
+  "(39, 12, 2)": {
+   "concrete": 92,
+   "orbits": 38
+  },
+  "(39, 12, 3)": {
+   "concrete": 100,
+   "orbits": 38
+  },
+  "(39, 12, 4)": {
+   "concrete": 36,
+   "orbits": 18
+  },
+  "(39, 12, 5)": {
+   "concrete": 28,
+   "orbits": 14
+  },
+  "(39, 13, 2)": {
+   "concrete": 58,
+   "orbits": 27
+  },
+  "(39, 13, 3)": {
+   "concrete": 80,
+   "orbits": 29
+  },
+  "(39, 13, 4)": {
+   "concrete": 34,
+   "orbits": 17
+  },
+  "(39, 13, 5)": {
+   "concrete": 12,
+   "orbits": 6
+  },
+  "(39, 14, 2)": {
+   "concrete": 68,
+   "orbits": 32
+  },
+  "(39, 14, 3)": {
+   "concrete": 76,
+   "orbits": 31
+  },
+  "(39, 14, 4)": {
+   "concrete": 28,
+   "orbits": 14
+  },
+  "(39, 14, 5)": {
+   "concrete": 20,
+   "orbits": 10
+  },
+  "(39, 15, 2)": {
+   "concrete": 16,
+   "orbits": 8
+  },
+  "(39, 15, 3)": {
+   "concrete": 20,
+   "orbits": 8
+  },
+  "(39, 15, 4)": {
+   "concrete": 8,
+   "orbits": 4
+  },
+  "(39, 15, 5)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(39, 16, 2)": {
+   "concrete": 14,
+   "orbits": 7
+  },
+  "(39, 16, 3)": {
+   "concrete": 16,
+   "orbits": 7
+  },
+  "(39, 16, 4)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(39, 16, 5)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(40, 7, 2)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(40, 7, 3)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(40, 7, 4)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(40, 8, 2)": {
+   "concrete": 10,
+   "orbits": 5
+  },
+  "(40, 8, 3)": {
+   "concrete": 20,
+   "orbits": 10
+  },
+  "(40, 8, 4)": {
+   "concrete": 10,
+   "orbits": 5
+  },
+  "(40, 9, 2)": {
+   "concrete": 10,
+   "orbits": 5
+  },
+  "(40, 9, 3)": {
+   "concrete": 14,
+   "orbits": 7
+  },
+  "(40, 9, 4)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(40, 9, 5)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(40, 10, 2)": {
+   "concrete": 40,
+   "orbits": 20
+  },
+  "(40, 10, 3)": {
+   "concrete": 50,
+   "orbits": 25
+  },
+  "(40, 10, 4)": {
+   "concrete": 20,
+   "orbits": 10
+  },
+  "(40, 10, 5)": {
+   "concrete": 10,
+   "orbits": 5
+  },
+  "(40, 11, 2)": {
+   "concrete": 12,
+   "orbits": 6
+  },
+  "(40, 11, 3)": {
+   "concrete": 18,
+   "orbits": 7
+  },
+  "(40, 11, 4)": {
+   "concrete": 8,
+   "orbits": 4
+  },
+  "(40, 11, 5)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(40, 12, 2)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(40, 12, 3)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(40, 12, 4)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(40, 12, 5)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(40, 13, 2)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(40, 13, 3)": {
+   "concrete": 4,
+   "orbits": 1
+  },
+  "(40, 13, 4)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(40, 14, 2)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(40, 14, 3)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(40, 14, 4)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(41, 9, 2)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(41, 9, 3)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(41, 9, 4)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(41, 10, 2)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(41, 10, 3)": {
+   "concrete": 20,
+   "orbits": 6
+  },
+  "(41, 10, 4)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(41, 11, 2)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(41, 11, 3)": {
+   "concrete": 28,
+   "orbits": 10
+  },
+  "(41, 11, 4)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(41, 12, 2)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(41, 12, 3)": {
+   "concrete": 20,
+   "orbits": 6
+  },
+  "(41, 12, 4)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(42, 8, 2)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(42, 8, 3)": {
+   "concrete": 12,
+   "orbits": 6
+  },
+  "(42, 8, 4)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(42, 9, 2)": {
+   "concrete": 52,
+   "orbits": 26
+  },
+  "(42, 9, 3)": {
+   "concrete": 104,
+   "orbits": 39
+  },
+  "(42, 9, 4)": {
+   "concrete": 52,
+   "orbits": 26
+  },
+  "(42, 10, 2)": {
+   "concrete": 44,
+   "orbits": 22
+  },
+  "(42, 10, 3)": {
+   "concrete": 88,
+   "orbits": 35
+  },
+  "(42, 10, 4)": {
+   "concrete": 44,
+   "orbits": 22
+  },
+  "(42, 11, 2)": {
+   "concrete": 100,
+   "orbits": 50
+  },
+  "(42, 11, 3)": {
+   "concrete": 200,
+   "orbits": 68
+  },
+  "(42, 11, 4)": {
+   "concrete": 100,
+   "orbits": 50
+  },
+  "(42, 12, 2)": {
+   "concrete": 56,
+   "orbits": 28
+  },
+  "(42, 12, 3)": {
+   "concrete": 112,
+   "orbits": 46
+  },
+  "(42, 12, 4)": {
+   "concrete": 56,
+   "orbits": 28
+  },
+  "(42, 13, 2)": {
+   "concrete": 42,
+   "orbits": 21
+  },
+  "(42, 13, 3)": {
+   "concrete": 84,
+   "orbits": 29
+  },
+  "(42, 13, 4)": {
+   "concrete": 42,
+   "orbits": 21
+  },
+  "(42, 14, 2)": {
+   "concrete": 8,
+   "orbits": 4
+  },
+  "(42, 14, 3)": {
+   "concrete": 16,
+   "orbits": 8
+  },
+  "(42, 14, 4)": {
+   "concrete": 8,
+   "orbits": 4
+  },
+  "(43, 8, 2)": {
+   "concrete": 6,
+   "orbits": 2
+  },
+  "(43, 8, 3)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(43, 8, 4)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(43, 8, 5)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(43, 9, 2)": {
+   "concrete": 16,
+   "orbits": 7
+  },
+  "(43, 9, 3)": {
+   "concrete": 26,
+   "orbits": 12
+  },
+  "(43, 9, 4)": {
+   "concrete": 12,
+   "orbits": 6
+  },
+  "(43, 9, 5)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(43, 10, 2)": {
+   "concrete": 14,
+   "orbits": 5
+  },
+  "(43, 10, 3)": {
+   "concrete": 16,
+   "orbits": 7
+  },
+  "(43, 10, 4)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(43, 10, 5)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(43, 11, 2)": {
+   "concrete": 32,
+   "orbits": 12
+  },
+  "(43, 11, 3)": {
+   "concrete": 40,
+   "orbits": 20
+  },
+  "(43, 11, 4)": {
+   "concrete": 16,
+   "orbits": 8
+  },
+  "(43, 11, 5)": {
+   "concrete": 8,
+   "orbits": 4
+  },
+  "(43, 12, 2)": {
+   "concrete": 40,
+   "orbits": 14
+  },
+  "(43, 12, 3)": {
+   "concrete": 44,
+   "orbits": 20
+  },
+  "(43, 12, 4)": {
+   "concrete": 16,
+   "orbits": 8
+  },
+  "(43, 12, 5)": {
+   "concrete": 12,
+   "orbits": 6
+  },
+  "(43, 13, 2)": {
+   "concrete": 18,
+   "orbits": 9
+  },
+  "(43, 13, 3)": {
+   "concrete": 36,
+   "orbits": 17
+  },
+  "(43, 13, 4)": {
+   "concrete": 18,
+   "orbits": 9
+  },
+  "(43, 14, 2)": {
+   "concrete": 12,
+   "orbits": 4
+  },
+  "(43, 14, 3)": {
+   "concrete": 12,
+   "orbits": 5
+  },
+  "(43, 14, 4)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(43, 14, 5)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(43, 15, 2)": {
+   "concrete": 12,
+   "orbits": 4
+  },
+  "(43, 15, 3)": {
+   "concrete": 12,
+   "orbits": 5
+  },
+  "(43, 15, 4)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(43, 15, 5)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(43, 16, 2)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(43, 16, 3)": {
+   "concrete": 4,
+   "orbits": 1
+  },
+  "(43, 16, 4)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(44, 8, 2)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(44, 8, 3)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(44, 8, 4)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(44, 9, 2)": {
+   "concrete": 10,
+   "orbits": 5
+  },
+  "(44, 9, 3)": {
+   "concrete": 20,
+   "orbits": 7
+  },
+  "(44, 9, 4)": {
+   "concrete": 10,
+   "orbits": 5
+  },
+  "(44, 10, 2)": {
+   "concrete": 40,
+   "orbits": 14
+  },
+  "(44, 10, 3)": {
+   "concrete": 32,
+   "orbits": 13
+  },
+  "(44, 10, 4)": {
+   "concrete": 40,
+   "orbits": 14
+  },
+  "(44, 11, 2)": {
+   "concrete": 44,
+   "orbits": 18
+  },
+  "(44, 11, 3)": {
+   "concrete": 56,
+   "orbits": 26
+  },
+  "(44, 11, 4)": {
+   "concrete": 44,
+   "orbits": 18
+  },
+  "(44, 12, 2)": {
+   "concrete": 12,
+   "orbits": 6
+  },
+  "(44, 12, 3)": {
+   "concrete": 24,
+   "orbits": 12
+  },
+  "(44, 12, 4)": {
+   "concrete": 12,
+   "orbits": 6
+  },
+  "(44, 13, 2)": {
+   "concrete": 12,
+   "orbits": 6
+  },
+  "(44, 13, 3)": {
+   "concrete": 24,
+   "orbits": 8
+  },
+  "(44, 13, 4)": {
+   "concrete": 12,
+   "orbits": 6
+  },
+  "(45, 9, 2)": {
+   "concrete": 12,
+   "orbits": 6
+  },
+  "(45, 9, 3)": {
+   "concrete": 24,
+   "orbits": 7
+  },
+  "(45, 9, 4)": {
+   "concrete": 12,
+   "orbits": 6
+  },
+  "(45, 10, 2)": {
+   "concrete": 8,
+   "orbits": 4
+  },
+  "(45, 10, 3)": {
+   "concrete": 16,
+   "orbits": 8
+  },
+  "(45, 10, 4)": {
+   "concrete": 8,
+   "orbits": 4
+  },
+  "(45, 11, 2)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(45, 11, 3)": {
+   "concrete": 12,
+   "orbits": 4
+  },
+  "(45, 11, 4)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(45, 12, 2)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(45, 12, 3)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(45, 12, 4)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(46, 9, 2)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(46, 9, 3)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(46, 9, 4)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(46, 9, 5)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(46, 10, 2)": {
+   "concrete": 18,
+   "orbits": 9
+  },
+  "(46, 10, 3)": {
+   "concrete": 18,
+   "orbits": 8
+  },
+  "(46, 10, 4)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(46, 10, 5)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(46, 11, 2)": {
+   "concrete": 10,
+   "orbits": 5
+  },
+  "(46, 11, 3)": {
+   "concrete": 14,
+   "orbits": 6
+  },
+  "(46, 11, 4)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(46, 11, 5)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(46, 12, 2)": {
+   "concrete": 16,
+   "orbits": 8
+  },
+  "(46, 12, 3)": {
+   "concrete": 26,
+   "orbits": 12
+  },
+  "(46, 12, 4)": {
+   "concrete": 12,
+   "orbits": 6
+  },
+  "(46, 12, 5)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(46, 13, 2)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(46, 13, 3)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(46, 13, 4)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(47, 9, 2)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(47, 9, 3)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(47, 9, 4)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(47, 10, 2)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(47, 10, 3)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(47, 10, 4)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(47, 11, 2)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(47, 11, 3)": {
+   "concrete": 12,
+   "orbits": 6
+  },
+  "(47, 11, 4)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(47, 12, 2)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(47, 12, 3)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(47, 12, 4)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(48, 8, 2)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(48, 8, 3)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(48, 8, 4)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(48, 9, 2)": {
+   "concrete": 8,
+   "orbits": 4
+  },
+  "(48, 9, 3)": {
+   "concrete": 16,
+   "orbits": 5
+  },
+  "(48, 9, 4)": {
+   "concrete": 8,
+   "orbits": 4
+  },
+  "(48, 10, 2)": {
+   "concrete": 24,
+   "orbits": 12
+  },
+  "(48, 10, 3)": {
+   "concrete": 48,
+   "orbits": 21
+  },
+  "(48, 10, 4)": {
+   "concrete": 24,
+   "orbits": 12
+  },
+  "(48, 11, 2)": {
+   "concrete": 68,
+   "orbits": 34
+  },
+  "(48, 11, 3)": {
+   "concrete": 136,
+   "orbits": 53
+  },
+  "(48, 11, 4)": {
+   "concrete": 68,
+   "orbits": 34
+  },
+  "(48, 12, 2)": {
+   "concrete": 26,
+   "orbits": 13
+  },
+  "(48, 12, 3)": {
+   "concrete": 52,
+   "orbits": 20
+  },
+  "(48, 12, 4)": {
+   "concrete": 26,
+   "orbits": 13
+  },
+  "(48, 13, 2)": {
+   "concrete": 40,
+   "orbits": 20
+  },
+  "(48, 13, 3)": {
+   "concrete": 80,
+   "orbits": 26
+  },
+  "(48, 13, 4)": {
+   "concrete": 40,
+   "orbits": 20
+  },
+  "(48, 14, 2)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(48, 14, 3)": {
+   "concrete": 12,
+   "orbits": 4
+  },
+  "(48, 14, 4)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(48, 15, 2)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(48, 15, 3)": {
+   "concrete": 4,
+   "orbits": 1
+  },
+  "(48, 15, 4)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(49, 9, 2)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(49, 9, 3)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(49, 9, 5)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(49, 10, 2)": {
+   "concrete": 8,
+   "orbits": 4
+  },
+  "(49, 10, 3)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(49, 10, 5)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(49, 11, 2)": {
+   "concrete": 12,
+   "orbits": 6
+  },
+  "(49, 11, 3)": {
+   "concrete": 12,
+   "orbits": 6
+  },
+  "(49, 11, 4)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(49, 11, 5)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(49, 12, 2)": {
+   "concrete": 20,
+   "orbits": 10
+  },
+  "(49, 12, 3)": {
+   "concrete": 22,
+   "orbits": 11
+  },
+  "(49, 12, 4)": {
+   "concrete": 8,
+   "orbits": 4
+  },
+  "(49, 12, 5)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(49, 13, 2)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(49, 13, 3)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(49, 13, 4)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(49, 14, 2)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(49, 14, 3)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(49, 14, 4)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(49, 14, 5)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(49, 15, 2)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(49, 15, 3)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(49, 15, 5)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(50, 9, 2)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(50, 9, 3)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(50, 9, 4)": {
+   "concrete": 2,
+   "orbits": 1
+  },
+  "(50, 11, 2)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(50, 11, 3)": {
+   "concrete": 12,
+   "orbits": 6
+  },
+  "(50, 11, 4)": {
+   "concrete": 6,
+   "orbits": 3
+  },
+  "(50, 12, 2)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(50, 12, 3)": {
+   "concrete": 8,
+   "orbits": 4
+  },
+  "(50, 12, 4)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(50, 13, 2)": {
+   "concrete": 4,
+   "orbits": 2
+  },
+  "(50, 13, 3)": {
+   "concrete": 8,
+   "orbits": 4
+  },
+  "(50, 13, 4)": {
+   "concrete": 4,
+   "orbits": 2
+  }
+ },
+ "frontier3d": [
+  [
+   22,
+   6,
+   2
+  ]
+ ],
+ "frontier3d_rep_only": [
+  [
+   22,
+   6,
+   2
+  ]
+ ],
+ "frontier_achievers": {
+  "(22, 6, 2)": {
+   "orbits": 1,
+   "examples": [
+    {
+     "types": [
+      18,
+      23,
+      26,
+      20,
+      32,
+      10,
+      2
+     ],
+     "canon": "36069df7a59f"
+    }
+   ]
+  }
+ },
+ "tommy_orbit": {
+  "own_weight": 22,
+  "pins": 6,
+  "pinky_variants": {
+   "2": 4
+  },
+  "canon": "36069df7a59f",
+  "types": [
+   18,
+   23,
+   26,
+   20,
+   32,
+   10,
+   2
+  ]
+ },
+ "refs": {
+  "tommy_simul": {
+   "steps": [
+    [
+     [
+      0,
+      0,
+      1,
+      0
+     ],
+     "BL",
+     "TR"
+    ],
+    [
+     [
+      1,
+      0,
+      1,
+      0
+     ],
+     "TL",
+     "TR"
+    ],
+    [
+     [
+      1,
+      1,
+      1,
+      0
+     ],
+     "TL",
+     "BR"
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      0
+     ],
+     "TL",
+     "TR"
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1
+     ],
+     "TL",
+     "TR"
+    ],
+    [
+     [
+      0,
+      1,
+      0,
+      1
+     ],
+     "TL",
+     "TR"
+    ],
+    [
+     [
+      0,
+      1,
+      0,
+      0
+     ],
+     "TL",
+     "TR"
+    ]
+   ],
+   "pins": 6,
+   "pinky": 2,
+   "own_weight": 22,
+   "own_dist": [
+    2,
+    2,
+    4,
+    7,
+    7
+   ],
+   "memo_turns": [
+    1,
+    2,
+    3,
+    7,
+    8
+   ],
+   "own_formulas": {
+    "x1": "+c-d",
+    "x2": "+U-UR-L-r",
+    "x3": "-r+d",
+    "x7": "-U+UR+C+DL-D+l+r",
+    "x8": "+UL-L-R+DR+u-c+d"
+   },
+   "witnesses": {
+    "x4": [
+     "match",
+     "U",
+     "L"
+    ],
+    "x5": [
+     "match",
+     "UL",
+     "U"
+    ],
+    "x6": [
+     "match",
+     "U",
+     "C"
+    ],
+    "x9": [
+     "match",
+     "UL",
+     "D"
+    ],
+    "x10": [
+     "match",
+     "DL",
+     "D"
+    ],
+    "x11": [
+     "match",
+     "UL",
+     "R"
+    ],
+    "x12": [
+     "match",
+     "R",
+     "DR"
+    ],
+    "x13": [
+     "eye",
+     "UL"
+    ],
+    "x14": [
+     "eye",
+     "UR"
+    ]
+   },
+   "verify_basis_own_rows": {
+    "scrambles": 1000,
+    "passed": 1000
+   },
+   "simultaneity": {
+    "per_step": [
+     {
+      "step": 1,
+      "turns": [
+       1,
+       2
+      ],
+      "symbolic_partner_invariant": true,
+      "numeric_trials": 300,
+      "numeric_fails": {},
+      "first_fail": null,
+      "pass": true
+     },
+     {
+      "step": 2,
+      "turns": [
+       3,
+       4
+      ],
+      "symbolic_partner_invariant": true,
+      "numeric_trials": 300,
+      "numeric_fails": {},
+      "first_fail": null,
+      "pass": true
+     },
+     {
+      "step": 3,
+      "turns": [
+       5,
+       6
+      ],
+      "symbolic_partner_invariant": true,
+      "numeric_trials": 300,
+      "numeric_fails": {},
+      "first_fail": null,
+      "pass": true
+     },
+     {
+      "step": 4,
+      "turns": [
+       7,
+       8
+      ],
+      "symbolic_partner_invariant": true,
+      "numeric_trials": 300,
+      "numeric_fails": {},
+      "first_fail": null,
+      "pass": true
+     },
+     {
+      "step": 5,
+      "turns": [
+       9,
+       10
+      ],
+      "symbolic_partner_invariant": true,
+      "numeric_trials": 300,
+      "numeric_fails": {},
+      "first_fail": null,
+      "pass": true
+     },
+     {
+      "step": 6,
+      "turns": [
+       11,
+       12
+      ],
+      "symbolic_partner_invariant": true,
+      "numeric_trials": 300,
+      "numeric_fails": {},
+      "first_fail": null,
+      "pass": true
+     },
+     {
+      "step": 7,
+      "turns": [
+       13,
+       14
+      ],
+      "symbolic_partner_invariant": true,
+      "numeric_trials": 300,
+      "numeric_fails": {},
+      "first_fail": null,
+      "pass": true
+     }
+    ],
+    "all_pass": true
+   },
+   "pass": true,
+   "calibration": {
+    "own_weight": 22,
+    "dist": [
+     2,
+     2,
+     4,
+     7,
+     7
+    ],
+    "memo_turns": [
+     1,
+     2,
+     3,
+     7,
+     8
+    ],
+    "formulas": {
+     "x1": "+c-d",
+     "x2": "+U-UR-L-r",
+     "x3": "-r+d",
+     "x7": "-U+UR+C+DL-D+l+r",
+     "x8": "+UL-L-R+DR+u-c+d"
+    },
+    "pins": 6,
+    "pinky": 2,
+    "point": [
+     22,
+     6,
+     2
+    ]
+   }
+  },
+  "swapped_bowen": {
+   "steps": [
+    [
+     [
+      0,
+      1,
+      1,
+      0
+     ],
+     "TR",
+     "TL"
+    ],
+    [
+     [
+      0,
+      0,
+      1,
+      0
+     ],
+     "TL",
+     "BL"
+    ],
+    [
+     [
+      1,
+      0,
+      1,
+      0
+     ],
+     "TL",
+     "TR"
+    ],
+    [
+     [
+      1,
+      1,
+      1,
+      0
+     ],
+     "TR",
+     "BR"
+    ],
+    [
+     [
+      0,
+      1,
+      1,
+      1
+     ],
+     "TL",
+     "TR"
+    ],
+    [
+     [
+      0,
+      1,
+      0,
+      1
+     ],
+     "TR",
+     "TL"
+    ],
+    [
+     [
+      0,
+      1,
+      0,
+      0
+     ],
+     "TR",
+     "TL"
+    ]
+   ],
+   "pins": 7,
+   "pinky": 2,
+   "own_weight": 22,
+   "own_dist": [
+    2,
+    2,
+    4,
+    7,
+    7
+   ],
+   "memo_turns": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "own_formulas": {
+    "x1": "+UL-L-R+DR+u-c+d",
+    "x2": "-U+UR+C+DL-D+l+r",
+    "x3": "+U-UR-L-r",
+    "x4": "+c-d",
+    "x5": "-r+d"
+   },
+   "witnesses": {
+    "x6": [
+     "match",
+     "U",
+     "L"
+    ],
+    "x7": [
+     "match",
+     "UL",
+     "U"
+    ],
+    "x8": [
+     "match",
+     "U",
+     "C"
+    ],
+    "x9": [
+     "match",
+     "UL",
+     "D"
+    ],
+    "x10": [
+     "match",
+     "DL",
+     "D"
+    ],
+    "x11": [
+     "match",
+     "R",
+     "DR"
+    ],
+    "x12": [
+     "match",
+     "UL",
+     "R"
+    ],
+    "x13": [
+     "eye",
+     "UR"
+    ],
+    "x14": [
+     "eye",
+     "UL"
+    ]
+   },
+   "verify_basis_own_rows": {
+    "scrambles": 1000,
+    "passed": 1000
+   },
+   "simultaneity": {
+    "per_step": [
+     {
+      "step": 1,
+      "turns": [
+       1,
+       2
+      ],
+      "symbolic_partner_invariant": true,
+      "numeric_trials": 300,
+      "numeric_fails": {},
+      "first_fail": null,
+      "pass": true
+     },
+     {
+      "step": 2,
+      "turns": [
+       3,
+       4
+      ],
+      "symbolic_partner_invariant": true,
+      "numeric_trials": 300,
+      "numeric_fails": {},
+      "first_fail": null,
+      "pass": true
+     },
+     {
+      "step": 3,
+      "turns": [
+       5,
+       6
+      ],
+      "symbolic_partner_invariant": true,
+      "numeric_trials": 300,
+      "numeric_fails": {},
+      "first_fail": null,
+      "pass": true
+     },
+     {
+      "step": 4,
+      "turns": [
+       7,
+       8
+      ],
+      "symbolic_partner_invariant": true,
+      "numeric_trials": 300,
+      "numeric_fails": {},
+      "first_fail": null,
+      "pass": true
+     },
+     {
+      "step": 5,
+      "turns": [
+       9,
+       10
+      ],
+      "symbolic_partner_invariant": true,
+      "numeric_trials": 300,
+      "numeric_fails": {},
+      "first_fail": null,
+      "pass": true
+     },
+     {
+      "step": 6,
+      "turns": [
+       11,
+       12
+      ],
+      "symbolic_partner_invariant": true,
+      "numeric_trials": 300,
+      "numeric_fails": {},
+      "first_fail": null,
+      "pass": true
+     },
+     {
+      "step": 7,
+      "turns": [
+       13,
+       14
+      ],
+      "symbolic_partner_invariant": true,
+      "numeric_trials": 300,
+      "numeric_fails": {},
+      "first_fail": null,
+      "pass": true
+     }
+    ],
+    "all_pass": true
+   },
+   "pass": true,
+   "calibration": {
+    "own_weight": 22,
+    "dist": [
+     2,
+     2,
+     4,
+     7,
+     7
+    ],
+    "memo_turns": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "formulas": {
+     "x1": "+UL-L-R+DR+u-c+d",
+     "x2": "-U+UR+C+DL-D+l+r",
+     "x3": "+U-UR-L-r",
+     "x4": "+c-d",
+     "x5": "-r+d"
+    },
+    "pins": 7,
+    "pinky": 2,
+    "point": [
+     22,
+     7,
+     2
+    ]
+   }
+  }
+ },
+ "weights": {
+  "22": {
+   "orbits": 120,
+   "concrete": 480,
+   "pareto_points_in_weight": [
+    [
+     22,
+     6,
+     2
+    ]
+   ],
+   "representative_point": [
+    22,
+    6,
+    2
+   ],
+   "representative_is_pareto_in_weight": true,
+   "candidates_tried": [
+    {
+     "point": [
+      22,
+      6,
+      2
+     ],
+     "types": [
+      18,
+      23,
+      26,
+      20,
+      32,
+      10,
+      2
+     ],
+     "verify_passed": 1000,
+     "simultaneity_all_pass": true,
+     "pass": true
+    }
+   ],
+   "representative": {
+    "steps": [
+     [
+      [
+       1,
+       0,
+       0,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       0,
+       1,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       0,
+       1,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       0,
+       0,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       1,
+       0,
+       1
+      ],
+      "TL",
+      "BL"
+     ],
+     [
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      "TL",
+      "BR"
+     ]
+    ],
+    "pins": 6,
+    "pinky": 2,
+    "own_weight": 22,
+    "own_dist": [
+     2,
+     2,
+     4,
+     7,
+     7
+    ],
+    "memo_turns": [
+     1,
+     2,
+     3,
+     7,
+     8
+    ],
+    "own_formulas": {
+     "x1": "-u+c",
+     "x2": "-L+D-DR-r",
+     "x3": "+u-r",
+     "x7": "+UR-L-R+DL+u-c+d",
+     "x8": "+UL-U+C-D+DR+l+r"
+    },
+    "witnesses": {
+     "x4": [
+      "match",
+      "L",
+      "D"
+     ],
+     "x5": [
+      "match",
+      "L",
+      "DL"
+     ],
+     "x6": [
+      "match",
+      "L",
+      "C"
+     ],
+     "x9": [
+      "match",
+      "UL",
+      "U"
+     ],
+     "x10": [
+      "match",
+      "U",
+      "L"
+     ],
+     "x11": [
+      "match",
+      "UL",
+      "R"
+     ],
+     "x12": [
+      "match",
+      "UR",
+      "R"
+     ],
+     "x13": [
+      "eye",
+      "UL"
+     ],
+     "x14": [
+      "eye",
+      "DR"
+     ]
+    },
+    "verify_basis_own_rows": {
+     "scrambles": 1000,
+     "passed": 1000
+    },
+    "simultaneity": {
+     "per_step": [
+      {
+       "step": 1,
+       "turns": [
+        1,
+        2
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 2,
+       "turns": [
+        3,
+        4
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 3,
+       "turns": [
+        5,
+        6
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 4,
+       "turns": [
+        7,
+        8
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 5,
+       "turns": [
+        9,
+        10
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 6,
+       "turns": [
+        11,
+        12
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 7,
+       "turns": [
+        13,
+        14
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      }
+     ],
+     "all_pass": true
+    },
+    "pass": true
+   }
+  },
+  "24": {
+   "orbits": 78,
+   "concrete": 312,
+   "pareto_points_in_weight": [
+    [
+     24,
+     6,
+     2
+    ]
+   ],
+   "representative_point": [
+    24,
+    6,
+    2
+   ],
+   "representative_is_pareto_in_weight": true,
+   "candidates_tried": [
+    {
+     "point": [
+      24,
+      6,
+      2
+     ],
+     "types": [
+      26,
+      23,
+      18,
+      20,
+      32,
+      10,
+      2
+     ],
+     "verify_passed": 1000,
+     "simultaneity_all_pass": true,
+     "pass": true
+    }
+   ],
+   "representative": {
+    "steps": [
+     [
+      [
+       1,
+       0,
+       1,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       0,
+       1,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       0,
+       0,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       0,
+       0,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       1,
+       0,
+       1
+      ],
+      "TL",
+      "BL"
+     ],
+     [
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      "TL",
+      "BR"
+     ]
+    ],
+    "pins": 6,
+    "pinky": 2,
+    "own_weight": 24,
+    "own_dist": [
+     2,
+     4,
+     4,
+     7,
+     7
+    ],
+    "memo_turns": [
+     1,
+     5,
+     6,
+     7,
+     8
+    ],
+    "own_formulas": {
+     "x1": "+L-DL-u+r",
+     "x5": "-u+c",
+     "x6": "-L+D-DR-r",
+     "x7": "+UR-L-R+DL+u-c+d",
+     "x8": "+UL-U+C-D+DR+l+r"
+    },
+    "witnesses": {
+     "x2": [
+      "match",
+      "C",
+      "D"
+     ],
+     "x3": [
+      "match",
+      "L",
+      "DL"
+     ],
+     "x4": [
+      "match",
+      "L",
+      "C"
+     ],
+     "x9": [
+      "match",
+      "UL",
+      "U"
+     ],
+     "x10": [
+      "match",
+      "U",
+      "L"
+     ],
+     "x11": [
+      "match",
+      "UL",
+      "R"
+     ],
+     "x12": [
+      "match",
+      "UR",
+      "R"
+     ],
+     "x13": [
+      "eye",
+      "UL"
+     ],
+     "x14": [
+      "eye",
+      "DR"
+     ]
+    },
+    "verify_basis_own_rows": {
+     "scrambles": 1000,
+     "passed": 1000
+    },
+    "simultaneity": {
+     "per_step": [
+      {
+       "step": 1,
+       "turns": [
+        1,
+        2
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 2,
+       "turns": [
+        3,
+        4
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 3,
+       "turns": [
+        5,
+        6
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 4,
+       "turns": [
+        7,
+        8
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 5,
+       "turns": [
+        9,
+        10
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 6,
+       "turns": [
+        11,
+        12
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 7,
+       "turns": [
+        13,
+        14
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      }
+     ],
+     "all_pass": true
+    },
+    "pass": true
+   }
+  },
+  "26": {
+   "orbits": 102,
+   "concrete": 408,
+   "pareto_points_in_weight": [
+    [
+     26,
+     7,
+     2
+    ]
+   ],
+   "representative_point": [
+    26,
+    7,
+    2
+   ],
+   "representative_is_pareto_in_weight": true,
+   "candidates_tried": [
+    {
+     "point": [
+      26,
+      7,
+      2
+     ],
+     "types": [
+      20,
+      32,
+      10,
+      6,
+      26,
+      23,
+      18
+     ],
+     "verify_passed": 1000,
+     "simultaneity_all_pass": true,
+     "pass": true
+    }
+   ],
+   "representative": {
+    "steps": [
+     [
+      [
+       1,
+       0,
+       0,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       1,
+       0,
+       1
+      ],
+      "TL",
+      "BL"
+     ],
+     [
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      "TL",
+      "BL"
+     ],
+     [
+      [
+       1,
+       0,
+       1,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       0,
+       1,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       0,
+       0,
+       0
+      ],
+      "TL",
+      "TR"
+     ]
+    ],
+    "pins": 7,
+    "pinky": 2,
+    "own_weight": 26,
+    "own_dist": [
+     2,
+     4,
+     5,
+     6,
+     9
+    ],
+    "memo_turns": [
+     1,
+     2,
+     3,
+     7,
+     8
+    ],
+    "own_formulas": {
+     "x1": "+UL-U+UR-L+DL+u+l-c+d",
+     "x2": "+C-R-D+DR+r",
+     "x3": "-UR+R+l-c",
+     "x7": "-UL+U-R-l+c-d",
+     "x8": "+c-d"
+    },
+    "witnesses": {
+     "x4": [
+      "match",
+      "U",
+      "C"
+     ],
+     "x5": [
+      "match",
+      "U",
+      "R"
+     ],
+     "x6": [
+      "match",
+      "UR",
+      "R"
+     ],
+     "x9": [
+      "match",
+      "D",
+      "DR"
+     ],
+     "x10": [
+      "match",
+      "U",
+      "D"
+     ],
+     "x11": [
+      "match",
+      "L",
+      "DL"
+     ],
+     "x12": [
+      "match",
+      "U",
+      "L"
+     ],
+     "x13": [
+      "eye",
+      "UL"
+     ],
+     "x14": [
+      "eye",
+      "U"
+     ]
+    },
+    "verify_basis_own_rows": {
+     "scrambles": 1000,
+     "passed": 1000
+    },
+    "simultaneity": {
+     "per_step": [
+      {
+       "step": 1,
+       "turns": [
+        1,
+        2
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 2,
+       "turns": [
+        3,
+        4
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 3,
+       "turns": [
+        5,
+        6
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 4,
+       "turns": [
+        7,
+        8
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 5,
+       "turns": [
+        9,
+        10
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 6,
+       "turns": [
+        11,
+        12
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 7,
+       "turns": [
+        13,
+        14
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      }
+     ],
+     "all_pass": true
+    },
+    "pass": true
+   }
+  },
+  "28": {
+   "orbits": 484,
+   "concrete": 1936,
+   "pareto_points_in_weight": [
+    [
+     28,
+     7,
+     2
+    ]
+   ],
+   "representative_point": [
+    28,
+    7,
+    2
+   ],
+   "representative_is_pareto_in_weight": true,
+   "candidates_tried": [
+    {
+     "point": [
+      28,
+      7,
+      2
+     ],
+     "types": [
+      6,
+      16,
+      8,
+      13,
+      34,
+      23,
+      18
+     ],
+     "verify_passed": 1000,
+     "simultaneity_all_pass": true,
+     "pass": true
+    }
+   ],
+   "representative": {
+    "steps": [
+     [
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      "TL",
+      "BL"
+     ],
+     [
+      [
+       0,
+       1,
+       1,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       1,
+       0,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       1,
+       1,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       1,
+       1,
+       0
+      ],
+      "TL",
+      "BR"
+     ],
+     [
+      [
+       1,
+       0,
+       1,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       0,
+       0,
+       0
+      ],
+      "TL",
+      "TR"
+     ]
+    ],
+    "pins": 7,
+    "pinky": 2,
+    "own_weight": 28,
+    "own_dist": [
+     2,
+     2,
+     5,
+     9,
+     10
+    ],
+    "memo_turns": [
+     2,
+     5,
+     6,
+     7,
+     8
+    ],
+    "own_formulas": {
+     "x2": "+c-d",
+     "x5": "-U+UR+L-R-DL+D-u-c+r+d",
+     "x6": "-l+c",
+     "x7": "-L+C+DL-D+u",
+     "x8": "+UL-U+UR-R+DR+l-c+r+d"
+    },
+    "witnesses": {
+     "x1": [
+      "match",
+      "R",
+      "D"
+     ],
+     "x3": [
+      "match",
+      "C",
+      "R"
+     ],
+     "x4": [
+      "match",
+      "R",
+      "DR"
+     ],
+     "x9": [
+      "match",
+      "U",
+      "UR"
+     ],
+     "x10": [
+      "match",
+      "U",
+      "C"
+     ],
+     "x11": [
+      "match",
+      "L",
+      "DL"
+     ],
+     "x12": [
+      "match",
+      "U",
+      "L"
+     ],
+     "x13": [
+      "eye",
+      "UL"
+     ],
+     "x14": [
+      "eye",
+      "U"
+     ]
+    },
+    "verify_basis_own_rows": {
+     "scrambles": 1000,
+     "passed": 1000
+    },
+    "simultaneity": {
+     "per_step": [
+      {
+       "step": 1,
+       "turns": [
+        1,
+        2
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 2,
+       "turns": [
+        3,
+        4
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 3,
+       "turns": [
+        5,
+        6
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 4,
+       "turns": [
+        7,
+        8
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 5,
+       "turns": [
+        9,
+        10
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 6,
+       "turns": [
+        11,
+        12
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 7,
+       "turns": [
+        13,
+        14
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      }
+     ],
+     "all_pass": true
+    },
+    "pass": true
+   }
+  },
+  "30": {
+   "orbits": 260,
+   "concrete": 1040,
+   "pareto_points_in_weight": [
+    [
+     30,
+     8,
+     2
+    ]
+   ],
+   "representative_point": [
+    30,
+    8,
+    2
+   ],
+   "representative_is_pareto_in_weight": true,
+   "candidates_tried": [
+    {
+     "point": [
+      30,
+      8,
+      2
+     ],
+     "types": [
+      4,
+      13,
+      16,
+      10,
+      29,
+      23,
+      18
+     ],
+     "verify_passed": 1000,
+     "simultaneity_all_pass": true,
+     "pass": true
+    }
+   ],
+   "representative": {
+    "steps": [
+     [
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      "TL",
+      "BL"
+     ],
+     [
+      [
+       0,
+       1,
+       1,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       1,
+       1,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       1,
+       0,
+       0
+      ],
+      "TL",
+      "BL"
+     ],
+     [
+      [
+       1,
+       0,
+       1,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       0,
+       0,
+       0
+      ],
+      "TL",
+      "TR"
+     ]
+    ],
+    "pins": 8,
+    "pinky": 2,
+    "own_weight": 30,
+    "own_dist": [
+     2,
+     4,
+     5,
+     9,
+     10
+    ],
+    "memo_turns": [
+     1,
+     2,
+     3,
+     4,
+     6
+    ],
+    "own_formulas": {
+     "x1": "+U-UR-L+R+DL-D+u+l-c-r",
+     "x2": "+c-d",
+     "x3": "-U+UR+C-R+r",
+     "x4": "+UL-L+DL-D+DR+u+l-c+d",
+     "x6": "+R-DR+l-c"
+    },
+    "witnesses": {
+     "x5": [
+      "match",
+      "C",
+      "D"
+     ],
+     "x7": [
+      "match",
+      "C",
+      "R"
+     ],
+     "x8": [
+      "match",
+      "R",
+      "DR"
+     ],
+     "x9": [
+      "match",
+      "U",
+      "UR"
+     ],
+     "x10": [
+      "match",
+      "U",
+      "C"
+     ],
+     "x11": [
+      "match",
+      "L",
+      "DL"
+     ],
+     "x12": [
+      "match",
+      "U",
+      "L"
+     ],
+     "x13": [
+      "eye",
+      "UL"
+     ],
+     "x14": [
+      "eye",
+      "U"
+     ]
+    },
+    "verify_basis_own_rows": {
+     "scrambles": 1000,
+     "passed": 1000
+    },
+    "simultaneity": {
+     "per_step": [
+      {
+       "step": 1,
+       "turns": [
+        1,
+        2
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 2,
+       "turns": [
+        3,
+        4
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 3,
+       "turns": [
+        5,
+        6
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 4,
+       "turns": [
+        7,
+        8
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 5,
+       "turns": [
+        9,
+        10
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 6,
+       "turns": [
+        11,
+        12
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 7,
+       "turns": [
+        13,
+        14
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      }
+     ],
+     "all_pass": true
+    },
+    "pass": true
+   }
+  },
+  "31": {
+   "orbits": 124,
+   "concrete": 496,
+   "pareto_points_in_weight": [
+    [
+     31,
+     8,
+     2
+    ]
+   ],
+   "representative_point": [
+    31,
+    8,
+    2
+   ],
+   "representative_is_pareto_in_weight": true,
+   "candidates_tried": [
+    {
+     "point": [
+      31,
+      8,
+      2
+     ],
+     "types": [
+      18,
+      23,
+      13,
+      16,
+      32,
+      10,
+      2
+     ],
+     "verify_passed": 1000,
+     "simultaneity_all_pass": true,
+     "pass": true
+    }
+   ],
+   "representative": {
+    "steps": [
+     [
+      [
+       1,
+       0,
+       0,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       0,
+       1,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       1,
+       1,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       1,
+       1,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       1,
+       0,
+       1
+      ],
+      "TL",
+      "BL"
+     ],
+     [
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      "TL",
+      "BR"
+     ]
+    ],
+    "pins": 8,
+    "pinky": 2,
+    "own_weight": 31,
+    "own_dist": [
+     2,
+     2,
+     5,
+     9,
+     13
+    ],
+    "memo_turns": [
+     1,
+     2,
+     3,
+     5,
+     6
+    ],
+    "own_formulas": {
+     "x1": "-u+c",
+     "x2": "+UL-U-UR-2*L+2*C+R+DL-D+u+l+c-2*r-d",
+     "x3": "+u-r",
+     "x5": "+UR-R-c+r+d",
+     "x6": "+UL-U-L+C+DL-D+DR+u+l"
+    },
+    "witnesses": {
+     "x4": [
+      "match",
+      "L",
+      "C"
+     ],
+     "x7": [
+      "match",
+      "L",
+      "D"
+     ],
+     "x8": [
+      "match",
+      "DL",
+      "D"
+     ],
+     "x9": [
+      "match",
+      "UL",
+      "U"
+     ],
+     "x10": [
+      "match",
+      "U",
+      "L"
+     ],
+     "x11": [
+      "match",
+      "UL",
+      "R"
+     ],
+     "x12": [
+      "match",
+      "UR",
+      "R"
+     ],
+     "x13": [
+      "eye",
+      "UL"
+     ],
+     "x14": [
+      "eye",
+      "DR"
+     ]
+    },
+    "verify_basis_own_rows": {
+     "scrambles": 1000,
+     "passed": 1000
+    },
+    "simultaneity": {
+     "per_step": [
+      {
+       "step": 1,
+       "turns": [
+        1,
+        2
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 2,
+       "turns": [
+        3,
+        4
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 3,
+       "turns": [
+        5,
+        6
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 4,
+       "turns": [
+        7,
+        8
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 5,
+       "turns": [
+        9,
+        10
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 6,
+       "turns": [
+        11,
+        12
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 7,
+       "turns": [
+        13,
+        14
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      }
+     ],
+     "all_pass": true
+    },
+    "pass": true
+   }
+  },
+  "32": {
+   "orbits": 330,
+   "concrete": 1320,
+   "pareto_points_in_weight": [
+    [
+     32,
+     7,
+     2
+    ]
+   ],
+   "representative_point": [
+    32,
+    7,
+    2
+   ],
+   "representative_is_pareto_in_weight": true,
+   "candidates_tried": [
+    {
+     "point": [
+      32,
+      7,
+      2
+     ],
+     "types": [
+      6,
+      26,
+      20,
+      10,
+      8,
+      29,
+      18
+     ],
+     "verify_passed": 1000,
+     "simultaneity_all_pass": true,
+     "pass": true
+    }
+   ],
+   "representative": {
+    "steps": [
+     [
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      "TL",
+      "BL"
+     ],
+     [
+      [
+       1,
+       0,
+       1,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       0,
+       0,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       1,
+       0,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       1,
+       0,
+       0
+      ],
+      "TL",
+      "BL"
+     ],
+     [
+      [
+       1,
+       0,
+       0,
+       0
+      ],
+      "TL",
+      "TR"
+     ]
+    ],
+    "pins": 7,
+    "pinky": 2,
+    "own_weight": 32,
+    "own_dist": [
+     2,
+     5,
+     8,
+     8,
+     9
+    ],
+    "memo_turns": [
+     2,
+     5,
+     6,
+     9,
+     10
+    ],
+    "own_formulas": {
+     "x2": "+c-d",
+     "x5": "+UL-U+UR-L+DL+l-c+r+d",
+     "x6": "+C-R-D+DR+u",
+     "x9": "-UL+L+C-R-D-l+c-d",
+     "x10": "+UL-U+UR-L+D-u+r+d"
+    },
+    "witnesses": {
+     "x1": [
+      "match",
+      "L",
+      "D"
+     ],
+     "x3": [
+      "match",
+      "L",
+      "DL"
+     ],
+     "x4": [
+      "match",
+      "L",
+      "C"
+     ],
+     "x7": [
+      "match",
+      "L",
+      "R"
+     ],
+     "x8": [
+      "match",
+      "R",
+      "DR"
+     ],
+     "x11": [
+      "match",
+      "U",
+      "UR"
+     ],
+     "x12": [
+      "match",
+      "U",
+      "L"
+     ],
+     "x13": [
+      "eye",
+      "UL"
+     ],
+     "x14": [
+      "eye",
+      "U"
+     ]
+    },
+    "verify_basis_own_rows": {
+     "scrambles": 1000,
+     "passed": 1000
+    },
+    "simultaneity": {
+     "per_step": [
+      {
+       "step": 1,
+       "turns": [
+        1,
+        2
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 2,
+       "turns": [
+        3,
+        4
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 3,
+       "turns": [
+        5,
+        6
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 4,
+       "turns": [
+        7,
+        8
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 5,
+       "turns": [
+        9,
+        10
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 6,
+       "turns": [
+        11,
+        12
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 7,
+       "turns": [
+        13,
+        14
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      }
+     ],
+     "all_pass": true
+    },
+    "pass": true
+   }
+  },
+  "34": {
+   "orbits": 314,
+   "concrete": 1256,
+   "pareto_points_in_weight": [
+    [
+     34,
+     7,
+     2
+    ]
+   ],
+   "representative_point": [
+    34,
+    7,
+    2
+   ],
+   "representative_is_pareto_in_weight": true,
+   "candidates_tried": [
+    {
+     "point": [
+      34,
+      7,
+      2
+     ],
+     "types": [
+      20,
+      26,
+      6,
+      10,
+      8,
+      29,
+      18
+     ],
+     "verify_passed": 1000,
+     "simultaneity_all_pass": true,
+     "pass": true
+    }
+   ],
+   "representative": {
+    "steps": [
+     [
+      [
+       1,
+       0,
+       0,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       0,
+       1,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      "TL",
+      "BL"
+     ],
+     [
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       1,
+       0,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       1,
+       0,
+       0
+      ],
+      "TL",
+      "BL"
+     ],
+     [
+      [
+       1,
+       0,
+       0,
+       0
+      ],
+      "TL",
+      "TR"
+     ]
+    ],
+    "pins": 7,
+    "pinky": 2,
+    "own_weight": 34,
+    "own_dist": [
+     4,
+     5,
+     8,
+     8,
+     9
+    ],
+    "memo_turns": [
+     1,
+     2,
+     3,
+     9,
+     10
+    ],
+    "own_formulas": {
+     "x1": "+UL-U+UR-L+DL+l-c+r+d",
+     "x2": "+C-R-D+DR+u",
+     "x3": "-DL+D-c+d",
+     "x9": "-UL+L+C-R-D-l+c-d",
+     "x10": "+UL-U+UR-L+D-u+r+d"
+    },
+    "witnesses": {
+     "x4": [
+      "match",
+      "L",
+      "C"
+     ],
+     "x5": [
+      "match",
+      "L",
+      "D"
+     ],
+     "x6": [
+      "match",
+      "DL",
+      "D"
+     ],
+     "x7": [
+      "match",
+      "L",
+      "R"
+     ],
+     "x8": [
+      "match",
+      "R",
+      "DR"
+     ],
+     "x11": [
+      "match",
+      "U",
+      "UR"
+     ],
+     "x12": [
+      "match",
+      "U",
+      "L"
+     ],
+     "x13": [
+      "eye",
+      "UL"
+     ],
+     "x14": [
+      "eye",
+      "U"
+     ]
+    },
+    "verify_basis_own_rows": {
+     "scrambles": 1000,
+     "passed": 1000
+    },
+    "simultaneity": {
+     "per_step": [
+      {
+       "step": 1,
+       "turns": [
+        1,
+        2
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 2,
+       "turns": [
+        3,
+        4
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 3,
+       "turns": [
+        5,
+        6
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 4,
+       "turns": [
+        7,
+        8
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 5,
+       "turns": [
+        9,
+        10
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 6,
+       "turns": [
+        11,
+        12
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 7,
+       "turns": [
+        13,
+        14
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      }
+     ],
+     "all_pass": true
+    },
+    "pass": true
+   }
+  },
+  "35": {
+   "orbits": 32,
+   "concrete": 128,
+   "pareto_points_in_weight": [
+    [
+     35,
+     8,
+     2
+    ]
+   ],
+   "representative_point": [
+    35,
+    8,
+    2
+   ],
+   "representative_is_pareto_in_weight": true,
+   "candidates_tried": [
+    {
+     "point": [
+      35,
+      8,
+      2
+     ],
+     "types": [
+      4,
+      23,
+      26,
+      20,
+      10,
+      29,
+      18
+     ],
+     "verify_passed": 1000,
+     "simultaneity_all_pass": true,
+     "pass": true
+    }
+   ],
+   "representative": {
+    "steps": [
+     [
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      "TL",
+      "BL"
+     ],
+     [
+      [
+       1,
+       0,
+       1,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       0,
+       1,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       0,
+       0,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       1,
+       0,
+       0
+      ],
+      "TL",
+      "BL"
+     ],
+     [
+      [
+       1,
+       0,
+       0,
+       0
+      ],
+      "TL",
+      "TR"
+     ]
+    ],
+    "pins": 8,
+    "pinky": 2,
+    "own_weight": 35,
+    "own_dist": [
+     2,
+     6,
+     9,
+     9,
+     9
+    ],
+    "memo_turns": [
+     1,
+     2,
+     3,
+     7,
+     8
+    ],
+    "own_formulas": {
+     "x1": "-UL+C-R-l+c-d",
+     "x2": "+c-d",
+     "x3": "+U-UR-C+R+u+l-2*c-r+d",
+     "x7": "+UL-L-C+R+DL+u+2*l-2*c+d",
+     "x8": "-U+UR+2*C-2*R-D+DR-l+c+r"
+    },
+    "witnesses": {
+     "x4": [
+      "match",
+      "L",
+      "D"
+     ],
+     "x5": [
+      "match",
+      "L",
+      "DL"
+     ],
+     "x6": [
+      "match",
+      "L",
+      "C"
+     ],
+     "x9": [
+      "match",
+      "L",
+      "R"
+     ],
+     "x10": [
+      "match",
+      "R",
+      "DR"
+     ],
+     "x11": [
+      "match",
+      "U",
+      "UR"
+     ],
+     "x12": [
+      "match",
+      "U",
+      "L"
+     ],
+     "x13": [
+      "eye",
+      "UL"
+     ],
+     "x14": [
+      "eye",
+      "U"
+     ]
+    },
+    "verify_basis_own_rows": {
+     "scrambles": 1000,
+     "passed": 1000
+    },
+    "simultaneity": {
+     "per_step": [
+      {
+       "step": 1,
+       "turns": [
+        1,
+        2
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 2,
+       "turns": [
+        3,
+        4
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 3,
+       "turns": [
+        5,
+        6
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 4,
+       "turns": [
+        7,
+        8
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 5,
+       "turns": [
+        9,
+        10
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 6,
+       "turns": [
+        11,
+        12
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 7,
+       "turns": [
+        13,
+        14
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      }
+     ],
+     "all_pass": true
+    },
+    "pass": true
+   }
+  },
+  "36": {
+   "orbits": 38,
+   "concrete": 152,
+   "pareto_points_in_weight": [
+    [
+     36,
+     9,
+     2
+    ]
+   ],
+   "representative_point": [
+    36,
+    9,
+    2
+   ],
+   "representative_is_pareto_in_weight": true,
+   "candidates_tried": [
+    {
+     "point": [
+      36,
+      9,
+      2
+     ],
+     "types": [
+      13,
+      16,
+      26,
+      2,
+      10,
+      29,
+      18
+     ],
+     "verify_passed": 1000,
+     "simultaneity_all_pass": true,
+     "pass": true
+    }
+   ],
+   "representative": {
+    "steps": [
+     [
+      [
+       0,
+       1,
+       1,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       1,
+       1,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       0,
+       1,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      "TL",
+      "BR"
+     ],
+     [
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       1,
+       0,
+       0
+      ],
+      "TL",
+      "BL"
+     ],
+     [
+      [
+       1,
+       0,
+       0,
+       0
+      ],
+      "TL",
+      "TR"
+     ]
+    ],
+    "pins": 9,
+    "pinky": 2,
+    "own_weight": 36,
+    "own_dist": [
+     2,
+     5,
+     6,
+     9,
+     14
+    ],
+    "memo_turns": [
+     1,
+     2,
+     4,
+     7,
+     8
+    ],
+    "own_formulas": {
+     "x1": "+DL-D+u+l-c",
+     "x2": "+UL-U+UR-L+C-R+DR+r+d",
+     "x4": "-UL+2*U-2*UR+L-2*C+2*R+DL-D-DR+2*u+2*l-c-2*r-2*d",
+     "x7": "-UL+U-UR+u-r-d",
+     "x8": "+c-d"
+    },
+    "witnesses": {
+     "x3": [
+      "match",
+      "L",
+      "D"
+     ],
+     "x5": [
+      "match",
+      "L",
+      "DL"
+     ],
+     "x6": [
+      "match",
+      "L",
+      "C"
+     ],
+     "x9": [
+      "match",
+      "L",
+      "R"
+     ],
+     "x10": [
+      "match",
+      "R",
+      "DR"
+     ],
+     "x11": [
+      "match",
+      "U",
+      "UR"
+     ],
+     "x12": [
+      "match",
+      "U",
+      "L"
+     ],
+     "x13": [
+      "eye",
+      "UL"
+     ],
+     "x14": [
+      "eye",
+      "U"
+     ]
+    },
+    "verify_basis_own_rows": {
+     "scrambles": 1000,
+     "passed": 1000
+    },
+    "simultaneity": {
+     "per_step": [
+      {
+       "step": 1,
+       "turns": [
+        1,
+        2
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 2,
+       "turns": [
+        3,
+        4
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 3,
+       "turns": [
+        5,
+        6
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 4,
+       "turns": [
+        7,
+        8
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 5,
+       "turns": [
+        9,
+        10
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 6,
+       "turns": [
+        11,
+        12
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 7,
+       "turns": [
+        13,
+        14
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      }
+     ],
+     "all_pass": true
+    },
+    "pass": true
+   }
+  },
+  "37": {
+   "orbits": 40,
+   "concrete": 160,
+   "pareto_points_in_weight": [
+    [
+     37,
+     9,
+     2
+    ]
+   ],
+   "representative_point": [
+    37,
+    9,
+    2
+   ],
+   "representative_is_pareto_in_weight": true,
+   "candidates_tried": [
+    {
+     "point": [
+      37,
+      9,
+      2
+     ],
+     "types": [
+      6,
+      26,
+      20,
+      10,
+      29,
+      23,
+      18
+     ],
+     "verify_passed": 1000,
+     "simultaneity_all_pass": true,
+     "pass": true
+    }
+   ],
+   "representative": {
+    "steps": [
+     [
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      "TL",
+      "BL"
+     ],
+     [
+      [
+       1,
+       0,
+       1,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       0,
+       0,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       1,
+       0,
+       0
+      ],
+      "TL",
+      "BL"
+     ],
+     [
+      [
+       1,
+       0,
+       1,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       0,
+       0,
+       0
+      ],
+      "TL",
+      "TR"
+     ]
+    ],
+    "pins": 9,
+    "pinky": 2,
+    "own_weight": 37,
+    "own_dist": [
+     2,
+     6,
+     9,
+     9,
+     11
+    ],
+    "memo_turns": [
+     1,
+     2,
+     3,
+     5,
+     6
+    ],
+    "own_formulas": {
+     "x1": "-UL+C-R-l+c-d",
+     "x2": "+c-d",
+     "x3": "-UL-U+UR+L+2*C-2*R-DL-u-2*l+c+r",
+     "x5": "+UL-L-C+R+DL+u+2*l-2*c+d",
+     "x6": "-U+UR+2*C-2*R-D+DR-l+c+r"
+    },
+    "witnesses": {
+     "x4": [
+      "match",
+      "C",
+      "D"
+     ],
+     "x7": [
+      "match",
+      "C",
+      "R"
+     ],
+     "x8": [
+      "match",
+      "R",
+      "DR"
+     ],
+     "x9": [
+      "match",
+      "U",
+      "UR"
+     ],
+     "x10": [
+      "match",
+      "U",
+      "C"
+     ],
+     "x11": [
+      "match",
+      "L",
+      "DL"
+     ],
+     "x12": [
+      "match",
+      "U",
+      "L"
+     ],
+     "x13": [
+      "eye",
+      "UL"
+     ],
+     "x14": [
+      "eye",
+      "U"
+     ]
+    },
+    "verify_basis_own_rows": {
+     "scrambles": 1000,
+     "passed": 1000
+    },
+    "simultaneity": {
+     "per_step": [
+      {
+       "step": 1,
+       "turns": [
+        1,
+        2
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 2,
+       "turns": [
+        3,
+        4
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 3,
+       "turns": [
+        5,
+        6
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 4,
+       "turns": [
+        7,
+        8
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 5,
+       "turns": [
+        9,
+        10
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 6,
+       "turns": [
+        11,
+        12
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 7,
+       "turns": [
+        13,
+        14
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      }
+     ],
+     "all_pass": true
+    },
+    "pass": true
+   }
+  },
+  "38": {
+   "orbits": 858,
+   "concrete": 3432,
+   "pareto_points_in_weight": [
+    [
+     38,
+     7,
+     2
+    ]
+   ],
+   "representative_point": [
+    38,
+    7,
+    2
+   ],
+   "representative_is_pareto_in_weight": true,
+   "candidates_tried": [
+    {
+     "point": [
+      38,
+      7,
+      2
+     ],
+     "types": [
+      6,
+      10,
+      8,
+      13,
+      34,
+      23,
+      18
+     ],
+     "verify_passed": 1000,
+     "simultaneity_all_pass": true,
+     "pass": true
+    }
+   ],
+   "representative": {
+    "steps": [
+     [
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      "TL",
+      "BL"
+     ],
+     [
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       1,
+       0,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       1,
+       1,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       1,
+       1,
+       0
+      ],
+      "TL",
+      "BR"
+     ],
+     [
+      [
+       1,
+       0,
+       1,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       0,
+       0,
+       0
+      ],
+      "TL",
+      "TR"
+     ]
+    ],
+    "pins": 7,
+    "pinky": 2,
+    "own_weight": 38,
+    "own_dist": [
+     2,
+     7,
+     9,
+     9,
+     11
+    ],
+    "memo_turns": [
+     2,
+     5,
+     6,
+     7,
+     8
+    ],
+    "own_formulas": {
+     "x2": "+c-d",
+     "x5": "-U+UR+L-C-DL+2*D-DR-u-2*c+r+2*d",
+     "x6": "+C-R-D+DR-l+2*c-d",
+     "x7": "-L+2*C-R+DL-2*D+DR+u+c-d",
+     "x8": "+UL-U+UR-C+D+l-2*c+r+2*d"
+    },
+    "witnesses": {
+     "x1": [
+      "match",
+      "C",
+      "D"
+     ],
+     "x3": [
+      "match",
+      "C",
+      "R"
+     ],
+     "x4": [
+      "match",
+      "R",
+      "DR"
+     ],
+     "x9": [
+      "match",
+      "U",
+      "UR"
+     ],
+     "x10": [
+      "match",
+      "U",
+      "C"
+     ],
+     "x11": [
+      "match",
+      "L",
+      "DL"
+     ],
+     "x12": [
+      "match",
+      "U",
+      "L"
+     ],
+     "x13": [
+      "eye",
+      "UL"
+     ],
+     "x14": [
+      "eye",
+      "U"
+     ]
+    },
+    "verify_basis_own_rows": {
+     "scrambles": 1000,
+     "passed": 1000
+    },
+    "simultaneity": {
+     "per_step": [
+      {
+       "step": 1,
+       "turns": [
+        1,
+        2
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 2,
+       "turns": [
+        3,
+        4
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 3,
+       "turns": [
+        5,
+        6
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 4,
+       "turns": [
+        7,
+        8
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 5,
+       "turns": [
+        9,
+        10
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 6,
+       "turns": [
+        11,
+        12
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 7,
+       "turns": [
+        13,
+        14
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      }
+     ],
+     "all_pass": true
+    },
+    "pass": true
+   }
+  },
+  "39": {
+   "orbits": 244,
+   "concrete": 976,
+   "pareto_points_in_weight": [
+    [
+     39,
+     8,
+     2
+    ]
+   ],
+   "representative_point": [
+    39,
+    8,
+    2
+   ],
+   "representative_is_pareto_in_weight": true,
+   "candidates_tried": [
+    {
+     "point": [
+      39,
+      8,
+      2
+     ],
+     "types": [
+      26,
+      18,
+      29,
+      13,
+      16,
+      10,
+      2
+     ],
+     "verify_passed": 1000,
+     "simultaneity_all_pass": true,
+     "pass": true
+    }
+   ],
+   "representative": {
+    "steps": [
+     [
+      [
+       1,
+       0,
+       1,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       0,
+       0,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       1,
+       0,
+       0
+      ],
+      "TL",
+      "BL"
+     ],
+     [
+      [
+       0,
+       1,
+       1,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       1,
+       1,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      "TL",
+      "BR"
+     ]
+    ],
+    "pins": 8,
+    "pinky": 2,
+    "own_weight": 39,
+    "own_dist": [
+     2,
+     5,
+     9,
+     10,
+     13
+    ],
+    "memo_turns": [
+     1,
+     3,
+     4,
+     7,
+     8
+    ],
+    "own_formulas": {
+     "x1": "-U+UR+C-R-DL+D-u-l+r+d",
+     "x3": "+c-r",
+     "x4": "+UL-2*U+UR-L+2*C-R-DL+D-2*u-l+c+r+d",
+     "x7": "+DL-D+u+l-c",
+     "x8": "+UL-U+UR-L+C-R+DR+r+d"
+    },
+    "witnesses": {
+     "x2": [
+      "match",
+      "L",
+      "C"
+     ],
+     "x5": [
+      "match",
+      "UL",
+      "U"
+     ],
+     "x6": [
+      "match",
+      "U",
+      "L"
+     ],
+     "x9": [
+      "match",
+      "UL",
+      "D"
+     ],
+     "x10": [
+      "match",
+      "DL",
+      "D"
+     ],
+     "x11": [
+      "match",
+      "UL",
+      "R"
+     ],
+     "x12": [
+      "match",
+      "UR",
+      "R"
+     ],
+     "x13": [
+      "eye",
+      "UL"
+     ],
+     "x14": [
+      "eye",
+      "DR"
+     ]
+    },
+    "verify_basis_own_rows": {
+     "scrambles": 1000,
+     "passed": 1000
+    },
+    "simultaneity": {
+     "per_step": [
+      {
+       "step": 1,
+       "turns": [
+        1,
+        2
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 2,
+       "turns": [
+        3,
+        4
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 3,
+       "turns": [
+        5,
+        6
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 4,
+       "turns": [
+        7,
+        8
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 5,
+       "turns": [
+        9,
+        10
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 6,
+       "turns": [
+        11,
+        12
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 7,
+       "turns": [
+        13,
+        14
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      }
+     ],
+     "all_pass": true
+    },
+    "pass": true
+   }
+  },
+  "40": {
+   "orbits": 68,
+   "concrete": 272,
+   "pareto_points_in_weight": [
+    [
+     40,
+     7,
+     2
+    ]
+   ],
+   "representative_point": [
+    40,
+    7,
+    2
+   ],
+   "representative_is_pareto_in_weight": true,
+   "candidates_tried": [
+    {
+     "point": [
+      40,
+      7,
+      2
+     ],
+     "types": [
+      20,
+      26,
+      23,
+      18,
+      29,
+      10,
+      2
+     ],
+     "verify_passed": 1000,
+     "simultaneity_all_pass": true,
+     "pass": true
+    }
+   ],
+   "representative": {
+    "steps": [
+     [
+      [
+       1,
+       0,
+       0,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       0,
+       1,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       0,
+       1,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       0,
+       0,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       1,
+       0,
+       0
+      ],
+      "TL",
+      "BL"
+     ],
+     [
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      "TL",
+      "BR"
+     ]
+    ],
+    "pins": 7,
+    "pinky": 2,
+    "own_weight": 40,
+    "own_dist": [
+     5,
+     8,
+     8,
+     9,
+     10
+    ],
+    "memo_turns": [
+     1,
+     2,
+     3,
+     7,
+     8
+    ],
+    "own_formulas": {
+     "x1": "-L+DL+u+l-c",
+     "x2": "+UL-U+UR+C-R-D+DR+r+d",
+     "x3": "-U+UR+L+C-R-DL-u-l+r+d",
+     "x7": "-U+UR+C-R-u-l+c+d",
+     "x8": "-UR-L+R+D-DR+l-r-d"
+    },
+    "witnesses": {
+     "x4": [
+      "match",
+      "C",
+      "D"
+     ],
+     "x5": [
+      "match",
+      "L",
+      "DL"
+     ],
+     "x6": [
+      "match",
+      "L",
+      "C"
+     ],
+     "x9": [
+      "match",
+      "UL",
+      "U"
+     ],
+     "x10": [
+      "match",
+      "U",
+      "L"
+     ],
+     "x11": [
+      "match",
+      "UL",
+      "R"
+     ],
+     "x12": [
+      "match",
+      "UR",
+      "R"
+     ],
+     "x13": [
+      "eye",
+      "UL"
+     ],
+     "x14": [
+      "eye",
+      "DR"
+     ]
+    },
+    "verify_basis_own_rows": {
+     "scrambles": 1000,
+     "passed": 1000
+    },
+    "simultaneity": {
+     "per_step": [
+      {
+       "step": 1,
+       "turns": [
+        1,
+        2
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 2,
+       "turns": [
+        3,
+        4
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 3,
+       "turns": [
+        5,
+        6
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 4,
+       "turns": [
+        7,
+        8
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 5,
+       "turns": [
+        9,
+        10
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 6,
+       "turns": [
+        11,
+        12
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 7,
+       "turns": [
+        13,
+        14
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      }
+     ],
+     "all_pass": true
+    },
+    "pass": true
+   }
+  },
+  "41": {
+   "orbits": 24,
+   "concrete": 96,
+   "pareto_points_in_weight": [
+    [
+     41,
+     9,
+     2
+    ]
+   ],
+   "representative_point": [
+    41,
+    9,
+    2
+   ],
+   "representative_is_pareto_in_weight": true,
+   "candidates_tried": [
+    {
+     "point": [
+      41,
+      9,
+      2
+     ],
+     "types": [
+      13,
+      4,
+      23,
+      26,
+      10,
+      29,
+      18
+     ],
+     "verify_passed": 1000,
+     "simultaneity_all_pass": true,
+     "pass": true
+    }
+   ],
+   "representative": {
+    "steps": [
+     [
+      [
+       0,
+       1,
+       1,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       0,
+       1,
+       0
+      ],
+      "TL",
+      "BL"
+     ],
+     [
+      [
+       1,
+       0,
+       1,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       0,
+       1,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       1,
+       0,
+       0
+      ],
+      "TL",
+      "BL"
+     ],
+     [
+      [
+       1,
+       0,
+       0,
+       0
+      ],
+      "TL",
+      "TR"
+     ]
+    ],
+    "pins": 9,
+    "pinky": 2,
+    "own_weight": 41,
+    "own_dist": [
+     2,
+     9,
+     9,
+     9,
+     12
+    ],
+    "memo_turns": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "own_formulas": {
+     "x1": "-U+UR+2*C-2*R-D+DR-l+c+r",
+     "x2": "+UL-L-C+R+DL+u+2*l-2*c+d",
+     "x3": "+U-UR-L-2*C+2*R+DL+D-DR+u+2*l-2*c-r",
+     "x4": "+c-d",
+     "x5": "-UL+L+2*C-2*R-DL-D+DR-2*l+c"
+    },
+    "witnesses": {
+     "x6": [
+      "match",
+      "L",
+      "D"
+     ],
+     "x7": [
+      "match",
+      "L",
+      "DL"
+     ],
+     "x8": [
+      "match",
+      "L",
+      "C"
+     ],
+     "x9": [
+      "match",
+      "L",
+      "R"
+     ],
+     "x10": [
+      "match",
+      "R",
+      "DR"
+     ],
+     "x11": [
+      "match",
+      "U",
+      "UR"
+     ],
+     "x12": [
+      "match",
+      "U",
+      "L"
+     ],
+     "x13": [
+      "eye",
+      "UL"
+     ],
+     "x14": [
+      "eye",
+      "U"
+     ]
+    },
+    "verify_basis_own_rows": {
+     "scrambles": 1000,
+     "passed": 1000
+    },
+    "simultaneity": {
+     "per_step": [
+      {
+       "step": 1,
+       "turns": [
+        1,
+        2
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 2,
+       "turns": [
+        3,
+        4
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 3,
+       "turns": [
+        5,
+        6
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 4,
+       "turns": [
+        7,
+        8
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 5,
+       "turns": [
+        9,
+        10
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 6,
+       "turns": [
+        11,
+        12
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 7,
+       "turns": [
+        13,
+        14
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      }
+     ],
+     "all_pass": true
+    },
+    "pass": true
+   }
+  },
+  "42": {
+   "orbits": 308,
+   "concrete": 1232,
+   "pareto_points_in_weight": [
+    [
+     42,
+     8,
+     2
+    ]
+   ],
+   "representative_point": [
+    42,
+    8,
+    2
+   ],
+   "representative_is_pareto_in_weight": true,
+   "candidates_tried": [
+    {
+     "point": [
+      42,
+      8,
+      2
+     ],
+     "types": [
+      8,
+      10,
+      6,
+      13,
+      34,
+      23,
+      18
+     ],
+     "verify_passed": 1000,
+     "simultaneity_all_pass": true,
+     "pass": true
+    }
+   ],
+   "representative": {
+    "steps": [
+     [
+      [
+       0,
+       1,
+       0,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      "TL",
+      "BL"
+     ],
+     [
+      [
+       0,
+       1,
+       1,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       1,
+       1,
+       0
+      ],
+      "TL",
+      "BR"
+     ],
+     [
+      [
+       1,
+       0,
+       1,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       0,
+       0,
+       0
+      ],
+      "TL",
+      "TR"
+     ]
+    ],
+    "pins": 8,
+    "pinky": 2,
+    "own_weight": 42,
+    "own_dist": [
+     6,
+     7,
+     9,
+     9,
+     11
+    ],
+    "memo_turns": [
+     1,
+     2,
+     4,
+     7,
+     8
+    ],
+    "own_formulas": {
+     "x1": "-U+UR+L-C-DL+2*D-DR-u-2*c+r+2*d",
+     "x2": "+C-R-D+DR-l+2*c-d",
+     "x4": "-C+R+D-DR-c+d",
+     "x7": "-L+2*C-R+DL-2*D+DR+u+c-d",
+     "x8": "+UL-U+UR-C+D+l-2*c+r+2*d"
+    },
+    "witnesses": {
+     "x3": [
+      "match",
+      "C",
+      "R"
+     ],
+     "x5": [
+      "match",
+      "C",
+      "D"
+     ],
+     "x6": [
+      "match",
+      "D",
+      "DR"
+     ],
+     "x9": [
+      "match",
+      "U",
+      "UR"
+     ],
+     "x10": [
+      "match",
+      "U",
+      "C"
+     ],
+     "x11": [
+      "match",
+      "L",
+      "DL"
+     ],
+     "x12": [
+      "match",
+      "U",
+      "L"
+     ],
+     "x13": [
+      "eye",
+      "UL"
+     ],
+     "x14": [
+      "eye",
+      "U"
+     ]
+    },
+    "verify_basis_own_rows": {
+     "scrambles": 1000,
+     "passed": 1000
+    },
+    "simultaneity": {
+     "per_step": [
+      {
+       "step": 1,
+       "turns": [
+        1,
+        2
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 2,
+       "turns": [
+        3,
+        4
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 3,
+       "turns": [
+        5,
+        6
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 4,
+       "turns": [
+        7,
+        8
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 5,
+       "turns": [
+        9,
+        10
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 6,
+       "turns": [
+        11,
+        12
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 7,
+       "turns": [
+        13,
+        14
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      }
+     ],
+     "all_pass": true
+    },
+    "pass": true
+   }
+  },
+  "43": {
+   "orbits": 116,
+   "concrete": 464,
+   "pareto_points_in_weight": [
+    [
+     43,
+     8,
+     2
+    ]
+   ],
+   "representative_point": [
+    43,
+    8,
+    2
+   ],
+   "representative_is_pareto_in_weight": true,
+   "candidates_tried": [
+    {
+     "point": [
+      43,
+      8,
+      2
+     ],
+     "types": [
+      8,
+      10,
+      32,
+      20,
+      6,
+      23,
+      18
+     ],
+     "verify_passed": 1000,
+     "simultaneity_all_pass": true,
+     "pass": true
+    }
+   ],
+   "representative": {
+    "steps": [
+     [
+      [
+       0,
+       1,
+       0,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       1,
+       0,
+       1
+      ],
+      "TL",
+      "BL"
+     ],
+     [
+      [
+       1,
+       0,
+       0,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      "TL",
+      "BL"
+     ],
+     [
+      [
+       1,
+       0,
+       1,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       0,
+       0,
+       0
+      ],
+      "TL",
+      "TR"
+     ]
+    ],
+    "pins": 8,
+    "pinky": 2,
+    "own_weight": 43,
+    "own_dist": [
+     8,
+     8,
+     9,
+     9,
+     9
+    ],
+    "memo_turns": [
+     1,
+     2,
+     4,
+     7,
+     8
+    ],
+    "own_formulas": {
+     "x1": "-UL+U+C-R-D-l+c-d",
+     "x2": "+L-C-DL+D-u-c+r+d",
+     "x4": "-L+C+DL-D+u-l+2*c-r-d",
+     "x7": "+UL-U+UR-C+D+l-2*c+r+2*d",
+     "x8": "-L+2*C-R+DL-2*D+DR+u+c-d"
+    },
+    "witnesses": {
+     "x3": [
+      "match",
+      "U",
+      "R"
+     ],
+     "x5": [
+      "match",
+      "U",
+      "UR"
+     ],
+     "x6": [
+      "match",
+      "U",
+      "C"
+     ],
+     "x9": [
+      "match",
+      "U",
+      "D"
+     ],
+     "x10": [
+      "match",
+      "D",
+      "DR"
+     ],
+     "x11": [
+      "match",
+      "L",
+      "DL"
+     ],
+     "x12": [
+      "match",
+      "U",
+      "L"
+     ],
+     "x13": [
+      "eye",
+      "UL"
+     ],
+     "x14": [
+      "eye",
+      "U"
+     ]
+    },
+    "verify_basis_own_rows": {
+     "scrambles": 1000,
+     "passed": 1000
+    },
+    "simultaneity": {
+     "per_step": [
+      {
+       "step": 1,
+       "turns": [
+        1,
+        2
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 2,
+       "turns": [
+        3,
+        4
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 3,
+       "turns": [
+        5,
+        6
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 4,
+       "turns": [
+        7,
+        8
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 5,
+       "turns": [
+        9,
+        10
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 6,
+       "turns": [
+        11,
+        12
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 7,
+       "turns": [
+        13,
+        14
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      }
+     ],
+     "all_pass": true
+    },
+    "pass": true
+   }
+  },
+  "44": {
+   "orbits": 100,
+   "concrete": 400,
+   "pareto_points_in_weight": [
+    [
+     44,
+     8,
+     2
+    ]
+   ],
+   "representative_point": [
+    44,
+    8,
+    2
+   ],
+   "representative_is_pareto_in_weight": true,
+   "candidates_tried": [
+    {
+     "point": [
+      44,
+      8,
+      2
+     ],
+     "types": [
+      34,
+      13,
+      10,
+      6,
+      26,
+      23,
+      18
+     ],
+     "verify_passed": 1000,
+     "simultaneity_all_pass": true,
+     "pass": true
+    }
+   ],
+   "representative": {
+    "steps": [
+     [
+      [
+       1,
+       1,
+       1,
+       0
+      ],
+      "TL",
+      "BR"
+     ],
+     [
+      [
+       0,
+       1,
+       1,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      "TL",
+      "BL"
+     ],
+     [
+      [
+       1,
+       0,
+       1,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       0,
+       1,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       0,
+       0,
+       0
+      ],
+      "TL",
+      "TR"
+     ]
+    ],
+    "pins": 8,
+    "pinky": 2,
+    "own_weight": 44,
+    "own_dist": [
+     2,
+     9,
+     9,
+     12,
+     12
+    ],
+    "memo_turns": [
+     1,
+     3,
+     4,
+     7,
+     8
+    ],
+    "own_formulas": {
+     "x1": "-UL+L+2*C-2*R-DL-D+DR-u-2*l+2*c+r-d",
+     "x3": "-U+UR+2*C-2*R-D+DR-l+c+r",
+     "x4": "+UL-L-C+R+DL+u+2*l-2*c+d",
+     "x7": "+U-UR-L-2*C+2*R+DL+D-DR+u+2*l-2*c-r",
+     "x8": "+c-d"
+    },
+    "witnesses": {
+     "x2": [
+      "match",
+      "U",
+      "C"
+     ],
+     "x5": [
+      "match",
+      "U",
+      "R"
+     ],
+     "x6": [
+      "match",
+      "UR",
+      "R"
+     ],
+     "x9": [
+      "match",
+      "D",
+      "DR"
+     ],
+     "x10": [
+      "match",
+      "U",
+      "D"
+     ],
+     "x11": [
+      "match",
+      "L",
+      "DL"
+     ],
+     "x12": [
+      "match",
+      "U",
+      "L"
+     ],
+     "x13": [
+      "eye",
+      "UL"
+     ],
+     "x14": [
+      "eye",
+      "U"
+     ]
+    },
+    "verify_basis_own_rows": {
+     "scrambles": 1000,
+     "passed": 1000
+    },
+    "simultaneity": {
+     "per_step": [
+      {
+       "step": 1,
+       "turns": [
+        1,
+        2
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 2,
+       "turns": [
+        3,
+        4
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 3,
+       "turns": [
+        5,
+        6
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 4,
+       "turns": [
+        7,
+        8
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 5,
+       "turns": [
+        9,
+        10
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 6,
+       "turns": [
+        11,
+        12
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 7,
+       "turns": [
+        13,
+        14
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      }
+     ],
+     "all_pass": true
+    },
+    "pass": true
+   }
+  },
+  "45": {
+   "orbits": 28,
+   "concrete": 112,
+   "pareto_points_in_weight": [
+    [
+     45,
+     9,
+     2
+    ]
+   ],
+   "representative_point": [
+    45,
+    9,
+    2
+   ],
+   "representative_is_pareto_in_weight": true,
+   "candidates_tried": [
+    {
+     "point": [
+      45,
+      9,
+      2
+     ],
+     "types": [
+      13,
+      16,
+      26,
+      23,
+      29,
+      10,
+      2
+     ],
+     "verify_passed": 1000,
+     "simultaneity_all_pass": true,
+     "pass": true
+    }
+   ],
+   "representative": {
+    "steps": [
+     [
+      [
+       0,
+       1,
+       1,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       1,
+       1,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       0,
+       1,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       0,
+       1,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       1,
+       0,
+       0
+      ],
+      "TL",
+      "BL"
+     ],
+     [
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      "TL",
+      "BR"
+     ]
+    ],
+    "pins": 9,
+    "pinky": 2,
+    "own_weight": 45,
+    "own_dist": [
+     7,
+     9,
+     9,
+     10,
+     10
+    ],
+    "memo_turns": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "own_formulas": {
+     "x1": "+UL-2*U+UR-L+2*C-R-u+c+d",
+     "x2": "+U-C+DL-D+DR+2*u+l-2*c+r",
+     "x3": "-UL+2*U-UR-2*C+R+DL+2*u+l-2*c-d",
+     "x4": "+UL-2*U-L+2*C-DL+D-DR-2*u+2*c-r",
+     "x5": "-UL+U+L-C+u-2*c+r"
+    },
+    "witnesses": {
+     "x6": [
+      "match",
+      "C",
+      "D"
+     ],
+     "x7": [
+      "match",
+      "L",
+      "DL"
+     ],
+     "x8": [
+      "match",
+      "L",
+      "C"
+     ],
+     "x9": [
+      "match",
+      "UL",
+      "U"
+     ],
+     "x10": [
+      "match",
+      "U",
+      "L"
+     ],
+     "x11": [
+      "match",
+      "UL",
+      "R"
+     ],
+     "x12": [
+      "match",
+      "UR",
+      "R"
+     ],
+     "x13": [
+      "eye",
+      "UL"
+     ],
+     "x14": [
+      "eye",
+      "DR"
+     ]
+    },
+    "verify_basis_own_rows": {
+     "scrambles": 1000,
+     "passed": 1000
+    },
+    "simultaneity": {
+     "per_step": [
+      {
+       "step": 1,
+       "turns": [
+        1,
+        2
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 2,
+       "turns": [
+        3,
+        4
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 3,
+       "turns": [
+        5,
+        6
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 4,
+       "turns": [
+        7,
+        8
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 5,
+       "turns": [
+        9,
+        10
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 6,
+       "turns": [
+        11,
+        12
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 7,
+       "turns": [
+        13,
+        14
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      }
+     ],
+     "all_pass": true
+    },
+    "pass": true
+   }
+  },
+  "46": {
+   "orbits": 40,
+   "concrete": 160,
+   "pareto_points_in_weight": [
+    [
+     46,
+     9,
+     2
+    ]
+   ],
+   "representative_point": [
+    46,
+    9,
+    2
+   ],
+   "representative_is_pareto_in_weight": true,
+   "candidates_tried": [
+    {
+     "point": [
+      46,
+      9,
+      2
+     ],
+     "types": [
+      13,
+      16,
+      26,
+      6,
+      10,
+      29,
+      18
+     ],
+     "verify_passed": 1000,
+     "simultaneity_all_pass": true,
+     "pass": true
+    }
+   ],
+   "representative": {
+    "steps": [
+     [
+      [
+       0,
+       1,
+       1,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       1,
+       1,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       0,
+       1,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      "TL",
+      "BL"
+     ],
+     [
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       1,
+       0,
+       0
+      ],
+      "TL",
+      "BL"
+     ],
+     [
+      [
+       1,
+       0,
+       0,
+       0
+      ],
+      "TL",
+      "TR"
+     ]
+    ],
+    "pins": 9,
+    "pinky": 2,
+    "own_weight": 46,
+    "own_dist": [
+     5,
+     8,
+     9,
+     10,
+     14
+    ],
+    "memo_turns": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "own_formulas": {
+     "x1": "+DL-D+u+l-c",
+     "x2": "+UL-U+UR-L+C-R+DR+r+d",
+     "x3": "+UL-U+UR-L+D-u+r+d",
+     "x4": "-UL+2*U-2*UR+L-2*C+2*R+DL-D-DR+2*u+2*l-2*c-2*r-d",
+     "x5": "-U+UR+C-R-DL+D-u-l+r+d"
+    },
+    "witnesses": {
+     "x6": [
+      "match",
+      "L",
+      "C"
+     ],
+     "x7": [
+      "match",
+      "L",
+      "D"
+     ],
+     "x8": [
+      "match",
+      "DL",
+      "D"
+     ],
+     "x9": [
+      "match",
+      "L",
+      "R"
+     ],
+     "x10": [
+      "match",
+      "R",
+      "DR"
+     ],
+     "x11": [
+      "match",
+      "U",
+      "UR"
+     ],
+     "x12": [
+      "match",
+      "U",
+      "L"
+     ],
+     "x13": [
+      "eye",
+      "UL"
+     ],
+     "x14": [
+      "eye",
+      "U"
+     ]
+    },
+    "verify_basis_own_rows": {
+     "scrambles": 1000,
+     "passed": 1000
+    },
+    "simultaneity": {
+     "per_step": [
+      {
+       "step": 1,
+       "turns": [
+        1,
+        2
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 2,
+       "turns": [
+        3,
+        4
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 3,
+       "turns": [
+        5,
+        6
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 4,
+       "turns": [
+        7,
+        8
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 5,
+       "turns": [
+        9,
+        10
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 6,
+       "turns": [
+        11,
+        12
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 7,
+       "turns": [
+        13,
+        14
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      }
+     ],
+     "all_pass": true
+    },
+    "pass": true
+   }
+  },
+  "47": {
+   "orbits": 12,
+   "concrete": 48,
+   "pareto_points_in_weight": [
+    [
+     47,
+     9,
+     2
+    ]
+   ],
+   "representative_point": [
+    47,
+    9,
+    2
+   ],
+   "representative_is_pareto_in_weight": true,
+   "candidates_tried": [
+    {
+     "point": [
+      47,
+      9,
+      2
+     ],
+     "types": [
+      13,
+      8,
+      10,
+      32,
+      6,
+      23,
+      18
+     ],
+     "verify_passed": 1000,
+     "simultaneity_all_pass": true,
+     "pass": true
+    }
+   ],
+   "representative": {
+    "steps": [
+     [
+      [
+       0,
+       1,
+       1,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       1,
+       0,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       1,
+       0,
+       1
+      ],
+      "TL",
+      "BL"
+     ],
+     [
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      "TL",
+      "BL"
+     ],
+     [
+      [
+       1,
+       0,
+       1,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       0,
+       0,
+       0
+      ],
+      "TL",
+      "TR"
+     ]
+    ],
+    "pins": 9,
+    "pinky": 2,
+    "own_weight": 47,
+    "own_dist": [
+     9,
+     9,
+     9,
+     10,
+     10
+    ],
+    "memo_turns": [
+     1,
+     2,
+     3,
+     4,
+     6
+    ],
+    "own_formulas": {
+     "x1": "-L+2*C-R+DL-2*D+DR+u+c-d",
+     "x2": "+UL-U+UR-C+D+l-2*c+r+2*d",
+     "x3": "+UR+L-2*C-DL+2*D-DR-u-2*c+r+2*d",
+     "x4": "-UL+U-UR+2*C-R-2*D+DR-l+2*c-2*d",
+     "x6": "+UL-U+UR-2*C+R+2*D-DR-c+2*d"
+    },
+    "witnesses": {
+     "x5": [
+      "match",
+      "U",
+      "R"
+     ],
+     "x7": [
+      "match",
+      "U",
+      "UR"
+     ],
+     "x8": [
+      "match",
+      "U",
+      "C"
+     ],
+     "x9": [
+      "match",
+      "U",
+      "D"
+     ],
+     "x10": [
+      "match",
+      "D",
+      "DR"
+     ],
+     "x11": [
+      "match",
+      "L",
+      "DL"
+     ],
+     "x12": [
+      "match",
+      "U",
+      "L"
+     ],
+     "x13": [
+      "eye",
+      "UL"
+     ],
+     "x14": [
+      "eye",
+      "U"
+     ]
+    },
+    "verify_basis_own_rows": {
+     "scrambles": 1000,
+     "passed": 1000
+    },
+    "simultaneity": {
+     "per_step": [
+      {
+       "step": 1,
+       "turns": [
+        1,
+        2
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 2,
+       "turns": [
+        3,
+        4
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 3,
+       "turns": [
+        5,
+        6
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 4,
+       "turns": [
+        7,
+        8
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 5,
+       "turns": [
+        9,
+        10
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 6,
+       "turns": [
+        11,
+        12
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 7,
+       "turns": [
+        13,
+        14
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      }
+     ],
+     "all_pass": true
+    },
+    "pass": true
+   }
+  },
+  "48": {
+   "orbits": 176,
+   "concrete": 704,
+   "pareto_points_in_weight": [
+    [
+     48,
+     8,
+     2
+    ]
+   ],
+   "representative_point": [
+    48,
+    8,
+    2
+   ],
+   "representative_is_pareto_in_weight": true,
+   "candidates_tried": [
+    {
+     "point": [
+      48,
+      8,
+      2
+     ],
+     "types": [
+      16,
+      13,
+      23,
+      29,
+      8,
+      10,
+      2
+     ],
+     "verify_passed": 1000,
+     "simultaneity_all_pass": true,
+     "pass": true
+    }
+   ],
+   "representative": {
+    "steps": [
+     [
+      [
+       0,
+       1,
+       1,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       1,
+       1,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       0,
+       1,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       1,
+       0,
+       0
+      ],
+      "TL",
+      "BL"
+     ],
+     [
+      [
+       0,
+       1,
+       0,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      "TL",
+      "BR"
+     ]
+    ],
+    "pins": 8,
+    "pinky": 2,
+    "own_weight": 48,
+    "own_dist": [
+     7,
+     9,
+     9,
+     11,
+     12
+    ],
+    "memo_turns": [
+     2,
+     3,
+     4,
+     9,
+     10
+    ],
+    "own_formulas": {
+     "x2": "+UL-U-UR-2*L+2*C+R-DR-u+l+2*c-2*r-d",
+     "x3": "+UL-U-2*L+2*C+DL-D+l+c-r",
+     "x4": "+UR+L-C-R+DR+u-2*c+2*r+d",
+     "x9": "-UL+UR+2*L-C-R-DL+D-l-2*c+2*r+d",
+     "x10": "+UL-U-L+C-u+2*c-r"
+    },
+    "witnesses": {
+     "x1": [
+      "match",
+      "C",
+      "D"
+     ],
+     "x5": [
+      "match",
+      "L",
+      "DL"
+     ],
+     "x6": [
+      "match",
+      "L",
+      "C"
+     ],
+     "x7": [
+      "match",
+      "UL",
+      "U"
+     ],
+     "x8": [
+      "match",
+      "U",
+      "L"
+     ],
+     "x11": [
+      "match",
+      "UL",
+      "R"
+     ],
+     "x12": [
+      "match",
+      "UR",
+      "R"
+     ],
+     "x13": [
+      "eye",
+      "UL"
+     ],
+     "x14": [
+      "eye",
+      "DR"
+     ]
+    },
+    "verify_basis_own_rows": {
+     "scrambles": 1000,
+     "passed": 1000
+    },
+    "simultaneity": {
+     "per_step": [
+      {
+       "step": 1,
+       "turns": [
+        1,
+        2
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 2,
+       "turns": [
+        3,
+        4
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 3,
+       "turns": [
+        5,
+        6
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 4,
+       "turns": [
+        7,
+        8
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 5,
+       "turns": [
+        9,
+        10
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 6,
+       "turns": [
+        11,
+        12
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 7,
+       "turns": [
+        13,
+        14
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      }
+     ],
+     "all_pass": true
+    },
+    "pass": true
+   }
+  },
+  "49": {
+   "orbits": 36,
+   "concrete": 144,
+   "pareto_points_in_weight": [
+    [
+     49,
+     9,
+     2
+    ]
+   ],
+   "representative_point": [
+    49,
+    9,
+    2
+   ],
+   "representative_is_pareto_in_weight": true,
+   "candidates_tried": [
+    {
+     "point": [
+      49,
+      9,
+      2
+     ],
+     "types": [
+      13,
+      26,
+      6,
+      10,
+      8,
+      29,
+      18
+     ],
+     "verify_passed": 1000,
+     "simultaneity_all_pass": true,
+     "pass": true
+    }
+   ],
+   "representative": {
+    "steps": [
+     [
+      [
+       0,
+       1,
+       1,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       0,
+       1,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       0,
+       1,
+       1
+      ],
+      "TL",
+      "BL"
+     ],
+     [
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       1,
+       0,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       1,
+       0,
+       0
+      ],
+      "TL",
+      "BL"
+     ],
+     [
+      [
+       1,
+       0,
+       0,
+       0
+      ],
+      "TL",
+      "TR"
+     ]
+    ],
+    "pins": 9,
+    "pinky": 2,
+    "own_weight": 49,
+    "own_dist": [
+     5,
+     8,
+     9,
+     13,
+     14
+    ],
+    "memo_turns": [
+     1,
+     2,
+     3,
+     9,
+     10
+    ],
+    "own_formulas": {
+     "x1": "+UL-U+UR-L+DL+l-c+r+d",
+     "x2": "+C-R-D+DR+u",
+     "x3": "+UL-U+UR-L-C+R+2*D-DR-u+l-2*c+r+2*d",
+     "x9": "-2*UL+U-UR+2*L+2*C-2*R-DL-2*D+DR+u-2*l+2*c-r-2*d",
+     "x10": "+UL-U+UR-L+D-u+r+d"
+    },
+    "witnesses": {
+     "x4": [
+      "match",
+      "L",
+      "C"
+     ],
+     "x5": [
+      "match",
+      "L",
+      "D"
+     ],
+     "x6": [
+      "match",
+      "DL",
+      "D"
+     ],
+     "x7": [
+      "match",
+      "L",
+      "R"
+     ],
+     "x8": [
+      "match",
+      "R",
+      "DR"
+     ],
+     "x11": [
+      "match",
+      "U",
+      "UR"
+     ],
+     "x12": [
+      "match",
+      "U",
+      "L"
+     ],
+     "x13": [
+      "eye",
+      "UL"
+     ],
+     "x14": [
+      "eye",
+      "U"
+     ]
+    },
+    "verify_basis_own_rows": {
+     "scrambles": 1000,
+     "passed": 1000
+    },
+    "simultaneity": {
+     "per_step": [
+      {
+       "step": 1,
+       "turns": [
+        1,
+        2
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 2,
+       "turns": [
+        3,
+        4
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 3,
+       "turns": [
+        5,
+        6
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 4,
+       "turns": [
+        7,
+        8
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 5,
+       "turns": [
+        9,
+        10
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 6,
+       "turns": [
+        11,
+        12
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 7,
+       "turns": [
+        13,
+        14
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      }
+     ],
+     "all_pass": true
+    },
+    "pass": true
+   }
+  },
+  "50": {
+   "orbits": 16,
+   "concrete": 64,
+   "pareto_points_in_weight": [
+    [
+     50,
+     9,
+     2
+    ]
+   ],
+   "representative_point": [
+    50,
+    9,
+    2
+   ],
+   "representative_is_pareto_in_weight": true,
+   "candidates_tried": [
+    {
+     "point": [
+      50,
+      9,
+      2
+     ],
+     "types": [
+      13,
+      23,
+      26,
+      18,
+      29,
+      10,
+      2
+     ],
+     "verify_passed": 1000,
+     "simultaneity_all_pass": true,
+     "pass": true
+    }
+   ],
+   "representative": {
+    "steps": [
+     [
+      [
+       0,
+       1,
+       1,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       0,
+       1,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       0,
+       1,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       0,
+       0,
+       0
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       1,
+       1,
+       0,
+       0
+      ],
+      "TL",
+      "BL"
+     ],
+     [
+      [
+       0,
+       1,
+       0,
+       1
+      ],
+      "TL",
+      "TR"
+     ],
+     [
+      [
+       0,
+       0,
+       0,
+       1
+      ],
+      "TL",
+      "BR"
+     ]
+    ],
+    "pins": 9,
+    "pinky": 2,
+    "own_weight": 50,
+    "own_dist": [
+     5,
+     8,
+     9,
+     14,
+     14
+    ],
+    "memo_turns": [
+     1,
+     2,
+     3,
+     7,
+     8
+    ],
+    "own_formulas": {
+     "x1": "-L+DL+u+l-c",
+     "x2": "+UL-U+UR+C-R-D+DR+r+d",
+     "x3": "-UL+2*U-2*UR-L-2*C+2*R+DL+D-DR+2*u+2*l-c-2*r-2*d",
+     "x7": "+UL-2*U+2*UR+L+2*C-2*R-DL-D+DR-2*u-2*l+2*c+r+2*d",
+     "x8": "-UR-L+R+D-DR+l-r-d"
+    },
+    "witnesses": {
+     "x4": [
+      "match",
+      "L",
+      "D"
+     ],
+     "x5": [
+      "match",
+      "L",
+      "DL"
+     ],
+     "x6": [
+      "match",
+      "L",
+      "C"
+     ],
+     "x9": [
+      "match",
+      "UL",
+      "U"
+     ],
+     "x10": [
+      "match",
+      "U",
+      "L"
+     ],
+     "x11": [
+      "match",
+      "UL",
+      "R"
+     ],
+     "x12": [
+      "match",
+      "UR",
+      "R"
+     ],
+     "x13": [
+      "eye",
+      "UL"
+     ],
+     "x14": [
+      "eye",
+      "DR"
+     ]
+    },
+    "verify_basis_own_rows": {
+     "scrambles": 1000,
+     "passed": 1000
+    },
+    "simultaneity": {
+     "per_step": [
+      {
+       "step": 1,
+       "turns": [
+        1,
+        2
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 2,
+       "turns": [
+        3,
+        4
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 3,
+       "turns": [
+        5,
+        6
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 4,
+       "turns": [
+        7,
+        8
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 5,
+       "turns": [
+        9,
+        10
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 6,
+       "turns": [
+        11,
+        12
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      },
+      {
+       "step": 7,
+       "turns": [
+        13,
+        14
+       ],
+       "symbolic_partner_invariant": true,
+       "numeric_trials": 300,
+       "numeric_fails": {},
+       "first_fail": null,
+       "pass": true
+      }
+     ],
+     "all_pass": true
+    },
+    "pass": true
+   }
+  }
+ }
+}

@@ -1,0 +1,1367 @@
+{
+ "space_definition": "pins == 6 exactly (user's hard constraint, no other filter; pinky uncapped, counted per concrete V4 image; pins is V4-invariant, asserted per image, so membership is an orbit-level property)",
+ "calibres": {
+  "A_own_rows": "weight = sum of nonzero coefficients of the scheme's own 5 memo S rows (user's rule: no memo turn assembled from other memos)",
+  "B_module": "weight = certified optimum basis weight of the residual module (weight_proof_certify.json via pareto_key2w.json)"
+ },
+ "calibration": {
+  "tommy_own_weight": 22,
+  "tommy_module_weight": 18,
+  "tommy_pins": 6,
+  "tommy_pinky": 2
+ },
+ "census": {
+  "orbits": 3948,
+  "concrete": 15792,
+  "validated_against": "weight_proof_enum.json",
+  "full_distribution_orbits": {
+   "A_own_rows": {
+    "22": 120,
+    "24": 78,
+    "26": 102,
+    "28": 484,
+    "30": 260,
+    "31": 124,
+    "32": 330,
+    "34": 314,
+    "35": 32,
+    "36": 38,
+    "37": 40,
+    "38": 858,
+    "39": 244,
+    "40": 68,
+    "41": 24,
+    "42": 308,
+    "43": 116,
+    "44": 100,
+    "45": 28,
+    "46": 40,
+    "47": 12,
+    "48": 176,
+    "49": 36,
+    "50": 16
+   },
+   "B_module": {
+    "18": 958,
+    "20": 942,
+    "21": 96,
+    "22": 482,
+    "23": 1206,
+    "26": 264
+   }
+  }
+ },
+ "pins6_space": {
+  "orbit_count": 4,
+  "concrete_count": 16,
+  "distribution_own_weight_x_pinky": {
+   "(22, 2)": {
+    "concrete": 4,
+    "orbits": 1
+   },
+   "(22, 4)": {
+    "concrete": 4,
+    "orbits": 1
+   },
+   "(24, 2)": {
+    "concrete": 4,
+    "orbits": 1
+   },
+   "(24, 4)": {
+    "concrete": 4,
+    "orbits": 1
+   }
+  },
+  "distribution_module_weight_x_pinky": {
+   "(18, 2)": {
+    "concrete": 4,
+    "orbits": 1
+   },
+   "(18, 4)": {
+    "concrete": 4,
+    "orbits": 1
+   },
+   "(20, 2)": {
+    "concrete": 4,
+    "orbits": 1
+   },
+   "(20, 4)": {
+    "concrete": 4,
+    "orbits": 1
+   }
+  },
+  "grid_convention": "an orbit is counted in cell (weight, pinky) iff it has >= 1 concrete image at that pinky; concrete = number of such images",
+  "pinky2_slice_canons": [
+   "36069df7a59f",
+   "3a4bf61aafa8"
+  ],
+  "pinky2_slice_check": "exactly Tommy (own 22, canon 36069df7a59f) and canon 3a4bf61aafa8 (own 24), asserted in-script",
+  "cross_validation": "pins==6 points identical to ownrows_pareto.json (A) and pareto_data.json (B), both directions"
+ },
+ "orbits": [
+  {
+   "canon": "211a7de2bfaf",
+   "own_weight": 22,
+   "own_dist": [
+    2,
+    2,
+    4,
+    7,
+    7
+   ],
+   "module_weight": 18,
+   "pins": 6,
+   "pinky_variants": {
+    "4": 4
+   },
+   "scheme_count": 4,
+   "schemes": [
+    {
+     "types": [
+      2,
+      6,
+      26,
+      20,
+      32,
+      29,
+      18
+     ],
+     "pinky": 4
+    },
+    {
+     "types": [
+      4,
+      6,
+      16,
+      13,
+      34,
+      29,
+      8
+     ],
+     "pinky": 4
+    },
+    {
+     "types": [
+      8,
+      29,
+      34,
+      13,
+      16,
+      6,
+      4
+     ],
+     "pinky": 4
+    },
+    {
+     "types": [
+      18,
+      29,
+      32,
+      20,
+      26,
+      6,
+      2
+     ],
+     "pinky": 4
+    }
+   ],
+   "representative": {
+    "tag": "\u4ee3\u8868 = pinky \u6700\u5c0f\u7684\u5177\u4f53\u50cf\uff08pinky 4\uff0ctype \u5e8f\u5217\u5b57\u5178\u5e8f\u7b2c\u4e00\uff09",
+    "types": [
+     2,
+     6,
+     26,
+     20,
+     32,
+     29,
+     18
+    ],
+    "check": {
+     "steps": [
+      [
+       [
+        0,
+        0,
+        0,
+        1
+       ],
+       "TL",
+       "BR"
+      ],
+      [
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       "TL",
+       "BL"
+      ],
+      [
+       [
+        1,
+        0,
+        1,
+        1
+       ],
+       "TL",
+       "TR"
+      ],
+      [
+       [
+        1,
+        0,
+        0,
+        1
+       ],
+       "TL",
+       "TR"
+      ],
+      [
+       [
+        1,
+        1,
+        0,
+        1
+       ],
+       "TL",
+       "BL"
+      ],
+      [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       "TL",
+       "BL"
+      ],
+      [
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       "TL",
+       "TR"
+      ]
+     ],
+     "pins": 6,
+     "pinky": 4,
+     "own_weight": 22,
+     "own_dist": [
+      2,
+      2,
+      4,
+      7,
+      7
+     ],
+     "memo_turns": [
+      1,
+      2,
+      4,
+      7,
+      8
+     ],
+     "own_formulas": {
+      "x1": "-UL+L-D-d",
+      "x2": "-l+c",
+      "x4": "+l-d",
+      "x7": "-U+UR+DL-D+l-c+r",
+      "x8": "+UL-L+C-R+DR+u+d"
+     },
+     "witnesses": {
+      "x3": [
+       "match",
+       "L",
+       "D"
+      ],
+      "x5": [
+       "match",
+       "L",
+       "DL"
+      ],
+      "x6": [
+       "match",
+       "L",
+       "C"
+      ],
+      "x9": [
+       "match",
+       "R",
+       "DR"
+      ],
+      "x10": [
+       "match",
+       "L",
+       "R"
+      ],
+      "x11": [
+       "match",
+       "U",
+       "UR"
+      ],
+      "x12": [
+       "match",
+       "U",
+       "L"
+      ],
+      "x13": [
+       "eye",
+       "UL"
+      ],
+      "x14": [
+       "eye",
+       "U"
+      ]
+     },
+     "verify_basis_own_rows": {
+      "scrambles": 1000,
+      "passed": 1000
+     },
+     "simultaneity": {
+      "per_step": [
+       {
+        "step": 1,
+        "turns": [
+         1,
+         2
+        ],
+        "symbolic_partner_invariant": true,
+        "numeric_trials": 300,
+        "numeric_fails": {},
+        "first_fail": null,
+        "pass": true
+       },
+       {
+        "step": 2,
+        "turns": [
+         3,
+         4
+        ],
+        "symbolic_partner_invariant": true,
+        "numeric_trials": 300,
+        "numeric_fails": {},
+        "first_fail": null,
+        "pass": true
+       },
+       {
+        "step": 3,
+        "turns": [
+         5,
+         6
+        ],
+        "symbolic_partner_invariant": true,
+        "numeric_trials": 300,
+        "numeric_fails": {},
+        "first_fail": null,
+        "pass": true
+       },
+       {
+        "step": 4,
+        "turns": [
+         7,
+         8
+        ],
+        "symbolic_partner_invariant": true,
+        "numeric_trials": 300,
+        "numeric_fails": {},
+        "first_fail": null,
+        "pass": true
+       },
+       {
+        "step": 5,
+        "turns": [
+         9,
+         10
+        ],
+        "symbolic_partner_invariant": true,
+        "numeric_trials": 300,
+        "numeric_fails": {},
+        "first_fail": null,
+        "pass": true
+       },
+       {
+        "step": 6,
+        "turns": [
+         11,
+         12
+        ],
+        "symbolic_partner_invariant": true,
+        "numeric_trials": 300,
+        "numeric_fails": {},
+        "first_fail": null,
+        "pass": true
+       },
+       {
+        "step": 7,
+        "turns": [
+         13,
+         14
+        ],
+        "symbolic_partner_invariant": true,
+        "numeric_trials": 300,
+        "numeric_fails": {},
+        "first_fail": null,
+        "pass": true
+       }
+      ],
+      "all_pass": true
+     },
+     "pass": true
+    }
+   }
+  },
+  {
+   "canon": "36069df7a59f",
+   "own_weight": 22,
+   "own_dist": [
+    2,
+    2,
+    4,
+    7,
+    7
+   ],
+   "module_weight": 18,
+   "pins": 6,
+   "pinky_variants": {
+    "2": 4
+   },
+   "scheme_count": 4,
+   "schemes": [
+    {
+     "types": [
+      2,
+      10,
+      32,
+      20,
+      26,
+      23,
+      18
+     ],
+     "pinky": 2
+    },
+    {
+     "types": [
+      4,
+      23,
+      34,
+      13,
+      16,
+      10,
+      8
+     ],
+     "pinky": 2
+    },
+    {
+     "types": [
+      8,
+      10,
+      16,
+      13,
+      34,
+      23,
+      4
+     ],
+     "pinky": 2
+    },
+    {
+     "types": [
+      18,
+      23,
+      26,
+      20,
+      32,
+      10,
+      2
+     ],
+     "pinky": 2
+    }
+   ],
+   "representative": {
+    "tag": "Tommy \u771f\u540c\u65f6\u7248\u672c\u4eba\uff08\u53d1\u5e03\u7248\u6b65\u5e8f\uff09",
+    "types": [
+     4,
+     23,
+     34,
+     13,
+     16,
+     10,
+     8
+    ],
+    "check": {
+     "steps": [
+      [
+       [
+        0,
+        0,
+        1,
+        0
+       ],
+       "BL",
+       "TR"
+      ],
+      [
+       [
+        1,
+        0,
+        1,
+        0
+       ],
+       "TL",
+       "TR"
+      ],
+      [
+       [
+        1,
+        1,
+        1,
+        0
+       ],
+       "TL",
+       "BR"
+      ],
+      [
+       [
+        0,
+        1,
+        1,
+        0
+       ],
+       "TL",
+       "TR"
+      ],
+      [
+       [
+        0,
+        1,
+        1,
+        1
+       ],
+       "TL",
+       "TR"
+      ],
+      [
+       [
+        0,
+        1,
+        0,
+        1
+       ],
+       "TL",
+       "TR"
+      ],
+      [
+       [
+        0,
+        1,
+        0,
+        0
+       ],
+       "TL",
+       "TR"
+      ]
+     ],
+     "pins": 6,
+     "pinky": 2,
+     "own_weight": 22,
+     "own_dist": [
+      2,
+      2,
+      4,
+      7,
+      7
+     ],
+     "memo_turns": [
+      1,
+      2,
+      3,
+      7,
+      8
+     ],
+     "own_formulas": {
+      "x1": "+c-d",
+      "x2": "+U-UR-L-r",
+      "x3": "-r+d",
+      "x7": "-U+UR+C+DL-D+l+r",
+      "x8": "+UL-L-R+DR+u-c+d"
+     },
+     "witnesses": {
+      "x4": [
+       "match",
+       "U",
+       "L"
+      ],
+      "x5": [
+       "match",
+       "UL",
+       "U"
+      ],
+      "x6": [
+       "match",
+       "U",
+       "C"
+      ],
+      "x9": [
+       "match",
+       "UL",
+       "D"
+      ],
+      "x10": [
+       "match",
+       "DL",
+       "D"
+      ],
+      "x11": [
+       "match",
+       "UL",
+       "R"
+      ],
+      "x12": [
+       "match",
+       "R",
+       "DR"
+      ],
+      "x13": [
+       "eye",
+       "UL"
+      ],
+      "x14": [
+       "eye",
+       "UR"
+      ]
+     },
+     "verify_basis_own_rows": {
+      "scrambles": 1000,
+      "passed": 1000
+     },
+     "simultaneity": {
+      "per_step": [
+       {
+        "step": 1,
+        "turns": [
+         1,
+         2
+        ],
+        "symbolic_partner_invariant": true,
+        "numeric_trials": 300,
+        "numeric_fails": {},
+        "first_fail": null,
+        "pass": true
+       },
+       {
+        "step": 2,
+        "turns": [
+         3,
+         4
+        ],
+        "symbolic_partner_invariant": true,
+        "numeric_trials": 300,
+        "numeric_fails": {},
+        "first_fail": null,
+        "pass": true
+       },
+       {
+        "step": 3,
+        "turns": [
+         5,
+         6
+        ],
+        "symbolic_partner_invariant": true,
+        "numeric_trials": 300,
+        "numeric_fails": {},
+        "first_fail": null,
+        "pass": true
+       },
+       {
+        "step": 4,
+        "turns": [
+         7,
+         8
+        ],
+        "symbolic_partner_invariant": true,
+        "numeric_trials": 300,
+        "numeric_fails": {},
+        "first_fail": null,
+        "pass": true
+       },
+       {
+        "step": 5,
+        "turns": [
+         9,
+         10
+        ],
+        "symbolic_partner_invariant": true,
+        "numeric_trials": 300,
+        "numeric_fails": {},
+        "first_fail": null,
+        "pass": true
+       },
+       {
+        "step": 6,
+        "turns": [
+         11,
+         12
+        ],
+        "symbolic_partner_invariant": true,
+        "numeric_trials": 300,
+        "numeric_fails": {},
+        "first_fail": null,
+        "pass": true
+       },
+       {
+        "step": 7,
+        "turns": [
+         13,
+         14
+        ],
+        "symbolic_partner_invariant": true,
+        "numeric_trials": 300,
+        "numeric_fails": {},
+        "first_fail": null,
+        "pass": true
+       }
+      ],
+      "all_pass": true
+     },
+     "pass": true
+    }
+   }
+  },
+  {
+   "canon": "0d965b8e8f63",
+   "own_weight": 24,
+   "own_dist": [
+    2,
+    4,
+    4,
+    7,
+    7
+   ],
+   "module_weight": 20,
+   "pins": 6,
+   "pinky_variants": {
+    "4": 4
+   },
+   "scheme_count": 4,
+   "schemes": [
+    {
+     "types": [
+      16,
+      6,
+      4,
+      13,
+      34,
+      29,
+      8
+     ],
+     "pinky": 4
+    },
+    {
+     "types": [
+      26,
+      6,
+      2,
+      20,
+      32,
+      29,
+      18
+     ],
+     "pinky": 4
+    },
+    {
+     "types": [
+      32,
+      29,
+      18,
+      20,
+      26,
+      6,
+      2
+     ],
+     "pinky": 4
+    },
+    {
+     "types": [
+      34,
+      29,
+      8,
+      13,
+      16,
+      6,
+      4
+     ],
+     "pinky": 4
+    }
+   ],
+   "representative": {
+    "tag": "\u4ee3\u8868 = pinky \u6700\u5c0f\u7684\u5177\u4f53\u50cf\uff08pinky 4\uff0ctype \u5e8f\u5217\u5b57\u5178\u5e8f\u7b2c\u4e00\uff09",
+    "types": [
+     16,
+     6,
+     4,
+     13,
+     34,
+     29,
+     8
+    ],
+    "check": {
+     "steps": [
+      [
+       [
+        0,
+        1,
+        1,
+        1
+       ],
+       "TL",
+       "TR"
+      ],
+      [
+       [
+        0,
+        0,
+        1,
+        1
+       ],
+       "TL",
+       "BL"
+      ],
+      [
+       [
+        0,
+        0,
+        1,
+        0
+       ],
+       "TL",
+       "BL"
+      ],
+      [
+       [
+        0,
+        1,
+        1,
+        0
+       ],
+       "TL",
+       "TR"
+      ],
+      [
+       [
+        1,
+        1,
+        1,
+        0
+       ],
+       "TL",
+       "BR"
+      ],
+      [
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       "TL",
+       "BL"
+      ],
+      [
+       [
+        0,
+        1,
+        0,
+        0
+       ],
+       "TL",
+       "TR"
+      ]
+     ],
+     "pins": 6,
+     "pinky": 4,
+     "own_weight": 24,
+     "own_dist": [
+      2,
+      4,
+      4,
+      7,
+      7
+     ],
+     "memo_turns": [
+      2,
+      5,
+      6,
+      7,
+      8
+     ],
+     "own_formulas": {
+      "x2": "+D-DR-r+d",
+      "x5": "-UR+R-D-d",
+      "x6": "+c-r",
+      "x7": "+UR-L+C-R+DL+u+d",
+      "x8": "+UL-U-D+DR+l-c+r"
+     },
+     "witnesses": {
+      "x1": [
+       "match",
+       "C",
+       "R"
+      ],
+      "x3": [
+       "match",
+       "C",
+       "D"
+      ],
+      "x4": [
+       "match",
+       "D",
+       "DR"
+      ],
+      "x9": [
+       "match",
+       "L",
+       "DL"
+      ],
+      "x10": [
+       "match",
+       "L",
+       "C"
+      ],
+      "x11": [
+       "match",
+       "UL",
+       "U"
+      ],
+      "x12": [
+       "match",
+       "U",
+       "L"
+      ],
+      "x13": [
+       "eye",
+       "UL"
+      ],
+      "x14": [
+       "eye",
+       "UR"
+      ]
+     },
+     "verify_basis_own_rows": {
+      "scrambles": 1000,
+      "passed": 1000
+     },
+     "simultaneity": {
+      "per_step": [
+       {
+        "step": 1,
+        "turns": [
+         1,
+         2
+        ],
+        "symbolic_partner_invariant": true,
+        "numeric_trials": 300,
+        "numeric_fails": {},
+        "first_fail": null,
+        "pass": true
+       },
+       {
+        "step": 2,
+        "turns": [
+         3,
+         4
+        ],
+        "symbolic_partner_invariant": true,
+        "numeric_trials": 300,
+        "numeric_fails": {},
+        "first_fail": null,
+        "pass": true
+       },
+       {
+        "step": 3,
+        "turns": [
+         5,
+         6
+        ],
+        "symbolic_partner_invariant": true,
+        "numeric_trials": 300,
+        "numeric_fails": {},
+        "first_fail": null,
+        "pass": true
+       },
+       {
+        "step": 4,
+        "turns": [
+         7,
+         8
+        ],
+        "symbolic_partner_invariant": true,
+        "numeric_trials": 300,
+        "numeric_fails": {},
+        "first_fail": null,
+        "pass": true
+       },
+       {
+        "step": 5,
+        "turns": [
+         9,
+         10
+        ],
+        "symbolic_partner_invariant": true,
+        "numeric_trials": 300,
+        "numeric_fails": {},
+        "first_fail": null,
+        "pass": true
+       },
+       {
+        "step": 6,
+        "turns": [
+         11,
+         12
+        ],
+        "symbolic_partner_invariant": true,
+        "numeric_trials": 300,
+        "numeric_fails": {},
+        "first_fail": null,
+        "pass": true
+       },
+       {
+        "step": 7,
+        "turns": [
+         13,
+         14
+        ],
+        "symbolic_partner_invariant": true,
+        "numeric_trials": 300,
+        "numeric_fails": {},
+        "first_fail": null,
+        "pass": true
+       }
+      ],
+      "all_pass": true
+     },
+     "pass": true
+    }
+   }
+  },
+  {
+   "canon": "3a4bf61aafa8",
+   "own_weight": 24,
+   "own_dist": [
+    2,
+    4,
+    4,
+    7,
+    7
+   ],
+   "module_weight": 20,
+   "pins": 6,
+   "pinky_variants": {
+    "2": 4
+   },
+   "scheme_count": 4,
+   "schemes": [
+    {
+     "types": [
+      16,
+      10,
+      8,
+      13,
+      34,
+      23,
+      4
+     ],
+     "pinky": 2
+    },
+    {
+     "types": [
+      26,
+      23,
+      18,
+      20,
+      32,
+      10,
+      2
+     ],
+     "pinky": 2
+    },
+    {
+     "types": [
+      32,
+      10,
+      2,
+      20,
+      26,
+      23,
+      18
+     ],
+     "pinky": 2
+    },
+    {
+     "types": [
+      34,
+      23,
+      4,
+      13,
+      16,
+      10,
+      8
+     ],
+     "pinky": 2
+    }
+   ],
+   "representative": {
+    "tag": "\u4ee3\u8868 = pinky \u6700\u5c0f\u7684\u5177\u4f53\u50cf\uff08pinky 2\uff0ctype \u5e8f\u5217\u5b57\u5178\u5e8f\u7b2c\u4e00\uff09",
+    "types": [
+     16,
+     10,
+     8,
+     13,
+     34,
+     23,
+     4
+    ],
+    "check": {
+     "steps": [
+      [
+       [
+        0,
+        1,
+        1,
+        1
+       ],
+       "TL",
+       "TR"
+      ],
+      [
+       [
+        0,
+        1,
+        0,
+        1
+       ],
+       "TL",
+       "TR"
+      ],
+      [
+       [
+        0,
+        1,
+        0,
+        0
+       ],
+       "TL",
+       "TR"
+      ],
+      [
+       [
+        0,
+        1,
+        1,
+        0
+       ],
+       "TL",
+       "TR"
+      ],
+      [
+       [
+        1,
+        1,
+        1,
+        0
+       ],
+       "TL",
+       "BR"
+      ],
+      [
+       [
+        1,
+        0,
+        1,
+        0
+       ],
+       "TL",
+       "TR"
+      ],
+      [
+       [
+        0,
+        0,
+        1,
+        0
+       ],
+       "TL",
+       "BL"
+      ]
+     ],
+     "pins": 6,
+     "pinky": 2,
+     "own_weight": 24,
+     "own_dist": [
+      2,
+      4,
+      4,
+      7,
+      7
+     ],
+     "memo_turns": [
+      2,
+      5,
+      6,
+      7,
+      8
+     ],
+     "own_formulas": {
+      "x2": "+R-DR-u+l",
+      "x5": "-R-DL+D-l",
+      "x6": "-u+c",
+      "x7": "-U+UR+C+DL-D+l+r",
+      "x8": "+UL-L-R+DR+u-c+d"
+     },
+     "witnesses": {
+      "x1": [
+       "match",
+       "C",
+       "D"
+      ],
+      "x3": [
+       "match",
+       "C",
+       "R"
+      ],
+      "x4": [
+       "match",
+       "R",
+       "DR"
+      ],
+      "x9": [
+       "match",
+       "U",
+       "UR"
+      ],
+      "x10": [
+       "match",
+       "U",
+       "C"
+      ],
+      "x11": [
+       "match",
+       "UL",
+       "L"
+      ],
+      "x12": [
+       "match",
+       "U",
+       "L"
+      ],
+      "x13": [
+       "eye",
+       "UL"
+      ],
+      "x14": [
+       "eye",
+       "DL"
+      ]
+     },
+     "verify_basis_own_rows": {
+      "scrambles": 1000,
+      "passed": 1000
+     },
+     "simultaneity": {
+      "per_step": [
+       {
+        "step": 1,
+        "turns": [
+         1,
+         2
+        ],
+        "symbolic_partner_invariant": true,
+        "numeric_trials": 300,
+        "numeric_fails": {},
+        "first_fail": null,
+        "pass": true
+       },
+       {
+        "step": 2,
+        "turns": [
+         3,
+         4
+        ],
+        "symbolic_partner_invariant": true,
+        "numeric_trials": 300,
+        "numeric_fails": {},
+        "first_fail": null,
+        "pass": true
+       },
+       {
+        "step": 3,
+        "turns": [
+         5,
+         6
+        ],
+        "symbolic_partner_invariant": true,
+        "numeric_trials": 300,
+        "numeric_fails": {},
+        "first_fail": null,
+        "pass": true
+       },
+       {
+        "step": 4,
+        "turns": [
+         7,
+         8
+        ],
+        "symbolic_partner_invariant": true,
+        "numeric_trials": 300,
+        "numeric_fails": {},
+        "first_fail": null,
+        "pass": true
+       },
+       {
+        "step": 5,
+        "turns": [
+         9,
+         10
+        ],
+        "symbolic_partner_invariant": true,
+        "numeric_trials": 300,
+        "numeric_fails": {},
+        "first_fail": null,
+        "pass": true
+       },
+       {
+        "step": 6,
+        "turns": [
+         11,
+         12
+        ],
+        "symbolic_partner_invariant": true,
+        "numeric_trials": 300,
+        "numeric_fails": {},
+        "first_fail": null,
+        "pass": true
+       },
+       {
+        "step": 7,
+        "turns": [
+         13,
+         14
+        ],
+        "symbolic_partner_invariant": true,
+        "numeric_trials": 300,
+        "numeric_fails": {},
+        "first_fail": null,
+        "pass": true
+       }
+      ],
+      "all_pass": true
+     },
+     "pass": true
+    }
+   }
+  }
+ ]
+}
