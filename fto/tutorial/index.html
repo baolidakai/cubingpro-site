@@ -1,164 +1,860 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FTO Beginner Tutorial - Cubing Pro</title>
-<meta name="description" content="Learn the Face-Turning Octahedron: pieces, orbits, Bencisco method steps, triggers and parity.">
-<meta name="keywords" content="FTO,FTO教程,正八面体魔方,face-turning octahedron,Bencisco">
-<!-- Baidu site verification: replace with your code from zhanjiang.baidu.com -->
-<!-- <meta name="baidu-site-verification" content="YOUR_CODE_HERE"> -->
-<link rel="stylesheet" href="../../static/css/main.css">
-
-
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FTO Bencisco Tutorial - Cubing Pro</title>
+<meta name="description" content="Learn the Face-Turning Octahedron with the Bencisco method, stage by stage, with animated algorithms.">
 <style>
-.oll-cases,.pll-cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:1em;margin-bottom:2.5em}
-.oll-case,.pll-case{display:flex;gap:1em;align-items:center;border:1px solid #e5e5e5;border-radius:10px;padding:.9em;background:#fff}
-.oll-fig,.pll-fig{flex:0 0 auto}
-.oll-diagram{width:150px;height:auto;display:block}
-.pll-diagram{width:172px;height:auto;display:block}
-.oll-body,.pll-body{min-width:0;flex:1;display:flex;flex-direction:column;gap:.4em}
-.oll-name,.pll-name{font-weight:600;font-size:.95em;color:#333}
-.oll-body code,.pll-body code{font-size:.92em;word-break:break-all;background:#fafafa;border:1px solid #eee;border-radius:6px;padding:.35em .5em}
-.oll-alt{display:flex;gap:.45em;align-items:baseline}
-.oll-alt-label{font-size:.75em;font-weight:700;color:#0a7d33;background:#e6f6ec;border-radius:4px;padding:.1em .4em;flex:0 0 auto}
-.oll-alt code{flex:1}
-.oll-ollcp{margin-top:.2em}
-.oll-ollcp summary{cursor:pointer;font-size:.82em;font-weight:600;color:#555}
-.oll-ollcp ul{list-style:none;margin:.4em 0 0;padding:0;display:flex;flex-direction:column;gap:.35em}
-.oll-ollcp li{display:flex;flex-direction:column;gap:.15em}
-.oll-ollcp-label{font-size:.78em;color:#666}
-.oll-ollcp code{font-size:.85em}
-@media (max-width:480px){.oll-cases,.pll-cases{grid-template-columns:1fr}.pll-diagram{width:150px}}
-</style>
+body{margin:0;font-family:-apple-system,system-ui,"PingFang SC",sans-serif;color:#111;background:#fff;line-height:1.65}
+main{max-width:860px;margin:0 auto;padding:24px 18px 60px}h1{font-size:34px;margin:8px 0 4px}
+h2{font-size:24px;margin:38px 0 8px;border-bottom:2px solid #111;padding-bottom:6px}
+.sub{color:#666}.goal{font-weight:600}.check{background:#eef7ee;padding:10px 14px;border-radius:6px}
+.mistake{background:#fdf1ec;padding:10px 14px;border-radius:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px;margin:16px 0}
+.card{border:1px solid #ddd;border-radius:8px;padding:10px;cursor:pointer;background:#fff}
+.tile{position:relative;aspect-ratio:1/1.02}.tile canvas{width:100%;height:100%}
+.play{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+.cname{font-weight:700;margin-top:6px}.alg{font-family:ui-monospace,Menlo,monospace;font-size:15px}
+.card p{color:#555;font-size:14px;margin:6px 0 2px}code{font-family:ui-monospace,monospace;background:#f2f2f2;padding:1px 5px;border-radius:4px}
+table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #ddd;padding:8px;text-align:left}
+.scramble{font-family:ui-monospace,monospace;background:#f7f7f7;padding:12px;border-radius:6px;word-break:break-word}
+#scrim{position:fixed;inset:0;background:rgba(10,12,16,.45);z-index:30;display:none}
+#sheet{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid #111;padding:16px;display:none;z-index:31;max-height:94dvh;overflow:auto;border-radius:18px 18px 0 0}
+#pcanvas{width:min(420px,92vw);aspect-ratio:1/.92;display:block;margin:auto;touch-action:none}
+.controls{text-align:center}.controls button{font-size:16px;padding:8px 18px;margin:4px;border:1px solid #111;background:#fff;border-radius:6px;cursor:pointer}
+#ptitle{text-align:center;font-weight:700}#palg{text-align:center;font-family:ui-monospace,monospace;font-size:18px}
+#palg .cur{background:#ffe58a;border-radius:4px;padding:0 3px}a{color:#06c}
+.note{color:#666;font-size:14px}
+</style></head><body><nav style="max-width:900px;margin:0 auto;padding:10px 20px 0;font-size:14px"><a href="../../">Cubing Pro</a> · <a href="../algorithms/">FTO Algorithms</a> · <a href="../notation/">FTO Notation</a></nav><main>
+<h1>FTO Bencisco 教程</h1>
+<p class="sub">会拧三阶、第一次碰 FTO，也能跟做。点任意公式卡右上角 ▶，直接看动画。</p>
+<p>先认识这个魔方。它叫 FTO，长得像两个金字塔底对底拼起来，一共 <b>8 个三角形面</b>。拧的时候转的是整个面，一次转三分之一圈（120°）。</p>
+<p>和三阶最大的不同：<b>没有固定中心</b>。三阶的中心块永远在那儿，FTO 没有——每个面都要自己一块块拼出来。所以解法就是按顺序拼：先拼好一个面的一部分，再拼下一个，最后收尾。</p>
+<p>这个解法叫 <b>Bencisco</b>，一共五步：</p>
+<table><tr><th>步</th><th>做什么</th><th>要背公式吗</th></tr>
+<tr><td>1</td><td>拼好第一个面的中心</td><td>不用，看着拼</td></tr>
+<tr><td>2</td><td>在它旁边放好两个 triple（下面解释是什么）</td><td>不用，学两个插入动作</td></tr>
+<tr><td>3</td><td>拼好剩下几个面的中心</td><td>不用；想快有公式集</td></tr>
+<tr><td>4</td><td>补上第 2 步留空的那个位置</td><td>不用；想快有公式集</td></tr>
+<tr><td>5</td><td>最后剩下的三个 triple 收尾</td><td>要，这步背公式</td></tr></table>
+<p>公式里的字母就是面名：<code>F</code>、<code>U</code>、<code>R</code>、<code>L</code>、<code>D</code>、<code>B</code>、<code>BR</code>、<code>BL</code>。字母表示把那个面顺时针转 120°（正对着那个面看），带 <code>'</code> 是逆时针。拿法全程固定：<b>黄色面朝上（公式里叫 F），绿色面朝前下方（叫 D）</b>。记号细节见 <a href="../notation/">FTO 记号教程</a>。</p>
 
+<section><h2>0 · 先认零件，只学两个动作</h2>
+<p class="goal">目标：知道每块叫什么，练熟两个最常用的动作</p>
+<p>每个三角形面上有 9 个小贴纸，来自三种块：</p>
+<p>· <b>角块</b>：在三角形三个尖角上，一块有 4 个颜色。<br>
+· <b>棱块</b>：在三角形三条边的中间，一块有 2 个颜色。<br>
+· <b>中心三角</b>：在面中间，一块只有 1 个颜色。</p>
+<p>拼的时候只盯两个组合看：</p>
+<p>· <b>中心</b>：一个面中间的六边形，由 3 个中心三角 + 3 个棱块组成。拼好一个中心，就是这个六边形全是同一个颜色。<br>
+· <b>triple</b>（读"催炮"，意思是三件套）：1 个角块 + 紧挨着它的 2 个中心三角。角块和两个三角颜色对上、贴在一起，就叫配好了一个 triple。</p>
+<p>全程反复用两个动作，先练到不用想：</p>
+<div class="grid"><div class="card" data-alg="R' L R L'"><div class="tile"><canvas></canvas><div class="play">▶</div></div><div class="cname">Sledge</div><div class="alg">R' L R L'</div><p>把一个 triple 翻到相邻面。</p></div><div class="card" data-alg="R B' R' B"><div class="tile"><canvas></canvas><div class="play">▶</div></div><div class="cname">Hedge</div><div class="alg">R B' R' B</div><p>和 Sledge 一样翻 triple，方向相反。</p></div></div>
+<p>Sledge 和 Hedge 做的事一样：把一个 triple 从一个面翻到相邻面，方向相反。点卡片看动画，跟着拧几遍。</p>
+<p class="check">✓ 过关标准：不看公式能做 Sledge 和 Hedge，知道它们把哪块翻到哪。</p>
+<p class="mistake">常见错误：Sledge 是 <code>R' L R L'</code>，它的逆动作 <code>L R' L' R</code> 长得很像但效果不同，别混。</p></section>
 
-</head>
-<body>
-<header class="site-header">
-  <button id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">&#9776;</button>
-  <a class="site-title" href="../../">Cubing Pro</a>
-</header>
-<div class="layout">
-  <nav id="site-nav" aria-label="Tutorials"><ul class="nav-cats"><li><details><summary>Timer</summary><ul><li><a href="../../timer">Rubik&#x27;s Cube Timer</a></li></ul></details></li><li><details><summary>3x3x3 Rubik&#x27;s Cube</summary><ul><li><a href="../../fmc/dr.html">FMC Domino Reduction</a></li><li><a href="../../fmc/recon.html">FMC Recon</a></li><li><a href="../../fmc/theory.html">FMC Theory</a></li><li><a href="../../3x3x3/oh_pll">OH PLL algorithms</a></li><li><a href="../../3x3x3/beginner">Beginner tutorial</a></li><li><a href="../../3x3x3/cfop">CFOP method</a></li><li><a href="../../3x3x3/cfop_basics">CFOP basics</a></li><li><a href="../../3x3x3/cross">Cross tutorial</a></li><li><a href="../../3x3x3/f2l">F2L algorithms</a></li><li><a href="../../3x3x3/oll">OLL algorithms</a></li><li><a href="../../3x3x3/roadmap">Progression roadmap</a></li><li><a href="../../3x3x3/pll">PLL algorithms</a></li><li><a href="../../3x3x3/oh_cmll">OH CMLL algorithms</a></li><li><a href="../../3x3x3/cll_vs_cmll">CLL vs CMLL comparison</a></li><li><a href="../../3x3x3/roux">Roux Method</a></li><li><a href="../../3x3x3/zb_stepping_stone">VHLS + COLL</a></li><li><a href="../../fmc/dr_htr_trainer">FMC DR HTR Trainer</a></li></ul></details></li><li><details><summary>2x2x2</summary><ul><li><a href="../../2x2x2/beginner">2x2 Beginner tutorial</a></li><li><a href="../../2x2x2/eg_intro">EG method</a></li><li><a href="../../2x2x2/eg_alg">EG algorithms</a></li><li><a href="../../2x2x2/eg_trainer">EG trainer</a></li></ul></details></li><li><details><summary>Big Cube</summary><ul><li><a href="../../big_cube/yau.html">Yau method</a></li><li><a href="../../big_cube/l2c_6x6.html">6x6 Last Two Centers</a></li></ul></details></li><li><details><summary>Blindfolded</summary><ul><li><a href="../../3bld/memo.html">3x3x3 blindfolded memo</a></li><li><a href="../../3bld/exec_trainer.html">3x3x3 blindfolded exec trainer</a></li><li><a href="../../3bld/m2op.html">3x3x3 blindfolded with M2 and OP</a></li><li><a href="../../3bld/orozco.html">3x3x3 blindfolded with Orozco</a></li><li><a href="../../4bld/u2r2.html">4x4x4 blindfolded with U2 and r2</a></li><li><a href="../../5bld/u2r2.html">5x5x5 blindfolded with U2 and r2</a></li><li><a href="../../5bld/trainer.html">5x5x5 blindfolded trainer</a></li></ul></details></li><li><details><summary>Clock</summary><ul><li><a href="../../clock/7simul_intro.html">Tommy&#x27;s 7 Simul</a></li><li><a href="../../clock/7simul_simplified.html">7 Simul Simplified (4 Memo)</a></li><li><a href="../../clock/7simul_flip_intro.html">7 Simul Flip</a></li><li><a href="../../clock/7simul_flip_2letter.html">7sf 2-Letter Memo</a></li><li><a href="../../clock/7simul_flip_improved.html">7sf+ and speed BLD</a></li><li><a href="../../clock/7simul_flip_theory.html">Why Tommy is optimal</a></li><li><a href="../../clock/7simul_flip_tool.html">7 Simul Flip Tool</a></li></ul></details></li><li><details><summary>Pyraminx</summary><ul><li><a href="../../pyraminx/corner_first_intro.html">Corner First method</a></li><li><a href="../../pyraminx/corner_first_alg.html">Corner First algorithms</a></li><li><a href="../../pyraminx/v_first_alg.html">V-first algorithms</a></li></ul></details></li><li><details><summary>Skewb</summary><ul><li><a href="../../skewb/sarah_beginner.html">Sarah&#x27;s Beginner</a></li><li><a href="../../skewb/sarah_intermediate.html">Sarah&#x27;s Intermediate</a></li><li><a href="../../skewb/sarah_advanced.html">Sarah&#x27;s Advanced with Trainer</a></li></ul></details></li><li><details open><summary>Face-Turning Octahedron (FTO)</summary><ul><li><a href="../../fto/tutorial" aria-current="page">FTO Beginner Tutorial</a></li><li><a href="../../fto/algorithms">FTO Algorithms</a></li><li><a href="../../fto/notation">FTO Notation Tutorial</a></li><li><a href="../../fto/bencisco.html">Bencisco Method &amp; Hardware</a></li></ul></details></li><li><details><summary>Square-1</summary><ul><li><a href="../../sq1/beginner">SQ1 Beginner Tutorial</a></li><li><a href="../../sq1/csp">SQ1 Cube Shape Parity (CSP)</a></li><li><a href="../../sq1/advanced">SQ1 Advanced Tutorial</a></li><li><a href="../../sq1/ep_sarah">SQ1 EP Algorithms (Sarah)</a></li><li><a href="../../sq1/ep">SQ1 EP Algorithms</a></li><li><a href="../../sq1/cube_shape">Cube Shape (WIP)</a></li><li><a href="../../sq1/eo">EO</a></li><li><a href="../../sq1/obl">OBL</a></li><li><a href="../../sq1/trainer">SQ1 Trainer</a></li></ul></details></li><li><details><summary>Competition Tools</summary><ul><li><a href="../../comp_visualization.html">WCA visualization</a></li></ul></details></li><li><details><summary>Misc</summary><ul><li><a href="../../game/geoguesser.html">GeoGuesser Tips</a></li><li><a href="../../game/flag_trainer.html">Flag Trainer</a></li><li><a href="../../game/turtle_soup.html">海龟汤题库</a></li></ul></details></li></ul></nav>
-  <main class="content">
-    <div id="lang-toggle" role="group" aria-label="Language toggle" data-title-en="FTO Beginner Tutorial - Cubing Pro" data-title-zh-cn="FTO 新手教程 - Cubing Pro" data-title-zh-tw="FTO 新手教程 - Cubing Pro" data-title-ja="FTO ビギナーチュートリアル - Cubing Pro" data-title-de="FTO-Anfänger-Tutorial - Cubing Pro" data-title-fr="Tutoriel FTO débutant - Cubing Pro" data-title-it="Tutorial FTO principiante - Cubing Pro" data-title-ko="FTO Beginner Tutorial - Cubing Pro"><button id="btn-en" aria-pressed="false">English</button><button id="btn-zh-cn" aria-pressed="false">简体</button><button id="btn-zh-tw" aria-pressed="false">繁體</button><button id="btn-ja" aria-pressed="false">日本語</button><button id="btn-de" aria-pressed="false">Deutsch</button><button id="btn-fr" aria-pressed="false">Français</button><button id="btn-it" aria-pressed="false">Italiano</button><button id="btn-ko" aria-pressed="false">한국어</button></div><div id="content-en" style="display:none;"><h1>FTO Beginner Tutorial</h1><p>Learn the Face-Turning Octahedron — from what the pieces do, to your first full solve with the Bencisco method.</p><h2>What Is the FTO</h2><p>The Face-Turning Octahedron has 8 triangular faces, and you turn the faces themselves (unlike the Pyraminx, which turns corners). The big difference from a 3×3: <b>all three piece types move — there is no fixed center piece.</b> Every face is built from scratch.</p><h2>The Two Orbits — The Key Insight</h2><p>The 8 colors split into two groups of 4 that never mix: <b>Orbit 1: White, Green, Gray, Orange.</b> <b>Orbit 2: Yellow, Red, Blue, Purple.</b> Because of this, edges never flip, and corners only have 2 orientations (not 4). When hunting for a piece, you only need to check 4 faces, not 8 — this halves the search and is what makes FTO learnable.</p><h2>Notation and Hold</h2><p>Faces are named <code>U D L R F B BL BR</code> (Up, Down, Left, Right, Front, Back, Back-Left, Back-Right). A letter alone is a clockwise turn of that face; with <code>'</code> it's counter-clockwise. Basic hold: white face pointing left — most of the solve happens from this position, with <code>U</code> done as finger triggers.</p><h2>Step 1: 1st Center (White) — How To</h2><p>A center = <b>large trapezoid</b> (1 triangle + 2 edges) + <b>small trapezoid</b> (1 edge + 2 triangles). <b>Build the large one first.</b> Find a white triangle, then attach two white edges to its sides — just move pieces onto the U face and pair them intuitively.<br><br>Then the small trapezoid: find the remaining white edge and its two triangles, join them the same way. Color anchor: white is surrounded counter-clockwise by <b>Red → Blue → Purple</b> (Red-Blue adjacency matches a 3×3). If a piece looks wrong, check the orbit — white pieces only ever touch Red, Blue, Purple, Green, Gray, Orange faces.</p><h2>Step 2: F2T — How To</h2><p>Build 2 triples around white corners, <b>leaving one slot open</b> (like Yau cross edges). A triple = 1 corner + 2 matching triangles + the edge between them.<br><br>Hold white left. Allowed moves only: <code>U / U'</code>, <code>R / R'</code>, <code>r / r'</code>, <code>Rv</code> rotations — anything else breaks the white center. Hunt a white corner, then pull its two triangles next to it with U moves. Don't aim for speed; aim for not breaking white. Drill this step alone 10 times.</p><h2>Steps 3–4: 2nd Center + L2C — How To</h2><p><b>2nd Center (green):</b> same as white — large trapezoid first, then small. Green's neighbors counter-clockwise: <b>Yellow → Red → Purple</b>. When done, AUF so the yellow edge faces right.<br><br><b>L2C:</b> rotate so orange is U (gray becomes F). <b>Solve just one of them</b> — orange or gray, your choice; the other completes automatically. Build its large trapezoid, weaving <code>U / U'</code> between your moves to protect the green center. AUF both faces when finished.</p><h2>Step 5: LBT — How To</h2><p>Fill the white triple slot left open in F2T. Switch your hold to <b>yellow as U</b> now. The mechanic: the first turn of Sledgehammer/Hedgeslammer flips two triples at once. Flip, then <code>U / U'</code> to bring the white corner next to its matching triangles, flip again — repeat until the triple is built.<br><br>Insertion: 2 patterns — white sticker facing <b>up</b> vs. facing <b>side</b>. Line up the empty slot with <code>D / D'</code>, drop the triple in, then ADF (adjust D) to realign.</p><h2>Step 6: L3T — How To</h2><p>The final boss. Keep yellow as U. Work only with Sledgehammer, Hedgeslammer and <code>U / U'</code>.<br><br><b>1. Reach the standard state:</b> look at U — if the top isn't all yellow, repeat <code>H = R B' R' B</code> until it is (yellow on top, side triangles mismatched is fine).<br><br><b>2. Even or Odd?</b> (next section) — pick the right trigger variant and solve the yellow face.<br><br><b>3. Clean up:</b> check corners; if permuted wrong, use a CP alg. Odd cases always leave a side-triangle <b>2-swap</b> — fix with the 2-swap alg. Done!</p><h2>Two Triggers to Memorize</h2><p><code><b>Sledgehammer: R' F R F'</b></code> and <code><b>Hedgeslammer: F R' F' R</b></code> — the same two triggers from 3×3 F2L. On the FTO they flip triples in the LBT and L3T steps. If you already know them from 3×3, you have a head start; if not, drill them until they're muscle memory — they appear in almost every FTO solve.</p><h2>Parity: Even vs Odd — How to Tell and Fix</h2><p>In L3T you'll meet two cases. <b>Even:</b> the standard triggers solve it directly. <b>Odd:</b> needs one extra setup move first.<br><br><b>How to tell:</b> look at the last triple on U. If the pieces cycle cleanly into place, it's Even. If one corner looks 'twisted' out of the cycle — its side color doesn't match the neighboring triangle — it's Odd.<br><br><b>Odd fix:</b> 3 sub-patterns based on the flipped corner's side color vs. the adjacent triangle. Use the matching Sledgehammer/Hedgeslammer variant to solve the yellow face. Odd always leaves a side-triangle <b>2-swap</b> after yellow — fix with the 2-swap alg, then CP alg for corners if needed.<br><br>Beginner advice: learn Even first. Add Odd once Even feels automatic.</p><h2>Recommended FTO Speed Cubes</h2><p><b>DaYan FTO M Ball-Core</b> — the current top pick: magnetic + ball-core, stable turning, the cube most top solvers use.<br><br><b>DianSheng FTO Neo (Magnetic + Ball-Core)</b> — the budget-friendly alternative, also magnetic with ball-core, great value for beginners.<br><br><i>Tip: use code <b>CUBINGPRO</b> for 5% off at TheCubicle & SpeedCubeShop.</i></p><h2>Hardware Setup & Maintenance Tips</h2><p>FTO has many small pieces — keep tensions medium-tight so nothing pops during triggers. A drop of medium-weight lube on the core tracks keeps the 8 faces turning evenly; avoid heavy lube on the outer faces or they'll feel gummy. Wipe the face surfaces clean every few weeks — dust buildup is the #1 cause of a 'slow' FTO.</p><h2>Practice Tips</h2><p>FTO feels alien for the first 20 solves — that's normal, the piece movement is unlike anything on a 3×3. Stick to the basic hold (white left) until the triggers feel natural. Scramble and re-solve the first center 10 times before moving on; it teaches you how pieces travel, which pays off in every later step. Once you can finish a solve, work on recognizing the two orbits on sight — that's the skill that turns FTO from 'random scrambling' into real speedsolving.</p></div><div id="content-zh-cn" style="display:none;"><h1>FTO 新手教程</h1><p>学习正八面体魔方（FTO）——从零件原理到用 Bencisco 解法完成第一次复原。</p><h2>FTO 是什么</h2><p>正八面体魔方有 8 个三角形面，转的是面本身（不像 Pyraminx 转的是角）。和三阶最大的区别：<b>三种零件都会动，没有固定的中心块</b>，每个面都要从零拼出来。</p><h2>两个 Orbit——核心原理</h2><p>8 个颜色分成两组，每组 4 个，永远不混：<b>Orbit 1：白、绿、灰、橙。</b><b>Orbit 2：黄、红、蓝、紫。</b>所以棱块永远不会翻色，角块只有 2 种朝向（不是 4 种）。找块时只用看 4 个面而不是 8 个——搜索量减半，这就是 FTO 能学会的原因。</p><h2>公式符号与持握</h2><p>8 个面记作 <code>U D L R F B BL BR</code>（上、下、左、右、前、后、后左、后右）。字母单独出现是顺时针转该面，加 <code>'</code> 是逆时针。基本持握：白色面朝左——大部分复原都在这个姿势下完成，<code>U</code> 用手指拨动。</p><h2>第 1 步：白色中心——具体做法</h2><p>一个中心面 = <b>大梯形</b>（1个三角+2条棱）+ <b>小梯形</b>（1条棱+2个三角）。<b>先拼大的。</b>找一个白色三角，把两条白棱贴到它两边——把块挪到 U 面上，直观地拼到一起就行。<br><br>再拼小梯形：找剩下那条白棱和它的两个三角，同样拼好。颜色锚点：白色周围逆时针是<b>红→蓝→紫</b>（红蓝相邻和三阶一样）。如果某块看着不对，查 orbit——白色块只会出现在红、蓝、紫、绿、灰、橙面上。</p><h2>第 2 步：F2T——具体做法</h2><p>在白角周围拼 2 个 triple，<b>留一个空位</b>（像 Yau 留 cross 棱位）。一个 triple = 1个角 + 2个配套三角 + 它们之间的棱。<br><br>白色朝左持握，只允许：<code>U / U'</code>、<code>R / R'</code>、<code>r / r'</code>、<code>Rv</code> 转体——别的都会破坏白色中心。找一个白角，用 U 把它的两个三角拨到旁边。别求快，求不破坏白色。单练这步 10 次。</p><h2>第 3–4 步：绿色中心 + L2C——具体做法</h2><p><b>2nd Center（绿色）：</b>和白色一模一样——先大梯形再小梯形。绿色邻居逆时针：<b>黄→红→紫</b>。拼完 AUF 一下，让黄色棱朝右。<br><br><b>L2C：</b>转到橙色面朝上（灰色面就是 F）。<b>只解其中一个</b>——橙或灰随你，另一个自动完成。拼它的大梯形，动作间穿插 <code>U / U'</code> 保护绿色中心。做完两边都 AUF。</p><h2>第 5 步：LBT——具体做法</h2><p>填 F2T 留的白 triple 空位。持握换成<b>黄面朝上</b>。手法原理：Sledgehammer/Hedgeslammer 的第一转会同时翻两个 triple。翻一下，用 <code>U / U'</code> 把白角拨到配套三角旁边，再翻——重复直到 triple 拼好。<br><br>插入分 2 种：白色贴纸<b>朝上</b> vs <b>朝侧面</b>。用 <code>D / D'</code> 对准空位，把 triple 放进去，再 ADF 调整 D 面。</p><h2>第 6 步：L3T——具体做法</h2><p>最终决战。继续黄面朝上，只用 Sledgehammer、Hedgeslammer 和 <code>U / U'</code>。<br><br><b>1. 先到标准态：</b>看 U 面——顶面不是全黄就重复做 <code>H = R B' R' B</code>，直到顶面全黄（侧面三角错位没关系）。<br><br><b>2. 判断 Even / Odd</b>（下一节）——选对 trigger 变体，解出黄面。<br><br><b>3. 收尾：</b>检查角块位置，不对就用 CP 公式。Odd 情况侧面三角必有个 <b>2-swap</b>——用 2-swap 公式修掉。搞定！</p><h2>两个必须背的 Trigger</h2><p><code><b>Sledgehammer：R' F R F'</b></code> 和 <code><b>Hedgeslammer：F R' F' R</b></code>——和三阶 F2L 里那两个 trigger 一模一样。在 FTO 的 LBT 和 L3T 步骤里用它们翻 triple。三阶会的话直接起飞；不会的话练到肌肉记忆——几乎每把 FTO 都用得到。</p><h2>奇偶性：Even vs Odd——判断与处理</h2><p>L3T 会遇到两种情况。<b>Even：</b>标准 trigger 直接解。<b>Odd：</b>先多做一步 setup。<br><br><b>判断方法：</b>看 U 面最后一个 triple。如果块顺畅地循环归位就是 Even；如果有个角像被'拧'出循环——它的侧面颜色和旁边的三角对不上——就是 Odd。<br><br><b>Odd 处理：</b>按翻色角的侧面颜色 vs 相邻三角，分 3 种子情况，用对应的 Sledgehammer / Hedgeslammer 变体解出黄面。Odd 解完黄面后侧面三角必有个 <b>2-swap</b>——用 2-swap 公式修掉，角块不对再用 CP 公式。<br><br>新手建议：先学 Even，Even 自动化了再加 Odd。</p><h2>FTO 竞速魔方推荐</h2><p><b>DaYan FTO M Ball-Core</b>——当前最强：磁吸+球轴心，转动稳定，大神都在用。<br><br><b>DianSheng FTO Neo（磁吸+球轴心）</b>——性价比之选，同样磁吸球轴心，新手入门够用。<br><br><i>提示：TheCubicle 和 SpeedCubeShop 用优惠码 <b>CUBINGPRO</b> 打 95 折。</i></p><h2>魔方调试与保养</h2><p>FTO 零件又小又多——轴距调中等偏紧，trigger 时不飞棱。核心轨道滴一滴中等粘度润滑油，8 个面转动才均匀；外层别用太稠的油，会发粘。每几周擦一次表面——积灰是 FTO 变'肉'的头号原因。</p><h2>练习建议</h2><p>前 20 把 FTO 会感觉很怪——正常，零件的走位和三阶完全不一样。先死守基本持握（白色朝左），直到 trigger 顺手。先打乱重拼第一个中心 10 次再往下学；这能教会你零件怎么走位，后面每一步都用得上。能完整复原后，练一眼认出两个 orbit——这是把 FTO 从'瞎拧'变成竞速的分水岭。</p></div><div id="content-zh-tw" style="display:none;"><h1>FTO 新手教程</h1><p>學習正八面體魔方（FTO）——從零件原理到用 Bencisco 解法完成第一次復原。</p><h2>FTO 是什麼</h2><p>正八面體魔方有 8 個三角形面，轉的是面本身（不像 Pyraminx 轉的是角）。和三階最大的區別：<b>三種零件都會動，沒有固定的中心塊</b>，每個面都要從零拼出來。</p><h2>兩個 Orbit——核心原理</h2><p>8 個顏色分成兩組，每組 4 個，永遠不混：<b>Orbit 1：白、綠、灰、橙。</b><b>Orbit 2：黃、紅、藍、紫。</b>所以棱塊永遠不會翻色，角塊只有 2 種朝向（不是 4 種）。找塊時只用看 4 個面而不是 8 個——搜索量減半，這就是 FTO 能學會的原因。</p><h2>公式符號與持握</h2><p>8 個面記作 <code>U D L R F B BL BR</code>（上、下、左、右、前、後、後左、後右）。字母單獨出現是順時針轉該面，加 <code>'</code> 是逆時針。基本持握：白色面朝左——大部分復原都在這個姿勢下完成，<code>U</code> 用手指撥動。</p><h2>第 1 步：白色中心——具體做法</h2><p>一個中心面 = <b>大梯形</b>（1個三角+2條棱）+ <b>小梯形</b>（1條棱+2個三角）。<b>先拼大的。</b>找一個白色三角，把兩條白棱貼到它兩邊——把塊挪到 U 面上，直觀地拼到一起就行。<br><br>再拼小梯形：找剩下那條白棱和它的兩個三角，同樣拼好。顏色錨點：白色周圍逆時針是<b>紅→藍→紫</b>（紅藍相鄰和三階一樣）。如果某塊看著不對，查 orbit——白色塊只會出現在紅、藍、紫、綠、灰、橙面上。</p><h2>第 2 步：F2T——具體做法</h2><p>在白角周圍拼 2 個 triple，<b>留一個空位</b>（像 Yau 留 cross 棱位）。一個 triple = 1個角 + 2個配套三角 + 它們之間的棱。<br><br>白色朝左持握，只允許：<code>U / U'</code>、<code>R / R'</code>、<code>r / r'</code>、<code>Rv</code> 轉體——別的都會破壞白色中心。找一個白角，用 U 把它的兩個三角撥到旁邊。別求快，求不破壞白色。單練這步 10 次。</p><h2>第 3–4 步：綠色中心 + L2C——具體做法</h2><p><b>2nd Center（綠色）：</b>和白色一模一樣——先大梯形再小梯形。綠色鄰居逆時針：<b>黃→紅→紫</b>。拼完 AUF 一下，讓黃色棱朝右。<br><br><b>L2C：</b>轉到橙色面朝上（灰色面就是 F）。<b>只解其中一個</b>——橙或灰隨你，另一個自動完成。拼它的大梯形，動作間穿插 <code>U / U'</code> 保護綠色中心。做完兩邊都 AUF。</p><h2>第 5 步：LBT——具體做法</h2><p>填 F2T 留的白 triple 空位。持握換成<b>黃面朝上</b>。手法原理：Sledgehammer/Hedgeslammer 的第一轉會同時翻兩個 triple。翻一下，用 <code>U / U'</code> 把白角撥到配套三角旁邊，再翻——重複直到 triple 拼好。<br><br>插入分 2 種：白色貼紙<b>朝上</b> vs <b>朝側面</b>。用 <code>D / D'</code> 對準空位，把 triple 放進去，再 ADF 調整 D 面。</p><h2>第 6 步：L3T——具體做法</h2><p>最終決戰。繼續黃面朝上，只用 Sledgehammer、Hedgeslammer 和 <code>U / U'</code>。<br><br><b>1. 先到標準態：</b>看 U 面——頂面不是全黃就重複做 <code>H = R B' R' B</code>，直到頂面全黃（側面三角錯位沒關係）。<br><br><b>2. 判斷 Even / Odd</b>（下一節）——選對 trigger 變體，解出黃面。<br><br><b>3. 收尾：</b>檢查角塊位置，不對就用 CP 公式。Odd 情況側面三角必有個 <b>2-swap</b>——用 2-swap 公式修掉。搞定！</p><h2>兩個必須背的 Trigger</h2><p><code><b>Sledgehammer：R' F R F'</b></code> 和 <code><b>Hedgeslammer：F R' F' R</b></code>——和三階 F2L 裡那兩個 trigger 一模一樣。在 FTO 的 LBT 和 L3T 步驟裡用它們翻 triple。三階會的話直接起飛；不會的話練到肌肉記憶——幾乎每把 FTO 都用得到。</p><h2>奇偶性：Even vs Odd——判斷與處理</h2><p>L3T 會遇到兩種情況。<b>Even：</b>標準 trigger 直接解。<b>Odd：</b>先多做一步 setup。<br><br><b>判斷方法：</b>看 U 面最後一個 triple。如果塊順暢地循環歸位就是 Even；如果有個角像被'擰'出循環——它的側面顏色和旁邊的三角對不上——就是 Odd。<br><br><b>Odd 處理：</b>按翻色角的側面顏色 vs 相鄰三角，分 3 種子情況，用對應的 Sledgehammer / Hedgeslammer 變體解出黃面。Odd 解完黃面後側面三角必有個 <b>2-swap</b>——用 2-swap 公式修掉，角塊不對再用 CP 公式。<br><br>新手建議：先學 Even，Even 自動化了再加 Odd。</p><h2>FTO 競速魔方推薦</h2><p><b>DaYan FTO M Ball-Core</b>——當前最強：磁吸+球軸心，轉動穩定，大神都在用。<br><br><b>DianSheng FTO Neo（磁吸+球軸心）</b>——性價比之選，同樣磁吸球軸心，新手入門夠用。<br><br><i>提示：TheCubicle 和 SpeedCubeShop 用優惠碼 <b>CUBINGPRO</b> 打 95 折。</i></p><h2>魔方調試與保養</h2><p>FTO 零件又小又多——軸距調中等偏緊，trigger 時不飛棱。核心軌道滴一滴中等粘度潤滑油，8 個面轉動才均勻；外層別用太稠的油，會發粘。每幾周擦一次表面——積灰是 FTO 變'肉'的頭號原因。</p><h2>練習建議</h2><p>前 20 把 FTO 會感覺很怪——正常，零件的走位和三階完全不一樣。先死守基本持握（白色朝左），直到 trigger 順手。先打亂重拼第一個中心 10 次再往下學；這能教會你零件怎麼走位，後面每一步都用得上。能完整復原後，練一眼認出兩個 orbit——這是把 FTO 從'瞎擰'變成競速的分水嶺。</p></div><div id="content-ja" style="display:none;"><h1>FTO ビギナーチュートリアル</h1><p>正八面体キューブ（FTO）を学ぶ——パーツの仕組みから Bencisco 解法での初ソルブまで。</p><h2>FTOとは</h2><p>正八面体キューブは8つの三角形の面を持ち、面そのものを回す（Pyraminx のように角を回すのではない）。3×3 との最大の違い：<b>3 種類のパーツすべてが動き、固定センターがない</b>。各面をゼロから作る。</p><h2>2つのオービット——核心アイデア</h2><p>8 色は混ざらない 4 色ずつの 2 グループに分かれる：<b>オービット1：白、緑、灰、橙。</b><b>オービット2：黄、赤、青、紫。</b>そのためエッジは反転せず、コーナーの向きは 2 通り（4 通りではない）。ピースを探すときは 8 面ではなく 4 面だけ見ればいい——探索が半分になり、FTO が学べる理由だ。</p><h2>記号と持ち方</h2><p>面は <code>U D L R F B BL BR</code>（上、下、左、右、前、後、後左、後右）と表記。文字だけはその面の時計回り、<code>'</code>付きは反時計回り。基本の持ち方：白面を左向き——ソルブの大部分はこの姿勢で、<code>U</code>は指トリガーで回す。</p><h2>ステップ1：白センター——やり方</h2><p>センター = <b>大台形</b>（三角1+エッジ2）+ <b>小台形</b>（エッジ1+三角2）。<b>大きい方から作る。</b>白三角を見つけ、両側に白エッジ2本を付ける——ピースをU面に集め、直感的に組むだけ。<br><br>次に小台形：残りの白エッジと2三角を同様に組む。色アンカー：白の周りは反時計回りに<b>赤→青→紫</b>（赤青は3×3と同じ）。おかしいピースがあればオービット確認——白ピースは赤・青・紫・緑・灰・橙面にしか現れない。</p><h2>ステップ2：F2T——やり方</h2><p>白コーナー周りに triple を 2 つ作り、<b>1 スロット空ける</b>（Yau の cross エッジのように）。triple = 角1 + 対応三角2 + 間のエッジ。<br><br>白左ホールド。許可手は <code>U / U'</code>、<code>R / R'</code>、<code>r / r'</code>、<code>Rv</code> のみ——他は白センターを壊す。白角を見つけ、U で2三角を横に寄せる。速さより白を壊さないこと。このステップ単体で10回練習。</p><h2>ステップ3–4：緑センター + L2C——やり方</h2><p><b>2nd Center（緑）：</b>白と全く同じ——大台形→小台形。緑の隣は反時計回りに<b>黄→赤→紫</b>。完成後 AUF して黄エッジを右に。<br><br><b>L2C：</b>橙を U に回す（灰は F）。<b>どちらか1つだけ解く</b>——橙でも灰でも、もう一方は自動完成。大台形を作り、手の間に <code>U / U'</code> を挟んで緑センターを守る。完成後両方 AUF。</p><h2>ステップ5：LBT——やり方</h2><p>F2T で空けた白 triple スロットを埋める。ホールドを<b>黄面 U</b> に変える。仕組み：Sledgehammer/Hedgeslammer の1手目で2つの triple が同時に反転。反転させ、<code>U / U'</code> で白コーナーを対応三角の横に寄せ、再反転——triple 完成まで繰り返す。<br><br>挿入は2パターン：白ステッカー<b>上向き</b> vs <b>横向き</b>。<code>D / D'</code> で空スロットを合わせ、triple を入れ、ADF で整える。</p><h2>ステップ6：L3T——やり方</h2><p>最終決戦。黄面 U のまま、Sledgehammer、Hedgeslammer、<code>U / U'</code> のみで作業。<br><br><b>1. 標準状態へ：</b>U面を見る——上面が全黄でなければ <code>H = R B' R' B</code> を繰り返し、全黄にする（側面三角の不整合はOK）。<br><br><b>2. Even / Odd 判定</b>（次節）——正しいトリガー変形を選び黄面を揃える。<br><br><b>3. 仕上げ：</b>コーナー位置を確認、ずれていれば CP 手順。Odd では側面三角に必ず <b>2-swap</b> が残る——2-swap 手順で修正。完成！</p><h2>覚えるべき2トリガー</h2><p><code><b>Sledgehammer：R' F R F'</b></code> と <code><b>Hedgeslammer：F R' F' R</b></code>——3×3 の F2L と同じ 2 トリガー。FTO では LBT・L3T で triple を反転させるのに使う。3×3 で知っていれば先行スタート；知らなければ筋肉記憶になるまで練習——ほぼ毎ソルブで使う。</p><h2>パリティ：Even と Odd——見分け方と対処</h2><p>L3T では 2 ケースに出会う。<b>Even：</b>標準トリガーで直接解ける。<b>Odd：</b>先にセットアップ1手。<br><br><b>見分け方：</b>U面の最後の triple を見る。ピースがきれいに循環すれば Even；1つの角が循環から「ねじれて」外れ——側面色が隣の三角と合わなければ Odd。<br><br><b>Odd 対処：</b>反転角の側面色 vs 隣の三角で 3 サブパターン。対応する Sledgehammer / Hedgeslammer 変形で黄面を揃える。Odd で黄面完成後、側面三角には必ず <b>2-swap</b> が残る——2-swap 手順で修正し、コーナーがずれていれば CP 手順。<br><br>初心者アドバイス：まず Even。自動化したら Odd を足す。</p><h2>おすすめ FTO スピードキューブ</h2><p><b>DaYan FTO M Ball-Core</b>——現行最強：マグネット＋ボールコア、安定した回転、トップ層が愛用。<br><br><b>DianSheng FTO Neo（マグネット＋ボールコア）</b>——コスパ選択肢、同様の仕様で初心者に十分。<br><br><i>ヒント：TheCubicle と SpeedCubeShop でコード <b>CUBINGPRO</b> を使うと 5% オフ。</i></p><h2>セットアップとメンテナンス</h2><p>FTO は小さなパーツが多い——テンションは中強めにし、トリガーでパーツが飛ばないように。コアのレールに中粘度ルーブを一滴——8 面が均等に回る；外層に重いルーブは使わない、ベタつく。数週間ごとに表面を拭く——ホコリの蓄積が FTO を「重く」する原因 No.1。</p><h2>練習のコツ</h2><p>最初の 20 ソルブは違和感だらけ——正常だ、パーツの動きは 3×3 と全く違う。トリガーが自然になるまで基本ホールド（白左）を守る。先に進む前に最初のセンターをスクランブル→ソルブ 10 回；パーツの動き方が分かり、後の全ステップに効く。完走できたら 2 つのオービットを目で見分ける練習——FTO が「闇雲回し」からスピードソルブに変わる分岐点だ。</p></div><div id="content-de" style="display:none;"><h1>FTO-Anfänger-Tutorial</h1><p>Lerne das Face-Turning Octahedron — von den Teilen bis zum ersten Solve mit der Bencisco-Methode.</p><h2>Was ist das FTO</h2><p>Das Face-Turning Octahedron hat 8 dreieckige Flächen, und du drehst die Flächen selbst (anders als beim Pyraminx, der Ecken dreht). Der große Unterschied zum 3×3: <b>alle drei Steintypen bewegen sich — es gibt keinen festen Center.</b> Jede Fläche wird von Grund auf gebaut.</p><h2>Die zwei Orbits — die Kernidee</h2><p>Die 8 Farben teilen sich in zwei 4er-Gruppen, die sich nie mischen: <b>Orbit 1: Weiß, Grün, Grau, Orange.</b> <b>Orbit 2: Gelb, Rot, Blau, Lila.</b> Deshalb flippen Kanten nie, und Ecken haben nur 2 Orientierungen (nicht 4). Bei der Suche musst du nur 4 statt 8 Flächen prüfen — das halbiert die Suche und macht FTO lernbar.</p><h2>Notation und Haltung</h2><p>Flächen heißen <code>U D L R F B BL BR</code> (Up, Down, Links, Rechts, Vorne, Hinten, Hinten-Links, Hinten-Rechts). Buchstabe allein = Uhrzeigersinn; mit <code>'</code> = gegen den Uhrzeigersinn. Grundhaltung: weiße Fläche nach links — der Großteil des Solves passiert so, <code>U</code> per Fingertrigger.</p><h2>Schritt 1: Weißer Center — so geht's</h2><p>Ein Center = <b>großes Trapez</b> (1 Dreieck + 2 Kanten) + <b>kleines Trapez</b> (1 Kante + 2 Dreiecke). <b>Erst das große bauen.</b> Weißes Dreieck finden, zwei weiße Kanten an die Seiten legen — Steine aufs U holen und intuitiv paaren.<br><br>Dann das kleine Trapez: restliche weiße Kante + zwei Dreiecke ebenso. Farbanker: Weiß ist gegen den Uhrzeigersinn von <b>Rot → Blau → Lila</b> umgeben (Rot-Blau wie am 3×3). Bei Zweifeln Orbit prüfen.</p><h2>Schritt 2: F2T — so geht's</h2><p>2 Triples um weiße Ecken bauen, <b>ein Slot bleibt offen</b> (wie Yau-Cross-Kanten). Ein Triple = 1 Ecke + 2 passende Dreiecke + Kante dazwischen.<br><br>Weiß links halten. Nur erlaubte Züge: <code>U / U'</code>, <code>R / R'</code>, <code>r / r'</code>, <code>Rv</code> — alles andere bricht den weißen Center. Weiße Ecke suchen, ihre zwei Dreiecke mit U heranziehen. Nicht schnell, sondern weiß heil lassen. 10× üben.</p><h2>Schritt 3–4: Grüner Center + L2C — so geht's</h2><p><b>2nd Center (grün):</b> wie weiß — erst großes, dann kleines Trapez. Grün-Nachbarn gegen den Uhrzeigersinn: <b>Gelb → Rot → Lila</b>. Danach AUF, gelbe Kante nach rechts.<br><br><b>L2C:</b> Orange als U drehen (Grau wird F). <b>Nur eins von beiden lösen</b> — Orange oder Grau, das andere wird automatisch fertig. Großes Trapez bauen, <code>U / U'</code> zwischen den Zügen zum Schutz des grünen Centers. Danach beide AUF.</p><h2>Schritt 5: LBT — so geht's</h2><p>Den in F2T offen gelassenen weißen Triple-Slot füllen. Halte jetzt <b>Gelb als U</b>. Mechanik: Der erste Zug von Sledgehammer/Hedgeslammer flippt zwei Triples auf einmal. Flippen, dann <code>U / U'</code> um die weiße Ecke neben ihre Dreiecke zu bringen, wieder flippen — wiederholen bis das Triple steht.<br><br>Einsetzen: 2 Muster — weißer Sticker <b>oben</b> vs. <b>seitlich</b>. Slot mit <code>D / D'</code> ausrichten, Triple einsetzen, dann ADF.</p><h2>Schritt 6: L3T — so geht's</h2><p>Das Finale. Gelb als U behalten, nur Sledgehammer, Hedgeslammer und <code>U / U'</code>.<br><br><b>1. Standardzustand erreichen:</b> U prüfen — wenn oben nicht alles gelb, <code>H = R B' R' B</code> wiederholen bis doch (oben gelb, seitlich versetzte Dreiecke ok).<br><br><b>2. Even oder Odd?</b> (nächster Abschnitt) — passende Trigger-Variante wählen, gelbe Fläche lösen.<br><br><b>3. Aufräumen:</b> Ecken prüfen, ggf. CP-Alg. Bei Odd bleibt seitlich immer ein <b>2-Swap</b> — mit 2-Swap-Alg fixen. Fertig!</p><h2>Zwei Trigger zum Auswendiglernen</h2><p><code><b>Sledgehammer: R' F R F'</b></code> und <code><b>Hedgeslammer: F R' F' R</b></code> — dieselben zwei Trigger wie beim 3×3-F2L. Auf dem FTO flippen sie Triples in LBT und L3T. Wenn du sie vom 3×3 kennst, hast du einen Vorsprung; wenn nicht, übe bis sie sitzen — sie kommen in fast jedem Solve vor.</p><h2>Parität: Even vs. Odd — erkennen und beheben</h2><p>In L3T triffst du zwei Fälle. <b>Even:</b> Standard-Trigger lösen direkt. <b>Odd:</b> braucht erst einen Setup-Zug.<br><br><b>Erkennen:</b> Schau aufs letzte Triple auf U. Zykeln die Steine sauber, ist es Even; wirkt eine Ecke 'verdreht' aus dem Zyklus — Seitenfarbe passt nicht zum Nachbardreieck — ist es Odd.<br><br><b>Odd-Fix:</b> 3 Unterfälle je nach Seitenfarbe der geflippten Ecke vs. Nachbardreieck. Passende Sledgehammer-/Hedgeslammer-Variante für die gelbe Fläche. Nach Gelb bleibt seitlich immer ein <b>2-Swap</b> — mit 2-Swap-Alg fixen, Ecken ggf. mit CP-Alg.<br><br>Anfängertipp: erst Even, Odd dazu wenn Even sitzt.</p><h2>Empfohlene FTO-Speedcubes</h2><p><b>DaYan FTO M Ball-Core</b> — aktuell die Top-Wahl: magnetisch + Ball-Core, stabiles Drehen, der Cube der Top-Solver.<br><br><b>DianSheng FTO Neo (Magnetisch + Ball-Core)</b> — die günstige Alternative, ebenfalls magnetisch mit Ball-Core, top Preis-Leistung für Anfänger.<br><br><i>Tipp: Code <b>CUBINGPRO</b> für 5% Rabatt bei TheCubicle & SpeedCubeShop.</i></p><h2>Setup- & Wartungstipps</h2><p>Das FTO hat viele kleine Teile — Spannungen mittelfest, damit bei Triggern nichts poppt. Ein Tropfen mittelviskoses Lube auf die Core-Schienen hält die 8 Flächen gleichmäßig; kein schweres Lube außen, sonst wird's klebrig. Alle paar Wochen die Flächen abwischen — Staub ist Ursache Nr. 1 für ein 'lahmes' FTO.</p><h2>Übungstipps</h2><p>Die ersten 20 Solves fühlen sich fremd an — normal, die Steinbewegung ist anders als alles am 3×3. Bleib bei der Grundhaltung (Weiß links), bis die Trigger natürlich wirken. Scramblen und den ersten Center 10× neu lösen, bevor du weitergehst; das lehrt dich, wie Steine wandern — das zahlt sich in jedem späteren Schritt aus. Wenn du durchkommst, übe die zwei Orbits auf Sicht zu erkennen — das verwandelt FTO von 'planlosem Drehen' in echtes Speedsolving.</p></div><div id="content-fr" style="display:none;"><h1>Tutoriel FTO débutant</h1><p>Apprenez le Face-Turning Octahedron — des pièces jusqu'à ta première résolution avec la méthode Bencisco.</p><h2>Qu'est-ce que le FTO</h2><p>Le Face-Turning Octahedron a 8 faces triangulaires, et on tourne les faces elles-mêmes (contrairement au Pyraminx qui tourne les coins). La grande différence avec le 3×3 : <b>les trois types de pièces bougent — il n'y a pas de centre fixe.</b> Chaque face se construit de zéro.</p><h2>Les deux orbites — l'idée clé</h2><p>Les 8 couleurs se divisent en deux groupes de 4 qui ne se mélangent jamais : <b>Orbite 1 : Blanc, Vert, Gris, Orange.</b> <b>Orbite 2 : Jaune, Rouge, Bleu, Violet.</b> Les arêtes ne se retournent donc jamais, et les coins n'ont que 2 orientations (pas 4). Pour chercher une pièce, tu ne regardes que 4 faces au lieu de 8 — ça divise la recherche par deux.</p><h2>Notation et prise en main</h2><p>Les faces se notent <code>U D L R F B BL BR</code> (Haut, Bas, Gauche, Droite, Avant, Arrière, Arrière-Gauche, Arrière-Droit). Lettre seule = sens horaire ; avec <code>'</code> = anti-horaire. Prise de base : face blanche vers la gauche — l'essentiel se fait ainsi, <code>U</code> au doigt.</p><h2>Étape 1 : Centre blanc — comment faire</h2><p>Un centre = <b>grand trapèze</b> (1 triangle + 2 arêtes) + <b>petit trapèze</b> (1 arête + 2 triangles). <b>D'abord le grand.</b> Trouve un triangle blanc, colle deux arêtes blanches sur ses côtés — amène les pièces sur U et apparie intuitivement.<br><br>Puis le petit trapèze : l'arête blanche restante + ses deux triangles. Repère couleurs : le blanc est entouré en anti-horaire par <b>Rouge → Bleu → Violet</b> (Rouge-Bleu comme sur un 3×3). En cas de doute, vérifie l'orbite.</p><h2>Étape 2 : F2T — comment faire</h2><p>2 triples autour des coins blancs, <b>un emplacement libre</b> (comme les arêtes cross chez Yau). Un triple = 1 coin + 2 triangles assortis + l'arête entre eux.<br><br>Blanc à gauche. Mouvements autorisés uniquement : <code>U / U'</code>, <code>R / R'</code>, <code>r / r'</code>, rotations <code>Rv</code> — le reste casse le centre blanc. Trouve un coin blanc, amène ses deux triangles à côté avec U. Pas de vitesse, ne casse pas le blanc. 10×.</p><h2>Étapes 3–4 : Centre vert + L2C — comment faire</h2><p><b>2nd Center (vert) :</b> comme le blanc — grand trapèze puis petit. Voisins du vert en anti-horaire : <b>Jaune → Rouge → Violet</b>. Ensuite AUF, arête jaune à droite.<br><br><b>L2C :</b> orange en U (gris devient F). <b>Ne résous qu'un des deux</b> — orange ou gris, l'autre se finit tout seul. Construis son grand trapèze, <code>U / U'</code> entre les mouvements pour protéger le centre vert. AUF des deux à la fin.</p><h2>Étape 5 : LBT — comment faire</h2><p>Remplis l'emplacement triple blanc laissé au F2T. Passe en <b>jaune en U</b>. Mécanique : le premier mouvement de Sledgehammer/Hedgeslammer retourne deux triples d'un coup. Retourne, puis <code>U / U'</code> pour amener le coin blanc à côté de ses triangles, retourne à nouveau — répète jusqu'au triple complet.<br><br>Insertion : 2 motifs — sticker blanc <b>en haut</b> vs <b>sur le côté</b>. Aligne l'emplacement avec <code>D / D'</code>, insère le triple, puis ADF.</p><h2>Étape 6 : L3T — comment faire</h2><p>Le boss final. Jaune en U, uniquement Sledgehammer, Hedgeslammer et <code>U / U'</code>.<br><br><b>1. État standard :</b> regarde U — si le dessus n'est pas tout jaune, répète <code>H = R B' R' B</code> jusqu'à ce que ce soit le cas (triangles latéraux décalés OK).<br><br><b>2. Even ou Odd ?</b> (section suivante) — choisis la bonne variante, résous la face jaune.<br><br><b>3. Nettoyage :</b> vérifie les coins, algo CP si besoin. En Odd il reste toujours un <b>2-swap</b> latéral — corrige avec l'algo 2-swap. Fini !</p><h2>Deux triggers à mémoriser</h2><p><code><b>Sledgehammer : R' F R F'</b></code> et <code><b>Hedgeslammer : F R' F' R</b></code> — les deux mêmes triggers que les F2L du 3×3. Sur le FTO ils retournent les triples aux étapes LBT et L3T. Si tu les connais déjà du 3×3, tu pars avec de l'avance ; sinon, travaille-les jusqu'au réflexe — ils reviennent dans presque chaque résolution.</p><h2>Parité : Even vs Odd — reconnaître et corriger</h2><p>En L3T tu rencontres deux cas. <b>Even :</b> les triggers standards suffisent. <b>Odd :</b> un setup en plus d'abord.<br><br><b>Reconnaître :</b> regarde le dernier triple sur U. Si les pièces cyclent proprement, c'est Even ; si un coin semble 'tordu' hors du cycle — sa couleur latérale ne correspond pas au triangle voisin — c'est Odd.<br><br><b>Correction Odd :</b> 3 sous-cas selon la couleur latérale du coin retourné vs triangle adjacent. Appliquer la variante Sledgehammer/Hedgeslammer correspondante pour la face jaune. Après le jaune en Odd, il reste toujours un <b>2-swap</b> latéral — le corriger avec l'algo 2-swap, puis coins avec algo CP si besoin.<br><br>Conseil débutant : d'abord Even, Odd quand Even est automatique.</p><h2>FTO speedcubes recommandés</h2><p><b>DaYan FTO M Ball-Core</b> — le meilleur actuel : magnétique + ball-core, rotation stable, le cube des top solvers.<br><br><b>DianSheng FTO Neo (Magnétique + Ball-Core)</b> — l'alternative abordable, aussi magnétique avec ball-core, excellent rapport qualité-prix pour débuter.<br><br><i>Astuce : code <b>CUBINGPRO</b> pour 5% de réduction chez TheCubicle & SpeedCubeShop.</i></p><h2>Réglage et entretien</h2><p>Le FTO a beaucoup de petites pièces — tensions moyennement serrées pour éviter les pops pendant les triggers. Une goutte de lubrifiant moyen sur les rails du core pour des rotations homogènes ; pas de lubrifiant épais sur les faces externes, sinon ça colle. Essuyer les surfaces toutes les quelques semaines — la poussière est la cause n°1 d'un FTO 'lent'.</p><h2>Conseils d'entraînement</h2><p>Les 20 premières résolutions semblent bizarres — normal, le mouvement des pièces n'a rien à voir avec le 3×3. Reste sur la prise de base (blanc à gauche) jusqu'à ce que les triggers soient naturels. Mélange et refais le premier centre 10 fois avant d'aller plus loin ; ça t'apprend comment les pièces voyagent — utile à chaque étape suivante. Une fois que tu finis une résolution, travaille la reconnaissance des deux orbites à vue — c'est ce qui transforme le FTO de 'bidouillage' en vrai speedsolving.</p></div><div id="content-it" style="display:none;"><h1>Tutorial FTO principiante</h1><p>Impara il Face-Turning Octahedron — dai pezzi alla prima risoluzione con il metodo Bencisco.</p><h2>Cos'è l'FTO</h2><p>Il Face-Turning Octahedron ha 8 facce triangolari, e si girano le facce stesse (a differenza del Pyraminx che gira gli angoli). La grande differenza col 3×3: <b>tutti e tre i tipi di pezzi si muovono — non c'è un centro fisso.</b> Ogni faccia si costruisce da zero.</p><h2>Le due orbite — l'idea chiave</h2><p>Gli 8 colori si dividono in due gruppi da 4 che non si mescolano mai: <b>Orbita 1: Bianco, Verde, Grigio, Arancione.</b> <b>Orbita 2: Giallo, Rosso, Blu, Viola.</b> Quindi gli spigoli non si girano mai, e gli angoli hanno solo 2 orientamenti (non 4). Cercando un pezzo guardi solo 4 facce invece di 8 — dimezza la ricerca ed è ciò che rende l'FTO imparabile.</p><h2>Notazione e presa</h2><p>Le facce si indicano <code>U D L R F B BL BR</code> (Su, Giù, Sinistra, Destra, Fronte, Retro, Retro-Sinistra, Retro-Destra). Lettera sola = orario; con <code>'</code> = antiorario. Presa base: faccia bianca a sinistra — quasi tutto si fa così, <code>U</code> con trigger delle dita.</p><h2>Passo 1: Centro bianco — come fare</h2><p>Un centro = <b>trapezio grande</b> (1 triangolo + 2 spigoli) + <b>trapezio piccolo</b> (1 spigolo + 2 triangoli). <b>Prima quello grande.</b> Trova un triangolo bianco, attacca due spigoli bianchi ai lati — porta i pezzi su U e abbina intuitivamente.<br><br>Poi il trapezio piccolo: lo spigolo bianco restante + i suoi due triangoli. Ancora colori: il bianco è circondato in senso antiorario da <b>Rosso → Blu → Viola</b> (Rosso-Blu come sul 3×3). In caso di dubbio controlla l'orbita.</p><h2>Passo 2: F2T — come fare</h2><p>2 triple intorno agli angoli bianchi, <b>uno slot libero</b> (come gli spigoli cross nello Yau). Una tripla = 1 angolo + 2 triangoli abbinati + lo spigolo in mezzo.<br><br>Bianco a sinistra. Solo mosse permesse: <code>U / U'</code>, <code>R / R'</code>, <code>r / r'</code>, rotazioni <code>Rv</code> — il resto rompe il centro bianco. Trova un angolo bianco, porta i suoi due triangoli accanto con U. Non la velocità, non rompere il bianco. 10 volte.</p><h2>Passi 3–4: Centro verde + L2C — come fare</h2><p><b>2nd Center (verde):</b> come il bianco — prima trapezio grande, poi piccolo. Vicini del verde in senso antiorario: <b>Giallo → Rosso → Viola</b>. Poi AUF, spigolo giallo a destra.<br><br><b>L2C:</b> arancione come U (grigio diventa F). <b>Risolvine solo uno</b> — arancione o grigio, l'altro si completa da solo. Costruisci il suo trapezio grande, <code>U / U'</code> tra le mosse per proteggere il centro verde. AUF entrambi alla fine.</p><h2>Passo 5: LBT — come fare</h2><p>Riempi lo slot tripla bianco lasciato nel F2T. Passa a <b>giallo come U</b>. Meccanismo: la prima mossa di Sledgehammer/Hedgeslammer ribalta due triple insieme. Ribalta, poi <code>U / U'</code> per portare l'angolo bianco accanto ai suoi triangoli, ribalta di nuovo — ripeti fino alla tripla completa.<br><br>Inserimento: 2 schemi — adesivo bianco <b>in alto</b> vs <b>di lato</b>. Allinea lo slot con <code>D / D'</code>, inserisci la tripla, poi ADF.</p><h2>Passo 6: L3T — come fare</h2><p>Il boss finale. Giallo come U, solo Sledgehammer, Hedgeslammer e <code>U / U'</code>.<br><br><b>1. Stato standard:</b> guarda U — se sopra non è tutto giallo, ripeti <code>H = R B' R' B</code> finché non lo è (triangoli laterali sfalsati OK).<br><br><b>2. Even o Odd?</b> (sezione seguente) — scegli la variante giusta, risolvi la faccia gialla.<br><br><b>3. Pulizia:</b> controlla gli angoli, algoritmo CP se serve. Negli Odd resta sempre un <b>2-swap</b> laterale — correggi con l'algoritmo 2-swap. Fatto!</p><h2>Due trigger da memorizzare</h2><p><code><b>Sledgehammer: R' F R F'</b></code> e <code><b>Hedgeslammer: F R' F' R</b></code> — gli stessi due trigger degli F2L del 3×3. Sull'FTO ribaltano le triple nei passi LBT e L3T. Se li conosci dal 3×3 parti avvantaggiato; altrimenti allenali fino alla memoria muscolare — compaiono in quasi ogni risoluzione.</p><h2>Parità: Even vs Odd — riconoscere e correggere</h2><p>In L3T incontri due casi. <b>Even:</b> bastano i trigger standard. <b>Odd:</b> serve prima una mossa di setup.<br><br><b>Riconoscere:</b> guarda l'ultima tripla su U. Se i pezzi ciclano puliti è Even; se un angolo sembra 'storto' fuori dal ciclo — il colore laterale non corrisponde al triangolo vicino — è Odd.<br><br><b>Correzione Odd:</b> 3 sotto-casi in base al colore laterale dell'angolo girato vs triangolo adiacente. Applica la variante Sledgehammer/Hedgeslammer corrispondente per la faccia gialla. Dopo il giallo negli Odd resta sempre un <b>2-swap</b> laterale — correggi con l'algoritmo 2-swap, poi angoli con algoritmo CP se serve.<br><br>Consiglio principiante: prima Even, Odd quando Even è automatico.</p><h2>Speedcube FTO consigliati</h2><p><b>DaYan FTO M Ball-Core</b> — il migliore attuale: magnetico + ball-core, rotazione stabile, il cubo dei top solver.<br><br><b>DianSheng FTO Neo (Magnetico + Ball-Core)</b> — l'alternativa economica, anch'esso magnetico con ball-core, ottimo rapporto qualità-prezzo per iniziare.<br><br><i>Suggerimento: codice <b>CUBINGPRO</b> per il 5% di sconto su TheCubicle e SpeedCubeShop.</i></p><h2>Setup e manutenzione</h2><p>L'FTO ha molti pezzi piccoli — tensioni medio-strette così nulla salta durante i trigger. Una goccia di lubrificante medio sui binari del core per rotazioni uniformi; niente lubrificante pesante sulle facce esterne o diventa appiccicoso. Pulisci le superfici ogni poche settimane — la polvere è la causa n°1 di un FTO 'lento'.</p><h2>Consigli di allenamento</h2><p>Le prime 20 risoluzioni sembrano aliene — normale, il movimento dei pezzi non c'entra nulla col 3×3. Resta sulla presa base (bianco a sinistra) finché i trigger non sono naturali. Mischia e rifai il primo centro 10 volte prima di andare oltre; ti insegna come viaggiano i pezzi — ripaga in ogni passo successivo. Quando completi una risoluzione, allena il riconoscimento a vista delle due orbite — è ciò che trasforma l'FTO da 'giri a caso' a vero speedsolving.</p></div><div id="content-ko" style="display:none;"><h1>FTO Beginner Tutorial</h1><p>Learn the Face-Turning Octahedron — from what the pieces do, to your first full solve with the Bencisco method.</p><h2>What Is the FTO</h2><p>The Face-Turning Octahedron has 8 triangular faces, and you turn the faces themselves (unlike the Pyraminx, which turns corners). The big difference from a 3×3: <b>all three piece types move — there is no fixed center piece.</b> Every face is built from scratch.</p><h2>The Two Orbits — The Key Insight</h2><p>The 8 colors split into two groups of 4 that never mix: <b>Orbit 1: White, Green, Gray, Orange.</b> <b>Orbit 2: Yellow, Red, Blue, Purple.</b> Because of this, edges never flip, and corners only have 2 orientations (not 4). When hunting for a piece, you only need to check 4 faces, not 8 — this halves the search and is what makes FTO learnable.</p><h2>Notation and Hold</h2><p>Faces are named <code>U D L R F B BL BR</code> (Up, Down, Left, Right, Front, Back, Back-Left, Back-Right). A letter alone is a clockwise turn of that face; with <code>'</code> it's counter-clockwise. Basic hold: white face pointing left — most of the solve happens from this position, with <code>U</code> done as finger triggers.</p><h2>Step 1: 1st Center (White) — How To</h2><p>A center = <b>large trapezoid</b> (1 triangle + 2 edges) + <b>small trapezoid</b> (1 edge + 2 triangles). <b>Build the large one first.</b> Find a white triangle, then attach two white edges to its sides — just move pieces onto the U face and pair them intuitively.<br><br>Then the small trapezoid: find the remaining white edge and its two triangles, join them the same way. Color anchor: white is surrounded counter-clockwise by <b>Red → Blue → Purple</b> (Red-Blue adjacency matches a 3×3). If a piece looks wrong, check the orbit — white pieces only ever touch Red, Blue, Purple, Green, Gray, Orange faces.</p><h2>Step 2: F2T — How To</h2><p>Build 2 triples around white corners, <b>leaving one slot open</b> (like Yau cross edges). A triple = 1 corner + 2 matching triangles + the edge between them.<br><br>Hold white left. Allowed moves only: <code>U / U'</code>, <code>R / R'</code>, <code>r / r'</code>, <code>Rv</code> rotations — anything else breaks the white center. Hunt a white corner, then pull its two triangles next to it with U moves. Don't aim for speed; aim for not breaking white. Drill this step alone 10 times.</p><h2>Steps 3–4: 2nd Center + L2C — How To</h2><p><b>2nd Center (green):</b> same as white — large trapezoid first, then small. Green's neighbors counter-clockwise: <b>Yellow → Red → Purple</b>. When done, AUF so the yellow edge faces right.<br><br><b>L2C:</b> rotate so orange is U (gray becomes F). <b>Solve just one of them</b> — orange or gray, your choice; the other completes automatically. Build its large trapezoid, weaving <code>U / U'</code> between your moves to protect the green center. AUF both faces when finished.</p><h2>Step 5: LBT — How To</h2><p>Fill the white triple slot left open in F2T. Switch your hold to <b>yellow as U</b> now. The mechanic: the first turn of Sledgehammer/Hedgeslammer flips two triples at once. Flip, then <code>U / U'</code> to bring the white corner next to its matching triangles, flip again — repeat until the triple is built.<br><br>Insertion: 2 patterns — white sticker facing <b>up</b> vs. facing <b>side</b>. Line up the empty slot with <code>D / D'</code>, drop the triple in, then ADF (adjust D) to realign.</p><h2>Step 6: L3T — How To</h2><p>The final boss. Keep yellow as U. Work only with Sledgehammer, Hedgeslammer and <code>U / U'</code>.<br><br><b>1. Reach the standard state:</b> look at U — if the top isn't all yellow, repeat <code>H = R B' R' B</code> until it is (yellow on top, side triangles mismatched is fine).<br><br><b>2. Even or Odd?</b> (next section) — pick the right trigger variant and solve the yellow face.<br><br><b>3. Clean up:</b> check corners; if permuted wrong, use a CP alg. Odd cases always leave a side-triangle <b>2-swap</b> — fix with the 2-swap alg. Done!</p><h2>Two Triggers to Memorize</h2><p><code><b>Sledgehammer: R' F R F'</b></code> and <code><b>Hedgeslammer: F R' F' R</b></code> — the same two triggers from 3×3 F2L. On the FTO they flip triples in the LBT and L3T steps. If you already know them from 3×3, you have a head start; if not, drill them until they're muscle memory — they appear in almost every FTO solve.</p><h2>Parity: Even vs Odd — How to Tell and Fix</h2><p>In L3T you'll meet two cases. <b>Even:</b> the standard triggers solve it directly. <b>Odd:</b> needs one extra setup move first.<br><br><b>How to tell:</b> look at the last triple on U. If the pieces cycle cleanly into place, it's Even. If one corner looks 'twisted' out of the cycle — its side color doesn't match the neighboring triangle — it's Odd.<br><br><b>Odd fix:</b> 3 sub-patterns based on the flipped corner's side color vs. the adjacent triangle. Use the matching Sledgehammer/Hedgeslammer variant to solve the yellow face. Odd always leaves a side-triangle <b>2-swap</b> after yellow — fix with the 2-swap alg, then CP alg for corners if needed.<br><br>Beginner advice: learn Even first. Add Odd once Even feels automatic.</p><h2>Recommended FTO Speed Cubes</h2><p><b>DaYan FTO M Ball-Core</b> — the current top pick: magnetic + ball-core, stable turning, the cube most top solvers use.<br><br><b>DianSheng FTO Neo (Magnetic + Ball-Core)</b> — the budget-friendly alternative, also magnetic with ball-core, great value for beginners.<br><br><i>Tip: use code <b>CUBINGPRO</b> for 5% off at TheCubicle & SpeedCubeShop.</i></p><h2>Hardware Setup & Maintenance Tips</h2><p>FTO has many small pieces — keep tensions medium-tight so nothing pops during triggers. A drop of medium-weight lube on the core tracks keeps the 8 faces turning evenly; avoid heavy lube on the outer faces or they'll feel gummy. Wipe the face surfaces clean every few weeks — dust buildup is the #1 cause of a 'slow' FTO.</p><h2>Practice Tips</h2><p>FTO feels alien for the first 20 solves — that's normal, the piece movement is unlike anything on a 3×3. Stick to the basic hold (white left) until the triggers feel natural. Scramble and re-solve the first center 10 times before moving on; it teaches you how pieces travel, which pays off in every later step. Once you can finish a solve, work on recognizing the two orbits on sight — that's the skill that turns FTO from 'random scrambling' into real speedsolving.</p></div>
-<script>
-(function () {
-  var KEY = 'cubingpro-lang';
-  var LANGS = ['en', 'zh-cn', 'zh-tw', 'ja', 'de', 'fr', 'it', 'ko'];
-  var HTML_LANG = {'en': 'en', 'zh-cn': 'zh-CN', 'zh-tw': 'zh-TW',
-                   'ja': 'ja', 'de': 'de', 'fr': 'fr', 'it': 'it', 'ko': 'ko'};
-  function defaultLang() {
-    try {
-      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-      if (/Asia\/(Shanghai|Chongqing|Urumqi)/.test(tz)) return 'zh-cn';
-      if (/Asia\/(Taipei|Hong_Kong|Macau)/.test(tz)) return 'zh-tw';
-      if (tz === 'Asia/Seoul') return 'ko';
-      if (tz === 'Asia/Tokyo') return 'ja';
-      if (/Europe\/(Berlin|Vienna|Zurich)/.test(tz)) return 'de';
-      if (/Europe\/(Paris|Brussels|Monaco|Luxembourg)/.test(tz)) return 'fr';
-      if (/Europe\/(Rome|Vatican|San_Marino)/.test(tz)) return 'it';
-    } catch (e) {}
-    try {
-      var nav = (navigator.language || navigator.userLanguage || '').toLowerCase();
-      if (nav.indexOf('ko') === 0) return 'ko';
-      if (nav.indexOf('ja') === 0) return 'ja';
-      if (nav.indexOf('zh-tw') === 0 || nav.indexOf('zh-hk') === 0 || nav.indexOf('zh-mo') === 0) return 'zh-tw';
-      if (nav.indexOf('zh') === 0) return 'zh-cn';
-      if (nav.indexOf('de') === 0) return 'de';
-      if (nav.indexOf('fr') === 0) return 'fr';
-      if (nav.indexOf('it') === 0) return 'it';
-    } catch (e) {}
-    var off = new Date().getTimezoneOffset();
-    if (off / 60 === -8) return 'zh-cn';
-    if (off / 60 === -9) return 'ja';
-    return 'en';
+<section><h2>1 · 拼第一个中心</h2>
+<p class="goal">目标：选一个颜色，把它那个面的六边形中心拼完整</p>
+<p>六边形分两半拼，每半是一个梯形：</p>
+<p>· <b>大梯形</b>：1 个中心三角 + 它两边的 2 个棱块。<br>
+· <b>小梯形</b>：1 个棱块 + 它两边的 2 个中心三角。</p>
+<p>做法：选白色。先找一个白色中心三角，把两个带白色的棱块分别贴到它左右两边，大梯形就好了。再拼小梯形。最后把两半转到同一个面上合起来。</p>
+<p>拼之前先看一眼任意一个带白色的角块：它另外两个颜色，告诉你白色六边形周围棱块的先后顺序。顺序拼反了，后面会对不上。</p>
+<p>这一步纯靠看着拼，不用公式。唯一的基本动作是把一块从上面带进槽里：</p>
+<div class="grid"><div class="card" data-alg="R U R'"><div class="tile"><canvas></canvas><div class="play">▶</div></div><div class="cname">插入一块</div><div class="alg">R U R'</div><p>把上面一块带进中心槽里。</p></div></div>
+<p>移动时注意：已经拼好的半块，尽量让它整块待在同一个转动层里，别转散了。</p>
+<p class="check">✓ 过关标准：一个面中间的六边形全是白色，周围棱块侧面的颜色顺序也对。</p>
+<p class="mistake">常见错误：只看六边形是不是全白，不看棱块侧面颜色的顺序。</p></section>
+
+<section><h2>2 · 在白色中心旁放两个 triple</h2>
+<p class="goal">目标：白色那一层放好两个 triple，第三个位置故意留空</p>
+<p>白色中心周围有三个 triple 的位置。这一步只放两个，<b>第三个留空</b>——空位是下一步拼别面中心时的工作区，填满了就没地方操作。</p>
+<p>放一个 triple 的做法：找一个带白色的角块。先把一个白色中心三角贴到它旁边，再贴第二个。三个贴在一起后，整组转进白色中心旁边的空位。放之前核对：triple 侧面的颜色，要和挨着它的棱块侧面颜色一致。</p>
+<p>先放靠后的那个，第二个会好放很多。</p>
+<p>这一步<b>没有公式集</b>，全世界都这么直觉拼。只有三个插入动作要学：</p>
+<div class="grid"><div class="card" data-alg="R U R' U'"><div class="tile"><canvas></canvas><div class="play">▶</div></div><div class="cname">基本插入</div><div class="alg">R U R' U'</div><p>triple 在顶层时，这样插进空位。</p></div><div class="card" data-alg="L' U' L U"><div class="tile"><canvas></canvas><div class="play">▶</div></div><div class="cname">镜像插入</div><div class="alg">L' U' L U</div><p>从另一侧插入。</p></div><div class="card" data-alg="F R' L R L' F'"><div class="tile"><canvas></canvas><div class="play">▶</div></div><div class="cname">共轭插入</div><div class="alg">F R' L R L' F'</div><p>槽里已经有一块三角时，把角块和另一块三角一起送进去。</p></div></div>
+<p class="check">✓ 过关标准：白色中心 + 两个 triple 在同一层，第三个位置空着。</p>
+<p class="mistake">常见错误：一顺手把第三个位置也填了；或者 triple 侧面颜色和旁边棱块对不上就硬塞。</p></section>
+
+<section><h2>3 · 拼剩下几个面的中心</h2>
+<p class="goal">目标：所有面的六边形中心都拼好</p>
+<p>方法跟第 1 步一样：大梯形 + 小梯形。区别是现在不能破坏已经拼好的部分，所以只能用不经过白色那一层的转动，靠第 2 步留的空位进出。</p>
+<p>最后剩下两个中心时有个小窍门：只拼其中一个，另一个会自动拼好。这一步有个名字叫 <b>L2C</b>，就是"最后两个中心"（Last 2 Centers）的缩写。拼之前先确认这两个中心的相对方向对不对，方向错了，最后一个会差一个旋转，怎么转都合不上。</p>
+<p>两个常用动作：</p>
+<div class="grid"><div class="card" data-alg="R U' R' U"><div class="tile"><canvas></canvas><div class="play">▶</div></div><div class="cname">中心交换</div><div class="alg">R U' R' U</div><p>在两个中心之间换一块。</p></div><div class="card" data-alg="U R U' R' U' R U R'"><div class="tile"><canvas></canvas><div class="play">▶</div></div><div class="cname">False insert</div><div class="alg">U R U' R' U' R U R'</div><p>块在槽里但方向错时，先取出来再正确放回。</p></div></div>
+<p>想拼得更快：L2C 有现成的公式集，27 种情况，见 <a href="../algorithms/#l2c">公式集页 L2C</a>（逐条验证过，标 Unverified 的别学）。新手先直觉拼。</p>
+<p class="check">✓ 过关标准：每个面的六边形中心都完整。这时所有棱块会自动归位，剩下没解的只有角块和中心三角。</p>
+<p class="mistake">常见错误：最后两个中心方向没确认就硬拼。</p></section>
+
+<section><h2>4 · 补上留空的那个 triple</h2>
+<p class="goal">目标：把第 2 步留空的位置填上，白色那一层完整</p>
+<p>这一步叫 <b>LBT</b>，意思是"最后一个底部 triple"（Last Bottom Triple）。做法：</p>
+<p>1. 把要用的角块转到顶层（黄色面那一层）。<br>
+2. 转动顶层，把一个白色中心三角贴到角块旁边。<br>
+3. 用 Sledge 或 Hedge 把这一对翻到顶面上。翻上去之后再转顶层，这一对不会散。<br>
+4. 同样贴上第二个白色三角。<br>
+5. 整组插入白色层留空的位置。</p>
+<div class="grid"><div class="card" data-alg="L R L' R'"><div class="tile"><canvas></canvas><div class="play">▶</div></div><div class="cname">LBT 插入</div><div class="alg">L R L' R'</div><p>整组 triple 在顶层时，插进空位。</p></div><div class="card" data-alg="R' L' R L"><div class="tile"><canvas></canvas><div class="play">▶</div></div><div class="cname">LBT 取出</div><div class="alg">R' L' R L</div><p>角块卡在空位里没配三角时，先取出来。</p></div><div class="card" data-alg="F' R' L R L' F"><div class="tile"><canvas></canvas><div class="play">▶</div></div><div class="cname">共轭插入 A</div><div class="alg">F' R' L R L' F</div><p>空位里已有一块对的三角时用。</p></div><div class="card" data-alg="BR B' R B R' BR'"><div class="tile"><canvas></canvas><div class="play">▶</div></div><div class="cname">共轭插入 B</div><div class="alg">BR B' R B R' BR'</div><p>另一侧三角已经对时用。</p></div></div>
+<p>想更快：LBT 有公式集，2-Look 版 17 种、完整版 96 种，见 <a href="../algorithms/#lbt-2look">LBT 2-Look</a> / <a href="../algorithms/#lbt">LBT</a>（逐条验证，Unverified 别学）。新手先按上面直觉做。</p>
+<p class="check">✓ 过关标准：白色那一层完整（中心 + 三个 triple），只剩顶层三个 triple 没解。</p>
+<p class="mistake">常见错误：角块掉进空位但没配三角。先用"LBT 取出"把它拿出来，在顶层配好再放，不要在槽里硬配。</p></section>
+
+<section><h2>5 · 最后三个 triple 收尾</h2>
+<p class="goal">目标：解完顶层剩下的三个 triple，整魔方还原</p>
+<p>这一步叫 <b>L3T</b>，意思是"最后三个 triple"（Last Three Triples）。这是唯一要背公式的一步，有三条路线，从易到难：</p>
+<p>· <b>3-Look</b>（分三小步看）：先配对（PF），再解顶层（TL），最后轮换剩下的三角（LT）。公式最少，新手从这条开始。<br>
+· <b>2-Look</b>（分两小步）：配对（PF）之后，一条公式收尾（TCP，18 种情况）。<br>
+· <b>1-Look</b>（一步到位）：180 种情况，一条公式全解。以后再学。</p>
+<p>公式和动画都在 <a href="../algorithms/">FTO 公式集页</a>，点卡片右上角 ▶ 看动画。标 Unverified 的公式是验证没通过的，不要学。</p>
+<p>配对（PF）用的就是 Sledge 和 Hedge 把角块和三角翻到一起。下面两个组合最常用：</p>
+<div class="grid"><div class="card" data-alg="R B' R' B R' L R L'"><div class="tile"><canvas></canvas><div class="play">▶</div></div><div class="cname">Double flip</div><div class="alg">R B' R' B R' L R L'</div><p>Hedge + Sledge，连翻两个 triple。</p></div><div class="card" data-alg="R' L R L'"><div class="tile"><canvas></canvas><div class="play">▶</div></div><div class="cname">Sledge</div><div class="alg">R' L R L'</div><p>配对时反复用这个。</p></div></div>
+<p class="check">✓ 过关标准：整魔方还原。</p>
+<p class="mistake">常见错误：配对时把最后一个三角提前翻进它自己的位置，会形成一种叫 2-flip 的别扭情况。最后一次翻的时候，选不让它落进自己位置的那个动作。</p></section>
+
+<section><h2>完整走一遍</h2>
+<p>下面是一个构造好的例子：打乱是按五步解法的逆序生成的，所以每一步正好用该阶段的标准动作。点每张卡看动画，跟着拧。</p>
+<p class="scramble" id="scramble"></p>
+<div class="grid" id="example"></div>
+<p class="check">✓ 五步做完 = 还原。</p></section>
+
+<p class="note">公式来源：LowCubes / Raul Low 公式集，本站用模拟器逐条验证；标 Unverified 的不要学。第 2 步没有公式集，是直觉阶段。</p>
+</main>
+<div id="scrim"></div>
+<div id="sheet"><div id="ptitle"></div><canvas id="pcanvas"></canvas><p id="palg"></p>
+<p id="pmove" style="text-align:center;color:#666;margin:4px 0"></p>
+<div class="controls"><button id="pprev">⏮</button><button id="pplay">▶ Play</button><button id="pnext">⏭</button><button id="pclose">关闭</button></div></div>
+<script>// FTO core: simulator + notation conversion + renderer.
+// Ported from ~/workspace/fto-simplify-s/fto_sim.py (LowCubes EIF) and
+// fto_notation_build.py face map (LowCubes EIF -> official CIF).
+'use strict';
+const FTOCore = (() => {
+  const CUT = 1/3;
+  // ---- vec/mat helpers (3x3 as flat row-major arrays) ----
+  const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const norm=a=>{const l=Math.hypot(...a);return a.map(x=>x/l);};
+  const add=(a,b)=>a.map((x,i)=>x+b[i]);
+  const sub=(a,b)=>a.map((x,i)=>x-b[i]);
+  const scale=(a,s)=>a.map(x=>x*s);
+  const IDENT=[1,0,0,0,1,0,0,0,1];
+  function rotMatrix(axis,deg){
+    const [x,y,z]=norm(axis), th=deg*Math.PI/180, c=Math.cos(th), s=Math.sin(th), t=1-c;
+    return [t*x*x+c,     t*x*y-s*z,   t*x*z+s*y,
+            t*x*y+s*z,   t*y*y+c,     t*y*z-s*x,
+            t*x*z-s*y,   t*y*z+s*x,   t*z*z+c];
   }
-  var lang = null;
-  try { lang = localStorage.getItem(KEY); } catch (e) {}
-  if (LANGS.indexOf(lang) === -1) lang = defaultLang();
+  const matVec=(M,v)=>[M[0]*v[0]+M[1]*v[1]+M[2]*v[2],
+                       M[3]*v[0]+M[4]*v[1]+M[5]*v[2],
+                       M[6]*v[0]+M[7]*v[1]+M[8]*v[2]];
+  const matMul=(A,B)=>{const C=new Array(9);for(let i=0;i<3;i++)for(let j=0;j<3;j++)
+    C[i*3+j]=A[i*3]*B[j]+A[i*3+1]*B[3+j]+A[i*3+2]*B[6+j];return C;};
 
-  var toggle = document.getElementById('lang-toggle');
-  var btns = {};
-  LANGS.forEach(function (k) {
-    btns[k] = document.getElementById('btn-' + k);
-  });
+  // ---- notation ----
+  // Engine face order [U,F,L,R,B,BL,BR,D] = official CIF naming.
+  const CIF_FACE={U:0,F:1,L:2,R:3,B:4,BL:5,BR:6,D:7};
+  const ENGINE_NAME=['U','F','L','R','B','BL','BR','D'];
+  // LowCubes EIF -> CIF letter (fto_notation_build.py _LC, model-verified)
+  const EIF_TO_CIF={U:'F',F:'D',L:'BL',R:'BR',D:'B',Bl:'L',Br:'R',B:'U'};
+  const CIF_TO_EIF={}; for(const k in EIF_TO_CIF) CIF_TO_EIF[EIF_TO_CIF[k]]=k;
+  // Vertex rotations: EIF Rt axis points at CIF left vertex (U,L,B,BL),
+  // EIF Lt at CIF right vertex (U,R,B,BR), EIF Ft at CIF front (U,F,L,R).
+  const EIF_VERTEX_TO_CIF={Rt:'Lt',Lt:'Rt',Ft:'Ft'};
+  const MACRO_SPELLING={S:"R' L R L'", "S'":"L R' L' R", H:"R U' R' U", "H'":"U' R U R'"};
 
-  function show(l) {
-    lang = l;
-    try { localStorage.setItem(KEY, l); } catch (e) {}
-    LANGS.forEach(function (k) {
-      var el = document.getElementById('content-' + k);
-      if (el) el.style.display = (k === l ? 'block' : 'none');
-      var b = btns[k];
-      if (b) {
-        b.classList.toggle('active', k === l);
-        b.setAttribute('aria-pressed', k === l ? 'true' : 'false');
+  function splitToken(tok){
+    if(tok.endsWith("2'")) return [tok.slice(0,-2),"2'"];
+    if(tok.endsWith("'")) return [tok.slice(0,-1),"'"];
+    if(tok.endsWith('2')) return [tok.slice(0,-1),'2'];
+    return [tok,''];
+  }
+  const isRotationToken=tok=>{const [b]=splitToken(tok);
+    return /^(Uo|Fo|Ro|Lo|Do|Bo|BLo|BRo|Rt|Lt|Ft)$/.test(b);};
+
+  // Convert one EIF token to CIF spelling (macros expanded first by caller).
+  function eifTokenToCif(tok){
+    const [base,suf]=splitToken(tok);
+    if(EIF_VERTEX_TO_CIF[base]) return EIF_VERTEX_TO_CIF[base]+suf;
+    let m=base.match(/^(Bl|Br|U|F|R|L|D|B)(w|s|o)?$/);
+    if(!m) throw new Error('unknown EIF token '+tok);
+    return EIF_TO_CIF[m[1]]+(m[2]||'')+suf;
+  }
+  function cifTokenToEif(tok){
+    const [base,suf]=splitToken(tok);
+    for(const k in EIF_VERTEX_TO_CIF) if(EIF_VERTEX_TO_CIF[k]===base) return k+suf;
+    let m=base.match(/^(BL|BR|U|F|R|L|D|B)(w|s|o)?$/);
+    if(!m) throw new Error('unknown CIF token '+tok);
+    return CIF_TO_EIF[m[1]]+(m[2]||'')+suf;
+  }
+  // Expand S/H macros to EIF spelling tokens (verified equivalent in sim).
+  function expandMacros(text){
+    const out=[];
+    for(const tok of text.split(/\s+/).filter(Boolean)){
+      const [base,suf]=splitToken(tok);
+      if(base==='S'||base==='H'){
+        const key=base+(suf==="'"?"'":'');
+        if(!MACRO_SPELLING[key]) throw new Error('unknown macro '+tok);
+        out.push(...MACRO_SPELLING[key].split(' '));
+        if(suf==='2') out.push(...MACRO_SPELLING[key].split(' '));
+      } else out.push(tok);
+    }
+    return out;
+  }
+  const eifToCif=text=>expandMacros(text).map(eifTokenToCif).join(' ');
+  const cifToEif=text=>text.split(/\s+/).filter(Boolean).map(cifTokenToEif).join(' ');
+
+  // ---- simulator (port of fto_sim.py) ----
+  function makeSim(data){
+    const normals=data.normals, cells=data.cells;
+    const eifFace=data.eifFace;
+    // CIF vertex axes: Lt axis = EIF Rt axis, etc.
+    const cifVertexAxes={Lt:data.vertexAxes.Rt, Rt:data.vertexAxes.Lt, Ft:data.vertexAxes.Ft};
+    function newState(){ return cells.map(()=>IDENT.slice()); }
+    function centroids(R){ return cells.map((c,i)=>matVec(R[i],c.centroid)); }
+    function applyStep(R,step){
+      const cents=centroids(R);
+      let axis,sel;
+      if(step.kind==='vertex'){ axis=step.axis; sel=cells.map(()=>true); }
+      else{
+        axis=normals[step.face];
+        const dots=cents.map(c=>dot(c,axis));
+        if(step.kind==='face') sel=dots.map(d=>d>CUT+1e-7);
+        else if(step.kind==='slice') sel=dots.map(d=>Math.abs(d)<=CUT+1e-7);
+        else if(step.kind==='wide') sel=dots.map(d=>d>=-CUT-1e-7);
+        else if(step.kind==='whole') sel=cells.map(()=>true);
+        else throw new Error('kind '+step.kind);
+      }
+      const M=rotMatrix(axis,step.angle);
+      const idx=[];
+      sel.forEach((s,i)=>{ if(s){ R[i]=matMul(M,R[i]); idx.push(i);} });
+      return {pieces:idx, axis:norm(axis), angle:step.angle};
+    }
+    // token -> primitive steps, dialect 'eif'|'cif'
+    function tokenSteps(tok,dialect){
+      const [base,suf]=splitToken(tok);
+      const faceMap = dialect==='cif'?CIF_FACE:eifFace;
+      const vertexAxes = dialect==='cif'?cifVertexAxes:data.vertexAxes;
+      if(vertexAxes[base]){
+        const ang = suf==="'"?-90:(suf==='2'||suf==="2'")?180:90;
+        return [{kind:'vertex',axis:vertexAxes[base],angle:ang}];
+      }
+      let m=base.match(/^(Bl|Br|BL|BR|U|F|R|L|D|B)(w|s|o)?$/);
+      if(!m || !(m[1] in faceMap)) throw new Error('unknown token '+tok+' ('+dialect+')');
+      const f=faceMap[m[1]];
+      const kind = m[2]==='w'?'wide':m[2]==='s'?'slice':m[2]==='o'?'whole':'face';
+      if(suf==="2'") return [{kind,face:f,angle:-120}];
+      const ang=suf==="'"?120:-120, reps=suf==='2'?2:1, steps=[];
+      for(let i=0;i<reps;i++) steps.push({kind,face:f,angle:ang});
+      return steps;
+    }
+    function applyText(R,text,dialect='eif'){
+      const toks = dialect==='eif'?expandMacros(text):text.split(/\s+/).filter(Boolean);
+      for(const tok of toks) for(const st of tokenSteps(tok,dialect)) applyStep(R,st);
+      return R;
+    }
+    function isSolvedColour(R){
+      for(let i=0;i<cells.length;i++) for(const fac of cells[i].facets){
+        const n=matVec(R[i],normals[fac.face]);
+        if(Math.hypot(...sub(n,normals[fac.face]))>1e-4) return false;
+      }
+      return true;
+    }
+    function stateKey(R){ return R.map(m=>m.map(x=>x.toFixed(6)).join(',')).join(';'); }
+    return {newState,centroids,applyStep,tokenSteps,applyText,isSolvedColour,stateKey,normals,cells};
+  }
+
+  // ---- renderer ----
+  // Card diagram = flat top-down view (see topDownPolys below);
+  // player = perspective 3D with per-face lighting.
+  const BASE_RGB=[          // engine faces [U,F,L,R,B,BL,BR,D]
+    [248,246,240], // U white (slightly warm)
+    [34,160,90],   // F green
+    [215,48,49],   // L red
+    [38,102,201],  // R blue
+    [133,80,180],  // B purple
+    [240,125,26],  // BL orange
+    [63,81,181],   // BR indigo
+    [245,197,66]]; // D yellow
+  // Yellow-top colour scheme: whole-puzzle rotation (perm
+  // 4,7,6,5,0,3,2,1 of the octahedral rotation group) bringing
+  // yellow to the top face (engine 1 = CIF F, the diagram's top)
+  // and green to the front (engine 7 = CIF D). FACE_RGB[f] is the
+  // colour whose home face is f: U purple, F yellow, L indigo,
+  // R orange, B white, BL blue, BR red, D green.
+  const COLOR_SRC=[4,7,6,5,0,3,2,1];
+  const FACE_RGB=COLOR_SRC.map(i=>BASE_RGB[i]);
+  const FACE_COLORS=FACE_RGB.map(c=>`rgb(${c[0]},${c[1]},${c[2]})`);
+  const MASK_RGB=[168,176,196];       // slate for masked stickers
+  const MASK_RGB_DARK=[86,94,116];
+  const clamp255=x=>Math.max(0,Math.min(255,Math.round(x)));
+  function lit(rgb,k){
+    return `rgb(${clamp255(rgb[0]*k)},${clamp255(rgb[1]*k)},${clamp255(rgb[2]*k)})`;
+  }
+  // camera basis {right,up,toward} in sim coords; view 'edge'|'corner' (EIF grip)
+  function cameraFor(data,view){
+    const n=data.normals, e=data.eifFace;
+    const nU=n[e.U], nF=n[e.F], nL=n[e.L], nR=n[e.R];
+    let toward = view==='corner'
+      ? norm(add(add(nU,nF),add(nL,nR)))
+      : norm(add(nU,nF));
+    let up=norm(sub(nU,scale(toward,dot(nU,toward))));
+    let right=cross(up,toward);
+    return {right,up,toward};
+  }
+  function orbitCamera(cam,dx,dy){
+    const yaw=rotMatrix(cam.up,-dx*0.01), pitch=rotMatrix(cam.right,-dy*0.01);
+    const M=matMul(pitch,yaw);
+    return {right:matVec(M,cam.right),up:matVec(M,cam.up),toward:matVec(M,cam.toward)};
+  }
+  // Virtual light: upper-left, slightly in front of the camera.
+  function lightDir(cam){
+    return norm(add(add(scale(cam.right,-0.55),scale(cam.up,0.78)),
+                    scale(cam.toward,0.62)));
+  }
+  function faceBrightness(normal,L){
+    return 0.74+0.40*Math.max(0,dot(normal,L));
+  }
+  function inset(pts,k){
+    const cx=pts.reduce((s,p)=>s+p[0],0)/pts.length;
+    const cy=pts.reduce((s,p)=>s+p[1],0)/pts.length;
+    return pts.map(p=>[cx+(p[0]-cx)*k, cy+(p[1]-cy)*k]);
+  }
+  function tracePath(ctx,pts){
+    ctx.beginPath();
+    pts.forEach((pt,j)=>j?ctx.lineTo(pt[0],pt[1]):ctx.moveTo(pt[0],pt[1]));
+    ctx.closePath();
+  }
+  // One sticker: dark plastic underlay (full polygon), inset sticker with
+  // diagonal light gradient, bevel highlight on upper-left edges, shade on
+  // lower-right edges. `unit` ~ sticker size in px, scales bevel width.
+  function drawSticker(ctx,pts,rgb,bright,unit,dark){
+    tracePath(ctx,pts);
+    ctx.fillStyle=dark?'#1d2130':'#2a3042';
+    ctx.fill();
+    const inner=inset(pts,0.90);
+    let minx=1e9,miny=1e9,maxx=-1e9,maxy=-1e9;
+    for(const p of inner){minx=Math.min(minx,p[0]);maxx=Math.max(maxx,p[0]);
+      miny=Math.min(miny,p[1]);maxy=Math.max(maxy,p[1]);}
+    const g=ctx.createLinearGradient(minx,miny,maxx,maxy);
+    g.addColorStop(0,lit(rgb,bright*1.13));
+    g.addColorStop(0.45,lit(rgb,bright));
+    g.addColorStop(1,lit(rgb,bright*0.84));
+    tracePath(ctx,inner);
+    ctx.fillStyle=g;
+    ctx.fill();
+    // bevel: light from upper-left
+    const cx=inner.reduce((s,p)=>s+p[0],0)/inner.length;
+    const cy=inner.reduce((s,p)=>s+p[1],0)/inner.length;
+    ctx.lineWidth=Math.max(0.7,unit*0.055);
+    ctx.lineCap='round';
+    for(let i=0;i<inner.length;i++){
+      const a=inner[i], b=inner[(i+1)%inner.length];
+      const mx=(a[0]+b[0])/2-cx, my=(a[1]+b[1])/2-cy;
+      const facing=mx*-0.6+my*-0.8; // toward upper-left?
+      ctx.strokeStyle=facing>0?'rgba(255,255,255,0.38)':'rgba(0,0,0,0.20)';
+      ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke();
+    }
+  }
+  function softShadow(ctx,cx,cy,rx,ry,dark){
+    const grad=ctx.createRadialGradient(cx,cy,0,cx,cy,rx);
+    grad.addColorStop(0,dark?'rgba(0,0,0,0.55)':'rgba(28,32,44,0.18)');
+    grad.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.save();
+    ctx.translate(cx,cy); ctx.scale(1,ry/rx); ctx.translate(-cx,-cy);
+    ctx.fillStyle=grad;
+    ctx.beginPath(); ctx.arc(cx,cy,rx,0,Math.PI*2); ctx.fill();
+    ctx.restore();
+  }
+
+  // ---- octahedron geometry: face corners, adjacency, net unfolding ----
+  let _geom=null;
+  function geom(data){
+    if(_geom) return _geom;
+    const corners=[];
+    for(let f=0;f<8;f++){
+      const pts=[];
+      for(const cell of data.cells) for(const fac of cell.facets)
+        if(fac.face===f) for(const p of fac.pts) pts.push(p);
+      const cen=[0,1,2].map(i=>pts.reduce((s,p)=>s+p[i],0)/pts.length);
+      const uniq=[];
+      for(const p of pts)
+        if(!uniq.some(q=>Math.hypot(...sub(p,q))<1e-4)) uniq.push(p);
+      uniq.sort((a,b)=>Math.hypot(...sub(b,cen))-Math.hypot(...sub(a,cen)));
+      corners.push(uniq.slice(0,3));
+    }
+    const key=p=>p.map(x=>x.toFixed(3)).join(',');
+    const shared=(f,g)=>corners[f].filter(p=>
+      corners[g].some(q=>Math.hypot(...sub(p,q))<1e-4));
+    const adj=[];
+    for(let f=0;f<8;f++){ adj.push([]);
+      for(let g=0;g<8;g++) if(g!==f&&shared(f,g).length===2) adj[f].push(g); }
+    // barycentric basis per face: p = c0 + u*(c1-c0) + v*(c2-c0)
+    const bary=corners.map(cs=>{
+      const e1=sub(cs[1],cs[0]), e2=sub(cs[2],cs[0]);
+      const a=dot(e1,e1), b=dot(e1,e2), c=dot(e2,e2), det=a*c-b*b;
+      return {c0:cs[0],e1,e2,a,b,c,det};
+    });
+    _geom={corners,adj,shared,key,bary};
+    return _geom;
+  }
+  // Unfold all 8 faces into a net by reflecting each neighbour triangle
+  // across the shared edge (true adjacency); used as the sticker
+  // position source for the top-down card diagram.
+  function netLayout(data,view){
+    const G=geom(data);
+    const center=view==='corner'?data.eifFace.F:data.eifFace.U;
+    const priority=view==='corner'
+      ? [0,3,4,2,5,1,6,7]   // B Br D Bl L U R F
+      : [0,1,4,5,6,7,3,2];  // B U D L R F Br Bl
+    const tri=[[0.5,0],[0,0.866025],[1,0.866025]];
+    const placed=new Map();
+    placed.set(center,new Map(G.corners[center].map((p,i)=>[G.key(p),tri[i]])));
+    const queue=[center];
+    while(queue.length){
+      const f=queue.shift();
+      const nbrs=G.adj[f].slice()
+        .sort((a,b)=>priority.indexOf(a)-priority.indexOf(b));
+      for(const g of nbrs){
+        if(placed.has(g)) continue;
+        const sh=G.shared(f,g);
+        const A=placed.get(f).get(G.key(sh[0]));
+        const B=placed.get(f).get(G.key(sh[1]));
+        const fThird=G.corners[f].find(p=>
+          !sh.some(q=>Math.hypot(...sub(p,q))<1e-4));
+        const C=placed.get(f).get(G.key(fThird));
+        const ab=[B[0]-A[0],B[1]-A[1]];
+        const t=((C[0]-A[0])*ab[0]+(C[1]-A[1])*ab[1])/(ab[0]*ab[0]+ab[1]*ab[1]);
+        const D=[2*(A[0]+t*ab[0])-C[0], 2*(A[1]+t*ab[1])-C[1]];
+        const gThird=G.corners[g].find(p=>
+          !sh.some(q=>Math.hypot(...sub(p,q))<1e-4));
+        const map=new Map();
+        map.set(G.key(sh[0]),A); map.set(G.key(sh[1]),B);
+        map.set(G.key(gThird),D);
+        placed.set(g,map); queue.push(g);
+      }
+    }
+    // rotate 180°, collect per-face corner triangles + bbox
+    const faces={}; let minx=1e9,maxx=-1e9,miny=1e9,maxy=-1e9;
+    for(const [f,map] of placed){
+      const pts=G.corners[f].map(p=>{
+        const q=map.get(G.key(p)); return [-q[0],-q[1]]; });
+      faces[f]=pts;
+      for(const p of pts){ minx=Math.min(minx,p[0]); maxx=Math.max(maxx,p[0]);
+        miny=Math.min(miny,p[1]); maxy=Math.max(maxy,p[1]); }
+    }
+    return {faces,bbox:{minx,maxx,miny,maxy,w:maxx-minx,h:maxy-miny},center};
+  }
+  // All 72 stickers of state R as net polygons (unit net coordinates).
+  // Each sticker: {face: current face it sits on, home: colour face, pts}
+  function stickerNetPolys(data,R,view){
+    const G=geom(data), layout=netLayout(data,view), out=[];
+    data.cells.forEach((cell,i)=>{
+      const M=R[i];
+      for(const fac of cell.facets){
+        const nrm=matVec(M,data.normals[fac.face]);
+        let face=0,best=-2;
+        for(let f=0;f<8;f++){ const d=dot(nrm,data.normals[f]);
+          if(d>best){best=d;face=f;} }
+        const B=G.bary[face], P=layout.faces[face];
+        const pts=fac.pts.map(p0=>{
+          const p=matVec(M,p0), d=sub(p,B.c0);
+          const u=(dot(d,B.e1)*B.c-dot(d,B.e2)*B.b)/B.det;
+          const v=(dot(d,B.e2)*B.a-dot(d,B.e1)*B.b)/B.det;
+          return [(1-u-v)*P[0][0]+u*P[1][0]+v*P[2][0],
+                  (1-u-v)*P[0][1]+u*P[1][1]+v*P[2][1]];
+        });
+        out.push({face,home:fac.face,cell:i,pts});
       }
     });
-    document.querySelectorAll('.i18n').forEach(function (el) {
-      var t = el.getAttribute('data-' + l);
-      if (t) el.textContent = t;
-    });
-    if (toggle) {
-      var tt = toggle.getAttribute('data-title-' + l);
-      if (tt) document.title = tt;
-    }
-    document.documentElement.lang = HTML_LANG[l] || 'en';
+    return {layout,stickers:out};
   }
-
-  LANGS.forEach(function (k) {
-    if (btns[k]) btns[k].addEventListener('click', function () { if (lang !== k) show(k); });
-  });
-
-  show(lang);
-})();
-</script>
-
-  </main>
-</div>
-<footer class="site-footer">
-  <span>&copy; 2025 Bowen Deng</span>
-  <span class="dot">&middot;</span>
-  <span>Cubing Pro</span>
-  <span class="dot">&middot;</span>
-  <span>&#129352; 5% off at TheCubicle &amp; SpeedCubeShop with code <button id="discount-code" title="Click to copy">CUBINGPRO</button></span>
-</footer>
-<script>
-(function () {
-  var toggle = document.getElementById('nav-toggle');
-  var nav = document.getElementById('site-nav');
-  toggle.addEventListener('click', function () {
-    var open = nav.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-  nav.addEventListener('click', function (e) {
-    if (e.target.tagName === 'A' && window.innerWidth <= 900) {
-      nav.classList.remove('open');
-      toggle.setAttribute('aria-expanded', 'false');
+  function faceName(data,f){ // CIF naming only
+    for(const k in CIF_FACE) if(CIF_FACE[k]===f) return k;
+    return '';
+  }
+  // Key piece = any sticker out of place after canonicalising
+  // whole-puzzle orientation (rotation-prefixed setups like TCP A4
+  // show in the standard grip).
+  let _rotGroup=null;
+  // Octahedral rotation group (24), generated as face permutations so
+  // floating-point matrices never need to close exactly. Each entry
+  // keeps a representative matrix M and its face permutation.
+  function rotationGroup(data){
+    if(_rotGroup) return _rotGroup;
+    const permOf=M=>data.normals.map(n=>{
+      const rn=matVec(M,n); let face=0,best=-2;
+      for(let f=0;f<8;f++){ const d=dot(rn,data.normals[f]);
+        if(d>best){best=d;face=f;} }
+      return face;
+    });
+    const gens=[];
+    for(const n of data.normals) gens.push(rotMatrix(n,120));
+    for(const k in data.vertexAxes) gens.push(rotMatrix(data.vertexAxes[k],90));
+    const seen=new Map();
+    const identity={M:IDENT,perm:permOf(IDENT)};
+    seen.set(identity.perm.join(','),identity);
+    const queue=[identity];
+    while(queue.length){
+      const cur=queue.shift();
+      for(const g of gens){
+        const M=matMul(g,cur.M), perm=permOf(M), k=perm.join(',');
+        if(!seen.has(k)){
+          const entry={M,perm};
+          seen.set(k,entry); queue.push(entry);
+        }
+      }
     }
-  });
-  var code = document.getElementById('discount-code');
-  code.addEventListener('click', function () {
-    var done = function () {
-      code.textContent = 'COPIED!';
-      setTimeout(function () { code.textContent = 'CUBINGPRO'; }, 1500);
+    _rotGroup=[...seen.values()];
+    return _rotGroup;
+  }
+  // Whole-puzzle rotation minimising out-of-place stickers; identity
+  // wins ties, then most-solved back face (face 0). Returns {M,diff}.
+  function canonicalRotation(data,stickers){
+    let best=null;
+    for(const {M,perm} of rotationGroup(data)){
+      let diff=0, backSolved=0;
+      for(const st of stickers){
+        if(perm[st.face]!==st.home) diff++;
+        if(perm[st.face]===0&&st.home===0) backSolved++;
+      }
+      if(!best||diff<best.diff||
+         (diff===best.diff&&backSolved>best.backSolved))
+        best={M,diff,backSolved};
+    }
+    return best;
+  }
+  function bary2(p,tri){
+    const [a,b,c]=tri;
+    const d=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]);
+    const u=((b[1]-c[1])*(p[0]-c[0])+(c[0]-b[0])*(p[1]-c[1]))/d;
+    const v=((c[1]-a[1])*(p[0]-c[0])+(a[0]-c[0])*(p[1]-c[1]))/d;
+    return [u,v,1-u-v];
+  }
+  const fromBary=(w,tri)=>[w[0]*tri[0][0]+w[1]*tri[1][0]+w[2]*tri[2][0],
+                           w[0]*tri[0][1]+w[1]*tri[1][1]+w[2]*tri[2][1]];
+  // Card diagram: top-down view (OLL-style). Central triangle = top
+  // face (CIF F, yellow in the yellow-top scheme), point up, front
+  // edge (CIF D) at the bottom. Around the three
+  // edges, a ring of side stickers: the 3 stickers of each adjacent
+  // face that sit along the shared edge, as plain segments.
+  function topDownPolys(data,R){
+    const base=stickerNetPolys(data,R,'edge').stickers;
+    const canon=canonicalRotation(data,base);
+    const R2=R.map(m=>matMul(canon.M,m));
+    const {layout,stickers:net}=stickerNetPolys(data,R2,'edge');
+    const G=geom(data);
+    const TOP=1, FRONT=7;              // engine faces: CIF F (top), CIF D (front)
+    const neighbours=[2,3,7];          // CIF L, R, D
+    // 2D top triangle by corner index of G.corners[TOP]:
+    // 0 = bottom-left (Bl/F), 1 = bottom-right (Br/F), 2 = apex (Bl/Br)
+    const tri2d=[[-0.66,0.54],[0.66,0.54],[0,-0.60]];
+    const centroid=[0,0.16];
+    const diffCells=new Set(net.filter(st=>st.face!==st.home).map(st=>st.cell));
+    const visible=[];
+    let diffTotal=0, visibleDiff=0;
+    const baryOf=st=>{
+      const tri=layout.faces[st.face];
+      return st.pts.map(p=>bary2(p,tri));
     };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText('CUBINGPRO').then(done, done);
-    } else { done(); }
-  });
+    const cenBary=st=>{
+      const cen=[st.pts.reduce((s,p)=>s+p[0],0)/st.pts.length,
+                 st.pts.reduce((s,p)=>s+p[1],0)/st.pts.length];
+      return bary2(cen,layout.faces[st.face]);
+    };
+    // Slot templates from the solved state: sticker polygons always
+    // sit on the same 9 centroid slots per face, but a rotated piece
+    // draws a rotated triangle; the diagram uses the clean slot
+    // triangle coloured by whichever sticker occupies the slot.
+    if(!topDownPolys._slots){
+      const idR=data.cells.map(()=>[1,0,0,0,1,0,0,0,1]);
+      const idNet=stickerNetPolys(data,idR,'edge');
+      const slots={};
+      for(const st of idNet.stickers){
+        const cen=[st.pts.reduce((s,p)=>s+p[0],0)/st.pts.length,
+                   st.pts.reduce((s,p)=>s+p[1],0)/st.pts.length];
+        const w=bary2(cen,idNet.layout.faces[st.face]);
+        const key=w.map(x=>x.toFixed(2)).join(',');
+        (slots[st.face]=slots[st.face]||{})[key]=
+          st.pts.map(p=>bary2(p,idNet.layout.faces[st.face]));
+      }
+      topDownPolys._slots=slots;
+    }
+    const slotPoly=st=>{
+      const key=cenBary(st).map(x=>x.toFixed(2)).join(',');
+      return topDownPolys._slots[st.face][key];
+    };
+    for(const st of net){
+      const diff=st.face!==st.home;
+      if(diff) diffTotal++;
+      if(st.face===TOP){
+        const pts=slotPoly(st).map(w=>fromBary(w,tri2d));
+        visible.push({kind:'top',face:st.face,home:st.home,cell:st.cell,
+                      key:diffCells.has(st.cell),diff,pts});
+        if(diff) visibleDiff++;
+      }
+    }
+    for(const f of neighbours){
+      // shared edge: corner indices of face f that are also top corners
+      const sharedIdx=[];
+      G.corners[f].forEach((p,i)=>{
+        if(G.corners[TOP].some(q=>Math.hypot(...sub(p,q))<1e-4))
+          sharedIdx.push(i);
+      });
+      const opp=[0,1,2].find(i=>!sharedIdx.includes(i));
+      // edge endpoints in 2D, ordered along the edge
+      const ends=sharedIdx.map(i=>{
+        const p=G.corners[f][i];
+        const ti=G.corners[TOP].findIndex(q=>Math.hypot(...sub(p,q))<1e-4);
+        return tri2d[ti];
+      });
+      // order ends left-to-right (bottom edge) / bottom-to-top (sides)
+      ends.sort((a,b)=>(a[1]-b[1])||(a[0]-b[0]));
+      if(f===FRONT) ends.sort((a,b)=>a[0]-b[0]);
+      const [P,Q]=ends;
+      const mid=[(P[0]+Q[0])/2,(P[1]+Q[1])/2];
+      let n=[mid[0]-centroid[0],mid[1]-centroid[1]];
+      const nl=Math.hypot(...n); n=[n[0]/nl,n[1]/nl];
+      const ring=net.filter(st=>{
+        if(st.face!==f) return false;
+        return cenBary(st)[opp]<0.2;   // slot row along the shared edge
+      }).map(st=>{
+        const w=cenBary(st);
+        // position along shared edge: barycentric weight of the two
+        // shared corners, projected onto P->Q order
+        const t=w[sharedIdx[0]]/(w[sharedIdx[0]]+w[sharedIdx[1]]||1);
+        return {st,t};
+      }).sort((a,b)=>a.t-b.t);
+      // ring order must run P->Q; ends were sorted geometrically, and
+      // sharedIdx[0] may be the Q end: detect via corner positions
+      const firstCorner=G.corners[f][sharedIdx[0]];
+      const ti0=G.corners[TOP].findIndex(q=>Math.hypot(...sub(firstCorner,q))<1e-4);
+      const firstPos=tri2d[ti0];
+      const flip=Math.hypot(firstPos[0]-Q[0],firstPos[1]-Q[1])<
+                 Math.hypot(firstPos[0]-P[0],firstPos[1]-P[1]);
+      if(flip) ring.reverse();
+      const GAP=0.045, DEPTH=0.17;
+      ring.forEach(({st},i)=>{
+        const t0=i/3+0.014, t1=(i+1)/3-0.014;
+        const at=t=>[P[0]+(Q[0]-P[0])*t, P[1]+(Q[1]-P[1])*t];
+        const a=at(t0), b=at(t1);
+        const pts=[[a[0]+n[0]*GAP,a[1]+n[1]*GAP],
+                   [b[0]+n[0]*GAP,b[1]+n[1]*GAP],
+                   [b[0]+n[0]*(GAP+DEPTH),b[1]+n[1]*(GAP+DEPTH)],
+                   [a[0]+n[0]*(GAP+DEPTH),a[1]+n[1]*(GAP+DEPTH)]];
+        const diff=st.face!==st.home;
+        visible.push({kind:'ring',face:st.face,home:st.home,cell:st.cell,
+                      key:diffCells.has(st.cell),diff,pts});
+        if(diff) visibleDiff++;
+      });
+    }
+    let minx=1e9,maxx=-1e9,miny=1e9,maxy=-1e9;
+    for(const st of visible) for(const p of st.pts){
+      minx=Math.min(minx,p[0]); maxx=Math.max(maxx,p[0]);
+      miny=Math.min(miny,p[1]); maxy=Math.max(maxy,p[1]);
+    }
+    return {stickers:visible,diffTotal,visibleDiff,
+            topFace:TOP,frontFace:FRONT,
+            bbox:{minx,maxx,miny,maxy,w:maxx-minx,h:maxy-miny},
+            canonDiff:canon.diff};
+  }
+  function drawTopDown(ctx,data,R,W,H,opts={}){
+    const {stickers,diffTotal,visibleDiff,bbox,topFace,frontFace}=
+      topDownPolys(data,R);
+    const labelH=16, footH=20, pad=10;
+    const s=Math.min((W-2*pad)/bbox.w,(H-labelH-footH-pad)/bbox.h);
+    const ox=(W-bbox.w*s)/2-bbox.minx*s;
+    const oy=labelH+(H-labelH-footH-bbox.h*s)/2-bbox.miny*s;
+    const T=p=>[ox+p[0]*s,oy+p[1]*s];
+    const outline=opts.dark?'#111111':'#222222';
+    ctx.lineJoin='round';
+    for(const st of stickers){
+      const pts=inset(st.pts.map(T),st.kind==='top'?0.965:0.94);
+      tracePath(ctx,pts);
+      ctx.fillStyle=lit(FACE_RGB[st.home],1.0);
+      ctx.fill();
+      ctx.strokeStyle=outline;
+      ctx.lineWidth=1.3;
+      ctx.stroke();
+    }
+    // orientation labels: top face above apex, front face below
+    ctx.font='600 11px -apple-system,system-ui,sans-serif';
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillStyle=opts.dark?'#999999':'#888888';
+    const topLbl=faceName(data,topFace);
+    const frontLbl=faceName(data,frontFace);
+    ctx.fillText(topLbl,W/2,oy+bbox.miny*s-9);
+    const footY=H-footH+12;
+    ctx.fillText(frontLbl,W/2,footY-2);
+    return {drawn:stickers.length,visibleDiff,diffTotal};
+  }
+  // Player: perspective 3D, same realistic sticker rendering.
+  // opts:{cam,maskHomeFace,dark,anim:{pieces,axis,angle}}
+  function draw(ctx,data,R,W,H,opts={}){
+    const cam=opts.cam||cameraFor(data,'edge');
+    const L=lightDir(cam);
+    const anim=opts.anim;
+    const animM=anim?rotMatrix(anim.axis,anim.angle):null;
+    const animSet=anim?new Set(anim.pieces):null;
+    const maskRGB=opts.dark?MASK_RGB_DARK:MASK_RGB;
+    const focal=5.2;
+    const scalePx=Math.min(W,H)*0.27;
+    const cx=W/2, cy=H/2;
+    softShadow(ctx,cx,cy+scalePx*1.55,scalePx*1.25,scalePx*0.20,opts.dark);
+    const polys=[];
+    data.cells.forEach((cell,i)=>{
+      let M=R[i];
+      if(animSet&&animSet.has(i)) M=matMul(animM,M);
+      for(const fac of cell.facets){
+        const pts3=fac.pts.map(p=>matVec(M,p));
+        const cen=scale(pts3.reduce(add,[0,0,0]),1/pts3.length);
+        const depth=dot(cen,cam.toward);
+        const nrm=norm(matVec(M,data.normals[fac.face]));
+        const pts=pts3.map(p=>{
+          const d=dot(p,cam.toward), persp=focal/(focal-d);
+          return [cx+dot(p,cam.right)*scalePx*persp,
+                  cy-dot(p,cam.up)*scalePx*persp];
+        });
+        polys.push({pts,depth,face:fac.face,
+                    bright:faceBrightness(nrm,L)});
+      }
+    });
+    polys.sort((a,b)=>a.depth-b.depth);
+    ctx.lineJoin='round'; ctx.lineCap='round';
+    const unit=scalePx*0.42;
+    for(const p of polys){
+      const masked=opts.maskHomeFace!=null&&p.face===opts.maskHomeFace;
+      drawSticker(ctx,p.pts,masked?maskRGB:FACE_RGB[p.face],
+                  p.bright,unit,opts.dark);
+    }
+  }
+  return {dot,cross,norm,add,sub,scale,rotMatrix,matVec,matMul,
+    EIF_TO_CIF,CIF_TO_EIF,MACRO_SPELLING,splitToken,isRotationToken,
+    eifTokenToCif,cifTokenToEif,expandMacros,eifToCif,cifToEif,
+    makeSim,cameraFor,orbitCamera,draw,drawTopDown,topDownPolys,canonicalRotation,rotationGroup,netLayout,stickerNetPolys,geom,FACE_COLORS,FACE_RGB,ENGINE_NAME};
 })();
-</script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1397403119979850" crossorigin="anonymous"></script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-CK6MWC01K0"></script>
+if(typeof module!=='undefined'&&module.exports) module.exports=FTOCore;</script>
+<script>const DATA={"normals": [[0.0, 1.0, 0.0], [0.0, -0.333333, 0.942809], [-0.816497, 0.333333, 0.471405], [0.816497, 0.333333, 0.471405], [0.0, 0.333333, -0.942809], [-0.816497, -0.333333, -0.471405], [0.816497, -0.333333, -0.471405], [0.0, -1.0, 0.0]], "eifFace": {"U": 1, "F": 7, "R": 6, "L": 5, "D": 4, "Bl": 2, "Br": 3, "B": 0}, "vertexAxes": {"Rt": [-0.707107, 0.57735, -0.408248], "Lt": [0.707107, 0.57735, -0.408248], "Ft": [0.0, 0.57735, 0.816497]}, "macros": {"S": "R Rs Bl Bl R R U R U U R Rs Bl Bl R Rs Bl Bl", "S'": "R Rs Bl Bl U R R U U R R Rs Bl Bl R Rs Bl Bl", "H": "R U U R R U", "H'": "U U R U R R"}, "cells": [{"centroid": [-0.0, -0.0, -0.0], "facets": []}, {"centroid": [0.0, 0.5, 0.0], "facets": []}, {"centroid": [0.0, -0.166667, 0.471405], "facets": []}, {"centroid": [-0.408248, 0.166667, 0.235702], "facets": []}, {"centroid": [-0.408248, 0.666667, 0.235702], "facets": [{"face": 0, "pts": [[0.0, 1.0, 0.0], [-0.816497, 1.0, 0.0], [-0.408248, 1.0, 0.707107]]}, {"face": 2, "pts": [[-0.408248, 1.0, 0.707107], [-0.816497, 1.0, 0.0], [-0.816497, 0.333333, 0.471405]]}]}, {"centroid": [-0.408248, 0.0, 0.707107], "facets": [{"face": 1, "pts": [[-0.0, -0.333333, 0.942809], [-0.408248, 0.333333, 1.178511], [-0.816497, -0.333333, 0.942809]]}, {"face": 2, "pts": [[-0.408248, 0.333333, 1.178511], [-0.816497, 0.333333, 0.471405], [-0.816497, -0.333333, 0.942809]]}]}, {"centroid": [-0.408248, 0.5, 0.707107], "facets": [{"face": 2, "pts": [[-0.408248, 0.333333, 1.178511], [-0.408248, 1.0, 0.707107], [-0.816497, 0.333333, 0.471405]]}]}, {"centroid": [0.408248, 0.166667, 0.235702], "facets": []}, {"centroid": [0.408248, 0.666667, 0.235702], "facets": [{"face": 0, "pts": [[0.816497, 1.0, 0.0], [0.0, 1.0, 0.0], [0.408248, 1.0, 0.707107]]}, {"face": 3, "pts": [[0.816497, 0.333333, 0.471405], [0.816497, 1.0, 0.0], [0.408248, 1.0, 0.707107]]}]}, {"centroid": [0.408248, 0.0, 0.707107], "facets": [{"face": 1, "pts": [[0.816497, -0.333333, 0.942809], [0.408248, 0.333333, 1.178511], [-0.0, -0.333333, 0.942809]]}, {"face": 3, "pts": [[0.816497, -0.333333, 0.942809], [0.816497, 0.333333, 0.471405], [0.408248, 0.333333, 1.178511]]}]}, {"centroid": [0.408248, 0.5, 0.707107], "facets": [{"face": 3, "pts": [[0.816497, 0.333333, 0.471405], [0.408248, 1.0, 0.707107], [0.408248, 0.333333, 1.178511]]}]}, {"centroid": [0.0, 0.833333, 0.471405], "facets": [{"face": 0, "pts": [[0.408248, 1.0, 0.707107], [0.0, 1.0, 0.0], [-0.408248, 1.0, 0.707107]]}]}, {"centroid": [-0.0, 0.166667, 0.942809], "facets": [{"face": 1, "pts": [[0.408248, 0.333333, 1.178511], [-0.408248, 0.333333, 1.178511], [-0.0, -0.333333, 0.942809]]}]}, {"centroid": [-0.0, 0.666667, 0.942809], "facets": [{"face": 0, "pts": [[0.408248, 1.0, 0.707107], [-0.408248, 1.0, 0.707107], [-0.0, 1.0, 1.414214]]}, {"face": 1, "pts": [[0.408248, 0.333333, 1.178511], [-0.0, 1.0, 1.414214], [-0.408248, 0.333333, 1.178511]]}, {"face": 2, "pts": [[-0.0, 1.0, 1.414214], [-0.408248, 1.0, 0.707107], [-0.408248, 0.333333, 1.178511]]}, {"face": 3, "pts": [[0.408248, 0.333333, 1.178511], [0.408248, 1.0, 0.707107], [-0.0, 1.0, 1.414214]]}]}, {"centroid": [-0.0, 0.166667, -0.471405], "facets": []}, {"centroid": [0.0, 0.666667, -0.471405], "facets": [{"face": 0, "pts": [[0.408248, 1.0, -0.707107], [-0.408248, 1.0, -0.707107], [0.0, 1.0, 0.0]]}, {"face": 4, "pts": [[0.408248, 1.0, -0.707107], [0.0, 0.333333, -0.942809], [-0.408248, 1.0, -0.707107]]}]}, {"centroid": [-0.408248, 0.833333, -0.235702], "facets": [{"face": 0, "pts": [[0.0, 1.0, 0.0], [-0.408248, 1.0, -0.707107], [-0.816497, 1.0, 0.0]]}]}, {"centroid": [0.408248, 0.833333, -0.235702], "facets": [{"face": 0, "pts": [[0.816497, 1.0, 0.0], [0.408248, 1.0, -0.707107], [0.0, 1.0, 0.0]]}]}, {"centroid": [-0.408248, -0.166667, -0.235702], "facets": []}, {"centroid": [-0.816497, -0.0, -0.0], "facets": [{"face": 2, "pts": [[-0.816497, 0.333333, 0.471405], [-1.224745, 0.333333, -0.235702], [-1.224745, -0.333333, 0.235702]]}, {"face": 5, "pts": [[-0.816497, -0.333333, -0.471405], [-1.224745, -0.333333, 0.235702], [-1.224745, 0.333333, -0.235702]]}]}, {"centroid": [-0.816497, 0.5, -0.0], "facets": [{"face": 2, "pts": [[-0.816497, 0.333333, 0.471405], [-0.816497, 1.0, 0.0], [-1.224745, 0.333333, -0.235702]]}]}, {"centroid": [-0.816497, -0.166667, 0.471405], "facets": [{"face": 2, "pts": [[-0.816497, -0.333333, 0.942809], [-0.816497, 0.333333, 0.471405], [-1.224745, -0.333333, 0.235702]]}]}, {"centroid": [-0.408248, -0.0, -0.707107], "facets": [{"face": 4, "pts": [[0.0, 0.333333, -0.942809], [-0.408248, -0.333333, -1.178511], [-0.816497, 0.333333, -0.942809]]}, {"face": 5, "pts": [[-0.408248, -0.333333, -1.178511], [-0.816497, -0.333333, -0.471405], [-0.816497, 0.333333, -0.942809]]}]}, {"centroid": [-0.408248, 0.5, -0.707107], "facets": [{"face": 4, "pts": [[0.0, 0.333333, -0.942809], [-0.816497, 0.333333, -0.942809], [-0.408248, 1.0, -0.707107]]}]}, {"centroid": [-0.816497, 0.166667, -0.471405], "facets": [{"face": 5, "pts": [[-0.816497, 0.333333, -0.942809], [-0.816497, -0.333333, -0.471405], [-1.224745, 0.333333, -0.235702]]}]}, {"centroid": [-0.816497, 0.666667, -0.471405], "facets": [{"face": 0, "pts": [[-0.816497, 1.0, 0.0], [-0.408248, 1.0, -0.707107], [-1.224745, 1.0, -0.707107]]}, {"face": 2, "pts": [[-0.816497, 1.0, 0.0], [-1.224745, 1.0, -0.707107], [-1.224745, 0.333333, -0.235702]]}, {"face": 4, "pts": [[-0.408248, 1.0, -0.707107], [-0.816497, 0.333333, -0.942809], [-1.224745, 1.0, -0.707107]]}, {"face": 5, "pts": [[-0.816497, 0.333333, -0.942809], [-1.224745, 0.333333, -0.235702], [-1.224745, 1.0, -0.707107]]}]}, {"centroid": [0.408248, -0.166667, -0.235702], "facets": []}, {"centroid": [0.816497, -0.0, -0.0], "facets": [{"face": 3, "pts": [[1.224745, -0.333333, 0.235702], [1.224745, 0.333333, -0.235702], [0.816497, 0.333333, 0.471405]]}, {"face": 6, "pts": [[1.224745, 0.333333, -0.235702], [1.224745, -0.333333, 0.235702], [0.816497, -0.333333, -0.471405]]}]}, {"centroid": [0.816497, 0.5, -0.0], "facets": [{"face": 3, "pts": [[1.224745, 0.333333, -0.235702], [0.816497, 1.0, 0.0], [0.816497, 0.333333, 0.471405]]}]}, {"centroid": [0.816497, -0.166667, 0.471405], "facets": [{"face": 3, "pts": [[1.224745, -0.333333, 0.235702], [0.816497, 0.333333, 0.471405], [0.816497, -0.333333, 0.942809]]}]}, {"centroid": [0.408248, -0.0, -0.707107], "facets": [{"face": 4, "pts": [[0.816497, 0.333333, -0.942809], [0.408248, -0.333333, -1.178511], [0.0, 0.333333, -0.942809]]}, {"face": 6, "pts": [[0.816497, 0.333333, -0.942809], [0.816497, -0.333333, -0.471405], [0.408248, -0.333333, -1.178511]]}]}, {"centroid": [0.408248, 0.5, -0.707107], "facets": [{"face": 4, "pts": [[0.816497, 0.333333, -0.942809], [0.0, 0.333333, -0.942809], [0.408248, 1.0, -0.707107]]}]}, {"centroid": [0.816497, 0.166667, -0.471405], "facets": [{"face": 6, "pts": [[1.224745, 0.333333, -0.235702], [0.816497, -0.333333, -0.471405], [0.816497, 0.333333, -0.942809]]}]}, {"centroid": [0.816497, 0.666667, -0.471405], "facets": [{"face": 0, "pts": [[1.224745, 1.0, -0.707107], [0.408248, 1.0, -0.707107], [0.816497, 1.0, 0.0]]}, {"face": 3, "pts": [[1.224745, 0.333333, -0.235702], [1.224745, 1.0, -0.707107], [0.816497, 1.0, 0.0]]}, {"face": 4, "pts": [[1.224745, 1.0, -0.707107], [0.816497, 0.333333, -0.942809], [0.408248, 1.0, -0.707107]]}, {"face": 6, "pts": [[1.224745, 1.0, -0.707107], [1.224745, 0.333333, -0.235702], [0.816497, 0.333333, -0.942809]]}]}, {"centroid": [-0.0, -0.166667, -0.942809], "facets": [{"face": 4, "pts": [[0.408248, -0.333333, -1.178511], [-0.408248, -0.333333, -1.178511], [0.0, 0.333333, -0.942809]]}]}, {"centroid": [-0.0, -0.5, -0.0], "facets": []}, {"centroid": [0.0, -0.666667, 0.471405], "facets": [{"face": 1, "pts": [[0.408248, -1.0, 0.707107], [-0.0, -0.333333, 0.942809], [-0.408248, -1.0, 0.707107]]}, {"face": 7, "pts": [[0.408248, -1.0, 0.707107], [-0.408248, -1.0, 0.707107], [0.0, -1.0, 0.0]]}]}, {"centroid": [-0.408248, -0.5, 0.707107], "facets": [{"face": 1, "pts": [[-0.408248, -1.0, 0.707107], [-0.0, -0.333333, 0.942809], [-0.816497, -0.333333, 0.942809]]}]}, {"centroid": [0.408248, -0.5, 0.707107], "facets": [{"face": 1, "pts": [[0.816497, -0.333333, 0.942809], [-0.0, -0.333333, 0.942809], [0.408248, -1.0, 0.707107]]}]}, {"centroid": [-0.408248, -0.666667, -0.235702], "facets": [{"face": 5, "pts": [[-0.408248, -1.0, -0.707107], [-0.816497, -1.0, 0.0], [-0.816497, -0.333333, -0.471405]]}, {"face": 7, "pts": [[0.0, -1.0, 0.0], [-0.816497, -1.0, 0.0], [-0.408248, -1.0, -0.707107]]}]}, {"centroid": [-0.408248, -0.833333, 0.235702], "facets": [{"face": 7, "pts": [[0.0, -1.0, 0.0], [-0.408248, -1.0, 0.707107], [-0.816497, -1.0, 0.0]]}]}, {"centroid": [-0.816497, -0.5, -0.0], "facets": [{"face": 5, "pts": [[-0.816497, -0.333333, -0.471405], [-0.816497, -1.0, 0.0], [-1.224745, -0.333333, 0.235702]]}]}, {"centroid": [-0.816497, -0.666667, 0.471405], "facets": [{"face": 1, "pts": [[-0.408248, -1.0, 0.707107], [-0.816497, -0.333333, 0.942809], [-1.224745, -1.0, 0.707107]]}, {"face": 2, "pts": [[-0.816497, -0.333333, 0.942809], [-1.224745, -0.333333, 0.235702], [-1.224745, -1.0, 0.707107]]}, {"face": 5, "pts": [[-0.816497, -1.0, 0.0], [-1.224745, -1.0, 0.707107], [-1.224745, -0.333333, 0.235702]]}, {"face": 7, "pts": [[-0.408248, -1.0, 0.707107], [-1.224745, -1.0, 0.707107], [-0.816497, -1.0, 0.0]]}]}, {"centroid": [-0.408248, -0.5, -0.707107], "facets": [{"face": 5, "pts": [[-0.408248, -0.333333, -1.178511], [-0.408248, -1.0, -0.707107], [-0.816497, -0.333333, -0.471405]]}]}, {"centroid": [0.408248, -0.666667, -0.235702], "facets": [{"face": 6, "pts": [[0.816497, -0.333333, -0.471405], [0.816497, -1.0, 0.0], [0.408248, -1.0, -0.707107]]}, {"face": 7, "pts": [[0.816497, -1.0, 0.0], [0.0, -1.0, 0.0], [0.408248, -1.0, -0.707107]]}]}, {"centroid": [0.408248, -0.833333, 0.235702], "facets": [{"face": 7, "pts": [[0.816497, -1.0, 0.0], [0.408248, -1.0, 0.707107], [0.0, -1.0, 0.0]]}]}, {"centroid": [0.816497, -0.5, -0.0], "facets": [{"face": 6, "pts": [[1.224745, -0.333333, 0.235702], [0.816497, -1.0, 0.0], [0.816497, -0.333333, -0.471405]]}]}, {"centroid": [0.816497, -0.666667, 0.471405], "facets": [{"face": 1, "pts": [[1.224745, -1.0, 0.707107], [0.816497, -0.333333, 0.942809], [0.408248, -1.0, 0.707107]]}, {"face": 3, "pts": [[1.224745, -1.0, 0.707107], [1.224745, -0.333333, 0.235702], [0.816497, -0.333333, 0.942809]]}, {"face": 6, "pts": [[1.224745, -0.333333, 0.235702], [1.224745, -1.0, 0.707107], [0.816497, -1.0, 0.0]]}, {"face": 7, "pts": [[0.816497, -1.0, 0.0], [1.224745, -1.0, 0.707107], [0.408248, -1.0, 0.707107]]}]}, {"centroid": [0.408248, -0.5, -0.707107], "facets": [{"face": 6, "pts": [[0.816497, -0.333333, -0.471405], [0.408248, -1.0, -0.707107], [0.408248, -0.333333, -1.178511]]}]}, {"centroid": [-0.0, -0.833333, -0.471405], "facets": [{"face": 7, "pts": [[0.408248, -1.0, -0.707107], [0.0, -1.0, 0.0], [-0.408248, -1.0, -0.707107]]}]}, {"centroid": [0.0, -0.666667, -0.942809], "facets": [{"face": 4, "pts": [[0.408248, -0.333333, -1.178511], [0.0, -1.0, -1.414214], [-0.408248, -0.333333, -1.178511]]}, {"face": 5, "pts": [[0.0, -1.0, -1.414214], [-0.408248, -1.0, -0.707107], [-0.408248, -0.333333, -1.178511]]}, {"face": 6, "pts": [[0.408248, -0.333333, -1.178511], [0.408248, -1.0, -0.707107], [0.0, -1.0, -1.414214]]}, {"face": 7, "pts": [[0.0, -1.0, -1.414214], [0.408248, -1.0, -0.707107], [-0.408248, -1.0, -0.707107]]}]}]};</script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag() { dataLayer.push(arguments); }
-  gtag('js', new Date());
-  gtag('config', 'G-CK6MWC01K0');
+const sim=FTOCore.makeSim(DATA);
+const inv=a=>a.split(/\s+/).filter(Boolean).reverse().map(t=>t.endsWith("'")?t.slice(0,-1):t+"'").join(' ');
+// worked example segments (CIF)
+const SEG=[["1 第一中心","R U R'"],["2 前两 triple","F R' L R L' F'"],["3 中心/L2C","U R U' R' U' R U R'"],["4 LBT","L R L' R'"],["5 L3T","R B' R' B R' L R L'"]];
+const solution=SEG.map(s=>s[1]).join(' ');
+const scramble=inv(solution);
+document.getElementById('scramble').textContent='打乱（CIF）：'+scramble;
+{const R=sim.newState();sim.applyText(R,scramble,'cif');sim.applyText(R,solution,'cif');
+ console.assert(sim.isSolvedColour(R),'worked example must solve');}
+const ex=document.getElementById('example');
+let prefix=scramble;
+SEG.forEach(([name,alg])=>{
+  const d=document.createElement('div');d.className='card';d.dataset.alg=alg;d.dataset.setup=prefix;
+  d.innerHTML=`<div class="tile"><canvas></canvas><div class="play">▶</div></div><div class="cname">${name}</div><div class="alg">${alg}</div>`;
+  ex.appendChild(d);prefix+=' '+alg;
+});
+function drawCard(c){
+  const canvas=c.querySelector('canvas');const w=canvas.clientWidth||170,h=canvas.clientHeight||173;
+  canvas.width=w*3;canvas.height=h*3;const ctx=canvas.getContext('2d');ctx.scale(3,3);
+  const R=sim.newState();sim.applyText(R,c.dataset.setup||inv(c.dataset.alg),'cif');
+  FTOCore.drawTopDown(ctx,DATA,R,w,h,{});
+}
+document.querySelectorAll('.card').forEach(c=>{drawCard(c);c.onclick=()=>openPlayer(c);});
+let cur=null,pos=0,playing=false,raf=null,cam=null,prims=[],snaps=[],toks=[];
+const $id=id=>document.getElementById(id);
+function buildPlayer(c){
+  cur={alg:c.dataset.alg,setup:c.dataset.setup||inv(c.dataset.alg),name:c.querySelector('.cname').textContent};
+  toks=cur.alg.split(/\s+/).filter(Boolean);
+  const R0=sim.newState();sim.applyText(R0,cur.setup,'cif');
+  snaps=[R0];prims=[];
+  let R=R0.map(m=>m.slice());
+  toks.forEach((tok,ti)=>{
+    for(const st of sim.tokenSteps(tok,'cif')){
+      const before=R.map(m=>m.slice());
+      const info=sim.applyStep(R,st);
+      prims.push({token:ti,...info,stateBefore:before,stateAfter:R.map(m=>m.slice())});
+    }
+    snaps.push(R.map(m=>m.slice()));
+  });
+  pos=0;cam=FTOCore.cameraFor(DATA,'edge');
+}
+function drawPlayer(anim,state){
+  const canvas=$id('pcanvas');
+  const dpr=Math.max(2,Math.min(window.devicePixelRatio||1,2)*1.5);
+  const w=canvas.clientWidth||340,h=w*0.92;
+  if(canvas.width!==Math.round(w*dpr)){canvas.width=w*dpr;canvas.height=h*dpr;}
+  const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,w,h);
+  FTOCore.draw(ctx,DATA,state||snaps[pos],w,h,{cam,anim});
+}
+function uiPlayer(){
+  $id('palg').innerHTML=toks.map((t,i)=>i===pos&&pos<toks.length?`<span class="cur">${t}</span>`:t).join(' ');
+  $id('pmove').textContent=`Move ${pos} of ${toks.length}`;
+  $id('pplay').textContent=playing?'⏸ Pause':(pos>=toks.length?'↺ Replay':'▶ Play');
+}
+function animateToken(ti,dir,done){
+  const list=prims.filter(p=>p.token===ti);
+  const ordered=dir>0?list:[...list].reverse();
+  let k=0;const stepDur=460;
+  function nextPrim(){
+    if(k>=ordered.length){pos=ti+(dir>0?1:0);drawPlayer();uiPlayer();done&&done();return;}
+    const p=ordered[k++];const t0=performance.now();
+    const from=dir>0?0:p.angle,to=dir>0?p.angle:0;
+    const base=dir>0?p.stateBefore:p.stateAfter;
+    function frame(now){
+      const t=Math.min(1,(now-t0)/stepDur);
+      const e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+      const ang=from+(to-from)*e;
+      drawPlayer({pieces:p.pieces,axis:p.axis,angle:dir>0?ang:ang-p.angle},base);
+      if(t<1)raf=requestAnimationFrame(frame);else nextPrim();
+    }
+    raf=requestAnimationFrame(frame);
+  }
+  nextPrim();
+}
+function playPlayer(){
+  if(pos>=toks.length){pos=0;drawPlayer();uiPlayer();}
+  playing=true;uiPlayer();
+  (function loop(){
+    if(!playing)return;
+    if(pos>=toks.length){playing=false;uiPlayer();return;}
+    animateToken(pos,1,()=>{if(playing)setTimeout(loop,120);});
+  })();
+}
+function stopPlayer(){playing=false;if(raf)cancelAnimationFrame(raf);uiPlayer();}
+function openPlayer(c){
+  buildPlayer(c);
+  $id('ptitle').textContent=cur.name;
+  $id('scrim').style.display='block';
+  const sheet=$id('sheet');sheet.style.display='block';sheet.scrollTop=0;
+  document.body.style.overflow='hidden';
+  // draw after layout so canvas has real size, then autoplay:
+  // clicking the play icon must visibly animate without a second tap.
+  requestAnimationFrame(()=>{drawPlayer();uiPlayer();playPlayer();});
+}
+function closePlayer(){
+  stopPlayer();
+  $id('sheet').style.display='none';$id('scrim').style.display='none';
+  document.body.style.overflow='';
+}
+$id('pnext').onclick=()=>{if(pos<toks.length){stopPlayer();animateToken(pos,1);}};
+$id('pprev').onclick=()=>{if(pos>0){stopPlayer();animateToken(pos-1,-1);}};
+$id('pclose').onclick=closePlayer;
+$id('scrim').onclick=closePlayer;
+$id('pplay').onclick=()=>playing?stopPlayer():playPlayer();
+</script><!-- Analytics exclusion guard: ?notrack=1 opts this browser out of GA (?track=1 undoes). -->
+<script>
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.get('notrack') === '1') localStorage.setItem('cubingpro_notrack', '1');
+      if (q.get('track') === '1') localStorage.removeItem('cubingpro_notrack');
+      if (localStorage.getItem('cubingpro_notrack') === '1') return;
+    } catch (e) {}
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-CK6MWC01K0';
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', 'G-CK6MWC01K0');
+  })();
 </script>
-</body>
-</html>
+</body></html>

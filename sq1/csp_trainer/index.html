@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Square-1 CSP Trainer - Cubing Pro</title>
+<meta name="description" content="Train Square-1 Cube Shape Parity: pick shape families and parity, get a scramble, count in inspection.">
+<style>
+:root {
+  --bg: #eef0f4; --tile: #ffffff; --text: #111827; --muted: #6b7280;
+  --accent: #2563eb; --accent-text: #ffffff; --seg-bg: #e5e7eb;
+  --border: #e5e7eb; --good: #15803d; --bad: #dc2626;
+  --chip-border: #374151; --alg-bg: #f3f4f6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000; --tile: #1c1c1e; --text: #f9fafb; --muted: #9ca3af;
+    --accent: #3b82f6; --seg-bg: #2c2c2e; --border: #2c2c2e;
+    --good: #4ade80; --bad: #f87171; --chip-border: #9ca3af; --alg-bg: #2c2c2e;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+.wrap { max-width: 640px; margin: 0 auto; padding: 20px 16px 48px; }
+h1 { font-size: 40px; font-weight: 800; margin: 8px 0 2px; letter-spacing: -0.5px; }
+.subtitle { color: var(--muted); font-size: 16px; margin-bottom: 18px; }
+.card {
+  background: var(--tile); border-radius: 20px; padding: 18px;
+  margin-bottom: 16px;
+}
+.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.segmented {
+  display: inline-flex; background: var(--seg-bg); border-radius: 999px; padding: 3px;
+}
+.seg-btn {
+  border: 0; background: transparent; color: var(--text); cursor: pointer;
+  font-size: 16px; font-weight: 600; padding: 8px 18px; border-radius: 999px;
+}
+.seg-btn.active { background: var(--tile); box-shadow: 0 1px 4px rgba(0,0,0,0.18); }
+.primary-btn {
+  flex: 1; min-width: 160px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--accent); color: var(--accent-text);
+  font-size: 18px; font-weight: 700; padding: 13px 20px;
+}
+.primary-btn:disabled { opacity: 0.5; }
+.scramble {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 17px; line-height: 1.55; word-break: break-all;
+}
+.align-note { color: var(--muted); font-size: 14px; margin-top: 8px; line-height: 1.5; }
+.diagram { margin-top: 10px; }
+.diagram svg { width: 100%; height: auto; display: block; }
+.svg-label { fill: var(--muted); }
+.timer-row {
+  display: flex; align-items: center; justify-content: space-between; margin-top: 6px;
+}
+.timer { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.stats { color: var(--muted); font-size: 14px; }
+.guess-row { display: flex; gap: 12px; margin-top: 14px; }
+.guess-btn {
+  flex: 1; min-height: 60px; font-size: 24px; font-weight: 800; cursor: pointer;
+  border-radius: 16px; border: 2px solid var(--accent);
+  background: var(--tile); color: var(--accent);
+}
+.guess-btn:disabled { opacity: 0.45; }
+.feedback { font-size: 18px; font-weight: 700; min-height: 26px; margin-top: 14px; }
+.feedback.good { color: var(--good); }
+.feedback.bad { color: var(--bad); }
+.secondary-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.secondary-btn {
+  flex: 1; min-width: 140px; border: 1px solid var(--border); cursor: pointer;
+  background: var(--tile); color: var(--text); border-radius: 999px;
+  font-size: 15px; font-weight: 600; padding: 11px 14px;
+}
+.secondary-btn:disabled { opacity: 0.45; }
+.reveal-title { font-size: 22px; font-weight: 800; margin-bottom: 10px; }
+.flip-badge {
+  font-size: 12px; font-weight: 700; color: #b71c1c; background: #fce4ec;
+  border-radius: 999px; padding: 2px 9px; vertical-align: middle;
+}
+.stage { padding: 10px 0; border-top: 1px solid var(--border); }
+.stage-name { font-weight: 700; font-size: 16px; margin-bottom: 4px; }
+.stage-body { font-size: 15px; line-height: 1.9; color: var(--text); }
+.chip {
+  display: inline-block; border: 1.5px solid var(--chip-border); border-radius: 5px;
+  padding: 0 3px; margin: 0 1px; font-size: 0.82em; line-height: 1.5;
+  vertical-align: baseline; white-space: nowrap;
+}
+.chip-y { background: #fcd34d; }
+.chip-w { background: #ffffff; }
+.total-line { font-size: 16px; line-height: 1.6; padding: 12px 0 4px; border-top: 1px solid var(--border); }
+.alg-label { color: var(--muted); font-size: 14px; margin-top: 10px; }
+.alg {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 19px; font-weight: 600; background: var(--alg-bg);
+  border-radius: 12px; padding: 12px 14px; margin-top: 6px; word-break: break-all;
+}
+.alg-note { color: var(--muted); font-size: 14px; margin-top: 8px; }
+.sel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.sel-head h2 { font-size: 20px; margin: 0; }
+.sel-count { color: var(--muted); font-size: 14px; margin: 6px 0 10px; }
+.mini-btn {
+  border: 1px solid var(--border); background: var(--tile); color: var(--accent);
+  border-radius: 999px; font-size: 14px; font-weight: 600; padding: 7px 14px; cursor: pointer;
+}
+.family { border-top: 1px solid var(--border); padding: 10px 0; }
+.family summary { font-size: 16px; font-weight: 700; cursor: pointer; padding: 4px 0; }
+.family summary input { width: 18px; height: 18px; vertical-align: -3px; }
+.pair-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 6px 14px; margin-top: 8px;
+}
+.pair-item { font-size: 14px; display: flex; align-items: center; gap: 4px; padding: 3px 0; }
+.pair-item input { width: 17px; height: 17px; flex: none; }
+.foot { color: var(--muted); font-size: 13px; line-height: 1.6; text-align: center; }
+
+</style>
+</head>
+<body><nav style="max-width:900px;margin:0 auto;padding:10px 20px 0;font-size:14px"><a href="../../">Cubing Pro</a> · <a href="../csp/">SQ1 CSP Tutorial</a> · <a href="../beginner/">SQ1 Beginner</a></nav>
+<div class="wrap">
+  <h1>CSP Trainer</h1>
+  <div class="subtitle">Square-1 cubeshape parity · 92 对形状 · 数六个数判 Even / Odd</div>
+
+  <div class="card">
+    <div class="controls">
+      <div class="segmented" role="group" aria-label="parity 选择">
+        <button class="seg-btn" data-parity="Even">Even</button>
+        <button class="seg-btn" data-parity="Odd">Odd</button>
+        <button class="seg-btn active" data-parity="Random">随机</button>
+      </div>
+      <button class="primary-btn" id="new-scramble">新打乱</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="scramble" id="scramble">生成中…</div>
+    <div class="align-note" id="align-note"></div>
+    <div class="diagram" id="diagram"></div>
+    <div class="timer-row">
+      <div class="timer" id="timer">0.0s</div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="guess-row">
+      <button class="guess-btn" id="guess-even">Even</button>
+      <button class="guess-btn" id="guess-odd">Odd</button>
+    </div>
+    <div class="feedback" id="feedback"></div>
+    <div class="secondary-row">
+      <button class="secondary-btn" id="show-answer">显示答案</button>
+      <button class="secondary-btn" id="same-same" disabled>同形状 · 同 parity</button>
+      <button class="secondary-btn" id="same-opp" disabled>同形状 · 反 parity</button>
+    </div>
+  </div>
+
+  <div class="card" id="reveal" style="display:none"></div>
+
+  <div class="card">
+    <div class="sel-head">
+      <h2>练哪些形状</h2>
+      <div>
+        <button class="mini-btn" id="select-all">全选</button>
+        <button class="mini-btn" id="select-none">清空</button>
+      </div>
+    </div>
+    <div class="sel-count" id="sel-count"></div>
+    <div id="families"></div>
+    <div class="secondary-row">
+      <button class="secondary-btn" id="reset-stats">重置统计</button>
+    </div>
+  </div>
+
+  <div class="foot">打乱为随机转动生成，按所选形状与 parity 筛选；计数与公式经模拟器验证。</div>
+</div>
+<script>
+var CSP_PAIR_DATA = [{"name": "Kite / Kite", "diagram": "CcECcEECcECcECcECcCcECcE", "diagramF": "ECcECcCcECcECcECcEECcECc", "Even": "0,6 /", "Odd": "-3,3 / -2,-1 / 2,-2 / -2,2 / -1,-2 / -3,-3 /"}, {"name": "Left Fist / Right Fist", "diagram": "CcECcECcEECcECcECcCcEECc", "diagramF": "CcEECcCcECcECcEECcECcECc", "Even": "0,3 / 0,3 /", "Odd": "-2,-4 / 2,-2 / -2,2 / -4,1 / 3,0 /"}, {"name": "Barrel / Barrel", "diagram": "CcEECcCcEECcCcEECcCcEECc", "diagramF": "CcEECcCcEECcCcEECcCcEECc", "Even": "-3,0 / -3,-3 /", "Odd": "-2,2 / 2,-2 / -2,2 / -1,-2 / -3,-3 /"}, {"name": "Scallop / Kite", "diagram": "EECcCcCcCcEEECcECcCcECcE", "diagramF": "ECcECcCcECcEEECcCcCcCcEE", "Even": "/ -1,-2 / -3,0 /", "Odd": "2,0 / 2,-2 / 2,0 / -2,-1 / -3,0 / -1,1"}, {"name": "Scallop / Scallop", "diagram": "EECcCcCcCcEEEECcCcCcCcEE", "diagramF": "EECcCcCcCcEEEECcCcCcCcEE", "Even": "/ -1,-2 / -3,-3 /", "Odd": "2,-2 / -2,2 / -1,-2 / -3,-3 /"}, {"name": "Shield / Shield", "diagram": "EECcCcCcEECcEECcCcCcEECc", "diagramF": "CcEECcCcCcEECcEECcCcCcEE", "Even": "4,-2 / -4,2 / -1,0 / -3,-3 /", "Odd": "/ -1,0 / -3,-3 /"}, {"name": "Left Pawn / Right Pawn", "diagram": "ECcECcCcCcEEEECcCcCcECcE", "diagramF": "ECcECcCcCcEEEECcCcCcECcE", "Even": "/ -4,1 / 3,0 /", "Odd": "2,-2 / -2,2 / -4,1 / 3,0 /"}, {"name": "Kite / Barrel", "diagram": "CcECcEECcECcCcEECcCcEECc", "diagramF": "CcEECcCcEECcCcECcEECcECc", "Even": "/ 0,3 / 0,3 /", "Odd": "/ 4,2 / -2,2 / -2,2 / 4,-1 / 0,-3 / -1,1"}, {"name": "Shield / Square", "diagram": "EECcCcCcEECcCcECcECcECcE", "diagramF": "ECcECcECcECcCcEECcCcCcEE", "Even": "0,1 / -1,0 / -3,0 /", "Odd": "0,1 / 0,-4 / -2,2 / -2,2 / 4,-1 / 0,-3 / -1,1"}, {"name": "Muffin / Muffin", "diagram": "CcCcEEECcCcEECcCcECcCcEE", "diagramF": "EECcCcECcCcEECcCcEEECcCc", "Even": "6,0 / 1,0 / 2,-2 / -2,2 / -1,-2 / -3,-3 /", "Odd": "6,0 / 0,-2 / -3,-3 /"}, {"name": "Muffin / Square", "diagram": "CcCcEEECcCcECcECcECcECcE", "diagramF": "ECcECcECcECcECcCcEEECcCc", "Even": "1,1 / 5,0 / -2,2 / 2,-2 / 4,-1 / -3,0 / -1,1", "Odd": "/ -2,0 / -3,0 / -1,1"}, {"name": "Left 4-2 / Paired Edges", "diagram": "EEEECcEECcCcEECcCcCcCcCc", "diagramF": "CcCcCcCcCcEECcCcEECcEEEE", "Even": "0,-2 / -2,0 / -1,-2 / -3,-3 /", "Odd": "-2,-4 / 2,-2 / 0,-1 / 3,3 /"}, {"name": "Right 4-2 / Paired Edges", "diagram": "CcEEEECcCcEEEECcCcCcCcCc", "diagramF": "CcCcCcCcCcEEEECcCcEEEECc", "Even": "2,-4 / -2,2 / 0,1 / 3,3 /", "Odd": "0,6 / 2,0 / -2,-1 / 3,3 /"}, {"name": "4-1-1 / Paired Edges", "diagram": "ECcEEEECcECcCcCcCcCcCcEE", "diagramF": "EECcCcCcCcCcCcECcEEEECcE", "Even": "2,2 / 0,4 / 4,-1 / -3,0 / -1,1", "Odd": "/ -4,0 / -1,4 / -3,0 /"}, {"name": "6 / Paired Edges", "diagram": "CcEEEEEECcCcEECcCcCcCcCc", "diagramF": "CcCcCcCcCcEECcCcEEEEEECc", "Even": "2,0 / 0,4 / -2,-1 / 3,3 /", "Odd": "0,-2 / -4,0 / -1,-2 / -3,-3 /"}, {"name": "Left 5-1 / Paired Edges", "diagram": "CcEEEEECcECcEECcCcCcCcCc", "diagramF": "CcCcCcCcCcEECcECcEEEEECc", "Even": "3,2 / 3,-2 / 2,1 / 0,3 /", "Odd": "3,2 / 3,0 / 2,-2 / 0,2 / -2,-1 / 0,-3 / -1,1"}, {"name": "Right 5-1 / Paired Edges", "diagram": "CcECcEEEEECcEECcCcCcCcCc", "diagramF": "CcCcCcCcCcEECcEEEEECcECc", "Even": "3,2 / -3,0 / -2,2 / 0,-2 / 2,1 / 0,3 /", "Odd": "3,2 / -3,2 / -2,-1 / 0,-3 / -1,1"}, {"name": "4-1-1 / Perpendicular Edges", "diagram": "ECcEEEECcECcECcECcCcCcCc", "diagramF": "CcCcCcCcECcECcECcEEEECcE", "Even": "3,2 / 0,-2 / 2,1 / 0,3 /", "Odd": "5,0 / 0,2 / -2,-1 / 0,-3 / -1,1"}, {"name": "Left 5-1 / Perpendicular Edges", "diagram": "CcEEEEECcECcECcECcCcCcCc", "diagramF": "CcCcCcCcECcECcECcEEEEECc", "Even": "0,2 / -2,-4 / -2,0 / -1,-2 / -3,0 /", "Odd": "0,-4 / -4,0 / -1,-2 / -3,0 /"}, {"name": "Right 5-1 / Perpendicular Edges", "diagram": "CcECcEEEEECcECcECcCcCcCc", "diagramF": "CcCcCcCcECcECcEEEEECcECc", "Even": "/ 0,4 / -2,-1 / 0,-3 / -1,1", "Odd": "6,0 / 2,4 / 2,0 / -2,-1 / -3,0 / -1,1"}, {"name": "3-3 / Perpendicular Edges", "diagram": "EECcCcEEECcEECcECcCcCcCc", "diagramF": "CcCcCcCcECcEECcEEECcCcEE", "Even": "0,2 / 0,-2 / -1,4 / -3,0 /", "Odd": "-2,0 / 0,2 / 4,-1 / 0,-3 / -1,1"}, {"name": "3-1-2 / Perpendicular Edges", "diagram": "CcEECcEEECcEECcECcCcCcCc", "diagramF": "CcCcCcCcECcEECcEEECcEECc", "Even": "4,0 / 0,2 / 0,-1 / 0,-3 / -1,1", "Odd": "-2,2 / 0,-4 / -2,0 / 0,1 / 3,0 /"}, {"name": "3-2-1 / Perpendicular Edges", "diagram": "EEECcEECcECcECcECcCcCcCc", "diagramF": "CcCcCcCcECcECcECcEECcEEE", "Even": "-1,0 / 0,4 / 2,0 / 0,-1 / -3,0 / -1,1", "Odd": "-1,-4 / -2,0 / 0,1 / 3,0 /"}, {"name": "Scallop / Barrel", "diagram": "CcCcEEEECcCcCcEECcCcEECc", "diagramF": "CcEECcCcEECcCcCcEEEECcCc", "Even": "/ 4,0 / -1,0 / -3,-3 /", "Odd": "4,2 / -4,0 / 2,0 / -1,-2 / -3,-3 /"}, {"name": "Right Pawn / Left Fist", "diagram": "EECcCcCcECcECcEECcCcECcE", "diagramF": "ECcECcCcEECcECcECcCcCcEE", "Even": "/ 0,1 / -1,0 / -3,0 /", "Odd": "-2,-2 / 4,0 / -4,0 / 4,-1 / -3,0 / -1,1"}, {"name": "Left Pawn / Right Fist", "diagram": "ECcECcCcCcEEECcECcCcEECc", "diagramF": "CcEECcCcECcEEECcCcCcECcE", "Even": "/ -1,0 / 1,0 / 0,3 / -1,1", "Odd": "2,2 / 0,-4 / 4,0 / 4,-1 / 0,-3 / -1,1"}, {"name": "Shield / Muffin", "diagram": "EECcCcCcEECcECcCcECcCcEE", "diagramF": "EECcCcECcCcECcEECcCcCcEE", "Even": "0,6 / 0,-3 / -1,-2 / -3,0 /", "Odd": "-2,1 / 4,0 / 2,0 / 0,-3 / -1,-2 / -3,0 /"}, {"name": "Left 4-2 / Parallel Edges", "diagram": "EEEECcEECcCcECcCcECcCcCc", "diagramF": "CcCcCcECcCcECcCcEECcEEEE", "Even": "/ 0,-4 / -2,3 / -1,-2 / -3,0 /", "Odd": "-4,0 / 3,2 / -2,-1 / 0,-3 / -1,1"}, {"name": "Right 4-2 / Parallel Edges", "diagram": "CcEEEECcCcEEECcCcECcCcCc", "diagramF": "CcCcCcECcCcEEECcCcEEEECc", "Even": "4,0 / -3,-2 / 2,1 / 0,3 /", "Odd": "/ 0,4 / 2,-3 / -2,-1 / -3,0 / -1,1"}, {"name": "3-2-1 / Parallel Edges", "diagram": "EEECcEECcECcECcCcECcCcCc", "diagramF": "CcCcCcECcCcECcECcEECcEEE", "Even": "6,0 / 0,-2 / -1,0 / 3,1 / 0,3 /", "Odd": "3,0 / -1,4 / 2,0 / -2,-1 / 3,3 /"}, {"name": "2-2-2 / Paired Edges", "diagram": "EECcEECcEECcEECcCcCcCcCc", "diagramF": "CcCcCcCcCcEECcEECcEECcEE", "Even": "-2,0 / 0,2 / 0,-1 / 3,3 /", "Odd": "0,-2 / -2,0 / 0,1 / 3,3 /"}, {"name": "8 / Star", "diagram": "CcEEEEEEEECcCcCcCcCcCcCc", "diagramF": "CcCcCcCcCcCcCcEEEEEEEECc", "Even": "/ 2,4 / -2,-1 / 3,3 /", "Odd": "0,2 / 2,4 / -2,-1 / 3,3 /"}, {"name": "6-2 / Star", "diagram": "ECcEEEEEECcECcCcCcCcCcCc", "diagramF": "CcCcCcCcCcCcECcEEEEEECcE", "Even": "/ 2,4 / 4,-1 / -3,0 / -1,1", "Odd": "0,2 / 2,4 / 4,-1 / -3,0 / -1,1"}, {"name": "4-4 / Star", "diagram": "EECcEEEECcEECcCcCcCcCcCc", "diagramF": "CcCcCcCcCcCcEECcEEEECcEE", "Even": "/ -2,-2 / 0,1 / 3,3 /", "Odd": "0,2 / -2,-2 / 0,1 / 3,3 /"}, {"name": "3-3 / Paired Edges", "diagram": "EECcCcEEECcEEECcCcCcCcCc", "diagramF": "CcCcCcCcCcEEECcEEECcCcEE", "Even": "-1,0 / 0,-2 / 3,0 / 2,1 / 0,3 /", "Odd": "-1,4 / 0,2 / -3,0 / -2,-1 / 0,-3 / -1,1"}, {"name": "3-1-2 / Paired Edges", "diagram": "CcEECcEEECcEEECcCcCcCcCc", "diagramF": "CcCcCcCcCcEEECcEEECcEECc", "Even": "0,-2 / 0,-5 / 3,-2 / -2,-1 / 0,-3 / -1,1", "Odd": "-3,2 / 2,0 / 0,-2 / 0,1 / 0,3 /"}, {"name": "3-2-1 / Paired Edges", "diagram": "EEECcEECcECcEECcCcCcCcCc", "diagramF": "CcCcCcCcCcEECcECcEECcEEE", "Even": "0,2 / -2,0 / 0,2 / 0,-1 / 0,-3 / -1,1", "Odd": "3,0 / 5,0 / -3,2 / -2,-1 / 0,-3 / -1,1"}, {"name": "Scallop / Shield", "diagram": "EECcCcCcCcEEEECcCcCcEECc", "diagramF": "CcEECcCcCcEEEECcCcCcCcEE", "Even": "2,0 / 0,2 / -2,0 / -1,-2 / -3,-3 /", "Odd": "4,-4 / 0,-2 / 2,0 / -2,-1 / 3,3 /"}, {"name": "Scallop / Left Fist", "diagram": "EECcCcCcCcEECcEECcCcECcE", "diagramF": "ECcECcCcEECcEECcCcCcCcEE", "Even": "-2,-2 / 2,-3 / -2,3 / -2,-1 / -3,0 / -1,1", "Odd": "-4,0 / 0,3 / 2,-3 / -1,-2 / -3,0 /"}, {"name": "Scallop / Right Fist", "diagram": "EECcCcCcCcEEECcECcCcEECc", "diagramF": "CcEECcCcECcEEECcCcCcCcEE", "Even": "2,2 / 3,-2 / 2,-3 / -2,-1 / -3,0 / -1,1", "Odd": "4,0 / -3,0 / -2,3 / -1,-2 / -3,0 /"}, {"name": "Shield / Left Fist", "diagram": "EECcCcCcEECcCcEECcCcECcE", "diagramF": "ECcECcCcEECcCcEECcCcCcEE", "Even": "-2,3 / -2,-1 / 2,0 / -1,4 / -3,0 /", "Odd": "-2,3 / 0,1 / -2,0 / 4,-1 / 0,-3 / -1,1"}, {"name": "Shield / Right Fist", "diagram": "EECcCcCcEECcECcECcCcEECc", "diagramF": "CcEECcCcECcECcEECcCcCcEE", "Even": "-2,3 / 0,-1 / 2,0 / -1,4 / -3,0 /", "Odd": "-2,3 / 2,1 / -2,0 / 4,-1 / 0,-3 / -1,1"}, {"name": "Left 4-2 / Perpendicular Edges", "diagram": "EEEECcEECcCcECcECcCcCcCc", "diagramF": "CcCcCcCcECcECcCcEECcEEEE", "Even": "2,0 / 3,0 / 3,-2 / 2,1 / 0,3 /", "Odd": "0,2 / -3,2 / -3,2 / -2,-1 / 0,-3 / -1,1"}, {"name": "Right 4-2 / Perpendicular Edges", "diagram": "CcEEEECcCcEEECcECcCcCcCc", "diagramF": "CcCcCcCcECcEEECcCcEEEECc", "Even": "/ 3,-2 / 3,-2 / 2,1 / 0,3 /", "Odd": "-2,2 / -3,0 / -3,2 / -2,-1 / 0,-3 / -1,1"}, {"name": "6 / Perpendicular Edges", "diagram": "CcEEEEEECcCcECcECcCcCcCc", "diagramF": "CcCcCcCcECcECcCcEEEEEECc", "Even": "/ 3,2 / 3,-2 / 2,1 / 0,3 /", "Odd": "2,-4 / -2,-3 / -3,2 / 2,1 / 0,3 /"}, {"name": "Scallop / Right Pawn", "diagram": "EECcCcCcCcEEEECcCcCcECcE", "diagramF": "ECcECcCcCcEEEECcCcCcCcEE", "Even": "0,4 / -1,-2 / -3,2 / -2,-1 / 0,-3 / -1,1", "Odd": "-4,0 / 2,3 / 2,-3 / -1,-2 / -3,0 /"}, {"name": "Scallop / Left Pawn", "diagram": "EECcCcCcCcEEECcECcCcCcEE", "diagramF": "EECcCcCcECcEEECcCcCcCcEE", "Even": "0,-4 / 2,1 / 3,-2 / -2,-1 / 0,-3 / -1,1", "Odd": "4,0 / -3,-2 / -2,3 / -1,-2 / -3,0 /"}, {"name": "Scallop / Muffin", "diagram": "EECcCcCcCcEEECcCcECcCcEE", "diagramF": "EECcCcECcCcEEECcCcCcCcEE", "Even": "2,0 / 0,-2 / -2,3 / -1,-2 / -3,0 /", "Odd": "-2,1 / 2,0 / 2,-3 / -1,-2 / -3,0 /"}, {"name": "Left Pawn / Shield", "diagram": "ECcECcCcCcEEEECcCcCcEECc", "diagramF": "CcEECcCcCcEEEECcCcCcECcE", "Even": "2,-2 / 0,-2 / 1,0 / -2,3 / -1,-2 / -3,0 /", "Odd": "2,-4 / 1,0 / -2,3 / -1,-2 / -3,0 /"}, {"name": "Right Pawn / Shield", "diagram": "EECcCcCcECcEEECcCcCcEECc", "diagramF": "CcEECcCcCcEEECcECcCcCcEE", "Even": "4,0 / -1,0 / 2,-3 / -2,-1 / -3,0 / -1,1", "Odd": "4,-2 / 0,2 / -1,0 / 2,-3 / -2,-1 / -3,0 / -1,1"}, {"name": "Right Pawn / Right Fist", "diagram": "EECcCcCcECcEECcECcCcEECc", "diagramF": "CcEECcCcECcEECcECcCcCcEE", "Even": "-2,2 / 0,2 / -2,0 / 4,-1 / 0,-3 / -1,1", "Odd": "-2,2 / -2,0 / 2,0 / -1,4 / -3,0 /"}, {"name": "Left Pawn / Left Fist", "diagram": "ECcECcCcCcEECcEECcCcECcE", "diagramF": "ECcECcCcEECcEECcCcCcECcE", "Even": "2,-2 / -2,0 / 2,0 / 4,-1 / -3,0 / -1,1", "Odd": "2,-2 / 0,2 / -2,0 / -4,1 / 3,0 /"}, {"name": "Shield / Kite", "diagram": "EECcCcCcEECcECcECcCcECcE", "diagramF": "ECcECcCcECcECcEECcCcCcEE", "Even": "-2,0 / 2,0 / -2,0 / 1,0 / 3,0 / -1,1", "Odd": "4,0 / 0,-2 / 2,0 / 0,-1 / -3,0 / -1,1"}, {"name": "Shield / Barrel", "diagram": "EECcCcCcEECcCcEECcCcEECc", "diagramF": "CcEECcCcEECcCcEECcCcCcEE", "Even": "-2,2 / 0,2 / -2,0 / -2,-1 / 3,3 /", "Odd": "-2,-2 / 0,-2 / 2,0 / -1,-2 / -3,-3 /"}, {"name": "4-1-1 / Parallel Edges", "diagram": "ECcEEEECcECcECcCcECcCcCc", "diagramF": "CcCcCcECcCcECcECcEEEECcE", "Even": "-1,0 / 3,-2 / 0,4 / -2,-1 / 0,-3 / -1,1", "Odd": "-3,0 / -3,2 / 0,-4 / 2,1 / 0,3 /"}, {"name": "Right Pawn / Muffin", "diagram": "EECcCcCcECcEECcCcECcCcEE", "diagramF": "EECcCcECcCcEECcECcCcCcEE", "Even": "-2,1 / 2,1 / -2,2 / 1,0 / -3,-3 /", "Odd": "-2,1 / 0,-1 / 2,0 / -1,-2 / -3,-3 /"}, {"name": "Left Pawn / Muffin", "diagram": "ECcECcCcCcEEECcCcECcCcEE", "diagramF": "EECcCcECcCcEEECcCcCcECcE", "Even": "2,0 / 1,0 / -2,0 / -1,-2 / -3,-3 /", "Odd": "2,0 / -1,-2 / 2,-2 / 0,-1 / 3,3 /"}, {"name": "Right Pawn / Kite", "diagram": "EECcCcCcECcEECcECcCcECcE", "diagramF": "ECcECcCcECcEECcECcCcCcEE", "Even": "4,0 / -1,-2 / 2,0 / -2,-1 / -3,0 / -1,1", "Odd": "-2,0 / 0,1 / 2,0 / -1,0 / -3,0 /"}, {"name": "Left Pawn / Kite", "diagram": "ECcECcCcCcEEECcECcCcECcE", "diagramF": "ECcECcCcECcEEECcCcCcECcE", "Even": "-4,0 / 2,1 / -2,0 / -2,-1 / -3,0 / -1,1", "Odd": "2,0 / -1,0 / -2,0 / 0,1 / 3,0 /"}, {"name": "Right Pawn / Barrel", "diagram": "EECcCcCcECcECcEECcCcEECc", "diagramF": "CcEECcCcEECcECcECcCcCcEE", "Even": "0,2 / 2,0 / 3,-2 / 2,-3 / -2,-1 / -3,0 / -1,1", "Odd": "-2,-2 / 2,-1 / 2,-3 / -1,-2 / -3,0 /"}, {"name": "Left Pawn / Barrel", "diagram": "ECcECcCcCcEECcEECcCcEECc", "diagramF": "CcEECcCcEECcEECcCcCcECcE", "Even": "0,-2 / 0,-2 / -3,2 / 3,-2 / 2,1 / 0,3 /", "Odd": "2,2 / 1,-2 / -2,3 / -1,-2 / -3,0 /"}, {"name": "6 / Parallel Edges", "diagram": "CcEEEEEECcCcECcCcECcCcCc", "diagramF": "CcCcCcECcCcECcCcEEEEEECc", "Even": "-4,0 / 0,4 / -2,3 / -1,-2 / -3,0 /", "Odd": "/ 0,-4 / 2,-3 / -2,-1 / -3,0 / -1,1"}, {"name": "Left 5-1 / Parallel Edges", "diagram": "CcEEEEECcECcECcCcECcCcCc", "diagramF": "CcCcCcECcCcECcECcEEEEECc", "Even": "/ 3,0 / 0,4 / -2,-1 / 0,-3 / -1,1", "Odd": "-4,0 / -1,4 / 2,-2 / 0,-1 / 3,3 /"}, {"name": "Right 5-1 / Parallel Edges", "diagram": "CcECcEEEEECcECcCcECcCcCc", "diagramF": "CcCcCcECcCcECcEEEEECcECc", "Even": "-2,0 / 1,-4 / -2,2 / 0,1 / 3,3 /", "Odd": "6,0 / -3,0 / 0,-4 / 2,1 / 0,3 /"}, {"name": "3-3 / Parallel Edges", "diagram": "EECcCcEEECcEECcCcECcCcCc", "diagramF": "CcCcCcECcCcEECcEEECcCcEE", "Even": "-2,0 / 1,0 / -1,0 / 0,2 / -2,-1 / 3,3 /", "Odd": "/ -1,0 / 1,0 / 0,-2 / -1,-2 / -3,-3 /"}, {"name": "3-1-2 / Parallel Edges", "diagram": "CcEECcEEECcEECcCcECcCcCc", "diagramF": "CcCcCcECcCcEECcEEECcEECc", "Even": "6,0 / 1,-4 / -2,0 / -1,-2 / -3,-3 /", "Odd": "3,0 / 0,2 / 1,0 / -3,-1 / 0,-3 / -1,1"}, {"name": "Scallop / Square", "diagram": "EECcCcCcCcEECcECcECcECcE", "diagramF": "ECcECcECcECcEECcCcCcCcEE", "Even": "-2,0 / -2,0 / 2,0 / -1,-2 / -3,0 /", "Odd": "2,1 / 0,2 / -2,0 / -1,-2 / -3,0 /"}, {"name": "Right Pawn / Right Pawn", "diagram": "EECcCcCcECcEEECcCcCcECcE", "diagramF": "ECcECcCcCcEEECcECcCcCcEE", "Even": "-2,-2 / 0,1 / 2,2 / -1,0 / -3,-3 /", "Odd": "-2,-2 / 0,-1 / 2,2 / -1,-2 / -3,-3 /"}, {"name": "Left Pawn / Left Pawn", "diagram": "ECcECcCcCcEEECcECcCcCcEE", "diagramF": "EECcCcCcECcEEECcCcCcECcE", "Even": "2,2 / -1,0 / -2,-2 / 0,1 / 3,3 /", "Odd": "2,2 / 1,0 / -2,-2 / -1,-2 / -3,-3 /"}, {"name": "Right Pawn / Square", "diagram": "EECcCcCcECcECcECcECcECcE", "diagramF": "ECcECcECcECcECcECcCcCcEE", "Even": "-2,1 / 2,-3 / -2,0 / -2,-1 / -3,0 / -1,1", "Odd": "-2,1 / 0,-1 / 2,0 / -1,-2 / -3,0 /"}, {"name": "Left Pawn / Square", "diagram": "ECcECcCcCcEECcECcECcECcE", "diagramF": "ECcECcECcECcEECcCcCcECcE", "Even": "2,0 / 1,0 / -2,0 / -1,-2 / -3,0 /", "Odd": "2,0 / 3,-2 / 2,0 / -2,-1 / -3,0 / -1,1"}, {"name": "Muffin / Right Fist", "diagram": "CcCcEEECcCcEECcECcCcEECc", "diagramF": "CcEECcCcECcEECcCcEEECcCc", "Even": "1,0 / 0,4 / 1,2 / 0,-2 / -1,4 / -3,0 /", "Odd": "1,0 / 0,4 / -1,0 / 0,2 / 4,-1 / 0,-3 / -1,1"}, {"name": "Muffin / Left Fist", "diagram": "CcCcEEECcCcECcEECcCcECcE", "diagramF": "ECcECcCcEECcECcCcEEECcCc", "Even": "/ -4,0 / 1,0 / -2,0 / -4,1 / 3,0 /", "Odd": "/ -4,0 / -1,-2 / 2,0 / 4,-1 / -3,0 / -1,1"}, {"name": "Kite / Right Fist", "diagram": "CcECcEECcECcECcECcCcEECc", "diagramF": "CcEECcCcECcECcECcEECcECc", "Even": "0,2 / 0,2 / 3,-2 / 0,2 / -2,-1 / 0,-3 / -1,1", "Odd": "0,2 / 0,2 / 1,0 / 0,-2 / 2,1 / 0,3 /"}, {"name": "Kite / Left Fist", "diagram": "CcECcEECcECcCcEECcCcECcE", "diagramF": "ECcECcCcEECcCcECcEECcECc", "Even": "0,-2 / -2,0 / -3,2 / -2,0 / -1,-2 / -3,0 /", "Odd": "0,-2 / -2,0 / -1,0 / 2,0 / -2,-1 / -3,0 / -1,1"}, {"name": "Barrel / Right Fist", "diagram": "CcEECcCcEECcECcECcCcEECc", "diagramF": "CcEECcCcECcECcEECcCcEECc", "Even": "2,-3 / 0,2 / -2,-1 / -2,2 / -1,0 / -3,-3 /", "Odd": "2,-3 / 0,2 / 0,1 / 0,-2 / -2,-1 / 3,3 /"}, {"name": "Barrel / Left Fist", "diagram": "CcEECcCcEECcCcEECcCcECcE", "diagramF": "ECcECcCcEECcCcEECcCcEECc", "Even": "-2,-3 / 0,-2 / 2,1 / 2,-2 / 1,0 / -3,-3 /", "Odd": "-2,-3 / 0,-2 / 0,-1 / 0,2 / -1,-2 / -3,-3 /"}, {"name": "Right Fist / Right Fist", "diagram": "CcEECcECcECcECcECcCcEECc", "diagramF": "CcEECcCcECcECcECcECcEECc", "Even": "0,-4 / -4,0 / 2,0 / -2,0 / 1,0 / 3,0 / -1,1", "Odd": "2,6 / 2,0 / -2,0 / 2,0 / -1,0 / -3,0 /"}, {"name": "Left Fist / Left Fist", "diagram": "CcECcECcEECcCcEECcCcECcE", "diagramF": "ECcECcCcEECcCcEECcECcECc", "Even": "6,-2 / 4,0 / -2,0 / 2,0 / -1,0 / -3,0 /", "Odd": "4,0 / -2,0 / 2,0 / -2,0 / 1,0 / 3,0 / -1,1"}, {"name": "Muffin / Kite", "diagram": "CcCcEEECcCcEECcECcCcECcE", "diagramF": "ECcECcCcECcEECcCcEEECcCc", "Even": "0,3 / 2,1 / 0,-2 / 2,0 / -1,-2 / -3,-3 /", "Odd": "0,3 / 2,-1 / 0,2 / -2,0 / -2,-1 / 3,3 /"}, {"name": "Muffin / Barrel", "diagram": "CcCcEEECcCcECcEECcCcEECc", "diagramF": "CcEECcCcEECcECcCcEEECcCc", "Even": "0,-2 / 2,-1 / -2,0 / -2,3 / -2,-1 / -3,0 / -1,1", "Odd": "0,-2 / -2,0 / 0,2 / 2,-3 / -2,-1 / -3,0 / -1,1"}, {"name": "Left Fist / Square", "diagram": "CcECcECcEECcCcECcECcECcE", "diagramF": "ECcECcECcECcCcEECcECcECc", "Even": "-2,0 / 0,-2 / 0,1 / 0,2 / -1,0 / 0,-3 /", "Odd": "-2,0 / 0,4 / -1,-2 / 0,2 / -2,-1 / 0,-3 / -1,1"}, {"name": "Right Fist / Square", "diagram": "CcEECcECcECcCcECcECcECcE", "diagramF": "ECcECcECcECcCcECcECcEECc", "Even": "2,1 / -4,0 / 1,2 / -2,0 / -1,-2 / -3,0 /", "Odd": "2,1 / 2,0 / 0,-1 / -2,0 / 1,0 / 3,0 / -1,1"}, {"name": "7-1 / Star", "diagram": "ECcEEEEEEECcCcCcCcCcCcCc", "diagramF": "CcCcCcCcCcCcCcEEEEEEECcE", "Even": "/ 0,-2 / -1,-2 / 2,-3 / -2,-1 / -3,0 / -1,1", "Odd": "0,2 / 0,-2 / -1,-2 / 2,-3 / -2,-1 / -3,0 / -1,1"}, {"name": "5-3 / Star", "diagram": "ECcEEEEECcEECcCcCcCcCcCc", "diagramF": "CcCcCcCcCcCcEECcEEEEECcE", "Even": "-4,2 / 2,-2 / -3,-2 / -2,3 / -1,-2 / -3,0 /", "Odd": "1,2 / 4,0 / 1,0 / 3,-2 / 2,1 / 0,3 /"}, {"name": "2-2-2 / Perpendicular Edges", "diagram": "EECcEECcEECcECcECcCcCcCc", "diagramF": "CcCcCcCcECcECcEECcEECcEE", "Even": "0,2 / 1,0 / -2,0 / 0,2 / 0,-1 / 0,-3 / -1,1", "Odd": "/ -1,0 / 2,0 / 0,-2 / 0,1 / 0,3 /"}, {"name": "2-2-2 / Parallel Edges", "diagram": "EECcEECcEECcECcCcECcCcCc", "diagramF": "CcCcCcECcCcECcEECcEECcEE", "Even": "-2,0 / -3,0 / 0,-2 / 0,2 / 0,-1 / 0,-3 / -1,1", "Odd": "-2,0 / 3,0 / 0,2 / 0,-2 / 0,1 / 0,3 /"}, {"name": "Kite / Square", "diagram": "CcECcEECcECcCcECcECcECcE", "diagramF": "ECcECcECcECcCcECcEECcECc", "Even": "3,1 / -1,0 / 2,0 / -2,0 / 2,0 / -1,0 / -3,0 /", "Odd": "3,0 / 1,0 / -2,0 / 2,0 / -2,0 / 1,0 / 3,0 / -1,1"}, {"name": "Barrel / Square", "diagram": "CcEECcCcEECcCcECcECcECcE", "diagramF": "ECcECcECcECcCcEECcCcEECc", "Even": "0,1 / 2,0 / 2,0 / -2,0 / 2,0 / -1,0 / -3,0 /", "Odd": "/ -2,0 / -2,0 / 2,0 / -2,0 / 1,0 / 3,0 / -1,1"}, {"name": "Square / Square", "diagram": "CcECcECcECcEECcECcECcECc", "diagramF": "CcECcECcECcEECcECcECcECc", "Even": null, "Odd": "/ 3,3 / 1,2 / 2,-2 / -2,2 / -1,-2 / -3,-3 /"}, {"name": "Right Fist / Left Fist", "diagram": "cEECcECcECcCECcEECcCcECc", "diagramF": "CcECcCcEECcEcCcECcECcEEC", "Even": "-3,-3 / -2,2 / 2,-2 / 4,-1 / -3,0 / 5,-5", "Odd": "-5,2 / 0,-3 / 5,-5"}, {"name": "Right Pawn / Left Pawn", "diagram": "ECcCcCcECcEEEECcECcCcCcE", "diagramF": "ECcCcCcECcEEEECcECcCcCcE", "Even": "-5,5 / 4,-1 / -3,0 / 5,-5", "Odd": "5,-5 / 2,-2 / 4,-1 / -3,0 / 5,-5"}];
+var CSP_FAMILIES = [{"label": "Square 家族", "names": ["Barrel / Square", "Kite / Square", "Left Fist / Square", "Left Pawn / Square", "Muffin / Square", "Right Fist / Square", "Right Pawn / Square", "Scallop / Square", "Shield / Square", "Square / Square"]}, {"label": "Star 家族（6-star）", "names": ["4-4 / Star", "5-3 / Star", "6-2 / Star", "7-1 / Star", "8 / Star"]}, {"label": "Paired Edges", "names": ["2-2-2 / Paired Edges", "3-1-2 / Paired Edges", "3-2-1 / Paired Edges", "3-3 / Paired Edges", "4-1-1 / Paired Edges", "6 / Paired Edges", "Left 4-2 / Paired Edges", "Left 5-1 / Paired Edges", "Right 4-2 / Paired Edges", "Right 5-1 / Paired Edges"]}, {"label": "Perpendicular Edges", "names": ["2-2-2 / Perpendicular Edges", "3-1-2 / Perpendicular Edges", "3-2-1 / Perpendicular Edges", "3-3 / Perpendicular Edges", "4-1-1 / Perpendicular Edges", "6 / Perpendicular Edges", "Left 4-2 / Perpendicular Edges", "Left 5-1 / Perpendicular Edges", "Right 4-2 / Perpendicular Edges", "Right 5-1 / Perpendicular Edges"]}, {"label": "Parallel Edges", "names": ["2-2-2 / Parallel Edges", "3-1-2 / Parallel Edges", "3-2-1 / Parallel Edges", "3-3 / Parallel Edges", "4-1-1 / Parallel Edges", "6 / Parallel Edges", "Left 4-2 / Parallel Edges", "Left 5-1 / Parallel Edges", "Right 4-2 / Parallel Edges", "Right 5-1 / Parallel Edges"]}, {"label": "Scallop 家族", "names": ["Scallop / Barrel", "Scallop / Kite", "Scallop / Left Fist", "Scallop / Left Pawn", "Scallop / Muffin", "Scallop / Right Fist", "Scallop / Right Pawn", "Scallop / Scallop", "Scallop / Shield"]}, {"label": "Shield 家族", "names": ["Shield / Barrel", "Shield / Kite", "Shield / Left Fist", "Shield / Muffin", "Shield / Right Fist", "Shield / Shield"]}, {"label": "Pawn 家族", "names": ["Left Pawn / Barrel", "Left Pawn / Kite", "Left Pawn / Left Fist", "Left Pawn / Left Pawn", "Left Pawn / Muffin", "Left Pawn / Right Fist", "Left Pawn / Right Pawn", "Left Pawn / Shield", "Right Pawn / Barrel", "Right Pawn / Kite", "Right Pawn / Left Fist", "Right Pawn / Left Pawn", "Right Pawn / Muffin", "Right Pawn / Right Fist", "Right Pawn / Right Pawn", "Right Pawn / Shield"]}, {"label": "Fist 家族", "names": ["Left Fist / Left Fist", "Left Fist / Right Fist", "Right Fist / Left Fist", "Right Fist / Right Fist"]}, {"label": "Kite 家族", "names": ["Kite / Barrel", "Kite / Kite", "Kite / Left Fist", "Kite / Right Fist"]}, {"label": "Barrel 家族", "names": ["Barrel / Barrel", "Barrel / Left Fist", "Barrel / Right Fist"]}, {"label": "Muffin 家族", "names": ["Muffin / Barrel", "Muffin / Kite", "Muffin / Left Fist", "Muffin / Muffin", "Muffin / Right Fist"]}];
+
+/*CORE-BEGIN*/
+/* Square-1 CSP core logic, ported faithfully from the verified Python:
+   cubingpro-main/hello/sq1/jaap.py (FullPosition), sq1_sim.py (parse/apply),
+   sq1_cale_verify.py (seq16/count_parts/pattern/flip/can_twist/is_cube),
+   sq1_csp_exercises_gen.py (gen_scramble/align/six_counts/alg handling).
+   Internal piece letters are counting keys only; never shown in the UI. */
+'use strict';
+var SOLVED_POS = [0,0,8,1,1,9,2,2,10,3,3,11,12,4,4,13,5,5,14,6,6,15,7,7];
+
+function FullPosition() { this.pos = SOLVED_POS.slice(); this.middle = 1; }
+FullPosition.prototype.doTop = function (m) {
+  m = ((m % 12) + 12) % 12;
+  while (m-- > 0) { var c = this.pos[11]; for (var i = 11; i > 0; i--) this.pos[i] = this.pos[i-1]; this.pos[0] = c; }
+};
+FullPosition.prototype.doBot = function (m) {
+  m = ((m % 12) + 12) % 12;
+  while (m-- > 0) { var c = this.pos[23]; for (var i = 23; i > 12; i--) this.pos[i] = this.pos[i-1]; this.pos[12] = c; }
+};
+FullPosition.prototype.isTwistable = function () {
+  var p = this.pos;
+  return p[0] !== p[11] && p[5] !== p[6] && p[12] !== p[23] && p[17] !== p[18];
+};
+FullPosition.prototype.doTwist = function () {
+  if (!this.isTwistable()) return false;
+  for (var i = 6; i < 12; i++) { var c = this.pos[i]; this.pos[i] = this.pos[i+6]; this.pos[i+6] = c; }
+  this.middle = -this.middle;
+  return true;
+};
+FullPosition.prototype.getShape = function () {
+  var s = 0;
+  for (var i = 0; i < 24; i++) if (this.pos[i] >= 8) s |= (1 << (23 - i));
+  return s;
+};
+FullPosition.prototype.getParityOdd = function () {
+  var p = false, i = 0;
+  while (i < 24) {
+    var j = i;
+    while (j < 24) {
+      if (this.pos[j] < this.pos[i]) p = !p;
+      if (this.pos[j] < 8) j++;
+      j++;
+    }
+    if (this.pos[i] < 8) i++;
+    i++;
+  }
+  return p;
+};
+var SOLVED_SHAPE = new FullPosition().getShape();
+function isCube(p) { return p.getShape() === SOLVED_SHAPE; }
+function clone(p) { var q = new FullPosition(); q.pos = p.pos.slice(); q.middle = p.middle; return q; }
+function flipState(p) {
+  var q = new FullPosition();
+  q.pos = p.pos.slice().reverse();
+  q.middle = 2 - p.middle;
+  return q;
+}
+function canTwist(pos) {
+  return pos[5] !== pos[6] && pos[11] !== pos[0] && pos[17] !== pos[18] && pos[23] !== pos[12];
+}
+
+/* --- notation parser (a,b) / format, as in sq1_sim.parse --- */
+function parseAlg(alg) {
+  var ops = [], re = /\/|\([^)]*\)|[^\s/()]+/g, m;
+  var s = alg.replace(/\*/g, '');
+  while ((m = re.exec(s)) !== null) {
+    var tok = m[0];
+    if (tok === '/') ops.push({ slice: true });
+    else {
+      var inner = tok.replace(/[()]/g, '');
+      if (inner.indexOf(',') >= 0) {
+        var ab = inner.split(',');
+        ops.push({ a: parseInt(ab[0], 10), b: parseInt(ab[1], 10) });
+      } else throw new Error('unparseable token ' + tok);
+    }
+  }
+  return ops.filter(function (o) { return o.slice || o.a !== 0 || o.b !== 0; });
+}
+function applyOps(p, ops) {
+  for (var i = 0; i < ops.length; i++) {
+    var op = ops[i];
+    if (op.slice) { if (!p.doTwist()) return false; }
+    else { if (op.a) p.doTop(op.a); if (op.b) p.doBot(op.b); }
+  }
+  return true;
+}
+
+/* --- counting (sq1_cale_verify + sq1_csp_exercises_gen) --- */
+var CLET = 'ABCDUVWZ', ELET = 'ABCDUVWZ';
+var YELLOW = { A:1, B:1, C:1, D:1 }, WHITE = { U:1, V:1, W:1, Z:1 };
+var OPP = { A:'C', C:'A', B:'D', D:'B', U:'W', W:'U', V:'Z', Z:'V' };
+var GOOD = { AB:1, BA:1, CD:1, DC:1, UV:1, VU:1, WZ:1, ZW:1 };
+var PP = {};
+[['A','C'],['B','A'],['D','A'],['C','B'],['D','B'],['D','C'],
+ ['U','W'],['V','U'],['Z','U'],['W','V'],['Z','V'],['Z','W']].forEach(function (pr) {
+  PP[pr[0] + pr[1]] = 1;
+});
+function pp(x, y) { return PP[x + y] ? 1 : 0; }
+function qp(q) { return (pp(q[0], q[1]) + pp(q[2], q[3])) % 2; }
+function quad(q) {
+  var nw = q.filter(function (c) { return YELLOW[c]; }).length; /* Python WHITE=ABCD here */
+  if (nw === 0 || nw === 4) return [qp(q), false];
+  if (nw === 2) {
+    var pat = q.map(function (c) { return YELLOW[c] ? 'W' : 'Y'; }).join('');
+    if (pat === 'WWYY' || pat === 'YYWW') return [qp(q), false];
+    if (pat === 'WYYW' || pat === 'YWWY') return [(pp(q[1], q[2]) + pp(q[0], q[3])) % 2, false];
+    return [(pp(q[0], q[2]) + pp(q[1], q[3]) + 1) % 2, false];
+  }
+  return [null, true];
+}
+function cale(L) {
+  var q1 = L.slice(0, 4), q2 = L.slice(4);
+  var r1 = quad(q1), r2 = quad(q2);
+  if (r1[1] || r2[1]) {
+    function fix(q) {
+      var ws = q.filter(function (c) { return YELLOW[c]; });
+      if (ws.length === 3) {
+        var m = 'ABCD'.split('').filter(function (c) { return ws.indexOf(c) < 0; })[0];
+        return q.map(function (c) { return WHITE[c] ? m : c; });
+      }
+      var ys = q.filter(function (c) { return WHITE[c]; });
+      var m2 = 'UVWZ'.split('').filter(function (c) { return ys.indexOf(c) < 0; })[0];
+      return q.map(function (c) { return YELLOW[c] ? m2 : c; });
+    }
+    return (qp(fix(q1)) + qp(fix(q2)) + 1) % 2;
+  }
+  return (r1[0] + r2[0]) % 2;
+}
+function seq16(pos) {
+  var seen = {}, out = [];
+  for (var s = 0; s < 24; s++) {
+    var pc = pos[s];
+    if (!seen[pc]) { seen[pc] = 1; out.push(pc); }
+  }
+  return out;
+}
+function layerK(pieces) {
+  var e = 0, tot = 0;
+  pieces.forEach(function (pc) { if (pc >= 8) e++; else tot += e; });
+  return tot % 2;
+}
+function countParts(p) {
+  var s16 = seq16(p.pos), seen = {}, uPieces = [], s, pc;
+  for (s = 0; s < 12; s++) {
+    pc = p.pos[s];
+    if (!seen[pc]) { seen[pc] = 1; uPieces.push(pc); }
+  }
+  var dPieces = s16.slice(uPieces.length);
+  var corners = s16.filter(function (x) { return x < 8; }).map(function (x) { return CLET[x]; });
+  var edges = s16.filter(function (x) { return x >= 8; }).map(function (x) { return ELET[x - 8]; });
+  var K = (layerK(uPieces) + layerK(dPieces)) % 2;
+  var total = (cale(corners) + cale(edges) + K) % 2;
+  return { corners: corners, edges: edges, K: K, total: total };
+}
+function countParity(p) { return countParts(p).total; }
+function pattern(pos) {
+  var out = '';
+  for (var s = 0; s < 24; s++) {
+    var pc = pos[s];
+    if (pc >= 8) out += 'E';
+    else {
+      var prev = (s % 12 !== 0) ? pos[s - 1] : pos[s + 11];
+      out += (prev !== pc) ? 'C' : 'c';
+    }
+  }
+  return out;
+}
+function scanDetail(seq, color) {
+  var sub = seq.filter(function (c) { return color[c]; }).slice(0, 3);
+  var pair = null;
+  for (var i = 0; i < 3; i++) for (var j = i + 1; j < 3; j++)
+    if (OPP[sub[i]] === sub[j]) pair = [i, j];
+  var drop = { '0,1': 1, '0,2': 0, '1,2': 2 }[pair.join(',')];
+  var rem = sub.filter(function (_, k) { return k !== drop; });
+  return { sub: sub, pair: pair, cross: sub[drop], rem: rem,
+           score: GOOD[rem.join('')] ? 1 : 0 };
+}
+function colorDetail(seq) {
+  var yi = [];
+  seq.forEach(function (c, i) { if (YELLOW[c]) yi.push(i); });
+  var ys = yi.map(function (i) { return seq[i]; });
+  var g1 = seq.slice(yi[0] + 1, yi[1]).filter(function (c) { return WHITE[c]; });
+  var g2 = seq.slice(yi[2] + 1, yi[3]).filter(function (c) { return WHITE[c]; });
+  return { yellows: ys, gap1: g1, gap2: g2, score: (g1.length + g2.length) % 2 };
+}
+function sixCounts(corners, edges) {
+  return {
+    ye: scanDetail(edges, YELLOW), we: scanDetail(edges, WHITE), ce: colorDetail(edges),
+    yc: scanDetail(corners, YELLOW), wc: scanDetail(corners, WHITE), cc: colorDetail(corners)
+  };
+}
+
+/* --- pair table (embedded verified data) --- */
+var PAIRS = {};       /* name -> {diagram, diagramF, Even, Odd} */
+var DIAGRAMS = {};    /* pattern -> [{name, mirrored}] */
+CSP_PAIR_DATA.forEach(function (d) {
+  PAIRS[d.name] = d;
+  (DIAGRAMS[d.diagram] = DIAGRAMS[d.diagram] || []).push({ name: d.name, mirrored: false });
+  (DIAGRAMS[d.diagramF] = DIAGRAMS[d.diagramF] || []).push({ name: d.name, mirrored: true });
+});
+
+/* --- scramble generation (gen_scramble port) --- */
+function randint(rng, lo, hi) { return lo + Math.floor(rng() * (hi - lo + 1)); }
+function normTurn(x) { return ((x + 5) % 12 + 12) % 12 - 5; }
+function genScramble(rng, slices) {
+  slices = slices || 14;
+  var p = new FullPosition(), ops = [], done = 0, guard = 0, pa = 0, pb = 0;
+  while (done < slices && guard < 2000) {
+    guard++;
+    var a = randint(rng, -6, 6), b = randint(rng, -6, 6);
+    if (a) p.doTop(a);
+    if (b) p.doBot(b);
+    pa += a; pb += b;
+    var na = normTurn(pa), nb = normTurn(pb);
+    if (canTwist(p.pos) && (na !== 0 || nb !== 0)) {
+      ops.push([na, nb]); p.doTwist(); done++; pa = 0; pb = 0;
+    }
+  }
+  return { state: p, ops: ops };
+}
+function scrambleStr(ops) {
+  return ops.map(function (o) { return '(' + normTurn(o[0]) + ', ' + normTurn(o[1]) + ') /'; }).join(' ');
+}
+function align(p) {
+  /* Same search order and result as rotating the state through all
+     (a, b) in sq1_csp_exercises_gen.align, but the boundary-aware
+     pattern of a rotated layer is exactly the rotated pattern string
+     (prev-slot relation is cyclic within a layer), so test strings
+     first and build the aligned state once. */
+  var pat = pattern(p.pos), top = pat.slice(0, 12), bot = pat.slice(12);
+  function rotRight(s, k) { return k === 0 ? s : s.slice(12 - k) + s.slice(0, 12 - k); }
+  for (var a = 0; a < 12; a++) {
+    var rt = rotRight(top, a);
+    for (var b = 0; b < 12; b++) {
+      var hit = DIAGRAMS[rt + rotRight(bot, b)];
+      if (hit) {
+        var q = clone(p);
+        if (a) q.doTop(a);
+        if (b) q.doBot(b);
+        return { state: q, a: a, b: b, name: hit[0].name, mirrored: hit[0].mirrored };
+      }
+    }
+  }
+  return null;
+}
+
+/* Generate one trainer case by rejection sampling.
+   opts: {selected: {name:true}, parity: 'Even'|'Odd'|'Random', fixedName: name|null,
+          rng, maxAttempts}
+   Returns case object or null if attempts exhausted. */
+function generateCase(opts) {
+  var rng = opts.rng || Math.random;
+  var maxAttempts = opts.maxAttempts || 20000;
+  for (var attempt = 1; attempt <= maxAttempts; attempt++) {
+    var g = genScramble(rng, 14);
+    var al = align(g.state);
+    if (!al) continue;
+    if (opts.fixedName && al.name !== opts.fixedName) continue;
+    if (!opts.fixedName && opts.selected && !opts.selected[al.name]) continue;
+    /* Counting state: if the shape matched the flipped diagram, the page
+       procedure is to flip the puzzle over, then count and execute the
+       row algorithm. */
+    var counting = al.mirrored ? flipState(al.state) : al.state;
+    var parts = countParts(counting);
+    var parity = parts.total ? 'Odd' : 'Even';
+    if (opts.parity && opts.parity !== 'Random' && parity !== opts.parity) continue;
+    var alg = PAIRS[al.name][parity]; /* may be null: Square/Square Even */
+    if (alg) {
+      var r = clone(counting);
+      if (!applyOps(r, parseAlg(alg)) || !isCube(r) || r.getParityOdd()) continue;
+    }
+    var six = sixCounts(parts.corners, parts.edges);
+    return {
+      scramble: scrambleStr(g.ops),
+      alignA: normTurn(al.a), alignB: normTurn(al.b),
+      name: al.name, mirrored: al.mirrored,
+      parity: parity, total: parts.total, K: parts.K,
+      corners: parts.corners, edges: parts.edges, six: six,
+      alg: alg, pos: counting.pos.slice(), middle: counting.middle,
+      attempts: attempt
+    };
+  }
+  return null;
+}
+/*CORE-END*/
+
+/* ===== Trainer UI ===== */
+(function () {
+  'use strict';
+  var SIDES = {
+    c: { A:'go', B:'ob', C:'br', D:'rg', U:'gr', V:'rb', W:'bo', Z:'og' },
+    e: { A:'o', B:'b', C:'r', D:'g', U:'g', V:'r', W:'b', Z:'o' }
+  };
+  var SIDE_ZH = { g:'绿', o:'橙', b:'蓝', r:'红' };
+  var DOT = { g:'#22c55e', o:'#f97316', b:'#3b82f6', r:'#ef4444' };
+  var FAMILIES = CSP_FAMILIES; /* [{label, names:[...]}] */
+
+  var $ = function (id) { return document.getElementById(id); };
+  var selected = {};
+  Object.keys(PAIRS).forEach(function (n) { selected[n] = true; });
+  var parityChoice = 'Random';
+  var current = null, answered = false, revealed = false;
+  var timerStart = 0, timerInt = null, elapsed = 0;
+
+  var stats = { attempts: 0, correct: 0, totalTime: 0 };
+  try {
+    var saved = JSON.parse(localStorage.getItem('csp-trainer-stats') || 'null');
+    if (saved && typeof saved.attempts === 'number') stats = saved;
+  } catch (e) { /* in-memory only */ }
+  function saveStats() {
+    try { localStorage.setItem('csp-trainer-stats', JSON.stringify(stats)); } catch (e) {}
+  }
+  function renderStats() {
+    var acc = stats.attempts ? Math.round(100 * stats.correct / stats.attempts) + '%' : '—';
+    var avg = stats.attempts ? (stats.totalTime / stats.attempts).toFixed(1) + 's' : '—';
+    $('stats').textContent = '已练 ' + stats.attempts + ' · 答对 ' + stats.correct +
+      ' · 正确率 ' + acc + ' · 平均 ' + avg;
+  }
+
+  /* --- color chips (letters stay internal) --- */
+  function isYellow(letter) { return 'ABCD'.indexOf(letter) >= 0; }
+  function pieceName(letter, kind) {
+    var sides = SIDES[kind][letter].split('').map(function (c) { return SIDE_ZH[c]; }).join('');
+    return (isYellow(letter) ? '黄' : '白') + sides;
+  }
+  function chip(letter, kind) {
+    var dots = SIDES[kind][letter].split('').map(function (c) {
+      return '<span style="color:' + DOT[c] + '">●</span>';
+    }).join('');
+    return '<span class="chip' + (isYellow(letter) ? ' chip-y' : ' chip-w') +
+      '" title="' + pieceName(letter, kind) + '">' + dots + '</span>';
+  }
+  function chips(seq, kind) {
+    return seq.map(function (c) { return chip(c, kind); }).join('');
+  }
+
+  /* --- diagram: two side-by-side layers, actual piece colors --- */
+  function layerPieces(pos, layer) {
+    var base = layer * 12, pieces = [], seen = {};
+    for (var s = 0; s < 12; s++) {
+      var pc = pos[base + s];
+      if (seen[pc]) continue;
+      seen[pc] = 1;
+      pieces.push({ pc: pc, start: s, width: pc < 8 ? 2 : 1 });
+    }
+    return pieces;
+  }
+  function layerSvg(pos, layer, cx, cy, r, sign) {
+    function pt(a, rr) { return [cx + sign * rr * Math.sin(a), cy + rr * Math.cos(a)]; }
+    var out = '';
+    layerPieces(pos, layer).forEach(function (piece) {
+      var a0 = piece.start * Math.PI / 6, a1 = (piece.start + piece.width) * Math.PI / 6;
+      var am = (a0 + a1) / 2;
+      var isCorner = piece.pc < 8;
+      var rr = r * (isCorner ? 1.12 : 0.94);
+      var p0 = pt(a0, rr), p1 = pt(a1, rr), d;
+      if (isCorner) {
+        var pm = pt(am, r * 1.3);
+        d = 'M' + cx + ',' + cy + ' L' + p0[0].toFixed(1) + ',' + p0[1].toFixed(1) +
+            ' L' + pm[0].toFixed(1) + ',' + pm[1].toFixed(1) +
+            ' L' + p1[0].toFixed(1) + ',' + p1[1].toFixed(1) + ' Z';
+      } else {
+        var sweep = sign < 0 ? 1 : 0;
+        d = 'M' + cx + ',' + cy + ' L' + p0[0].toFixed(1) + ',' + p0[1].toFixed(1) +
+            ' A' + rr.toFixed(1) + ',' + rr.toFixed(1) + ' 0 0 ' + sweep + ' ' +
+            p1[0].toFixed(1) + ',' + p1[1].toFixed(1) + ' Z';
+      }
+      var yellowPiece = (piece.pc % 8) < 4;
+      var fill = yellowPiece ? '#fcd34d' : '#ffffff';
+      out += '<path d="' + d + '" fill="' + fill + '" stroke="#374151" stroke-width="1.4"/>';
+      /* side-color dots */
+      var letter = 'ABCDUVWZ'[piece.pc % 8];
+      var sides = SIDES[isCorner ? 'c' : 'e'][letter].split('');
+      var dm = pt(am, r * 0.66);
+      sides.forEach(function (c, i) {
+        var off = (i - (sides.length - 1) / 2) * 11;
+        out += '<circle cx="' + (dm[0] + off).toFixed(1) + '" cy="' + dm[1].toFixed(1) +
+               '" r="4.2" fill="' + DOT[c] + '" stroke="#fff" stroke-width="1"/>';
+      });
+      if (piece.start === 0) {
+        var gm = pt(am, r * 0.88);
+        out += '<circle cx="' + gm[0].toFixed(1) + '" cy="' + gm[1].toFixed(1) +
+               '" r="4.6" fill="#16a34a" stroke="#fff" stroke-width="1.6"/>';
+      }
+    });
+    var sx = pt(0, r * 1.42);
+    out += '<line x1="' + cx + '" y1="' + (cy + r * 1.3) + '" x2="' + sx[0].toFixed(1) +
+           '" y2="' + sx[1].toFixed(1) + '" stroke="#dc2626" stroke-width="3"/>';
+    return out;
+  }
+  function diagramSvg(pos) {
+    var w = 340, h = 205, r = 66, cy = 92;
+    return '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="形状图">' +
+      layerSvg(pos, 0, 88, cy, r, -1) + layerSvg(pos, 1, 252, cy, r, 1) +
+      '<text x="88" y="' + (h - 6) + '" font-size="13" text-anchor="middle" class="svg-label">上层（从上看）</text>' +
+      '<text x="252" y="' + (h - 6) + '" font-size="13" text-anchor="middle" class="svg-label">下层（从下看）</text>' +
+      '</svg>';
+  }
+
+  /* --- reveal text --- */
+  function permWalk(seq, kind, detail, colorWord) {
+    var row = kind === 'e' ? '棱行' : '角行';
+    var same = detail.score === 1;
+    return row + '：' + chips(seq, kind) + '<br>前 3 个' + colorWord + '：' +
+      chips(detail.sub, kind) + '。对面一对 ' + chip(detail.sub[detail.pair[0]], kind) + '–' +
+      chip(detail.sub[detail.pair[1]], kind) + ' 在第 ' + (detail.pair[0] + 1) + '、' +
+      (detail.pair[1] + 1) + ' 位 → 划掉 ' + chip(detail.cross, kind) + '。剩 ' +
+      chips(detail.rem, kind) + '，' + (same ? '同一组' : '不同组') +
+      ' → <b>' + detail.score + ' 分</b>';
+  }
+  function colorWalk(seq, kind, detail) {
+    var row = kind === 'e' ? '棱行' : '角行';
+    var ys = detail.yellows, s = detail.gap1.length + detail.gap2.length;
+    return row + '：' + chips(seq, kind) + '<br>黄按顺序：' + chips(ys, kind) + '。' +
+      chip(ys[0], kind) + ' 和 ' + chip(ys[1], kind) + ' 之间 ' + detail.gap1.length + ' 个白' +
+      (detail.gap1.length ? '（' + chips(detail.gap1, kind) + '）' : '') + '；' +
+      chip(ys[2], kind) + ' 和 ' + chip(ys[3], kind) + ' 之间 ' + detail.gap2.length + ' 个白' +
+      (detail.gap2.length ? '（' + chips(detail.gap2, kind) + '）' : '') +
+      '。合计 ' + s + '（中间间隔不数），' + (s % 2 ? '奇数' : '偶数') +
+      ' → <b>' + detail.score + ' 分</b>';
+  }
+  function revealHtml(c) {
+    var six = c.six;
+    var stages = [
+      ['黄棱排列', permWalk(c.edges, 'e', six.ye, '黄')],
+      ['棱颜色 parity', colorWalk(c.edges, 'e', six.ce)],
+      ['白棱排列', permWalk(c.edges, 'e', six.we, '白')],
+      ['黄角排列', permWalk(c.corners, 'c', six.yc, '黄')],
+      ['角颜色 parity', colorWalk(c.corners, 'c', six.cc)],
+      ['白角排列', permWalk(c.corners, 'c', six.wc, '白')]
+    ];
+    var es = six.ye.score + six.we.score + six.ce.score;
+    var cs = six.yc.score + six.wc.score + six.cc.score;
+    var sum = es + cs, total = sum + c.K;
+    var html = '<div class="reveal-title">' + c.name +
+      (c.K ? ' <span class="flip-badge">flip +1</span>' : '') + '</div>';
+    stages.forEach(function (st) {
+      html += '<div class="stage"><div class="stage-name">' + st[0] + '</div>' +
+              '<div class="stage-body">' + st[1] + '</div></div>';
+    });
+    html += '<div class="total-line">棱行 ' + es + ' + 角行 ' + cs + ' = ' + sum +
+      (c.K ? '，flip 标记 +1' : '，无 flip 标记') + '。总数 ' + total + '，' +
+      (total % 2 ? '奇数' : '偶数') + ' → <b>' + c.parity + '</b></div>';
+    if (c.alg) {
+      html += '<div class="alg-label">' + c.parity + ' 公式</div>' +
+              '<div class="alg">' + c.alg + '</div>' +
+              '<div class="alg-note">做完后是 cube shape，parity 修好。</div>';
+    } else {
+      html += '<div class="alg-note">已经是 cube shape 且 parity 为 Even，不需要公式。</div>';
+    }
+    return html;
+  }
+
+  /* --- flow --- */
+  function stopTimer() { if (timerInt) { clearInterval(timerInt); timerInt = null; } }
+  function startTimer() {
+    stopTimer();
+    timerStart = performance.now(); elapsed = 0;
+    $('timer').textContent = '0.0s';
+    timerInt = setInterval(function () {
+      elapsed = (performance.now() - timerStart) / 1000;
+      $('timer').textContent = elapsed.toFixed(1) + 's';
+    }, 50);
+  }
+  function showCase(c) {
+    current = c; answered = false; revealed = false;
+    $('scramble').textContent = c.scramble;
+    var alignText = '对齐：转 (' + c.alignA + ', ' + c.alignB + ')';
+    if (c.mirrored) alignText += '，形状上下颠倒，再翻个面';
+    alignText += '。红线是切口缝，绿点是起始块。';
+    $('align-note').textContent = alignText;
+    $('diagram').innerHTML = diagramSvg(c.pos);
+    $('feedback').textContent = '';
+    $('feedback').className = 'feedback';
+    $('reveal').style.display = 'none';
+    $('reveal').innerHTML = '';
+    $('guess-even').disabled = false;
+    $('guess-odd').disabled = false;
+    $('show-answer').disabled = false;
+    $('same-same').disabled = true;
+    $('same-opp').disabled = true;
+    startTimer();
+  }
+  function newScramble(fixedName, parity) {
+    var selCount = Object.keys(selected).filter(function (n) { return selected[n]; }).length;
+    if (!fixedName && selCount === 0) {
+      $('feedback').textContent = '先在下面勾选至少一个形状。';
+      $('feedback').className = 'feedback bad';
+      return;
+    }
+    $('new-scramble').disabled = true;
+    $('feedback').textContent = '生成中…';
+    $('feedback').className = 'feedback';
+    /* let the button state paint before the (usually instant) search */
+    setTimeout(function () {
+      var c = generateCase({
+        selected: selected, parity: parity || parityChoice,
+        fixedName: fixedName || null, maxAttempts: 60000
+      });
+      $('new-scramble').disabled = false;
+      if (!c) {
+        stopTimer();
+        $('feedback').textContent = '抽了 60000 把没找到符合的，选的形状太窄了，放宽一点再试。';
+        $('feedback').className = 'feedback bad';
+        return;
+      }
+      showCase(c);
+    }, 10);
+  }
+  function finishReveal() {
+    revealed = true;
+    $('reveal').innerHTML = revealHtml(current);
+    $('reveal').style.display = '';
+    $('show-answer').disabled = true;
+    $('same-same').disabled = false;
+    $('same-opp').disabled = false;
+  }
+  function guess(parity) {
+    if (!current || answered) return;
+    answered = true;
+    stopTimer();
+    elapsed = (performance.now() - timerStart) / 1000;
+    $('timer').textContent = elapsed.toFixed(1) + 's';
+    var right = parity === current.parity;
+    stats.attempts++;
+    if (right) stats.correct++;
+    stats.totalTime += elapsed;
+    saveStats(); renderStats();
+    $('feedback').textContent = right
+      ? '对了！' + current.parity + '，用时 ' + elapsed.toFixed(1) + 's'
+      : '错了，是 ' + current.parity + '，用时 ' + elapsed.toFixed(1) + 's';
+    $('feedback').className = 'feedback ' + (right ? 'good' : 'bad');
+    $('guess-even').disabled = true;
+    $('guess-odd').disabled = true;
+    finishReveal();
+  }
+
+  /* --- shape selection UI --- */
+  function buildSelection() {
+    var host = $('families');
+    FAMILIES.forEach(function (fam, fi) {
+      var details = document.createElement('details');
+      details.className = 'family';
+      var summary = document.createElement('summary');
+      var famBox = document.createElement('input');
+      famBox.type = 'checkbox'; famBox.checked = true; famBox.className = 'fam-box';
+      famBox.addEventListener('click', function (ev) { ev.stopPropagation(); });
+      famBox.addEventListener('change', function () {
+        fam.names.forEach(function (n) {
+          selected[n] = famBox.checked;
+          var box = document.querySelector('input[data-pair="' + n + '"]');
+          if (box) box.checked = famBox.checked;
+        });
+        updateSelCount();
+      });
+      summary.appendChild(famBox);
+      summary.appendChild(document.createTextNode(' ' + fam.label + '（' + fam.names.length + '）'));
+      details.appendChild(summary);
+      var grid = document.createElement('div');
+      grid.className = 'pair-grid';
+      fam.names.forEach(function (n) {
+        var label = document.createElement('label');
+        label.className = 'pair-item';
+        var box = document.createElement('input');
+        box.type = 'checkbox'; box.checked = true;
+        box.setAttribute('data-pair', n);
+        box.addEventListener('change', function () {
+          selected[n] = box.checked;
+          var all = fam.names.every(function (x) { return selected[x]; });
+          var none = fam.names.every(function (x) { return !selected[x]; });
+          famBox.checked = all;
+          famBox.indeterminate = !all && !none;
+          updateSelCount();
+        });
+        label.appendChild(box);
+        label.appendChild(document.createTextNode(' ' + n));
+        grid.appendChild(label);
+      });
+      details.appendChild(grid);
+      host.appendChild(details);
+    });
+    updateSelCount();
+  }
+  function updateSelCount() {
+    var n = Object.keys(selected).filter(function (x) { return selected[x]; }).length;
+    $('sel-count').textContent = '已选 ' + n + ' / ' + Object.keys(PAIRS).length + ' 对形状';
+  }
+  function setAll(value) {
+    Object.keys(selected).forEach(function (n) { selected[n] = value; });
+    document.querySelectorAll('input[data-pair]').forEach(function (b) { b.checked = value; });
+    document.querySelectorAll('.fam-box').forEach(function (b) {
+      b.checked = value; b.indeterminate = false;
+    });
+    updateSelCount();
+  }
+
+  /* --- wire up --- */
+  document.querySelectorAll('.seg-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.seg-btn').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      parityChoice = btn.getAttribute('data-parity');
+    });
+  });
+  $('new-scramble').addEventListener('click', function () { newScramble(null, null); });
+  $('guess-even').addEventListener('click', function () { guess('Even'); });
+  $('guess-odd').addEventListener('click', function () { guess('Odd'); });
+  $('show-answer').addEventListener('click', function () {
+    if (!current || revealed) return;
+    stopTimer();
+    $('guess-even').disabled = true;
+    $('guess-odd').disabled = true;
+    answered = true; /* shown answer: not counted in stats */
+    $('feedback').textContent = '答案：' + current.parity + '（这次不计入统计）';
+    $('feedback').className = 'feedback';
+    finishReveal();
+  });
+  $('same-same').addEventListener('click', function () {
+    if (current) newScramble(current.name, current.parity);
+  });
+  $('same-opp').addEventListener('click', function () {
+    if (current) newScramble(current.name, current.parity === 'Even' ? 'Odd' : 'Even');
+  });
+  $('select-all').addEventListener('click', function () { setAll(true); });
+  $('select-none').addEventListener('click', function () { setAll(false); });
+  $('reset-stats').addEventListener('click', function () {
+    stats = { attempts: 0, correct: 0, totalTime: 0 };
+    saveStats(); renderStats();
+  });
+
+  buildSelection();
+  renderStats();
+  newScramble(null, null);
+})();
+
+</script>
+<!-- Analytics exclusion guard: ?notrack=1 opts this browser out of GA (?track=1 undoes). -->
+<script>
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.get('notrack') === '1') localStorage.setItem('cubingpro_notrack', '1');
+      if (q.get('track') === '1') localStorage.removeItem('cubingpro_notrack');
+      if (localStorage.getItem('cubingpro_notrack') === '1') return;
+    } catch (e) {}
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-CK6MWC01K0';
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', 'G-CK6MWC01K0');
+  })();
+</script>
+</body>
+</html>
