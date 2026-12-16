@@ -173,8 +173,8 @@ max-width:90vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 <div class="toast" id="toast"></div>
 
 <script>// FTO core: simulator + notation conversion + renderer.
-// Ported from ~/workspace/fto-simplify-s/fto_sim.py (LowCubes EIF) and
-// fto_notation_build.py face map (LowCubes EIF -> official CIF).
+// Ported from ~/workspace/fto-simplify-s/fto_sim.py (LowCubes EIF).
+// Display notation is native EIF, same as LowCubes / CubeRoot.
 'use strict';
 const FTOCore = (() => {
   const CUT = 1/3;
@@ -199,15 +199,9 @@ const FTOCore = (() => {
     C[i*3+j]=A[i*3]*B[j]+A[i*3+1]*B[3+j]+A[i*3+2]*B[6+j];return C;};
 
   // ---- notation ----
-  // Engine face order [U,F,L,R,B,BL,BR,D] = official CIF naming.
-  const CIF_FACE={U:0,F:1,L:2,R:3,B:4,BL:5,BR:6,D:7};
-  const ENGINE_NAME=['U','F','L','R','B','BL','BR','D'];
-  // LowCubes EIF -> CIF letter (fto_notation_build.py _LC, model-verified)
-  const EIF_TO_CIF={U:'F',F:'D',L:'BL',R:'BR',D:'B',Bl:'L',Br:'R',B:'U'};
-  const CIF_TO_EIF={}; for(const k in EIF_TO_CIF) CIF_TO_EIF[EIF_TO_CIF[k]]=k;
-  // Vertex rotations: EIF Rt axis points at CIF left vertex (U,L,B,BL),
-  // EIF Lt at CIF right vertex (U,R,B,BR), EIF Ft at CIF front (U,F,L,R).
-  const EIF_VERTEX_TO_CIF={Rt:'Lt',Lt:'Rt',Ft:'Ft'};
+  // Engine face indices are internal; EIF names come from
+  // DATA.eifFace (U=1 top, F=7 front, R=6, L=5, D=4, Bl=2, Br=3, B=0).
+  const ENGINE_NAME=['B','U','Bl','Br','D','L','R','F'];
   const MACRO_SPELLING={S:"R' L R L'", "S'":"L R' L' R", H:"R U' R' U", "H'":"U' R U R'"};
 
   function splitToken(tok){
@@ -219,21 +213,6 @@ const FTOCore = (() => {
   const isRotationToken=tok=>{const [b]=splitToken(tok);
     return /^(Uo|Fo|Ro|Lo|Do|Bo|BLo|BRo|Rt|Lt|Ft)$/.test(b);};
 
-  // Convert one EIF token to CIF spelling (macros expanded first by caller).
-  function eifTokenToCif(tok){
-    const [base,suf]=splitToken(tok);
-    if(EIF_VERTEX_TO_CIF[base]) return EIF_VERTEX_TO_CIF[base]+suf;
-    let m=base.match(/^(Bl|Br|U|F|R|L|D|B)(w|s|o)?$/);
-    if(!m) throw new Error('unknown EIF token '+tok);
-    return EIF_TO_CIF[m[1]]+(m[2]||'')+suf;
-  }
-  function cifTokenToEif(tok){
-    const [base,suf]=splitToken(tok);
-    for(const k in EIF_VERTEX_TO_CIF) if(EIF_VERTEX_TO_CIF[k]===base) return k+suf;
-    let m=base.match(/^(BL|BR|U|F|R|L|D|B)(w|s|o)?$/);
-    if(!m) throw new Error('unknown CIF token '+tok);
-    return CIF_TO_EIF[m[1]]+(m[2]||'')+suf;
-  }
   // Expand S/H macros to EIF spelling tokens (verified equivalent in sim).
   function expandMacros(text){
     const out=[];
@@ -248,15 +227,11 @@ const FTOCore = (() => {
     }
     return out;
   }
-  const eifToCif=text=>expandMacros(text).map(eifTokenToCif).join(' ');
-  const cifToEif=text=>text.split(/\s+/).filter(Boolean).map(cifTokenToEif).join(' ');
 
   // ---- simulator (port of fto_sim.py) ----
   function makeSim(data){
     const normals=data.normals, cells=data.cells;
     const eifFace=data.eifFace;
-    // CIF vertex axes: Lt axis = EIF Rt axis, etc.
-    const cifVertexAxes={Lt:data.vertexAxes.Rt, Rt:data.vertexAxes.Lt, Ft:data.vertexAxes.Ft};
     function newState(){ return cells.map(()=>IDENT.slice()); }
     function centroids(R){ return cells.map((c,i)=>matVec(R[i],c.centroid)); }
     function applyStep(R,step){
@@ -277,17 +252,17 @@ const FTOCore = (() => {
       sel.forEach((s,i)=>{ if(s){ R[i]=matMul(M,R[i]); idx.push(i);} });
       return {pieces:idx, axis:norm(axis), angle:step.angle};
     }
-    // token -> primitive steps, dialect 'eif'|'cif'
+    // token -> primitive steps (EIF)
     function tokenSteps(tok,dialect){
       const [base,suf]=splitToken(tok);
-      const faceMap = dialect==='cif'?CIF_FACE:eifFace;
-      const vertexAxes = dialect==='cif'?cifVertexAxes:data.vertexAxes;
+      const faceMap = eifFace;
+      const vertexAxes = data.vertexAxes;
       if(vertexAxes[base]){
         const ang = suf==="'"?-90:(suf==='2'||suf==="2'")?180:90;
         return [{kind:'vertex',axis:vertexAxes[base],angle:ang}];
       }
-      let m=base.match(/^(Bl|Br|BL|BR|U|F|R|L|D|B)(w|s|o)?$/);
-      if(!m || !(m[1] in faceMap)) throw new Error('unknown token '+tok+' ('+dialect+')');
+      let m=base.match(/^(Bl|Br|U|F|R|L|D|B)(w|s|o)?$/);
+      if(!m || !(m[1] in faceMap)) throw new Error('unknown token '+tok);
       const f=faceMap[m[1]];
       const kind = m[2]==='w'?'wide':m[2]==='s'?'slice':m[2]==='o'?'whole':'face';
       if(suf==="2'") return [{kind,face:f,angle:-120}];
@@ -296,7 +271,7 @@ const FTOCore = (() => {
       return steps;
     }
     function applyText(R,text,dialect='eif'){
-      const toks = dialect==='eif'?expandMacros(text):text.split(/\s+/).filter(Boolean);
+      const toks = expandMacros(text);
       for(const tok of toks) for(const st of tokenSteps(tok,dialect)) applyStep(R,st);
       return R;
     }
@@ -314,22 +289,21 @@ const FTOCore = (() => {
   // ---- renderer ----
   // Card diagram = flat top-down view (see topDownPolys below);
   // player = perspective 3D with per-face lighting.
-  const BASE_RGB=[          // engine faces [U,F,L,R,B,BL,BR,D]
-    [248,246,240], // U white (slightly warm)
-    [34,160,90],   // F green
-    [215,48,49],   // L red
-    [38,102,201],  // R blue
-    [133,80,180],  // B purple
-    [240,125,26],  // BL orange
-    [63,81,181],   // BR indigo
-    [245,197,66]]; // D yellow
-  // Yellow-top colour scheme: whole-puzzle rotation (perm
-  // 4,7,6,5,0,3,2,1 of the octahedral rotation group) bringing
-  // yellow to the top face (engine 1 = CIF F, the diagram's top)
-  // and green to the front (engine 7 = CIF D). FACE_RGB[f] is the
-  // colour whose home face is f: U purple, F yellow, L indigo,
-  // R orange, B white, BL blue, BR red, D green.
-  const COLOR_SRC=[4,7,6,5,0,3,2,1];
+  const BASE_RGB=[          // engine faces [B,U,Bl,Br,D,L,R,F]
+    [248,246,240], // B white (slightly warm) — first centre
+    [34,160,90],   // U green — top face in diagrams
+    [215,48,49],   // Bl red
+    [38,102,201],  // Br blue
+    [133,80,180],  // D purple
+    [240,125,26],  // L orange
+    [63,81,181],   // R indigo
+    [245,197,66]]; // F yellow — last/working face (LBT/L3T)
+  // Native EIF colour scheme: yellow is the front/working face
+  // (engine 7 = EIF F, scrambled during LBT/L3T), white opposite
+  // it (engine 0 = EIF B, first centre), green on top (engine 1 =
+  // EIF U). No colour rotation: FACE_RGB[f] is the colour whose
+  // home face is engine f (see ENGINE_NAME).
+  const COLOR_SRC=[0,1,2,3,4,5,6,7];
   const FACE_RGB=COLOR_SRC.map(i=>BASE_RGB[i]);
   const FACE_COLORS=FACE_RGB.map(c=>`rgb(${c[0]},${c[1]},${c[2]})`);
   const MASK_RGB=[168,176,196];       // slate for masked stickers
@@ -516,8 +490,8 @@ const FTOCore = (() => {
     });
     return {layout,stickers:out};
   }
-  function faceName(data,f){ // CIF naming only
-    for(const k in CIF_FACE) if(CIF_FACE[k]===f) return k;
+  function faceName(data,f){ // EIF naming
+    for(const k in data.eifFace) if(data.eifFace[k]===f) return k;
     return '';
   }
   // Key piece = any sticker out of place after canonicalising
@@ -581,8 +555,8 @@ const FTOCore = (() => {
   const fromBary=(w,tri)=>[w[0]*tri[0][0]+w[1]*tri[1][0]+w[2]*tri[2][0],
                            w[0]*tri[0][1]+w[1]*tri[1][1]+w[2]*tri[2][1]];
   // Card diagram: top-down view (OLL-style). Central triangle = top
-  // face (CIF F, yellow in the yellow-top scheme), point up, front
-  // edge (CIF D) at the bottom. Around the three
+  // face (EIF U, green in the native EIF scheme), point up, front
+  // edge (EIF F) at the bottom. Around the three
   // edges, a ring of side stickers: the 3 stickers of each adjacent
   // face that sit along the shared edge, as plain segments.
   function topDownPolys(data,R){
@@ -591,8 +565,8 @@ const FTOCore = (() => {
     const R2=R.map(m=>matMul(canon.M,m));
     const {layout,stickers:net}=stickerNetPolys(data,R2,'edge');
     const G=geom(data);
-    const TOP=1, FRONT=7;              // engine faces: CIF F (top), CIF D (front)
-    const neighbours=[2,3,7];          // CIF L, R, D
+    const TOP=1, FRONT=7;              // engine faces: EIF U (top), EIF F (front)
+    const neighbours=[2,3,7];          // EIF Bl, Br, F
     // 2D top triangle by corner index of G.corners[TOP]:
     // 0 = bottom-left (Bl/F), 1 = bottom-right (Br/F), 2 = apex (Bl/Br)
     const tri2d=[[-0.66,0.54],[0.66,0.54],[0,-0.60]];
@@ -776,8 +750,7 @@ const FTOCore = (() => {
     }
   }
   return {dot,cross,norm,add,sub,scale,rotMatrix,matVec,matMul,
-    EIF_TO_CIF,CIF_TO_EIF,MACRO_SPELLING,splitToken,isRotationToken,
-    eifTokenToCif,cifTokenToEif,expandMacros,eifToCif,cifToEif,
+    MACRO_SPELLING,splitToken,isRotationToken,expandMacros,
     makeSim,cameraFor,orbitCamera,draw,drawTopDown,topDownPolys,canonicalRotation,rotationGroup,netLayout,stickerNetPolys,geom,FACE_COLORS,FACE_RGB,ENGINE_NAME};
 })();
 if(typeof module!=='undefined'&&module.exports) module.exports=FTOCore;
@@ -828,8 +801,9 @@ const ICON={
  next:svg('<path d="M6.5 5.8v12.4c0 .8.9 1.3 1.6.9l8.7-6.1a1.05 1.05 0 0 0 0-1.9L8.1 5c-.7-.5-1.6 0-1.6.8Z" fill="currentColor" stroke="none"/><path d="M18.6 5.4v13.2"/>'),
  copy:svg('<rect x="9" y="9" width="11" height="11" rx="2.6"/><path d="M5.5 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v.5"/>'),
 };
-// CIF only: data is native LowCubes EIF, converted for display.
-function displayAlg(eifText){ return FTOCore.eifToCif(eifText); }
+// EIF display, same as LowCubes / CubeRoot: data is native EIF,
+// shown verbatim (S/H macros kept as written).
+function displayAlg(eifText){ return eifText; }
 function algHTML(eifText){
   return displayAlg(eifText).split(/\s+/).filter(Boolean).map(t=>
     FTOCore.isRotationToken(t)?`<span class="rot">${esc(t)}</span>`:esc(t)).join(' ');
@@ -926,7 +900,7 @@ function render(){
     cards.forEach(card=>drawCard(card.querySelector('canvas'),card._case));
   }
   $('footNote').innerHTML=
-   '数据：LowCubes / Raul Low 公式集（L3T 经 CubeRoot），本站模拟器逐条验证。' +
+   '数据：LowCubes / Raul Low 公式集（L3T 经 CubeRoot），EIF 记号，本站模拟器逐条验证。' +
    '98 条标为 <span class="unv">Unverified</span> 的公式不要学。';
 }
 
@@ -1009,7 +983,8 @@ function openCase(set,name,algIdx,pushHash){
 function makePlayer(c,alg,dispTokens){
   const canvas=$('pcanvas');
   // primitive steps grouped by display token
-  const tokenSteps=dispTokens.map(tok=>sim.tokenSteps(tok,'cif'));
+  const tokenSteps=dispTokens.map(tok=>
+    FTOCore.expandMacros(tok).flatMap(t=>sim.tokenSteps(t,'eif')));
   // snapshots after each token + per-primitive anim info
   const snaps=[setupState(c)];
   const prims=[]; // {token, pieces, axis, angle, stateBefore}
