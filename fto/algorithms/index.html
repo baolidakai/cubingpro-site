@@ -111,7 +111,16 @@ input[type=range]{accent-color:var(--accent);cursor:pointer}
 .scrub{width:100%;margin:12px 0 6px}
 .speedrow{display:flex;align-items:center;gap:10px;justify-content:center;
 color:var(--muted);font-size:13px;margin-top:8px}
-.speedrow input{width:130px}
+.phaselabel{text-align:center;color:var(--accent);font-size:13px;font-weight:700;
+margin-top:10px;min-height:18px;font-variant-numeric:tabular-nums}
+.meta .tok{border-radius:3px;padding:0 3px}
+.meta .tok.cur{background:var(--hl);color:var(--accent)}
+.meta .tok.done{opacity:.35}
+.speedrow input{width:110px}
+.setupseg{display:flex;gap:2px;border:1px solid var(--border);border-radius:999px;padding:2px}
+.setupseg button{border:0;background:transparent;color:var(--muted);border-radius:999px;
+padding:3px 9px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap}
+.setupseg button.on{background:var(--accent);color:#fff}
 .speedrow .sv{font-variant-numeric:tabular-nums;min-width:34px}
 .bigalg{font-size:19px;font-weight:600;line-height:1.8;margin:18px 0 6px;word-break:break-word}
 .bigalg .tok{border-radius:4px;padding:1px 5px}
@@ -908,7 +917,7 @@ function render(){
 let sheetCase=null, player=null;
 function closeSheet(){
   $('sheet').classList.remove('open'); $('scrim').classList.remove('open');
-  sheetCase=null; if(player)player.stop();
+  sheetCase=null; if(player){player.dispose?player.dispose():player.stop(); player=null;}
   history.replaceState(null,'','#'+curSet);
 }
 $('scrim').onclick=closeSheet;
@@ -922,6 +931,8 @@ function openCase(set,name,algIdx,pushHash){
   if(pushHash) history.replaceState(null,'','#'+set+'/'+encodeURIComponent(name));
   const alg=c.algs[algIdx]||{alg:'',unverified:false};
   const dispTokens=alg.alg?displayAlg(alg.alg).split(/\s+/).filter(Boolean):[];
+  const setupTokens=c.setup?displayAlg(c.setup).split(/\s+/).filter(Boolean):[];
+  const setupSlow=store.get('setupSlow',true);
   const id=set+'/'+name;
   const nav=(set===curSet&&filteredCases.includes(c))?filteredCases:cases;
   const idx=nav.indexOf(c);
@@ -931,9 +942,12 @@ function openCase(set,name,algIdx,pushHash){
    <div class="handle"></div>
    <h2>${esc(name)} ${alg.unverified?'<span class="unv">Unverified</span>':''}</h2>
    <div class="meta">${SETS[set].title}${c.group?' · '+esc(c.group):''} · ${dispTokens.length} moves<br>
-   Setup&nbsp; <span class="mono">${c.setup?algHTML(c.setup):'(solved)'}</span></div>
+   Setup&nbsp; <span class="mono" id="setupAlg">${setupTokens.length?setupTokens.map((t,i)=>
+     `<span class="tok${FTOCore.isRotationToken(t)?' rot':''}" data-i="${i}">${esc(t)}</span>`).join(' ')
+     :'(solved)'}</span></div>
    <div class="playerwrap">
      <div class="playertile"><canvas id="pcanvas"></canvas></div>
+     <div class="phaselabel" id="phaseLabel"></div>
      <div class="pcontrols">
        <button class="pbtn" id="pReset" title="重置" aria-label="重置">${ICON.replay}</button>
        <button class="pbtn" id="pPrev" title="上一步" aria-label="上一步">${ICON.prev}</button>
@@ -941,9 +955,13 @@ function openCase(set,name,algIdx,pushHash){
        <button class="pbtn" id="pNext" title="下一步" aria-label="下一步">${ICON.next}</button>
        <span class="movectr" id="moveCtr"></span>
      </div>
-     <input class="scrub" id="scrub" type="range" min="0" max="${dispTokens.length}" step="1" value="0">
+     <input class="scrub" id="scrub" type="range" min="0" max="${setupTokens.length+dispTokens.length}" step="1" value="0">
      <div class="speedrow"><span>Speed</span><input id="speed" type="range" min="0.4" max="2.4" step="0.2" value="1">
-       <span class="sv" id="speedVal">1.0×</span></div>
+       <span class="sv" id="speedVal">1.0×</span>
+       <span>Setup</span><span class="setupseg" id="setupSeg">
+         <button data-setupslow="1" class="${setupSlow?'on':''}">Slow-mo</button>
+         <button data-setupslow="0" class="${setupSlow?'':'on'}">Normal</button>
+       </span></div>
    </div>
    <p class="bigalg" id="bigAlg">${dispTokens.length?dispTokens.map((t,i)=>
      `<span class="tok${FTOCore.isRotationToken(t)?' rot':''}" data-i="${i}">${esc(t)}</span>`).join(' ')
@@ -978,15 +996,20 @@ function openCase(set,name,algIdx,pushHash){
     b.onclick=()=>copyText(displayAlg(c.algs[+b.dataset.copy].alg)));
   $('sheet').querySelectorAll('[data-load]').forEach(b=>
     b.onclick=()=>openCase(set,name,+b.dataset.load,false));
-  player=makePlayer(c,alg,dispTokens);
+  player=makePlayer(c,alg,dispTokens,setupTokens);
 }
-function makePlayer(c,alg,dispTokens){
+function makePlayer(c,alg,dispTokens,setupTokens){
   const canvas=$('pcanvas');
-  // primitive steps grouped by display token
-  const tokenSteps=dispTokens.map(tok=>
+  const setupLen=setupTokens.length;
+  const allTokens=[...setupTokens,...dispTokens];
+  const SETUP_SLOW_FACTOR=0.45; // setup plays at 0.45x the Speed slider by default
+  let setupSlow=store.get('setupSlow',true);
+  // primitive steps grouped by display token (setup phase, then algorithm)
+  const tokenSteps=allTokens.map(tok=>
     FTOCore.expandMacros(tok).flatMap(t=>sim.tokenSteps(t,'eif')));
-  // snapshots after each token + per-primitive anim info
-  const snaps=[setupState(c)];
+  // snapshots after each token + per-primitive anim info; start solved,
+  // slow-mo through the setup to form the case, then play the algorithm.
+  const snaps=[sim.newState()];
   const prims=[]; // {token, pieces, axis, angle, stateBefore}
   let R=snaps[0].map(m=>m.slice());
   tokenSteps.forEach((steps,ti)=>{
@@ -997,7 +1020,7 @@ function makePlayer(c,alg,dispTokens){
     }
     snaps.push(R.map(m=>m.slice()));
   });
-  let pos=0, playing=false, raf=null, cam=FTOCore.cameraFor(DATA,'edge');
+  let pos=0, playing=false, raf=null, disposed=false, cam=FTOCore.cameraFor(DATA,'edge');
   const speedEl=$('speed');
   function draw(anim,state){
     const dpr=Math.max(2,Math.min(devicePixelRatio||1,2)*1.5);
@@ -1008,19 +1031,28 @@ function makePlayer(c,alg,dispTokens){
     FTOCore.draw(ctx,DATA,state||snaps[pos],w,h,{cam,dark,anim});
   }
   function ui(){
-    $('moveCtr').textContent=`Move ${pos} of ${dispTokens.length}`;
+    const algPos=pos-setupLen;
+    $('phaseLabel').textContent=
+      pos<setupLen ? `${setupSlow?'Setup · slow-mo':'Setup'} — Move ${pos} of ${setupLen}` :
+      pos<allTokens.length ? `Algorithm — Move ${algPos} of ${dispTokens.length}` :
+      allTokens.length ? 'Solved ✓' : 'Solved case';
+    $('moveCtr').textContent=`Move ${pos} of ${allTokens.length}`;
     $('scrub').value=pos;
-    $('pPlay').innerHTML=playing?ICON.pause:(pos>=dispTokens.length?ICON.replay:ICON.play);
-    $('pPrev').disabled=pos===0; $('pNext').disabled=pos>=dispTokens.length;
-    $('bigAlg').querySelectorAll('.tok').forEach((el,i)=>{
-      el.classList.toggle('cur',i===pos&&pos<dispTokens.length);
+    $('pPlay').innerHTML=playing?ICON.pause:(pos>=allTokens.length?ICON.replay:ICON.play);
+    $('pPrev').disabled=pos===0; $('pNext').disabled=pos>=allTokens.length;
+    $('setupAlg').querySelectorAll('.tok').forEach((el,i)=>{
+      el.classList.toggle('cur',i===pos&&pos<setupLen);
       el.classList.toggle('done',i<pos);});
+    $('bigAlg').querySelectorAll('.tok').forEach((el,i)=>{
+      el.classList.toggle('cur',i===algPos&&algPos>=0&&algPos<dispTokens.length);
+      el.classList.toggle('done',i<algPos);});
   }
+  function speedFactor(ti){ return (ti<setupLen&&setupSlow)?SETUP_SLOW_FACTOR:1; }
   function animateToken(ti,dir,done){
     const list=prims.filter(p=>p.token===ti);
     const ordered=dir>0?list:[...list].reverse();
     let k=0;
-    const stepDur=430/parseFloat(speedEl.value);
+    const stepDur=430/(parseFloat(speedEl.value)*speedFactor(ti));
     function nextPrim(){
       if(k>=ordered.length){ pos=ti+(dir>0?1:0); draw(); ui(); done&&done(); return; }
       const p=ordered[k++];
@@ -1041,21 +1073,31 @@ function makePlayer(c,alg,dispTokens){
     nextPrim();
   }
   function play(){
-    if(pos>=dispTokens.length){ pos=0; draw(); ui(); }
+    if(pos>=allTokens.length){ pos=0; draw(); ui(); }
     playing=true; ui();
     (function loop(){
-      if(!playing) return;
-      if(pos>=dispTokens.length){ playing=false; ui(); return; }
-      animateToken(pos,1,()=>{ if(playing) setTimeout(loop,90/parseFloat(speedEl.value)); });
+      if(!playing||disposed) return;
+      if(pos>=allTokens.length){ playing=false; ui(); return; }
+      const ti=pos;
+      animateToken(ti,1,()=>{ if(!playing||disposed) return;
+        // brief pause at the setup -> algorithm boundary
+        const gap=(pos===setupLen&&setupLen>0&&dispTokens.length)?420
+          :90/(parseFloat(speedEl.value)*speedFactor(pos));
+        setTimeout(loop,gap); });
     })();
   }
   function stop(){ playing=false; if(raf)cancelAnimationFrame(raf); ui(); }
   $('pPlay').onclick=()=>playing?stop():play();
-  $('pNext').onclick=()=>{ if(pos<dispTokens.length){stop();animateToken(pos,1);} };
+  $('pNext').onclick=()=>{ if(pos<allTokens.length){stop();animateToken(pos,1);} };
   $('pPrev').onclick=()=>{ if(pos>0){stop();animateToken(pos-1,-1);} };
   $('pReset').onclick=()=>{ stop(); pos=0; cam=FTOCore.cameraFor(DATA,'edge'); draw(); ui(); };
   $('scrub').oninput=e=>{ stop(); pos=+e.target.value; draw(); ui(); };
   speedEl.oninput=()=>$('speedVal').textContent=parseFloat(speedEl.value).toFixed(1)+'×';
+  $('setupSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    setupSlow=b.dataset.setupslow==='1'; store.set('setupSlow',setupSlow);
+    $('setupSeg').querySelectorAll('button').forEach(x=>
+      x.classList.toggle('on',(x.dataset.setupslow==='1')===setupSlow));
+    ui(); });
   let drag=null;
   canvas.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);});
   canvas.addEventListener('pointermove',e=>{
@@ -1065,7 +1107,9 @@ function makePlayer(c,alg,dispTokens){
   canvas.addEventListener('pointerup',()=>drag=null);
   canvas.addEventListener('dblclick',()=>{cam=FTOCore.cameraFor(DATA,'edge');draw();});
   draw(); ui();
-  return {stop};
+  // Default: auto-play slow-mo setup, then the algorithm at slider speed.
+  if(allTokens.length) setTimeout(()=>{ if(!disposed) play(); },300);
+  return {stop, dispose(){ disposed=true; stop(); }};
 }
 
 // ---------------- wiring ----------------
