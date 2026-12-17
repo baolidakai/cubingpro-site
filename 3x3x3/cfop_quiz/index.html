@@ -1,0 +1,857 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三阶魔方CFOP闯关教程 - Cubing Pro</title>
+<meta name="description" content="三阶CFOP闯关45关：Cross步数预算阶梯、F2L、2-look OLL与PLL，识别练习。"><style>
+body{margin:0;font-family:-apple-system,system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:#111;background:#fff;line-height:1.6}
+main{max-width:560px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:28px;margin:6px 0 2px}.sub{color:#666;margin:0 0 6px}.note{color:#666;font-size:14px}
+a{color:#06c}
+.progress{font-weight:700;margin:14px 0 6px}
+.map{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.map button{width:38px;height:38px;border-radius:50%;border:2px solid #bbb;background:#fff;font-size:15px;cursor:pointer;padding:0}
+.map button.cur{border-color:#111;background:#111;color:#fff;font-weight:700}
+.map button.done{border-color:#2e9e4f;background:#e7f6ec;color:#1c6b34}
+.map button:disabled{opacity:.38;cursor:not-allowed}
+.card{border:2px solid #111;border-radius:14px;padding:16px 14px 18px}
+.prompt{font-size:22px;font-weight:800;line-height:1.4;margin:2px 0 4px}
+.subprompt{color:#444;margin:0 0 10px;font-size:16px}
+.stepbanner{display:none;background:#111;color:#fff;border-radius:10px;padding:9px 14px;font-size:19px;font-weight:800;text-align:center;margin:8px 0}
+.stepbanner small{display:block;font-size:14px;font-weight:400;color:#ccc}
+.counter{text-align:center;font-weight:700;font-size:17px;margin:6px 0 0}
+.counter.over{color:#9a5b00}
+.sim{margin:8px auto;max-width:440px}
+.sim svg{width:100%;height:auto;display:block}
+.viewbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 2px}
+.viewbtns button{font-size:15px;padding:8px 14px;border:2px solid #111;background:#fff;border-radius:20px;cursor:pointer}
+.viewbtns button.on{background:#111;color:#fff;font-weight:700}
+.moves{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0 4px}
+.moves button{font-size:18px;font-weight:700;padding:11px 2px;border:2px solid #111;background:#fff;border-radius:10px;cursor:pointer;line-height:1.25}
+.moves button small{display:block;font-size:12px;font-weight:400;color:#666}
+.moves button:active{background:#eee}
+.moves button.hl{border-color:#ff8c1a;background:#fff3e2;box-shadow:0 0 0 3px #ff8c1a55;animation:pulse 1s ease-in-out infinite alternate}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.06)}}
+.moves button.hl.ghost{border-style:dashed;background:#fffaf2;box-shadow:0 0 0 2px #ff8c1a33}
+.btns button.pulse{border-color:#ff8c1a;background:#fff3e2;box-shadow:0 0 0 3px #ff8c1a55;animation:pulse 1s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){.moves button.hl,.btns button.pulse{animation:none}}
+.quizopts{display:none;flex-direction:column;gap:8px;margin:12px 0 4px}
+.quizopts button{font-size:18px;padding:12px;border:2px solid #111;background:#fff;border-radius:10px;cursor:pointer;text-align:left}
+.quizopts button:active{background:#eee}
+.msg{min-height:1.7em;text-align:center;font-size:17px;margin:8px 2px 2px}
+.msg.good{color:#1c6b34;font-weight:800}
+.msg.nudge{color:#9a5b00}
+.hintbox{display:none;background:#fff7e8;border:1px solid #f0c36d;border-radius:10px;padding:10px 14px;margin:10px 0 0;font-size:17px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.btns button{font-size:17px;padding:11px 18px;border:2px solid #111;background:#fff;border-radius:10px;cursor:pointer}
+.btns button:active{background:#eee}
+.btns button.next{background:#2e9e4f;border-color:#2e9e4f;color:#fff;font-weight:800;display:none}
+details{margin-top:34px;border-top:2px solid #111;padding-top:10px}
+summary{font-size:19px;font-weight:700;cursor:pointer}
+details p,details li{font-size:16px}
+details table{border-collapse:collapse;width:100%;font-size:15px}
+details td,details th{border:1px solid #ccc;padding:6px 8px;text-align:left}
+
+/* no double-tap zoom / selection on rapid tapping */
+html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,a,input,select,label,svg,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+</style></head><body><nav style="max-width:900px;margin:0 auto;padding:10px 20px 0;font-size:14px"><a href="../../">Cubing Pro</a> · <a href="../../quiz/">闯关总览</a> · <a href="../cfop/">CFOP 教程</a> · <a href="../f2l/">F2L 公式</a> · <a href="../oll/">OLL 公式</a> · <a href="../pll/">PLL 公式</a></nav><main>
+<h1>三阶 CFOP 闯关</h1>
+<p class="sub">你已经会层先法了。这一页带你换成 CFOP：一关只做一件事。十字先不限步数练，再慢慢加步数预算（超了也照样过关）；公式先跟做、再半引导、最后默写。提示随时能点，不扣分。过一关，下一关才开。</p>
+<p class="note">CFOP 四步：<b>Cross</b> 底十字 → <b>F2L</b> 前两层（角块+棱块成对一起放）→ <b>OLL</b> 顶面全变黄 → <b>PLL</b> 顶层块各归其位。公式为社区通用公式（J Perm 风格的两步 OLL/PLL），每条都用模拟器验证过。</p>
+<div class="progress" id="progress"></div>
+<div class="map" id="map"></div>
+<div class="card">
+  <div class="prompt" id="prompt"></div>
+  <p class="subprompt" id="subprompt"></p>
+  <div class="stepbanner" id="stepbanner"></div>
+  <div class="sim" id="sim"></div>
+  <div class="viewbtns">
+    <button data-view="top">斜看上面</button>
+    <button data-view="bottom">看底面</button>
+    <button data-view="topface">顶面图</button>
+    <button id="rotview">⟳ 转视角</button>
+  </div>
+  <div class="counter" id="counter"></div>
+  <div class="moves" id="moves"></div>
+  <div class="quizopts" id="quizopts"></div>
+  <div class="msg" id="msg"></div>
+  <div class="hintbox" id="hintbox"></div>
+  <div class="btns">
+    <button id="hintbtn">💡 提示</button>
+    <button id="undobtn">撤销一步</button>
+    <button id="resetbtn">重来本关</button>
+    <button id="nextbtn" class="next">下一关 →</button>
+  </div>
+</div>
+<details>
+<summary>通关后看：记号 + 公式速查（两步 OLL / 两步 PLL）</summary>
+<p><b>记号：</b>R U F L D B = 右、上、前、左、下、后面，顺时针转 90°（面对那个面看）。带 ′ 是逆时针，带 2 是转 180°（点两次）。<b>M</b> = 中间层，方向跟 L 一样；<b>r</b> = R 加中间层一起转（宽转）；<b>x</b> = 整个魔方按 R 的方向翻。白色面在下、黄色面在上。</p>
+<div id="cheatsheet"></div>
+<p class="note">公式为社区通用两步 OLL/PLL（结构参考 J Perm 的两步法教学），本页每条公式、每关预设和步数预算都用模拟器验证过。十字任意状态最优解不超过 8 步（190,080 个十字状态全部枚举验证）。</p>
+</details>
+</main>
+<script>
+/*MODEL-BEGIN*/
+const FACES={U:[0,1,0],D:[0,-1,0],F:[0,0,1],B:[0,0,-1],R:[1,0,0],L:[-1,0,0]};
+const COLOR={U:'Y',D:'W',F:'G',B:'Bl',R:'R',L:'O'};
+const COLORNAME={Y:'黄色',W:'白色',G:'绿色',Bl:'蓝色',R:'红色',O:'橙色'};
+const FACENAME={R:'右面',U:'上面',F:'前面',L:'左面',D:'下面',B:'后面',M:'中间层',r:'右两层'};
+function rotVec(v,axis,dir){let[x,y,z]=v;
+  for(let i=0;i<(dir>0?1:3);i++){
+    if(axis===0)[x,y,z]=[x,-z,y];
+    else if(axis===1)[x,y,z]=[z,y,-x];
+    else[x,y,z]=[-y,x,z];}
+  return[x,y,z];}
+const MOVES={
+ R:{axis:0,layer:[1],dir:-1},L:{axis:0,layer:[-1],dir:1},
+ U:{axis:1,layer:[1],dir:-1},D:{axis:1,layer:[-1],dir:1},
+ F:{axis:2,layer:[1],dir:-1},B:{axis:2,layer:[-1],dir:1},
+ M:{axis:0,layer:[0],dir:1},r:{axis:0,layer:[0,1],dir:-1},
+ x:{axis:0,layer:[-1,0,1],dir:-1},y:{axis:1,layer:[-1,0,1],dir:-1}};
+function solvedState(){const st=[];
+  for(const f in FACES){const n=FACES[f];
+    for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){
+      const pos=n.slice(),axes=[0,1,2].filter(i=>n[i]===0);
+      pos[axes[0]]=a;pos[axes[1]]=b;
+      st.push({pos,normal:n.slice(),color:COLOR[f],piece:pos.join(',')});}}
+  return st;}
+function applyMove(st,token){
+  const base=token[0],rest=token.slice(1),m=MOVES[base];
+  if(!m)throw new Error('bad move '+token);
+  const times=rest==='2'?2:rest==="'"?3:1;let cur=st;
+  for(let t=0;t<times;t++)cur=cur.map(s=>m.layer.includes(s.pos[m.axis])
+    ?{...s,pos:rotVec(s.pos,m.axis,m.dir),normal:rotVec(s.normal,m.axis,m.dir)}:s);
+  return cur;}
+const parseAlg=a=>a&&a.trim()?a.trim().split(/\s+/):[];
+const applyAlg=(st,a)=>parseAlg(a).reduce(applyMove,st);
+const invAlg=a=>parseAlg(a).reverse().map(t=>t.endsWith('2')?t:t.endsWith("'")?t[0]:t+"'").join(' ');
+const expandAlg=a=>parseAlg(a).flatMap(t=>t.endsWith('2')?[t[0],t[0]]:[t]);
+function stickerAt(st,pos,normal){
+  return st.find(s=>s.pos.join()===pos.join()&&s.normal.join()===normal.join());}
+function faceColors(st,f){const n=FACES[f],axes=[0,1,2].filter(i=>n[i]===0),out=[];
+  for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){
+    const p=n.slice();p[axes[0]]=a;p[axes[1]]=b;
+    out.push(stickerAt(st,p,n).color);}
+  return out;}
+const centerColor=(st,f)=>stickerAt(st,FACES[f],FACES[f]).color;
+const isSolved=st=>Object.keys(FACES).every(f=>new Set(faceColors(st,f)).size===1);
+function crossOK(st){
+  for(const f of['F','R','B','L']){const n=FACES[f],pos=[n[0],-1,n[2]];
+    if(stickerAt(st,pos,[0,-1,0]).color!=='W')return false;
+    if(stickerAt(st,pos,n).color!==centerColor(st,f))return false;}
+  return true;}
+function f2lOK(st){
+  if(!faceColors(st,'D').every(c=>c==='W'))return false;
+  for(const f of['F','R','B','L']){const n=FACES[f],c=centerColor(st,f);
+    for(let a=-1;a<=1;a++)for(const y of[-1,0]){
+      const p=n.slice();p[n[0]!==0?2:0]=a;p[1]=y;
+      if(stickerAt(st,p,n).color!==c)return false;}}
+  return true;}
+const ollOK=st=>faceColors(st,'U').every(c=>c==='Y');
+const topEdgesOK=st=>[[0,1,1],[1,1,0],[0,1,-1],[-1,1,0]]
+  .every(p=>stickerAt(st,p,[0,1,0]).color==='Y');
+const SLOTS={FR:['1,-1,1','1,0,1'],FL:['-1,-1,1','-1,0,1'],
+             BR:['1,-1,-1','1,0,-1'],BL:['-1,-1,-1','-1,0,-1']};
+function slotOK(st,slot){const[corner,edge]=SLOTS[slot];
+  return st.filter(s=>s.piece===corner||s.piece===edge)
+    .every(s=>s.pos.join()===s.piece&&s.color===centerColor(st,
+      Object.keys(FACES).find(f=>FACES[f].join()===s.normal.join())));}
+const sig=st=>st.slice().sort((a,b)=>
+  (a.pos.join()+a.normal.join()).localeCompare(b.pos.join()+b.normal.join()))
+  .map(s=>s.color).join(' ');
+/* cross BFS: exact optimal distance (HTM) for any cross state */
+const EDGEPOS=[];for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)for(let z=-1;z<=1;z++)
+  if([x,y,z].filter(v=>v===0).length===1)EDGEPOS.push([x,y,z]);
+const POSIDX=new Map(EDGEPOS.map((p,i)=>[p.join(),i]));
+const NORMALS=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+const NORMIDX=new Map(NORMALS.map((p,i)=>[p.join(),i]));
+const CROSS_TOKENS=[];for(const f of'RULDFB')for(const s of['',"'",'2'])CROSS_TOKENS.push(f+s);
+const TRANSCODE=CROSS_TOKENS.map(tok=>{
+  const m=MOVES[tok[0]],times=tok.endsWith('2')?2:tok.endsWith("'")?3:1,table=new Array(72);
+  for(let pos=0;pos<12;pos++)for(let n=0;n<6;n++){
+    let p=EDGEPOS[pos],nn=NORMALS[n];const inL=m.layer.includes(p[m.axis]);
+    for(let t=0;t<times;t++)if(inL){p=rotVec(p,m.axis,m.dir);nn=rotVec(nn,m.axis,m.dir);}
+    table[pos*6+n]=POSIDX.get(p.join())*6+NORMIDX.get(nn.join());}
+  return table;});
+const MULT=[373248,5184,72,1],DEDGES=['0,-1,1','1,-1,0','0,-1,-1','-1,-1,0'];
+function crossCode(st){let k=0;
+  DEDGES.forEach((p,i)=>{const pcs=st.filter(s=>s.piece===p);
+    k+=(POSIDX.get(pcs[0].pos.join())*6+
+        NORMIDX.get(pcs.find(s=>s.color==='W').normal.join()))*MULT[i];});
+  return k;}
+function transCrossCode(k,ti){const t=TRANSCODE[ti];
+  return t[Math.floor(k/373248)%72]*373248+t[Math.floor(k/5184)%72]*5184
+        +t[Math.floor(k/72)%72]*72+t[k%72];}
+let crossDistMap=null;
+function buildCrossBFS(){
+  if(crossDistMap)return crossDistMap;
+  const target=crossCode(solvedState());
+  const dist=new Map([[target,0]]);let frontier=[target];
+  while(frontier.length){const next=[];
+    for(const k of frontier){const d=dist.get(k);
+      for(let ti=0;ti<18;ti++){const kk=transCrossCode(k,ti);
+        if(!dist.has(kk)){dist.set(kk,d+1);next.push(kk);}}}
+    frontier=next;}
+  crossDistMap=dist;return dist;}
+const crossDist=st=>buildCrossBFS().get(crossCode(st));
+function crossHintMove(st){ /* one optimal HTM move toward cross, or null */
+  const dist=buildCrossBFS(),k=crossCode(st),d=dist.get(k);
+  if(!d)return null;
+  for(let ti=0;ti<18;ti++)
+    if(dist.get(transCrossCode(k,ti))===d-1)return CROSS_TOKENS[ti];
+  return null;}
+/* algorithm registry (cheat sheet + verification share this) */
+const ALGS=[
+ {group:'F2L 基本入槽',name:'右槽入槽',alg:"U R U' R'",kind:'f2l',slot:'FR'},
+ {group:'F2L 基本入槽',name:'左槽入槽（镜像）',alg:"U' L' U L",kind:'f2l',slot:'FL'},
+ {group:'F2L 基本入槽',name:'分开的对子',alg:"U' R U R'",kind:'f2l',slot:'FR'},
+ {group:'F2L 基本入槽',name:'扭着的对子',alg:"U R U2 R' U R U' R'",kind:'f2l',slot:'FR'},
+ {group:'OLL 第一步：顶面十字',name:'一字（线）',alg:"F R U R' U' F'",kind:'ollEdge'},
+ {group:'OLL 第一步：顶面十字',name:'小拐弯（L）',alg:"F U R U' R' F'",kind:'ollEdge'},
+ {group:'OLL 第二步：顶面全黄',name:'Sune（小鱼）',alg:"R U R' U R U2 R'",kind:'ollCorner'},
+ {group:'OLL 第二步：顶面全黄',name:'左手 Sune',alg:"L' U' L U' L' U2 L",kind:'ollCorner'},
+ {group:'OLL 第二步：顶面全黄',name:'Antisune（反小鱼）',alg:"R U2 R' U' R U' R'",kind:'ollCorner'},
+ {group:'OLL 第二步：顶面全黄',name:'H',alg:"R U R' U R U' R' U R U2 R'",kind:'ollCorner'},
+ {group:'OLL 第二步：顶面全黄',name:'Pi',alg:"R U2 R2 U' R2 U' R2 U2 R",kind:'ollCorner'},
+ {group:'OLL 第二步：顶面全黄',name:'U（车灯）',alg:"R2 D R' U2 R D' R' U2 R'",kind:'ollCorner'},
+ {group:'OLL 第二步：顶面全黄',name:'T',alg:"r U R' U' r' F R F'",kind:'ollCorner'},
+ {group:'OLL 第二步：顶面全黄',name:'L',alg:"F' r U R' U' r' F R",kind:'ollCorner'},
+ {group:'PLL 第一步：角块归位',name:'Aa',alg:"R' F R' B2 R F' R' B2 R2",kind:'pll'},
+ {group:'PLL 第一步：角块归位',name:'Ab（Aa 镜像）',alg:"R B' R F2 R' B R F2 R2",kind:'pll'},
+ {group:'PLL 第一步：角块归位',name:'E',alg:"x' R U' R' D R U R' D' R U R' D R U' R' D' x",kind:'pll'},
+ {group:'PLL 第二步：棱块归位',name:'Ua',alg:"R U' R U R U R U' R' U' R2",kind:'pll'},
+ {group:'PLL 第二步：棱块归位',name:'Ub（Ua 镜像）',alg:"R2 U R U R' U' R' U' R' U R'",kind:'pll'},
+ {group:'PLL 第二步：棱块归位',name:'H',alg:"M2 U M2 U2 M2 U M2",kind:'pll'},
+ {group:'PLL 第二步：棱块归位',name:'Z',alg:"M2 U M2 U M' U2 M2 U2 M' U2",kind:'pll'},
+];
+const algOf=name=>ALGS.find(a=>a.name===name).alg;
+/* guided / solo construction: solution = cross + F2L inserts + OLL + PLL,
+   setup = inverse, so each stage predicate turns true at its boundary */
+const GUIDED={cross:"D' R' F D2 L B'",
+  f2l:"U R U' R' U' L' U L U' R' U R U L U' L'",
+  oll:algOf('Sune（小鱼）'),auf:'U',pll:algOf('Ua')};
+const SOLO={cross:"F D R2 B' L D' R",
+  f2l:"U' L' U L U R U' R' U L U' L' U' R' U R",
+  oll:algOf('Antisune（反小鱼）'),auf:'U',pll:algOf('Ub（Ua 镜像）')};
+const stageAlg=s=>[s.cross,s.f2l,s.oll,s.auf,s.pll].join(' ');
+/* levels: mode prompted=跟做(下一步明示,点错拦截) half=半引导(只给第一步) memory=默写 free=自由 quiz=选择 view=看图
+   setup: alg applied to solved; solution: alg that reaches check predicate */
+const LEVELS=[
+ {title:'十字在底下',mode:'view',view:'top',
+  prompt:'点「看底面」，看看白色十字在底下。',
+  sub:'CFOP 第一步 Cross：白色十字做在底面，做好就不再翻过来，后面全程白下黄上。这一把底两层已经好了，顶层还乱着。',
+  setup:invAlg(algOf('Sune（小鱼）'))+' '+invAlg(algOf('Ua')),check:'viewBottom'},
+ {title:'十字 · 不限步练习 1',mode:'free',view:'bottom',
+  prompt:'随便转，把底十字做出来（不限步数）。',
+  sub:'先热身，不数步数。十字 = 底面 4 个白棱 + 侧面颜色对上中心。转乱了没关系：撤销、重来、点提示都可以，提示会直接告诉你下一步点哪个。',
+  setup:'F R',check:'cross'},
+ {title:'十字 · 不限步练习 2',mode:'free',view:'bottom',
+  prompt:'再练一把十字，还是不限步数。',
+  sub:'这一把 4 步能做完，但你想转几步都行。诀窍：白棱先转到侧面或顶面，再一把送到底下，别一个一个硬塞。练顺了，下一关开始有步数预算。',
+  setup:"R F B' D'",check:'cross'},
+ {title:'十字 · 1 步',mode:'free',view:'bottom',budget:1,
+  prompt:'1 步之内，把底十字做出来。',
+  sub:'开始有预算了：这一关离十字正好 1 步。步数在下面数着，超了也照样过关，只是可以重来挑战一下预算内。',
+  setup:'F',check:'cross'},
+ {title:'十字 · 2 步',mode:'free',view:'bottom',budget:2,
+  prompt:'2 步之内，把底十字做出来。',
+  sub:'离十字正好 2 步。先想好再点：哪两个面转一下，4 个白棱就都回家？卡住点提示，它给最优下一步。超预算照样过关。',
+  setup:'F R',check:'cross'},
+ {title:'十字 · 3 步',mode:'free',view:'bottom',budget:3,
+  prompt:'3 步之内，把底十字做出来。',
+  sub:'离十字正好 3 步。诀窍：白棱先转到侧面或顶面，再一把送到底下，别一个一个硬塞。',
+  setup:"D L F",check:'cross'},
+ {title:'十字 · 4 步',mode:'free',view:'bottom',budget:4,
+  prompt:'4 步之内，把底十字做出来。',
+  sub:'离十字正好 4 步，就是刚才不限步练习 2 那一把。转视角可以看清每个白棱在哪。提示永远给最优下一步。',
+  setup:"R F B' D'",check:'cross'},
+ {title:'十字 · 5 步',mode:'free',view:'bottom',budget:5,
+  prompt:'5 步之内，把底十字做出来。',
+  sub:'离十字正好 5 步，比上一关只多 1 步。先在脑子里把前两步想好再点。超了照样过关。',
+  setup:"R B' L' F' U'",check:'cross'},
+ {title:'十字 · 6 步',mode:'free',view:'bottom',budget:6,
+  prompt:'6 步之内，把底十字做出来。',
+  sub:'离十字正好 6 步，已经接近真实打乱了。高手做十字一般 6 步上下；你超了也照样过关，慢慢来。',
+  setup:"R B' L' F' U' D'",check:'cross'},
+ {title:'十字 · 7 步',mode:'free',view:'bottom',budget:7,
+  prompt:'7 步之内，把底十字做出来。',
+  sub:'离十字正好 7 步。这一把和下一关的 8 步很像，先拿它练手。提示给最优下一步，跟着走不会绕路。',
+  setup:"R L F' U D' R F'",check:'cross'},
+ {title:'十字 · 8 步',mode:'free',view:'bottom',budget:8,
+  prompt:'8 步之内，把底十字做出来。',
+  sub:'这是最难的十字：离十字正好 8 步。任意打乱的十字最优解都不超过 8 步。做出来就过关，超预算也算过——十字毕业啦。',
+  setup:"R L F' U D' R F' B'",check:'cross'},
+ {title:'F2L · 认对子',mode:'quiz',view:'top',
+  prompt:'橙框圈住的两个块，是一对吗？它们是什么？',
+  sub:'F2L（前两层）的做法：一个角块 + 它旁边的棱块，先在顶层配成一对，再一起放进槽里。槽就是十字旁边那个空位。橙框已经帮你把这对圈出来了。',
+  setup:invAlg(algOf('右槽入槽')),highlight:SLOTS.FR,
+  rounds:[{options:['白红绿角块 + 红绿棱块，是一对','红绿角块 + 黄绿棱块，是一对','两个都是角块'],
+           answer:0,hint:'角块带白色，棱块不带白色；两个块共有的颜色是红和绿，所以它们是同一对，要进红绿之间的槽。'}]},
+ {title:'F2L 右槽 · 跟做',mode:'prompted',view:'top',
+  prompt:'跟着提示，把橙框这对放进右前槽。',
+  sub:'公式 U R U′ R′：先转顶层对齐，再开槽、放进去、关槽。下一步会明示，点错会被拦住。注意十字全程不坏。',
+  setup:invAlg(algOf('右槽入槽')),solution:algOf('右槽入槽'),
+  highlight:SLOTS.FR,check:'f2l'},
+ {title:'F2L 右槽 · 半引导',mode:'half',view:'top',
+  prompt:'第一步给了你，剩下自己把这对放进右前槽。',
+  sub:'半引导：横幅只告诉你第一步，橙色虚线框是那个按钮。剩下 3 下自己想；卡住点提示，没关系，照样过关。',
+  setup:invAlg(algOf('右槽入槽')),solution:algOf('右槽入槽'),highlight:SLOTS.FR,check:'f2l'},
+ {title:'F2L 右槽 · 默写',mode:'memory',view:'top',
+  prompt:'不看提示，把这对放进右前槽。',
+  sub:'还是刚才那对、那个槽。默写 U R U′ R′。实在想不起来就点提示，没关系，照样过关。',
+  setup:invAlg(algOf('右槽入槽')),solution:algOf('右槽入槽'),
+  highlight:SLOTS.FR,check:'f2l'},
+ {title:'F2L 左槽 · 跟做',mode:'prompted',view:'top',
+  prompt:'跟着提示，把橙框这对放进左前槽。',
+  sub:'左手镜像版 U′ L′ U L：和右槽左右对称。两边都会，F2L 才不用老转魔方找槽。',
+  setup:invAlg(algOf('左槽入槽（镜像）')),solution:algOf('左槽入槽（镜像）'),
+  highlight:SLOTS.FL,check:'f2l'},
+ {title:'F2L 左槽 · 半引导',mode:'half',view:'top',
+  prompt:'第一步给了你，剩下自己把这对放进左前槽。',
+  sub:'半引导：第一步明示，剩下自己打左手版。卡住点提示，没关系。',
+  setup:invAlg(algOf('左槽入槽（镜像）')),solution:algOf('左槽入槽（镜像）'),highlight:SLOTS.FL,check:'f2l'},
+ {title:'F2L 左槽 · 默写',mode:'memory',view:'top',
+  prompt:'不看提示，把这对放进左前槽。',
+  sub:'默写左手版 U′ L′ U L。想不起来点提示，没关系。',
+  setup:invAlg(algOf('左槽入槽（镜像）')),solution:algOf('左槽入槽（镜像）'),
+  highlight:SLOTS.FL,check:'f2l'},
+ {title:'F2L 分开的对子 · 跟做',mode:'prompted',view:'top',
+  prompt:'跟着提示，把分开的角和棱配好再入槽。',
+  sub:'角和棱分开了：U′ R U R′。先把棱藏起来、角转过去配成对，再一起进去。',
+  setup:invAlg(algOf('分开的对子')),solution:algOf('分开的对子'),
+  highlight:SLOTS.FR,check:'f2l'},
+ {title:'F2L 分开的对子 · 半引导',mode:'half',view:'top',
+  prompt:'第一步给了你，剩下自己配好再入槽。',
+  sub:'半引导：第一步明示，剩下自己想 U′ R U R′ 的后半截。卡住点提示，没关系。',
+  setup:invAlg(algOf('分开的对子')),solution:algOf('分开的对子'),highlight:SLOTS.FR,check:'f2l'},
+ {title:'F2L 扭着的对子 · 跟做',mode:'prompted',view:'top',
+  prompt:'跟着提示，把扭着的对子入槽。',
+  sub:'角的白色朝上、棱在对面，是最别扭的一种：U R U2 R′ U R U′ R′。先拆开重配，再入槽。',
+  setup:invAlg(algOf('扭着的对子')),solution:algOf('扭着的对子'),
+  highlight:SLOTS.FR,check:'f2l'},
+ {title:'F2L 扭着的对子 · 半引导',mode:'half',view:'top',
+  prompt:'第一步给了你，剩下自己把扭着的对子入槽。',
+  sub:'半引导：第一步明示，剩下自己打。公式长，忘了就点提示，一步一步带你，不扣分。',
+  setup:invAlg(algOf('扭着的对子')),solution:algOf('扭着的对子'),highlight:SLOTS.FR,check:'f2l'},
+ {title:'F2L 两对连做 · 半引导',mode:'half',view:'top',
+  prompt:'第一步给了你，自己把最后两对都放好。',
+  sub:'右前、左前两个槽都空着，橙框圈着两对块。用刚学的入槽公式一对一对来，十字别弄坏。卡住随时点提示，会直接告诉你下一步。',
+  setup:invAlg(algOf('右槽入槽')+' '+algOf('左槽入槽（镜像）')),
+  solution:algOf('右槽入槽')+' '+algOf('左槽入槽（镜像）'),
+  highlight:[...SLOTS.FR,...SLOTS.FL],check:'f2l'},
+ {title:'OLL 顶面十字 · 一字',mode:'prompted',view:'topface',
+  prompt:'跟着提示，把顶面棱块全翻成黄色。',
+  sub:'OLL 第一步：只管顶面 4 个棱，先凑出黄色十字（角块先不管）。一字形用 F R U R′ U′ F′，一字要横着放（左右方向）。',
+  setup:invAlg(algOf('一字（线）')),solution:algOf('一字（线）'),check:'topEdges'},
+ {title:'OLL 顶面十字 · 小拐弯',mode:'prompted',view:'topface',
+  prompt:'跟着提示，把顶面棱块全翻成黄色。',
+  sub:'小拐弯（L 形）用 F U R U′ R′ F′，拐弯放在左上角。顶面图里外圈小格是侧面顶排的颜色。',
+  setup:invAlg(algOf('小拐弯（L）')),solution:algOf('小拐弯（L）'),check:'topEdges'},
+ {title:'OLL 顶面十字 · 一个点跟做',mode:'prompted',view:'topface',
+  prompt:'跟着提示，把一个黄点变成黄色十字。',
+  sub:'点形没有捷径：一字公式做一遍变小拐弯，把拐弯转到左上角，再做小拐弯公式。先跟做一遍，下一步明示。',
+  setup:invAlg(algOf('一字（线）')+' U2 '+algOf('小拐弯（L）')),solution:algOf('一字（线）')+' U2 '+algOf('小拐弯（L）'),check:'topEdges'},
+ {title:'OLL 顶面十字 · 一个点 · 半引导',mode:'half',view:'topface',
+  prompt:'第一步给了你，自己把一个黄点变成黄色十字。',
+  sub:'还是刚才那把：先一字公式，再转拐弯，再小拐弯公式。卡住点提示，会直接告诉你下一步。',
+  setup:invAlg(algOf('一字（线）')+' U2 '+algOf('小拐弯（L）')),
+  solution:algOf('一字（线）')+' U2 '+algOf('小拐弯（L）'),check:'topEdges'},
+ {title:'OLL Sune · 跟做',mode:'prompted',view:'topface',
+  prompt:'跟着提示，把顶面全变黄。',
+  sub:'OLL 第二步：十字已好，只剩角块。这一形叫 Sune（小鱼），公式 R U R′ U R U2 R′。鱼头（唯一黄角）放左下。',
+  setup:invAlg(algOf('Sune（小鱼）')),solution:algOf('Sune（小鱼）'),check:'oll'},
+ {title:'OLL Sune · 半引导',mode:'half',view:'topface',
+  prompt:'第一步给了你，剩下自己默写 Sune。',
+  sub:'半引导：第一步明示，剩下自己打。节奏：开、转、关、转、开、转两下、关。卡住点提示，没关系。',
+  setup:invAlg(algOf('Sune（小鱼）')),solution:algOf('Sune（小鱼）'),check:'oll'},
+ {title:'OLL Sune · 默写',mode:'memory',view:'topface',
+  prompt:'不看提示，默写 Sune，把顶面全变黄。',
+  sub:'节奏是：开、转、关、转、开、转两下、关。想不起来点提示，没关系，照样过关。',
+  setup:invAlg(algOf('Sune（小鱼）')),solution:algOf('Sune（小鱼）'),check:'oll'},
+ {title:'OLL 左手 Sune · 跟做',mode:'prompted',view:'topface',
+  prompt:'跟着提示，用左手版把顶面全变黄。',
+  sub:'鱼头朝另一边时用左手镜像 L′ U′ L U′ L′ U2 L，不用把魔方转来转去。',
+  setup:invAlg(algOf('左手 Sune')),solution:algOf('左手 Sune'),check:'oll'},
+ {title:'OLL Antisune · 跟做',mode:'prompted',view:'topface',
+  prompt:'跟着提示，把顶面全变黄。',
+  sub:'Antisune（反小鱼）R U2 R′ U′ R U′ R′，和 Sune 正好反着来。其余 4 种角形在页尾速查表里，做法一样：认形、套公式。',
+  setup:invAlg(algOf('Antisune（反小鱼）')),solution:algOf('Antisune（反小鱼）'),check:'oll'},
+ {title:'PLL 角块 · Aa 跟做',mode:'prompted',view:'topface',
+  prompt:'跟着提示，把顶层角块各归其位。',
+  sub:'PLL 第一步：顶面已全黄，只调位置。先看角块：找一对同色的「车灯」，放后面，用 Aa 公式 R′ F R′ B2 R F′ R′ B2 R2。',
+  setup:invAlg(algOf('Aa')),solution:algOf('Aa'),check:'solved'},
+ {title:'PLL 棱块 · Ua 跟做',mode:'prompted',view:'topface',
+  prompt:'跟着提示，把顶层棱块各归其位。',
+  sub:'PLL 第二步：角已好，只剩棱块三轮换。Ua 公式 R U′ R U R U R U′ R′ U′ R2。',
+  setup:invAlg(algOf('Ua')),solution:algOf('Ua'),check:'solved'},
+ {title:'PLL 棱块 · Ua 半引导',mode:'half',view:'topface',
+  prompt:'第一步给了你，剩下自己默写 Ua。',
+  sub:'半引导：第一步明示，剩下自己打。公式长，忘了就点提示，不扣分。',
+  setup:invAlg(algOf('Ua')),solution:algOf('Ua'),check:'solved'},
+ {title:'PLL 棱块 · Ua 默写',mode:'memory',view:'topface',
+  prompt:'不看提示，默写 Ua，还原魔方。',
+  sub:'公式长，忘了中间就点提示，一步一步带你，不扣分。',
+  setup:invAlg(algOf('Ua')),solution:algOf('Ua'),check:'solved'},
+ {title:'PLL 棱块 · Ub 跟做',mode:'prompted',view:'topface',
+  prompt:'跟着提示，把顶层棱块各归其位。',
+  sub:'Ub 是 Ua 的镜像，棱块往另一个方向轮换：R2 U R U R′ U′ R′ U′ R′ U R′。认准方向再套，别套反。',
+  setup:invAlg(algOf('Ub（Ua 镜像）')),solution:algOf('Ub（Ua 镜像）'),check:'solved'},
+ {title:'PLL 棱块 · H 跟做',mode:'prompted',view:'topface',
+  prompt:'跟着提示，把顶层棱块各归其位。',
+  sub:'H 形：对面棱块互换。M 是中间层（方向跟 L 一样），公式 M2 U M2 U2 M2 U M2，M2 就是点两次 M。',
+  setup:invAlg('M2 U M2 U2 M2 U M2'),solution:'M2 U M2 U2 M2 U M2',check:'solved'},
+ {title:'PLL 棱块 · Z 跟做',mode:'prompted',view:'topface',
+  prompt:'跟着提示，把顶层棱块各归其位。',
+  sub:'Z 形：相邻棱块互换。公式 M2 U M2 U M′ U2 M2 U2 M′ U2。',
+  setup:invAlg(algOf('Z')),solution:algOf('Z'),check:'solved'},
+ {title:'识别练习 · OLL 入门',mode:'quiz',view:'topface',
+  prompt:'看顶面图，橙框圈住的黄色是什么形？点答案。',
+  sub:'两道题，先认最不一样的两种。橙框帮你把黄色格子圈出来了，只看黄色形状就行。',
+  rounds:[
+   {setup:invAlg(algOf('Sune（小鱼）')),hl:'yellow',
+    options:['Sune（小鱼）：只有一个黄角','H：没有黄角','一字：顶面棱一条线'],answer:0,
+    hint:'只有一个黄角（鱼头），鱼头在左下、鱼尾朝右上，是 Sune。'},
+   {setup:invAlg(algOf('H')),hl:'yellow',
+    options:['Sune（小鱼）：只有一个黄角','H：没有黄角，黄色像 H','一字：顶面棱一条线'],answer:1,
+    hint:'一个黄角都没有，黄色十字就是全部，是 H 形。'}]},
+ {title:'识别练习 · OLL 进阶',mode:'quiz',view:'topface',
+  prompt:'看顶面图，这是哪种 OLL 形？点答案。',
+  sub:'两道题，这次不圈了，选项也长得像一点。先数黄角有几个，再看方向。',
+  rounds:[
+   {setup:invAlg(algOf('Antisune（反小鱼）')),options:['Sune（小鱼）','Antisune（反小鱼）','H','T'],answer:1,
+    hint:'也只有一个黄角，但鱼头方向和 Sune 相反，是 Antisune。'},
+   {setup:invAlg(algOf('T')),options:['Sune（小鱼）','H','T','Pi'],answer:2,
+    hint:'两个黄角在同一边，黄色像个 T，是 T 形。'}]},
+ {title:'识别练习 · PLL 入门',mode:'quiz',view:'topface',
+  prompt:'看外圈侧色，橙框圈住的是错位的块。这是哪种 PLL？',
+  sub:'两道题。顶面全黄了，看外圈侧面颜色怎么错位：橙框圈住的侧面格子就是没对上中心的。',
+  rounds:[
+   {setup:invAlg(algOf('Ua')),hl:'mismatch',
+    options:['Ua：三个棱块轮换','H：对面棱块互换','Z：相邻棱块互换'],answer:0,
+    hint:'三个棱块错位、一个棱块是对的，是三轮换。这一把是 Ua。'},
+   {setup:invAlg('M2 U M2 U2 M2 U M2'),hl:'mismatch',
+    options:['Ua：三个棱块轮换','H：对面棱块互换','Z：相邻棱块互换'],answer:1,
+    hint:'四个棱块全错位，对面的互换，是 H。'}]},
+ {title:'识别练习 · PLL 进阶',mode:'quiz',view:'topface',
+  prompt:'看顶面图和外圈侧色，这是哪种 PLL？点答案。',
+  sub:'两道题，这次不圈了。先看几个棱错位，再看轮换方向。',
+  rounds:[
+   {setup:invAlg(algOf('Ub（Ua 镜像）')),options:['Ua','Ub','H','Z'],answer:1,
+    hint:'也是三轮换，但方向和 Ua 反过来，是 Ub。'},
+   {setup:invAlg(algOf('Z')),options:['Ua','Ub','H','Z'],answer:3,
+    hint:'相邻两对棱块互换，是 Z；对面互换才是 H。'}]},
+ {title:'完整一把 · 有引导',mode:'free',view:'top',guided:true,
+  prompt:'打乱好了。按四步解开它，卡住就点提示。',
+  sub:'四步：底十字 → F2L 四对 → OLL 顶面全黄 → PLL 归位。横幅是检查点：每完成一步就打个 ✓。提示只给下一步，不用一次记一长串。',
+  setup:invAlg(stageAlg(GUIDED)),solution:stageAlg(GUIDED),check:'solved'},
+ {title:'完整一把 · 自己来',mode:'free',view:'top',solo:true,
+  prompt:'新打乱。自己用 CFOP 解开它。',
+  sub:'横幅还是会打检查点 ✓，提示只提醒你现在该做哪一步。实在乱了就重来本关，没关系。解开这一把，你就正式换成 CFOP 了。',
+  setup:invAlg(stageAlg(SOLO)),solution:stageAlg(SOLO),check:'solved'},
+];
+const CHECKS={
+ cross:st=>crossOK(st),f2l:st=>f2lOK(st),topEdges:st=>topEdgesOK(st)&&f2lOK(st),
+ oll:st=>ollOK(st)&&f2lOK(st),solved:st=>isSolved(st)};
+function moveCountHTM(history){ /* consecutive taps on same face = 1 HTM move */
+  let n=0,last=null;
+  for(const t of history){if(t[0]!==last){n++;last=t[0];}}
+  return n;}
+function prefixIndex(setupState,solution,current){
+  const steps=expandAlg(solution);let st=setupState;
+  if(sig(st)===sig(current))return 0;
+  for(let i=0;i<steps.length;i++){st=applyMove(st,steps[i]);
+    if(sig(st)===sig(current))return i+1;}
+  return -1;}
+function stageOf(st){
+  if(isSolved(st))return'已经还原了。';
+  if(!crossOK(st))return'第一步 Cross：先把白色十字做在底面（8 步内）。';
+  if(!f2lOK(st))return'第二步 F2L：十字好了，一对一对把角+棱放进槽里，别弄坏十字。';
+  if(!ollOK(st))return topEdgesOK(st)
+    ?'第三步 OLL：顶面十字已好，认角形，套 Sune 那类公式把顶面全变黄。'
+    :'第三步 OLL：先用一字/小拐弯公式把顶面棱全翻黄，凑出黄色十字。';
+  return'第四步 PLL：顶面全黄了，先角块（Aa/Ab/E），再棱块（Ua/Ub/H/Z）。';}
+/*MODEL-END*/
+
+/* ---------- renderer ---------- */
+const HEX={Y:'#ffd500',W:'#ffffff',G:'#009b48',Bl:'#0051ba',R:'#c41e3a',O:'#ff5800'};
+let viewMode='top',azimuth=-32; /* degrees; camera only, cube state untouched */
+function project(p){
+  const az=azimuth*Math.PI/180;
+  const el=(viewMode==='bottom'?-34:34)*Math.PI/180;
+  let[x,y,z]=p;
+  [x,z]=[x*Math.cos(az)+z*Math.sin(az),-x*Math.sin(az)+z*Math.cos(az)];
+  [y,z]=[y*Math.cos(el)-z*Math.sin(el),y*Math.sin(el)+z*Math.cos(el)];
+  return[180+x*88,180-y*88,z];}
+function renderIso(st,highlight){
+  const hl=new Set(highlight||[]),polys=[];
+  for(const s of st){
+    const c=s.pos.map((v,i)=>v+s.normal[i]*0.5);
+    const axes=[0,1,2].filter(i=>s.normal[i]===0);
+    const corners=[];
+    for(const a of[-0.46,0.46])for(const b of[-0.46,0.46]){
+      const p=c.slice();p[axes[0]]+=a;p[axes[1]]+=b;corners.push(p);}
+    const ordered=[corners[0],corners[1],corners[3],corners[2]];
+    const proj=ordered.map(project),center=project(c);
+    const nProj=project(s.normal.map((v,i)=>v*2));
+    const facing=(project(s.normal)[2]-project([0,0,0])[2]);
+    if(facing<=0.02)continue;
+    polys.push({depth:center[2],pts:proj.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '),
+      fill:HEX[s.color],hl:hl.has(s.piece),cx:center[0],cy:center[1],
+      label:(s.pos.join()===s.normal.join())
+        ?Object.keys(FACES).find(f=>FACES[f].join()===s.normal.join()):null});
+  }
+  polys.sort((a,b)=>a.depth-b.depth);
+  let svg='<svg viewBox="0 0 360 360" role="img" aria-label="魔方">';
+  for(const p of polys){
+    svg+=`<polygon points="${p.pts}" fill="${p.fill}" stroke="${p.hl?'#ff8c1a':'#141414'}"
+      stroke-width="${p.hl?7:5}" stroke-linejoin="round"/>`;
+    if(p.label)svg+=`<text x="${p.cx.toFixed(1)}" y="${(p.cy+6).toFixed(1)}" text-anchor="middle"
+      font-size="17" font-weight="800" fill="#00000088">${p.label}</text>`;}
+  return svg+'</svg>';}
+function renderTopFace(st,highlight,hlMode){
+  const hl=new Set(highlight||[]),cell=62,off=87;let svg='<svg viewBox="0 0 360 360" role="img" aria-label="顶面图">';
+  const draw=(x,y,w,h,s,face)=>{
+    const on=hl.has(s.piece)
+      ||(hlMode==='yellow'&&face==='U'&&s.color==='Y')
+      ||(hlMode==='mismatch'&&face&&face!=='U'&&s.color!==centerColor(st,face));
+    svg+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="${HEX[s.color]}"
+      stroke="${on?'#ff8c1a':'#141414'}" stroke-width="${on?5:3.5}"/>`;};
+  for(let r=0;r<3;r++)for(let c=0;c<3;c++){ /* r: back->front, c: left->right */
+    const pos=[c-1,1,r-1];
+    draw(off+c*cell,off+r*cell,cell-4,cell-4,stickerAt(st,pos,[0,1,0]),'U');}
+  for(let c=0;c<3;c++){
+    draw(off+c*cell,off-34,cell-4,28,stickerAt(st,[c-1,1,-1],[0,0,-1]),'B');   /* B */
+    draw(off+c*cell,off+3*cell+6,cell-4,28,stickerAt(st,[c-1,1,1],[0,0,1]),'F'); /* F */
+    draw(off-34,off+c*cell,28,cell-4,stickerAt(st,[-1,1,c-1],[-1,0,0]),'L');   /* L */
+    draw(off+3*cell+6,off+c*cell,28,cell-4,stickerAt(st,[1,1,c-1],[1,0,0]),'R');} /* R */
+  svg+=`<text x="180" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#666">B 后</text>
+        <text x="180" y="352" text-anchor="middle" font-size="15" font-weight="700" fill="#666">F 前</text>
+        <text x="24" y="186" text-anchor="middle" font-size="15" font-weight="700" fill="#666">L</text>
+        <text x="338" y="186" text-anchor="middle" font-size="15" font-weight="700" fill="#666">R</text>`;
+  return svg+'</svg>';}
+
+/* ---------- level engine ---------- */
+let cur=0,unlocked=0,passed=new Set();
+try{unlocked=Math.min(LEVELS.length-1,
+  parseInt(localStorage.getItem('cfopQuizUnlockedV2')||'0',10)||0);
+  for(let i=0;i<unlocked;i++)passed.add(i);}catch(e){}
+const canEnter=n=>n<=unlocked;
+const $=id=>document.getElementById(id);
+let state=solvedState(),setupState=solvedState(),history=[],hintUsed=false,
+    quizRound=0,pendingHalf=null,levelDone=false,wrongCount=0,idleTimer=null,
+    lastStage=0,overNotified=false,checkpointsHit=new Set();
+
+/* auto-advance: brief celebration, then next level (button skips the wait) */
+let autoNextTimer=null;
+function cancelAutoNext(){if(autoNextTimer){clearTimeout(autoNextTimer);autoNextTimer=null;}}
+function scheduleAutoNext(from){
+  cancelAutoNext();
+  if(from>=LEVELS.length-1)return; /* final level: stay on completion */
+  autoNextTimer=setTimeout(()=>{autoNextTimer=null;
+    if(cur===from)loadLevel(from+1);},1200);
+}
+const MOVE_BUTTONS=['R','U','F','L','D','B','M','r'];
+function buildMoveButtons(){
+  const box=$('moves');box.innerHTML='';
+  for(const f of MOVE_BUTTONS)for(const prime of[false,true]){
+    const tok=f+(prime?"'":''),b=document.createElement('button');
+    b.dataset.move=tok;
+    b.innerHTML=`${tok} ${prime?'↺':'↻'}<small>${FACENAME[f]}${prime?'逆时针':'顺时针'}</small>`;
+    b.addEventListener('click',()=>tapMove(tok));
+    box.appendChild(b);}}
+function showMsg(t,kind){const m=$('msg');m.textContent=t;m.className='msg'+(kind?' '+kind:'');}
+function showHint(t){const h=$('hintbox');h.textContent=t;h.style.display=t?'block':'none';}
+function nextStepToken(){
+  const lv=LEVELS[cur];if(!lv.solution)return null;
+  const idx=prefixIndex(setupState,lv.solution,state);
+  const steps=expandAlg(lv.solution);
+  return idx>=0&&idx<steps.length?steps[idx]:null;}
+function describeToken(tok){
+  return tok.endsWith("'")
+    ?`${tok} ↺（${FACENAME[tok[0]]}逆时针）`
+    :`${tok} ↻（${FACENAME[tok[0]]}顺时针）`;}
+const STAGE_NAMES=['Cross 十字','F2L 前两层','OLL 顶面全黄','PLL 归位'];
+function stageIndex(st){
+  if(isSolved(st))return 4;
+  if(!crossOK(st))return 0;
+  if(!f2lOK(st))return 1;
+  if(!ollOK(st))return 2;
+  return 3;}
+function checkpointText(st){
+  const idx=stageIndex(st);
+  return STAGE_NAMES.map((n,i)=>i<idx?'✓ '+n:i===idx?'● '+n:n).join(' → ');}
+function crossCorrectCount(st){let n=0;
+  for(const f of['F','R','B','L']){const nn=FACES[f],pos=[nn[0],-1,nn[2]];
+    if(stickerAt(st,pos,[0,-1,0]).color==='W'&&
+       stickerAt(st,pos,nn).color===centerColor(st,f))n++;}
+  return n;}
+const yellowTopCount=st=>faceColors(st,'U').filter(c=>c==='Y').length;
+function effectText(lv,stAfter){
+  if(lv.check==='cross'||lv.budget)
+    return `做完这步，十字对好 ${crossCorrectCount(stAfter)}/4 个白棱`;
+  if(lv.check==='topEdges'||lv.check==='oll')
+    return `做完这步，顶面黄色 ${yellowTopCount(stAfter)}/9 格`;
+  if(lv.check==='f2l')
+    return crossOK(stAfter)?'做完这步，十字保持完好':'注意：做完这步十字会乱，先撤销想想';
+  if(lv.check==='solved'){
+    const si=stageIndex(stAfter);
+    if(si===0)return `做完这步，十字还剩最优 ${crossDist(stAfter)} 步`;
+    if(si===1)return '做完这步，十字已好，正在一对一对放 F2L';
+    if(si===2)return `做完这步，顶面黄色 ${yellowTopCount(stAfter)}/9 格`;
+    return '做完这步，顶面全黄，正在把顶层块归位';}
+  return '做完这步，离目标更近一步';}
+function armIdle(){
+  if(idleTimer)clearTimeout(idleTimer);
+  idleTimer=setTimeout(()=>{
+    if(levelDone||LEVELS[cur].mode==='view')return;
+    $('hintbtn').classList.add('pulse');
+    showHint(LEVELS[cur].mode==='quiz'
+      ?'💡 卡住了吗？点下面「提示」按钮，我会告诉你认形诀窍，不扣分。'
+      :'💡 卡住了吗？点下面「提示」按钮，我会直接告诉你下一步点哪个，不扣分。');
+  },20000);}
+function noteWrong(){
+  if(levelDone)return;
+  wrongCount++;
+  if(wrongCount>=2){wrongCount=0;doHint(true);}}
+function refresh(){
+  const lv=LEVELS[cur];
+  $('progress').textContent=`第 ${cur+1} / ${LEVELS.length} 关 · ${lv.title}`;
+  const map=$('map');map.innerHTML='';
+  LEVELS.forEach((l,i)=>{
+    const b=document.createElement('button');
+    b.textContent=passed.has(i)?'✓':(i+1);
+    b.title=l.title+(canEnter(i)?'':'（未解锁）');
+    b.disabled=!canEnter(i);
+    if(i===cur)b.className='cur';else if(passed.has(i))b.className='done';
+    b.addEventListener('click',()=>loadLevel(i));
+    map.appendChild(b);});
+  document.querySelectorAll('.viewbtns [data-view]').forEach(b=>
+    b.classList.toggle('on',b.dataset.view===viewMode));
+  const roundHl=lv.mode==='quiz'?lv.rounds[quizRound].hl:null;
+  $('sim').innerHTML=viewMode==='topface'
+    ?renderTopFace(state,lv.highlight,roundHl):renderIso(state,lv.highlight);
+  const isQuiz=lv.mode==='quiz';
+  $('moves').style.display=isQuiz?'none':'grid';
+  $('quizopts').style.display=isQuiz?'flex':'none';
+  $('undobtn').style.display=isQuiz||lv.mode==='view'?'none':'';
+  /* step banner */
+  const banner=$('stepbanner');let bannerHtml='';
+  if(lv.mode==='prompted'&&!levelDone){
+    const tok=nextStepToken();
+    if(tok)bannerHtml=`下一步：点 ${describeToken(tok)}<small>公式 ${lv.solution}</small>`;}
+  else if(lv.mode==='half'&&!levelDone){
+    const idx=prefixIndex(setupState,lv.solution,state),tok=nextStepToken();
+    bannerHtml=idx===0&&tok
+      ?`半引导：第一步点 ${describeToken(tok)}<small>剩下自己想，卡住点提示，没关系</small>`
+      :'半引导中：自己往下打<small>卡住点提示，会直接告诉你下一步</small>';}
+  else if(lv.mode==='memory'&&!levelDone)
+    bannerHtml='默写中：自己打出来<small>想不起来点提示，没关系，照样过关</small>';
+  else if((lv.guided||lv.solo)&&!levelDone)
+    bannerHtml=checkpointText(state)+`<small>${stageOf(state)}</small>`;
+  banner.innerHTML=bannerHtml;banner.style.display=bannerHtml?'block':'none';
+  /* counter */
+  const counter=$('counter');let ctext='',over=false;
+  if(lv.budget){
+    const n=moveCountHTM(history);
+    over=n>lv.budget;
+    ctext=over?`已用 ${n} / ${lv.budget} 步（超了也没关系，照样过关）`
+               :`已用 ${n} / ${lv.budget} 步（点两次同一个面算 1 步）`;}
+  else if(lv.mode==='prompted'||lv.mode==='half'||lv.mode==='memory'){
+    const total=expandAlg(lv.solution).length;
+    const idx=prefixIndex(setupState,lv.solution,state);
+    ctext=idx>=0?`进度 ${idx} / ${total} 下`:`已点 ${history.length} 下（走偏了，可撤销）`;}
+  else if(lv.mode==='free'&&lv.check)ctext=`已点 ${history.length} 下`;
+  counter.textContent=ctext;counter.className='counter'+(over?' over':'');
+  /* highlight next button in prompted mode */
+  let hlTok=null,ghost=false;
+  if(!levelDone&&lv.mode==='prompted')hlTok=nextStepToken();
+  else if(!levelDone&&lv.mode==='half'&&
+          prefixIndex(setupState,lv.solution,state)===0){
+    hlTok=nextStepToken();ghost=true;}
+  document.querySelectorAll('#moves button').forEach(b=>{
+    b.classList.toggle('hl',b.dataset.move===hlTok);
+    b.classList.toggle('ghost',ghost&&b.dataset.move===hlTok);});
+  $('nextbtn').style.display=passed.has(cur)&&cur<LEVELS.length-1?'':'none';}
+function passLevel(extra){
+  levelDone=true;
+  if(!passed.has(cur)){
+    passed.add(cur);
+    if(cur===unlocked&&unlocked<LEVELS.length-1){
+      unlocked++;
+      try{localStorage.setItem('cfopQuizUnlockedV2',String(unlocked));}catch(e){}}
+    showMsg((cur<LEVELS.length-1
+      ?`🎉 过关！下一关：${LEVELS[cur+1].prompt}`
+      :'🎉 全部通关！你已经会 CFOP 了。')+(extra||''),'good');
+  }else showMsg('🎉 这一关你已经过啦。'+(extra||''),'good');
+  scheduleAutoNext(cur);
+  refresh();}
+function afterMove(){
+  const lv=LEVELS[cur];
+  if(levelDone){refresh();return;}
+  if(lv.check&&CHECKS[lv.check](state)){
+    let extra='';
+    if(lv.budget){
+      const n=moveCountHTM(history);
+      extra=n>lv.budget
+        ?`（用了 ${n} 步，预算 ${lv.budget} 步——照样过关！想挑战可以重来试试预算内，不重来也完全没问题。）`
+        :`（${n} 步，在预算内，漂亮！）`;}
+    passLevel(extra);
+    return;}
+  if(lv.guided||lv.solo){
+    const idx=stageIndex(state);
+    if(idx>lastStage&&!checkpointsHit.has(idx)){
+      checkpointsHit.add(idx);lastStage=idx;
+      showMsg(`✓ 检查点到啦：${STAGE_NAMES[idx-1]}完成！接下来 ${STAGE_NAMES[idx]}。`,'good');
+      refresh();return;}
+    lastStage=idx;}
+  if(lv.budget&&moveCountHTM(history)>lv.budget&&!overNotified){
+    overNotified=true;
+    showMsg('超过预算啦，没关系——继续把十字做完，照样过关。','nudge');}
+  else if(lv.check==='f2l'&&!crossOK(state)&&prefixIndex(setupState,lv.solution,state)<0)
+    showMsg('十字被弄坏了。入槽公式不会坏十字，撤销回去看看哪步点错了。','nudge');
+  else showMsg('','');
+  refresh();}
+function tapMove(tok){
+  cancelAutoNext();
+  const lv=LEVELS[cur];
+  if(lv.mode==='quiz'||lv.mode==='view')return;
+  armIdle();
+  if(lv.mode==='prompted'&&!levelDone){
+    const want=nextStepToken();
+    if(want&&tok!==want){
+      showMsg(`这一步先别点 ${tok}。下一步是 ${describeToken(want)}，橙框那个按钮。`,'nudge');
+      noteWrong();
+      return;}}
+  let isWrong=false;
+  if(!levelDone&&lv.solution){
+    const idx=prefixIndex(setupState,lv.solution,state);
+    isWrong=idx<0||tok!==expandAlg(lv.solution)[idx];}
+  else if(!levelDone&&lv.check==='cross')
+    isWrong=crossDist(applyMove(state,tok))>crossDist(state);
+  if(pendingHalf&&tok===pendingHalf.tok){
+    if(pendingHalf.done)pendingHalf=null;else pendingHalf.done=true;
+  }else if(pendingHalf)pendingHalf=null;
+  state=applyMove(state,tok);history.push(tok);
+  afterMove();
+  if(isWrong)noteWrong();else wrongCount=0;}
+function loadLevel(n){
+  if(!canEnter(n))return false;
+  cancelAutoNext();
+  cur=n;const lv=LEVELS[cur];
+  $('prompt').textContent=lv.prompt;
+  $('subprompt').textContent=lv.sub;
+  showMsg('','');showHint('');
+  history=[];hintUsed=false;quizRound=0;pendingHalf=null;levelDone=false;
+  wrongCount=0;overNotified=false;checkpointsHit=new Set();$('hintbtn').classList.remove('pulse');
+  viewMode=lv.view||'top';azimuth=-32;
+  const setupAlg=lv.mode==='quiz'?(lv.rounds[0].setup||lv.setup):lv.setup;
+  setupState=applyAlg(solvedState(),setupAlg||'');
+  state=setupState;lastStage=stageIndex(setupState);
+  buildQuizOptions();armIdle();
+  refresh();
+  return true;}
+function buildQuizOptions(){
+  const lv=LEVELS[cur],box=$('quizopts');box.innerHTML='';
+  if(lv.mode!=='quiz')return;
+  const round=lv.rounds[quizRound];
+  round.options.forEach((opt,i)=>{
+    const b=document.createElement('button');
+    b.textContent=opt;
+    b.addEventListener('click',()=>answerQuiz(i));
+    box.appendChild(b);});}
+function answerQuiz(i){
+  cancelAutoNext();
+  const lv=LEVELS[cur],round=lv.rounds[quizRound];
+  if(levelDone)return;
+  armIdle();
+  if(i!==round.answer){
+    showMsg('不对，再看看。点提示有认形诀窍。','nudge');noteWrong();return;}
+  wrongCount=0;
+  if(quizRound<lv.rounds.length-1){
+    quizRound++;
+    const next=lv.rounds[quizRound];
+    setupState=applyAlg(solvedState(),next.setup||lv.setup||'');
+    state=setupState;showHint('');
+    showMsg(`✓ 对了。下一题（${quizRound+1} / ${lv.rounds.length}）`,'good');
+    buildQuizOptions();refresh();return;}
+  passLevel();}
+document.querySelectorAll('.viewbtns [data-view]').forEach(b=>
+  b.addEventListener('click',()=>{
+    armIdle();viewMode=b.dataset.view;
+    const lv=LEVELS[cur];
+    if(lv.mode==='view'&&lv.check==='viewBottom'&&viewMode==='bottom'&&!levelDone){
+      passLevel();return;}
+    refresh();}));
+$('rotview').addEventListener('click',()=>{azimuth+=90;refresh();});
+$('undobtn').addEventListener('click',()=>{
+  cancelAutoNext();
+  armIdle();wrongCount=0;
+  if(!history.length){showMsg('还没有点过转动。','nudge');return;}
+  history.pop();pendingHalf=null;
+  state=history.reduce(applyMove,setupState);
+  if(levelDone)levelDone=false;
+  showMsg('','');refresh();});
+$('resetbtn').addEventListener('click',()=>loadLevel(cur));
+$('nextbtn').addEventListener('click',()=>loadLevel(cur+1));
+function doHint(auto){
+  const lv=LEVELS[cur];hintUsed=true;
+  $('hintbtn').classList.remove('pulse');armIdle();
+  const pre=auto?'💡 卡住了吗？没关系，提示在这：':'💡 ';
+  if(lv.mode==='quiz'){showHint(pre+lv.rounds[quizRound].hint);refresh();return;}
+  if(lv.mode==='view'){showHint(pre+'点「看底面」按钮，白色十字就在底下。');return;}
+  if(lv.solo){showHint(pre+checkpointText(state)+'。'+stageOf(state));refresh();return;}
+  if(lv.budget||(lv.check==='cross'&&!lv.solution)){ /* cross: optimal next move */
+    if(pendingHalf&&pendingHalf.done){
+      showHint(pre+`再点一次 ${describeToken(pendingHalf.tok)}，这算同一步的后半下。`);
+      refresh();return;}
+    const tok=crossHintMove(state);
+    if(!tok){showHint(pre+'十字已经好了。');return;}
+    const after=applyAlg(state,tok);
+    const eff=`${effectText(lv,after)}，之后还剩最优 ${crossDist(state)-1} 步`;
+    if(tok.endsWith('2')){
+      pendingHalf={tok:tok[0],done:false};
+      showHint(pre+`下一步 ${tok}：点两次 ${describeToken(tok[0])}（算 1 步）。${eff}。`);
+    }else showHint(pre+`下一步点 ${describeToken(tok)}。${eff}。`);
+    refresh();return;}
+  const tok=nextStepToken();
+  if(tok){
+    const idx=prefixIndex(setupState,lv.solution,state);
+    const remain=expandAlg(lv.solution).length-idx-1;
+    showHint(pre+`下一步点 ${describeToken(tok)}。${effectText(lv,applyMove(state,tok))}${lv.guided?'。现在在 '+STAGE_NAMES[stageIndex(state)]+' 阶段，只看下一步就行。':'，之后还剩 '+remain+' 下。'}`);}
+  else if(lv.check&&CHECKS[lv.check](state))showHint(pre+'已经完成了。');
+  else showHint(pre+`走偏了一点，没关系：点「撤销一步」退回上一步${history.length?'（刚才点了 '+history[history.length-1]+'）':''}，再点提示，我就告诉你下一步点哪个。`);
+  refresh();}
+$('hintbtn').addEventListener('click',()=>doHint(false));
+/* cheat sheet from registry */
+(function(){
+  let html='',group=null;
+  for(const a of ALGS){
+    if(a.group!==group){
+      if(group)html+='</table>';
+      group=a.group;html+=`<h3>${group}</h3><table><tr><th>名字</th><th>公式</th></tr>`;}
+    html+=`<tr><td>${a.name}</td><td>${a.alg}</td></tr>`;}
+  html+='</table>';
+  $('cheatsheet').innerHTML=html;})();
+buildMoveButtons();
+loadLevel(unlocked);
+if(window.requestIdleCallback)requestIdleCallback(()=>buildCrossBFS());
+else setTimeout(buildCrossBFS,800);
+</script><!-- Analytics exclusion guard: ?notrack=1 opts this browser out of GA (?track=1 undoes). -->
+<script>
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.get('notrack') === '1') localStorage.setItem('cubingpro_notrack', '1');
+      if (q.get('track') === '1') localStorage.removeItem('cubingpro_notrack');
+      if (localStorage.getItem('cubingpro_notrack') === '1') return;
+    } catch (e) {}
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-CK6MWC01K0';
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', 'G-CK6MWC01K0');
+  })();
+</script>
+</body></html>

@@ -1,0 +1,881 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clock 7-Simul 闯关教程 - Cubing Pro</title>
+<meta name="description" content="Clock 7-Simul闯关21关：Tommy版记6个数、固定针序7步同调，读数与算术练习。"><style>
+body{margin:0;font-family:-apple-system,system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:#111;background:#fff;line-height:1.6}
+main{max-width:560px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:28px;margin:6px 0 2px}.sub{color:#666;margin:0 0 6px}.note{color:#666;font-size:14px}
+a{color:#06c}
+.progress{font-weight:700;margin:14px 0 6px}
+.map{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.map button{width:38px;height:38px;border-radius:50%;border:2px solid #bbb;background:#fff;font-size:15px;cursor:pointer;padding:0}
+.map button.cur{border-color:#111;background:#111;color:#fff;font-weight:700}
+.map button.done{border-color:#2e9e4f;background:#e7f6ec;color:#1c6b34}
+.map button:disabled{opacity:.38;cursor:not-allowed}
+.card{border:2px solid #111;border-radius:14px;padding:16px 14px 18px}
+.prompt{font-size:22px;font-weight:800;line-height:1.4;margin:2px 0 4px}
+.subprompt{color:#444;margin:0 0 10px;font-size:16px}
+.facelabel{text-align:center;font-weight:700;background:#111;color:#fff;border-radius:20px;padding:2px 14px;width:fit-content;margin:0 auto 8px;font-size:14px}
+.sim{margin:8px auto;max-width:440px}
+.sim svg{width:100%;height:auto;display:block}
+.sim .pin,.sim .wheelhit{cursor:pointer}
+.cwmark{animation:cwpulse 1.6s ease-in-out infinite alternate}
+@keyframes cwpulse{from{opacity:.6;transform:scale(.96)}to{opacity:1;transform:scale(1.05)}}
+.wheelhit:active .cwmark{opacity:1;animation:none}
+.wheelhit:focus{outline:none}.wheelhit:focus .cwmark{opacity:1;animation:none}
+.pinring{animation:pinpulse 1.2s ease-in-out infinite alternate}
+@keyframes pinpulse{from{opacity:.25}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.cwmark,.pinring{animation:none}}
+.hand{transition:transform .38s ease}
+.wheelg{transition:transform .38s ease}
+.msg{min-height:1.7em;text-align:center;font-size:17px;margin:8px 2px 2px}
+.msg.good{color:#1c6b34;font-weight:800}
+.msg.nudge{color:#9a5b00}
+.hintbox{display:none;background:#fff7e8;border:1px solid #f0c36d;border-radius:10px;padding:10px 14px;margin:10px 0 0;font-size:17px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.btns button{font-size:17px;padding:11px 18px;border:2px solid #111;background:#fff;border-radius:10px;cursor:pointer}
+.btns button:active{background:#eee}
+.btns button.next{background:#2e9e4f;border-color:#2e9e4f;color:#fff;font-weight:800;display:none}
+.btns button.flip{background:#111;color:#fff;font-weight:700}
+details{margin-top:34px;border-top:2px solid #111;padding-top:10px}
+summary{font-size:19px;font-weight:700;cursor:pointer}
+details p,details li{font-size:16px}
+
+.quizbox{display:none;margin:12px 0 0;text-align:center}
+.quizq{font-size:19px;font-weight:700;margin-bottom:10px}
+.quizopt{font-size:18px;padding:11px 20px;margin:4px;border:2px solid #111;background:#fff;border-radius:10px;cursor:pointer;min-width:76px}
+.quizopt:active{background:#eee}
+
+/* no double-tap zoom / selection on rapid tapping */
+html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,a,input,select,label,svg,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+</style></head><body><nav style="max-width:900px;margin:0 auto;padding:10px 20px 0;font-size:14px"><a href="../../">Cubing Pro</a> · <a href="../../quiz/">闯关总览</a> · <a href="../beginner_quiz/">Clock 新手闯关</a> · <a href="../7simul_intro">7-Simul 入门</a></nav><main>
+<h1>Clock 7 Simul 闯关</h1>
+<p class="sub">会新手解法之后学这个。一关只做一件事，过关自动进下一关。</p>
+<p class="note">Tommy 7 Simul：开始前记 6 个数，然后 7 步同调（每步两个齿轮同时转），不翻面解完。方法与站上 <a href="https://cubingpro.com/clock/7simul_intro">7 Simul 入门</a> 一致。下面两个齿轮比赛时用小指，这里点齿轮就行。</p>
+<div class="progress" id="progress"></div>
+<div class="map" id="map"></div>
+<div class="card">
+  <div class="prompt" id="prompt"></div>
+  <p class="subprompt" id="subprompt"></p>
+  <div class="sim" id="sim"></div>
+  <div class="quizbox" id="quizbox"></div>
+  <div class="msg" id="msg"></div>
+  <div class="hintbox" id="hintbox"></div>
+  <div class="btns">
+    <button id="hintbtn">💡 提示</button>
+    <button id="ccwbtn">↺ 逆转 1 格</button>
+    <button id="flipbtn" class="flip" style="display:none">⇄ 上下翻面</button>
+    <button id="resetbtn">重来本关</button>
+    <button id="nextbtn" class="next">下一关 →</button>
+  </div>
+</div>
+<details>
+<summary>速查：记数公式 + 7 步</summary>
+<p><b>名字：</b>黑面大写 UL U UR / L C R / DL D DR；上下翻到白面，小写 ul u ur / l c r / dl d dr。读数 12 点记作 0，答案化到 -5…6。</p>
+<ol>
+<li>M1 = c - d</li><li>M2 = dr - r + U - L</li><li>M3 = L - U</li>
+<li>M4 = d - r</li><li>M5 = UR - U + C - D + l - ul + r</li>
+<li>M6 = u - c + d + UL - L + DR - R</li>
+</ol>
+<ol>
+<li>只按左下针：左下轮 M1，右上轮 M2。</li>
+<li>按左上+左下：左上轮 M4，右上轮 M3。</li>
+<li>按左上+右上+左下：左上角、中心对齐上边钟。</li>
+<li>按右上+左下：左上轮 M5，右上轮 M6。</li>
+<li>按右上+左下+右下：左上 2×2、左下角对齐下边钟。</li>
+<li>按右上+右下：左边 3×2、右下角对齐右边钟。</li>
+<li>只按右上：两轮把整面转到 12 点。</li>
+</ol>
+<p class="note">本页方法编码经随机状态模拟器验证（见交付报告）；每关预设和提示路径都验证过。</p>
+</details>
+</main>
+<script>
+/*MODEL-BEGIN*/
+const QUADS=[[0,0],[0,1],[1,1],[1,0]];
+const QNAME={"0,0":"左上","0,1":"右上","1,1":"右下","1,0":"左下"};
+function cornerPos(q){return [q[0]*2,q[1]*2];}
+function component(pinsUp,wheel){
+  const adj={};const key=n=>n.join(",");
+  const link=(a,b)=>{(adj[key(a)]=adj[key(a)]||[]).push(b);(adj[key(b)]=adj[key(b)]||[]).push(a);};
+  for(const q of QUADS){const [r,c]=cornerPos(q);const corner=["C",q[0],q[1]];
+    if(pinsUp.some(p=>p[0]===q[0]&&p[1]===q[1])){
+      for(const pos of [[r,1],[1,c],[1,1]])link(corner,["F",pos[0],pos[1]]);
+    }else{const br=r,bc=2-c;
+      for(const pos of [[br,1],[1,bc],[1,1]])link(corner,["B",pos[0],pos[1]]);}}
+  const seen=new Set(),out=[],stack=[["C",wheel[0],wheel[1]]];
+  while(stack.length){const n=stack.pop();if(seen.has(key(n)))continue;
+    seen.add(key(n));out.push(n);for(const m of adj[key(n)]||[])stack.push(m);}
+  return out;
+}
+function moveState(st,pinsUp,wheel,k){
+  const F=st[0].map(r=>r.slice()),B=st[1].map(r=>r.slice());
+  for(const n of component(pinsUp,wheel)){
+    if(n[0]==="F")F[n[1]][n[2]]=(F[n[1]][n[2]]+k+120)%12;
+    else if(n[0]==="B")B[n[1]][n[2]]=(B[n[1]][n[2]]-k+120)%12;
+    else{const [r,c]=cornerPos([n[1],n[2]]);
+      F[r][c]=(F[r][c]+k+120)%12;B[r][2-c]=(B[r][2-c]-k+120)%12;}}
+  return [F,B];
+}
+function rot180(M){return [[M[2][2],M[2][1],M[2][0]],[M[1][2],M[1][1],M[1][0]],[M[0][2],M[0][1],M[0][0]]];}
+/* x2 flip (top-bottom), as in Tommy memo: back names land in natural positions */
+function flipState(st){return [rot180(st[1]),rot180(st[0])];}
+function flipPins(pins){const out=[];
+  for(const q of QUADS)if(!pins.some(p=>p[0]===q[0]&&p[1]===q[1]))out.push([1-q[0],q[1]]);
+  return out;}
+function solvedState(){return [[[0,0,0],[0,0,0],[0,0,0]],[[0,0,0],[0,0,0],[0,0,0]]];}
+/*MODEL-END*/
+
+/* realistic single-face renderer (same geometry as static figures) */
+const CENT=[102,180,258],PINP=[141,219];
+const WP={"0,0":[26,26],"0,1":[334,26],"1,1":[334,334],"1,0":[26,334]};
+let uidC=0;
+function ticksPath(cx,cy){let p="";
+  for(let i=0;i<12;i++){const a=(i*30-90)*Math.PI/180,r1=i%3===0?25:27;
+    p+=`M${(cx+r1*Math.cos(a)).toFixed(1)} ${(cy+r1*Math.sin(a)).toFixed(1)}L${(cx+29.5*Math.cos(a)).toFixed(1)} ${(cy+29.5*Math.sin(a)).toFixed(1)}`;}
+  return `<path d="${p}" stroke="#333" stroke-width="1.6" stroke-linecap="round"/>`;}
+function pinInner(x,y,up){
+  if(up)return `<ellipse cx="${x}" cy="${y+4}" rx="13" ry="11" fill="#000" opacity=".45"/>
+<circle cx="${x}" cy="${y}" r="13" fill="#dfe3e8" stroke="#8b929c" stroke-width="1.6"/>
+<circle cx="${x}" cy="${y}" r="8.5" fill="#ffffff" stroke="#b7bdc6" stroke-width="1.2"/>
+<circle cx="${x-3}" cy="${y-3.5}" r="2.6" fill="#fff"/>`;
+  return `<circle cx="${x}" cy="${y}" r="12.5" fill="#0c0e11" stroke="#000" stroke-width="1.6"/>
+<circle cx="${x}" cy="${y}" r="8" fill="#171a1f" stroke="#2c3038" stroke-width="1.2"/>
+<path d="M${x-6} ${y+4}A7.5 7.5 0 0 0 ${x+6} ${y+4}" fill="none" stroke="#454b54" stroke-width="1.4"/>`;}
+function wheelInner(cx,cy){let teeth="",spokes="";
+  for(let i=0;i<16;i++){const a=i*22.5*Math.PI/180;
+    teeth+=`M${(cx+19*Math.cos(a)).toFixed(1)} ${(cy+19*Math.sin(a)).toFixed(1)}L${(cx+23.5*Math.cos(a)).toFixed(1)} ${(cy+23.5*Math.sin(a)).toFixed(1)}`;}
+  for(let i=0;i<4;i++){const a=(i*90+20)*Math.PI/180;
+    spokes+=`M${cx} ${cy}L${(cx+16*Math.cos(a)).toFixed(1)} ${(cy+16*Math.sin(a)).toFixed(1)}`;}
+  return `<path d="${teeth}" stroke="#454b54" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="${cx}" cy="${cy}" r="20" fill="#565d67" stroke="#22252a" stroke-width="2"/>
+<circle cx="${cx}" cy="${cy}" r="16.5" fill="#3c424b"/>
+<path d="${spokes}" stroke="#22252a" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="${cx}" cy="${cy}" r="5.5" fill="#22252a" stroke="#7b838f" stroke-width="1.5"/>`;}
+
+function cwMarker(cx,cy){const r=29.5,a0=-150*Math.PI/180,a1=150*Math.PI/180;
+  const x0=(cx+r*Math.cos(a0)).toFixed(1),y0=(cy+r*Math.sin(a0)).toFixed(1);
+  const x1=cx+r*Math.cos(a1),y1=cy+r*Math.sin(a1);
+  const arc=`M${x0} ${y0}A${r} ${r} 0 1 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+  const tx=-Math.sin(a1),ty=Math.cos(a1),rx=Math.cos(a1),ry=Math.sin(a1);
+  const poly=[[x1+tx*8,y1+ty*8],[x1-tx*3+rx*6.5,y1-ty*3+ry*6.5],[x1-tx*3-rx*6.5,y1-ty*3-ry*6.5]]
+    .map(pt=>pt.map(v=>v.toFixed(1)).join(",")).join(" ");
+  return `<g class="cwmark" style="transform-origin:${cx}px ${cy}px" pointer-events="none">`
+    +`<path d="${arc}" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" opacity=".35"/>`
+    +`<path d="${arc}" fill="none" stroke="#ff8c1a" stroke-width="4.5" stroke-linecap="round"/>`
+    +`<polygon points="${poly}" fill="#ff8c1a" stroke="#111" stroke-width="1" stroke-linejoin="round"/></g>`;}
+
+class ClockSim{
+  constructor(elId,opts){
+    this.el=document.getElementById(elId);this.opts=opts||{};
+    this.st=solvedState();this.pins=[];
+    this.faceLabel="黑面";this.phase=null;
+    this.angles={};this.wheelAngles={};this.lastWheel=null;
+    this.build();this.update(false);
+  }
+  build(){
+    const u=++uidC;let dials="",pins="",wheels="";
+    for(let r=0;r<3;r++)for(let c=0;c<3;c++){const cx=CENT[c],cy=CENT[r];
+      dials+=`<circle class="hl" data-pos="${r},${c}" cx="${cx}" cy="${cy}" r="37" fill="none" stroke="#f5b301" stroke-width="5" opacity="0"/>
+<circle class="tgt" data-pos="${r},${c}" cx="${cx}" cy="${cy}" r="38.5" fill="none" stroke="#d92323" stroke-width="3" stroke-dasharray="7 6" opacity="0"/>
+<circle cx="${cx}" cy="${cy}" r="34" fill="#15171b" stroke="#000" stroke-width="1.5"/>
+<circle cx="${cx}" cy="${cy}" r="30.5" fill="#fbf8ef" stroke="#c9c2ae"/>
+${ticksPath(cx,cy)}
+<path d="M${cx-5} ${cy-29}L${cx+5} ${cy-29}L${cx} ${cy-21}Z" fill="#d92323"/>
+<text x="${cx}" y="${cy-11}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#d92323">12</text>
+<g class="hand" data-pos="${r},${c}" style="transform-origin:${cx}px ${cy}px">
+<polygon points="${cx},${cy-25} ${cx+3.2},${cy} ${cx},${cy+8} ${cx-3.2},${cy}" fill="#191b1f"/></g>
+<circle cx="${cx}" cy="${cy}" r="4" fill="#191b1f" stroke="#fbf8ef"/>`;}
+    for(const q of QUADS){const x=PINP[q[1]],y=PINP[q[0]];
+      pins+=`<g class="pin" data-pin="${q[0]},${q[1]}"><circle cx="${x}" cy="${y}" r="21" fill="transparent"/><circle class="pinring" cx="${x}" cy="${y}" r="17" fill="none" stroke="#ff8c1a" stroke-width="3.5" opacity="0"/><g class="pinin"></g></g>`;}
+    for(const q of QUADS){const [cx,cy]=WP[q.join(",")];
+      wheels+=`<g class="wheelhit" data-wheel="${q[0]},${q[1]}" tabindex="0" role="button" aria-label="点${QNAME[q.join(",")]}齿轮顺时针转 1 格"><title>点齿轮顺时针转</title><circle cx="${cx}" cy="${cy}" r="34" fill="transparent"/><g class="wheelg" data-wheel="${q[0]},${q[1]}" style="transform-origin:${cx}px ${cy}px">${wheelInner(cx,cy)}</g>${cwMarker(cx,cy)}</g>`;}
+    this.el.innerHTML=`<div class="facelabel"></div>
+<svg viewBox="-8 -8 376 376" role="img" aria-label="魔表">
+<defs><linearGradient id="bd${u}" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#343943"/><stop offset=".5" stop-color="#22262d"/><stop offset="1" stop-color="#15181d"/></linearGradient></defs>
+<rect x="24" y="24" width="312" height="312" rx="56" fill="url(#bd${u})" stroke="#0a0b0d" stroke-width="2.5"/>
+<rect x="38" y="38" width="284" height="284" rx="46" fill="#262b33" stroke="#454c57" stroke-width="1.5"/>
+${dials}${pins}${wheels}</svg>`;
+    this.el.querySelectorAll(".pin").forEach(g=>g.addEventListener("click",()=>{
+      const q=g.dataset.pin.split(",").map(Number);this.togglePin(q);}));
+    this.el.querySelectorAll(".wheelhit").forEach(g=>{
+      const q=g.dataset.wheel.split(",").map(Number);
+      g.addEventListener("click",()=>this.turn(q,1));
+      g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();this.turn(q,1);}});});
+  }
+  allowed(type,data){return !this.opts.onAction||this.opts.onAction(type,data,this)!==false;}
+  setState(st,pins,faceLabel){this.st=st;this.pins=pins.map(q=>q.slice());
+    if(faceLabel)this.faceLabel=faceLabel;
+    this.angles={};this.wheelAngles={};this.lastWheel=null;this.update(false);}
+  togglePin(q){if(!this.allowed("pin",q))return;
+    const i=this.pins.findIndex(p=>p[0]===q[0]&&p[1]===q[1]);
+    if(i>=0)this.pins.splice(i,1);else this.pins.push(q.slice());
+    this.update(false);this.check();}
+  turn(q,k){if(!this.allowed("turn",{q,k}))return;
+    this.lastWheel=q.slice();
+    for(const n of component(this.pins,q)){let pos=null;
+      if(n[0]==="F")pos=[n[1],n[2]];
+      else if(n[0]==="C")pos=cornerPos([n[1],n[2]]);
+      if(pos)this.angles[pos.join(",")]=(this.angles[pos.join(",")]||0)+k*30;}
+    this.wheelAngles[q.join(",")]=(this.wheelAngles[q.join(",")]||0)+k*30;
+    this.st=moveState(this.st,this.pins,q,k);this.update(true);this.check();}
+  flip(){if(!this.allowed("flip",null))return;
+    this.st=flipState(this.st);this.pins=flipPins(this.pins);
+    this.faceLabel=this.faceLabel==="黑面"?"白面":"黑面";
+    this.angles={};this.lastWheel=null;this.update(false);this.check();}
+  check(){if(this.opts.onCheck)this.opts.onCheck(this);}
+  update(animate){
+    this.el.querySelector(".facelabel").textContent=this.faceLabel;
+    const F=this.st[0];
+    this.el.querySelectorAll(".hand").forEach(g=>{
+      const [r,c]=g.dataset.pos.split(",").map(Number);
+      if(!(g.dataset.pos in this.angles))this.angles[g.dataset.pos]=F[r][c]*30;
+      g.style.transition=animate?"transform .38s ease":"none";
+      g.style.transform=`rotate(${this.angles[g.dataset.pos]}deg)`;});
+    const hl=new Set();
+    if(this.lastWheel)for(const n of component(this.pins,this.lastWheel)){
+      if(n[0]==="F")hl.add(n[1]+","+n[2]);
+      else if(n[0]==="C"){const p=cornerPos([n[1],n[2]]);hl.add(p[0]+","+p[1]);}}
+    this.el.querySelectorAll(".hl").forEach(el=>{
+      el.setAttribute("opacity",hl.has(el.dataset.pos)?".85":"0");});
+    const tgt=new Set((this.opts.target?this.opts.target(this):[]).map(p=>p.join(",")));
+    this.el.querySelectorAll(".tgt").forEach(el=>{
+      el.setAttribute("opacity",tgt.has(el.dataset.pos)?"1":"0");});
+    const pulse=this.opts.pulsePins?this.opts.pulsePins(this):false;
+    this.el.querySelectorAll(".pin").forEach(g=>{
+      const q=g.dataset.pin.split(",").map(Number);
+      const up=this.pins.some(p=>p[0]===q[0]&&p[1]===q[1]);
+      g.querySelector(".pinin").innerHTML=pinInner(PINP[q[1]],PINP[q[0]],up);
+      const ring=g.querySelector(".pinring");
+      if(ring)ring.setAttribute("opacity",pulse?"1":"0");});
+    this.el.querySelectorAll(".wheelg").forEach(g=>{
+      g.style.transition=animate?"transform .38s ease":"none";
+      g.style.transform=`rotate(${this.wheelAngles[g.dataset.wheel]||0}deg)`;});
+  }
+}
+
+/* ---------- helpers ---------- */
+const UL=[0,0],UR=[0,1],DR=[1,1],DL=[1,0];
+const pinUp=(sim,q)=>sim.pins.some(p=>p[0]===q[0]&&p[1]===q[1]);
+const crossOf=F=>[F[1][1],F[0][1],F[1][2],F[2][1],F[1][0]];
+const crossDone=F=>crossOf(F).every(v=>v===0);
+const allSame=F=>F.flat().every(v=>v===F[1][1]);
+const isSolved=sim=>sim.st.flat(2).every(v=>v===0);
+function pinFixHint(sim,requiredUp){
+  for(const q of QUADS){
+    const want=requiredUp.some(p=>p[0]===q[0]&&p[1]===q[1]);
+    if(pinUp(sim,q)!==want)
+      return {text:`点${QNAME[q.join(",")]}针，把它${want?"抬起来（变白）":"按下去（变黑）"}。`,
+              action:{type:"pin",q}};
+  }
+  return null;
+}
+function turnHint(sim,wheel,pos,targetVal,what){
+  const cur=sim.st[0][pos[0]][pos[1]];
+  const after=moveState(sim.st,sim.pins,wheel,1)[0][pos[0]][pos[1]];
+  const delta=(after-cur+12)%12;
+  if(delta===0)return {text:"这个齿轮带不动目标，换个齿轮试试。",action:null};
+  const cw=delta===1?(targetVal-cur+12)%12:(cur-targetVal+12)%12;
+  if(cw===0)return {text:"已经对齐了。",action:null};
+  if(cw<=6)return {text:`点${QNAME[wheel.join(",")]}齿轮，再转 ${cw} 格，${what}。`,
+                        action:{type:"turn",q:wheel,k:cw}};
+  return {text:`点下面的「${QNAME[wheel.join(",")]}轮 ↺」按钮，再转 ${12-cw} 格，${what}。`,
+          action:{type:"turn",q:wheel,k:-(12-cw)}};
+}
+const EDGES=[
+  {pos:[0,1],name:"上边钟",down:[UL,UR],wheel:DL},
+  {pos:[1,2],name:"右边钟",down:[UR,DR],wheel:UL},
+  {pos:[2,1],name:"下边钟",down:[DL,DR],wheel:UL},
+  {pos:[1,0],name:"左边钟",down:[UL,DL],wheel:UR},
+];
+function crossHint(sim){
+  const F=sim.st[0],center=F[1][1];
+  for(const e of EDGES){
+    if(F[e.pos[0]][e.pos[1]]!==center){
+      const requiredUp=QUADS.filter(q=>!e.down.some(d=>d[0]===q[0]&&d[1]===q[1]));
+      const pf=pinFixHint(sim,requiredUp);
+      if(pf)return {text:`先对齐${e.name}。`+pf.text,action:pf.action,target:[[1,1],e.pos]};
+      const th=turnHint(sim,e.wheel,[1,1],F[e.pos[0]][e.pos[1]],
+                        `让中心钟追上${e.name}（两个指针同方向）`);
+      return {text:`对齐${e.name}：`+th.text,action:th.action,target:[[1,1],e.pos]};
+    }
+  }
+  if(center===0)return null;
+  const pf=pinFixHint(sim,QUADS);
+  if(pf)return {text:"十字已经同方向了。"+pf.text,action:pf.action,
+                target:[[1,1],[0,1],[1,2],[2,1],[1,0]]};
+  const th=turnHint(sim,UL,[1,1],0,"十字一起转到 12 点");
+  return {text:"十字已经同方向了。"+th.text,action:th.action,
+          target:[[1,1],[0,1],[1,2],[2,1],[1,0]]};
+}
+function cornerHint(sim){
+  const F=sim.st[0],center=F[1][1];
+  for(let i=0;i<4;i++){
+    const q=QUADS[i],pos=cornerPos(q);
+    if(F[pos[0]][pos[1]]!==center){
+      const requiredUp=QUADS.filter(x=>x!==q);
+      const pf=pinFixHint(sim,requiredUp);
+      if(pf)return {text:`先对齐${QNAME[q.join(",")]}角钟。`+pf.text,action:pf.action,target:[pos]};
+      const wheel=QUADS[(i+1)%4];
+      const th=turnHint(sim,wheel,[1,1],F[pos[0]][pos[1]],
+                        `让其余 8 个钟追上${QNAME[q.join(",")]}角钟`);
+      return {text:`对齐${QNAME[q.join(",")]}角钟：`+th.text,action:th.action,target:[pos]};
+    }
+  }
+  if(center===0)return null;
+  const pf=pinFixHint(sim,QUADS);
+  if(pf)return {text:"整面已经同方向了。"+pf.text,action:pf.action};
+  const th=turnHint(sim,UL,[1,1],0,"整面一起转到 12 点");
+  return {text:"整面已经同方向了。"+th.text,action:th.action};
+}
+function derivePhase(sim){
+  if(isSolved(sim))return "done";
+  if(!crossDone(sim.st[0]))return "cross";
+  if(!crossDone(sim.st[1]))return "flip";
+  if(!allSame(sim.st[0]))return "corners";
+  return "final";
+}
+function fullHint(sim){
+  switch(derivePhase(sim)){
+    case "cross": return crossHint(sim);
+    case "flip": return {text:"这一面十字好了。点「翻面」按钮，左右翻过去（像翻书页，上面还是上面），做另一面的十字。",
+                         action:{type:"flip"}};
+    case "corners": case "final": return cornerHint(sim);
+    default: return null;
+  }
+}
+function phaseReminder(sim){
+  const map={cross:"现在做这一面的十字：一个边钟一个边钟，让中心追上它。卡住就重来本关，或者回上一关看提示怎么走。",
+    flip:"这一面十字好了。翻面，做另一面的十字，做法一样。",
+    corners:"两面十字都好了。现在一个角钟一个角钟对齐：只按那个角旁边的针，转别的齿轮。",
+    final:"整面同方向了。四针全抬起，整面转到 12 点。",
+    done:"已经还原了。"};
+  return {text:map[derivePhase(sim)],action:null};
+}
+function scrambleState(moves){
+  let st=solvedState();
+  for(const [pins,wheel,k] of moves)st=moveState(st,pins,wheel,k);
+  return st;
+}
+const SCR1=[[[UR],UR,4],[[DR],DR,-3],[[DL],DL,5],[[UL],UL,-2],
+            [[UL,UR],DL,3],[[UR,DR],UL,-4],[QUADS,UL,2]];
+const SCR2=[[[DL],DL,-5],[[UL],UL,3],[[UR],UR,-4],[[DR],DR,2],
+            [[DL,DR],UL,5],[[UL,DL],UR,-3],[QUADS,UR,-2]];
+function randomScramble(){
+  const sets=[[UR],[DR],[DL],[UL],[UL,UR],[UR,DR],[DL,DR],[UL,DL],QUADS];
+  const wheels=[UR,DR,DL,UL,UL,UR,DL,UR,UL];
+  let st;
+  do{st=solvedState();
+    for(let i=0;i<9;i++)st=moveState(st,sets[i],wheels[i],
+      Math.floor(Math.random()*11)-5);
+    st=flipState(st);
+    for(const i of [4,5,6,7,8])st=moveState(st,sets[i],wheels[i],
+      Math.floor(Math.random()*11)-5);
+  }while(st.flat(2).every(v=>v===0));
+  return st;
+}
+function solveCrossState(st){
+  let s=st;
+  for(const e of EDGES){
+    const center=s[0][1][1],target=s[0][e.pos[0]][e.pos[1]];
+    if(center===target)continue;
+    const requiredUp=QUADS.filter(q=>!e.down.some(d=>d[0]===q[0]&&d[1]===q[1]));
+    const after=moveState(s,requiredUp,e.wheel,1)[0][1][1];
+    const delta=(after-center+12)%12;
+    const k=delta===1?(target-center+12)%12:-((center-target+12)%12);
+    s=moveState(s,requiredUp,e.wheel,k);
+  }
+  s=moveState(s,QUADS,UL,(12-s[0][1][1])%12);
+  return s;
+}
+const restrict=(allowPin,allowWheels,msgPin,msgWheel)=>(sim,type,data)=>{
+  if(type==="pin"&&!allowPin)return msgPin;
+  if(type==="turn"&&allowWheels&&
+     !allowWheels.some(w=>w[0]===data.q[0]&&w[1]===data.q[1]))return msgWheel;
+  if(type==="flip")return "这一关不用翻面。";
+  return null;
+};
+
+
+/* ---------- Tommy 7-Simul (site method: clock/7simul_intro + 7s.csv) ---------- */
+const DOWN=[null,[DL],[UL,DL],[UL,UR,DL],[UR,DL],[UR,DL,DR],[UR,DR],[UR]];
+const upFor=step=>QUADS.filter(q=>!DOWN[step].some(d=>d[0]===q[0]&&d[1]===q[1]));
+const FP={UL:[0,0],U:[0,1],UR:[0,2],L:[1,0],C:[1,1],R:[1,2],DL:[2,0],D:[2,1],DR:[2,2]};
+function dialVal(st,name){
+  if(name===name.toUpperCase()){const p=FP[name];return st[0][p[0]][p[1]];}
+  const p=FP[name.toUpperCase()];return st[1][2-p[0]][2-p[1]];
+}
+const norm12=v=>{v=((v%12)+12)%12;return v>6?v-12:v;};
+function memoOf(st){
+  const v=n=>dialVal(st,n);
+  return [null,
+    norm12(v('c')-v('d')),
+    norm12(v('dr')-v('r')+v('U')-v('L')),
+    norm12(v('L')-v('U')),
+    norm12(v('d')-v('r')),
+    norm12(v('UR')-v('U')+v('C')-v('D')+v('l')-v('ul')+v('r')),
+    norm12(v('u')-v('c')+v('d')+v('UL')-v('L')+v('DR')-v('R'))];
+}
+const MEMO_FORMULA=[null,'M1 = c - d','M2 = dr - r + U - L','M3 = L - U','M4 = d - r',
+  'M5 = UR - U + C - D + l - ul + r','M6 = u - c + d + UL - L + DR - R'];
+function memoSub(st,i){
+  const names=MEMO_FORMULA[i].split('=')[1].match(/[A-Za-z]+/g);
+  const signs=MEMO_FORMULA[i].split('=')[1].replace(/\s/g,'');
+  let out='',idx=0;
+  for(const part of signs.split(/(?=[+-])/)){
+    if(!part)continue;
+    const sign=part[0]==='-'?'-':(idx?'+':'');
+    const name=part.replace(/^[+-]/,'');
+    out+=`${sign}${dialVal(st,name)}`;
+    idx++;
+  }
+  return out;
+}
+/* Build full execution plan (single clicks) for a state. Returns {actions, stages:[{step,start,end}], memo, amounts} */
+function buildPlan(st0){
+  const M=memoOf(st0);
+  let st=st0.map(f=>f.map(r=>r.slice()));
+  const actions=[],stages=[],amounts={};
+  let pins=QUADS.slice();
+  function setPins(step){
+    const want=upFor(step);
+    for(const q of QUADS){
+      const has=pins.some(p=>p[0]===q[0]&&p[1]===q[1]);
+      const need=want.some(p=>p[0]===q[0]&&p[1]===q[1]);
+      if(has!==need){actions.push({type:'pin',q,step});}
+    }
+    pins=want;
+  }
+  function turn(step,wheel,k){
+    k=norm12(k);amounts[step]=amounts[step]||[];amounts[step].push([wheel,k]);
+    const dir=k>=0?1:-1;
+    for(let i=0;i<Math.abs(k);i++)actions.push({type:'turn',q:wheel,k:dir,step});
+    st=moveState(st,pins,wheel,k);
+  }
+  function align(step,wheel,pos,tpos){
+    const cur=st[0][pos[0]][pos[1]],tgt=st[0][tpos[0]][tpos[1]];
+    const after=moveState(st,pins,wheel,1)[0][pos[0]][pos[1]];
+    const delta=(after-cur+12)%12;
+    let k=0;
+    if(delta===1)k=(tgt-cur+12)%12;else if(delta===11)k=-((cur-tgt+12)%12);
+    turn(step,wheel,k);return k;
+  }
+  const stage=(step,fn)=>{const start=actions.length;setPins(step);fn();
+    stages.push({step,start,end:actions.length});};
+  stage(1,()=>{turn(1,DL,M[1]);turn(1,UR,M[2]);});
+  stage(2,()=>{turn(2,UL,M[4]);turn(2,UR,M[3]);});
+  stage(3,()=>{align(3,UL,[0,0],[0,1]);align(3,DR,[1,1],[0,1]);});
+  stage(4,()=>{turn(4,UL,M[5]);turn(4,UR,M[6]);});
+  stage(5,()=>{align(5,UL,[1,1],[2,1]);align(5,UR,[2,0],[2,1]);});
+  stage(6,()=>{align(6,UL,[1,1],[1,2]);align(6,UR,[2,2],[1,2]);});
+  stage(7,()=>{
+    let found=null;
+    for(let k1=0;k1<12&&!found;k1++)for(let k2=0;k2<12;k2++){
+      const out=moveState(moveState(st,pins,UL,k1),pins,UR,k2);
+      if(out.flat(2).every(v=>v===0)){found=[norm12(k1),norm12(k2)];break;}
+    }
+    if(!found)found=[0,0];
+    turn(7,UL,found[0]);turn(7,UR,found[1]);
+  });
+  return {actions,stages,memo:M,amounts,final:st};
+}
+function applyActions(st,pins,actions){
+  let s=st,p=pins.map(q=>q.slice());
+  for(const a of actions){
+    if(a.type==='pin'){
+      const i=p.findIndex(x=>x[0]===a.q[0]&&x[1]===a.q[1]);
+      if(i>=0)p.splice(i,1);else p.push(a.q.slice());
+    }else if(a.type==='turn')s=moveState(s,p,a.q,a.k);
+    else if(a.type==='flip'){s=flipState(s);p=flipPins(p);}
+  }
+  return [s,p];
+}
+const DEMO_MOVES=[[[UR],UR,5],[[DR],DR,-3],[[DL],DL,4],[[UL],UL,-2],
+  [[UL,UR],DL,3],[[UR,DR],UL,-5],[QUADS,UL,2]];
+const DEMO=scrambleState(DEMO_MOVES);
+function randomState(){
+  let st;
+  do{st=scrambleState(DEMO_MOVES.map(([p,w])=>[p,w,Math.floor(Math.random()*11)-5]));
+     st=flipState(st);
+     st=applyActions(st,QUADS,DEMO_MOVES.slice(4).map(([p,w])=>({type:'turn',q:w,k:Math.floor(Math.random()*11)-5})))[0];
+     st=flipState(st);
+  }while(st.flat(2).every(v=>v===0));
+  return st;
+}
+const fmtM=M=>`M1=${M[1]}，M2=${M[2]}，M3=${M[3]}，M4=${M[4]}，M5=${M[5]}，M6=${M[6]}`;
+function describeAction(sim){
+  const plan=sim.plan;if(!plan||sim.planIdx>=plan.actions.length)return null;
+  const a=plan.actions[sim.planIdx];
+  if(a.type==='pin'){
+    const up=pinUp(sim,a.q);
+    return {text:`第 ${a.step} 步针型：点${QNAME[a.q.join(',')]}针，把它${up?'按下去（变黑）':'抬起来（变白）'}。`,action:a};
+  }
+  if(a.type==='flip')return {text:'上下翻面（像翻日历，上面变下面）。',action:a};
+  let run=0;
+  for(let i=sim.planIdx;i<plan.actions.length;i++){
+    const b=plan.actions[i];
+    if(b.type==='turn'&&b.q.join()===a.q.join()&&b.k===a.k)run++;else break;
+  }
+  const dir=a.k>0?'顺时针点齿轮':'用下面 ↺ 按钮逆转';
+  return {text:`第 ${a.step} 步：${QNAME[a.q.join(',')]}齿轮${a.k>0?'顺时针':'逆时针'}再转 ${run} 格（${dir}）。`,action:a};
+}
+function planSetup(sim,st,fromStep,toStep){
+  const plan=buildPlan(st);
+  const start=fromStep?plan.stages[fromStep-1].start:0;
+  const end=toStep?plan.stages[toStep-1].end:plan.actions.length;
+  const [s,p]=applyActions(st,QUADS,plan.actions.slice(0,start));
+  sim.plan={actions:plan.actions.slice(start,end),stages:plan.stages,memo:plan.memo};
+  sim.planIdx=0;sim.planSynced=true;
+  sim.setState(s,p,'黑面');
+  return plan;
+}
+const guidedRestrict=(sim,type,data)=>{
+  const plan=sim.plan;
+  if(!plan||sim.planIdx>=plan.actions.length)return null;
+  const a=plan.actions[sim.planIdx];
+  const match=(a.type===type)&&
+    (type==='flip'||(a.q.join()===data.q.join()&&(type==='pin'||a.k===data.k)));
+  if(match)return null;
+  const h=describeAction(sim);
+  return '先按这一步来：'+(h?h.text:'');
+};
+function trackAction(sim,type,data){
+  const plan=sim.plan;if(!plan)return;
+  const a=plan.actions[sim.planIdx];
+  if(a&&a.type===type&&(type==='flip'||(a.q.join()===data.q.join()&&(type==='pin'||a.k===data.k))))
+    sim.planIdx++;
+  else if(type!=='flip')sim.planSynced=false;
+}
+const stageHint=sim=>{
+  const plan=sim.plan;
+  if(plan&&sim.planIdx<plan.actions.length){
+    const a=plan.actions[sim.planIdx];
+    const names={1:'第 1 步：左下轮做 M1，右上轮做 M2',2:'第 2 步：左上轮做 M4，右上轮做 M3（M4 在左！）',
+      3:'第 3 步：把左上角和中心都对齐到上边钟',4:'第 4 步：左上轮做 M5，右上轮做 M6，记的数用完',
+      5:'第 5 步：把左上 2×2 和左下角对齐到下边钟',6:'第 6 步：把左边 3×2 和右下角对齐到右边钟',
+      7:'第 7 步：两个轮子把整面转到 12 点'};
+    return {text:'现在该：'+(names[a.step]||'')+'。针型先摆对，再转轮子。',action:null};
+  }
+  return {text:'按 7 步针序走：记数步和对齐步交替。乱了就重来本关。',action:null};
+};
+
+/* ---------- quiz helper ---------- */
+function makeOptions(ans,spread){
+  const opts=new Set([ans]);
+  for(const d of spread){opts.add(norm12(ans+d));if(opts.size>=4)break;}
+  return [...opts].sort(()=>Math.random()-0.5);
+}
+function quizLevel(cfg){
+  return Object.assign({},cfg,{
+    setup:sim=>{const st=cfg.state?cfg.state(sim):DEMO;
+      sim.quizRounds=cfg.rounds(sim);sim.quizIdx=0;sim.quizDone=false;
+      sim.setState(st,QUADS,cfg.face||'黑面');
+      renderQuiz(sim);},
+    check:sim=>sim.quizDone,
+    hint:sim=>{const r=sim.quizRounds&&sim.quizRounds[sim.quizIdx];
+      return {text:r?r.explain:'',action:null};},
+    target:sim=>{const r=sim.quizRounds&&sim.quizRounds[sim.quizIdx];
+      return r&&r.target?r.target:[];},
+    restrict:(sim,type)=>type==='turn'?'这一关只答题，先别转齿轮。':null,
+  });
+}
+function renderQuiz(sim){
+  const box=document.getElementById('quizbox');
+  const r=sim.quizRounds&&sim.quizRounds[sim.quizIdx];
+  if(!r){box.innerHTML='';box.style.display='none';return;}
+  box.style.display='block';
+  box.innerHTML=`<div class="quizq">${r.q}（第 ${sim.quizIdx+1} / ${sim.quizRounds.length} 题）</div>`+
+    r.options.map(o=>`<button class="quizopt" data-v="${o}">${r.fmt?r.fmt(o):o}</button>`).join('');
+  box.querySelectorAll('.quizopt').forEach(b=>b.addEventListener('click',()=>{
+    if(Number(b.dataset.v)===r.answer){
+      sim.quizIdx++;
+      if(sim.quizIdx>=sim.quizRounds.length){sim.quizDone=true;box.innerHTML='';box.style.display='none';}
+      else renderQuiz(sim);
+      showMsg(sim.quizDone?'':'✓ 答对了，下一题。',sim.quizDone?'':'good');
+      sim.update(false);afterAction();
+    }else{
+      showMsg('不对，再想想。点提示看算法。','nudge');
+    }
+  }));
+  sim.update(false);
+}
+const clockFmt=v=>v===0?'12 点':(v>0?`${v} 点`:`${12+v} 点（=${v}）`);
+
+/* ---------- levels ---------- */
+const STEP_TEXT={
+ 1:'只按左下针。左下轮转 M1，右上轮转 M2。两个轮子比赛时同时转，这里先一个一个点，效果一样。',
+ 2:'针型换好。左上轮转 M4，右上轮转 M3。注意 M4 在左边，别记反。',
+ 3:'不用记数，凭眼睛对齐：左上轮把左上角对齐上边钟，右下轮把中心对齐上边钟。这时上边和左边应该已经相等。',
+ 4:'左上轮转 M5，右上轮转 M6。记的 6 个数全部用完，可以忘掉了。',
+ 5:'凭眼睛对齐：左上轮把左上 2×2 对齐下边钟，右上轮把左下角对齐下边钟。',
+ 6:'凭眼睛对齐：左上轮把左边 3×2 对齐右边钟，右上轮把右下角对齐右边钟。',
+ 7:'最后一步：左上和右上两个轮子，把所有钟转到 12 点。',
+};
+function execLevel(step){
+  return {title:`执行第 ${step} 步`,
+    prompt:`做第 ${step} 步同调。`,
+    sub:sim=>STEP_TEXT[step]+`（这把的记数：${fmtM(memoOf(DEMO))}）跟着提示点，点错会被拦下。`,
+    setup:sim=>planSetup(sim,DEMO,step,step),
+    check:sim=>sim.planIdx>=sim.plan.actions.length,
+    hint:sim=>describeAction(sim),
+    restrict:guidedRestrict,
+    progress:sim=>`第 ${step} 步进度 ${sim.planIdx} / ${sim.plan.actions.length} 个动作。`};
+}
+const LEVELS=[
+ {title:'什么叫同调',
+  prompt:'两个齿轮各转几格，试一次同调。',
+  sub:'7 Simul 就是 7 步同调：每步摆好针型，两个齿轮同时转（一个用左手、一个用小指）。先只按左下针（已摆好），左下轮顺时针 2 格，右上轮逆时针 2 格。',
+  setup:sim=>{sim.plan={actions:[
+      {type:'turn',q:DL,k:1,step:1},{type:'turn',q:DL,k:1,step:1},
+      {type:'turn',q:UR,k:-1,step:1},{type:'turn',q:UR,k:-1,step:1}],stages:[]};
+    sim.planIdx=0;sim.planSynced=true;
+    sim.setState(solvedState(),upFor(1),'黑面');},
+  check:sim=>sim.planIdx>=4,
+  hint:sim=>describeAction(sim),
+  restrict:guidedRestrict},
+ {title:'针序前三步',
+  prompt:'依次摆出第 1、2、3 步的针型。',
+  sub:'针序是固定的，背下来就不用想。第 1 步只按左下；第 2 步按左上+左下；第 3 步按左上+右上+左下。跟着提示点针。',
+  setup:sim=>{const acts=[];
+    let pins=QUADS.slice();
+    for(const step of [1,2,3]){const want=upFor(step);
+      for(const q of QUADS){
+        const has=pins.some(p=>p[0]===q[0]&&p[1]===q[1]);
+        const need=want.some(p=>p[0]===q[0]&&p[1]===q[1]);
+        if(has!==need)acts.push({type:'pin',q,step});}
+      pins=want;}
+    sim.plan={actions:acts,stages:[]};sim.planIdx=0;sim.planSynced=true;
+    sim.setState(solvedState(),QUADS,'黑面');},
+  check:sim=>sim.planIdx>=sim.plan.actions.length,
+  hint:sim=>describeAction(sim),
+  restrict:guidedRestrict},
+ {title:'针序后四步',
+  prompt:'依次摆出第 4、5、6、7 步的针型。',
+  sub:'第 4 步按右上+左下；第 5 步按右上+左下+右下；第 6 步按右上+右下；第 7 步只按右上。',
+  setup:sim=>{const acts=[];
+    let pins=upFor(3);
+    for(const step of [4,5,6,7]){const want=upFor(step);
+      for(const q of QUADS){
+        const has=pins.some(p=>p[0]===q[0]&&p[1]===q[1]);
+        const need=want.some(p=>p[0]===q[0]&&p[1]===q[1]);
+        if(has!==need)acts.push({type:'pin',q,step});}
+      pins=want;}
+    sim.plan={actions:acts,stages:[]};sim.planIdx=0;sim.planSynced=true;
+    sim.setState(solvedState(),upFor(3),'黑面');},
+  check:sim=>sim.planIdx>=sim.plan.actions.length,
+  hint:sim=>describeAction(sim),
+  restrict:guidedRestrict},
+ quizLevel({title:'读黑面的数',
+  prompt:'红圈的钟指向几点？',
+  sub:'记数前先会读数。黑面 9 个钟有名字：UL U UR / L C R / DL D DR（左上、上、右上…）。指针指几就是几，12 点记作 0。',
+  rounds:sim=>['U','C','DR','L'].map(name=>{
+    const v=dialVal(DEMO,name);
+    return {q:`黑面 ${name} 指向几点？`,answer:norm12(v),
+      options:makeOptions(norm12(v),[1,-1,6,2]),fmt:clockFmt,
+      target:[FP[name]],explain:`${name} 的指针在 ${clockFmt(norm12(v))}，读数记作 ${norm12(v)}。`};})}),
+ quizLevel({title:'翻白面读数',
+  prompt:'上下翻面，读白面的数。',
+  sub:'白面名字用小写：ul u ur / l c r / dl d dr。上下翻面（像翻日历），名字位置和黑面一样。先点翻面看白面，再答题。',
+  face:'黑面',flip:true,
+  rounds:sim=>['c','d','dr','ul'].map(name=>{
+    const v=dialVal(DEMO,name);
+    return {q:`白面 ${name} 指向几点？（先翻面看）`,answer:norm12(v),
+      options:makeOptions(norm12(v),[1,-1,6,2]),fmt:clockFmt,
+      target:[FP[name.toUpperCase()]],
+      explain:`上下翻到白面，${name} 在 ${clockFmt(norm12(v))}，记作 ${norm12(v)}。`};})}),
+ quizLevel({title:'模 12 算术',
+  prompt:'算一算，答案选 -5 到 6 之间那个。',
+  sub:'钟面只有 12 格：转 5 格 = 逆转 7 格，所以 5 = -7。记数都化到 -5…6，负数就是逆时针转。',
+  rounds:()=>[[3,8,'3 + 8'],[5,8,'5 + 8'],[2,-3,'2 - 3'],[-4,-5,'-4 - 5']].map(([a,b,expr])=>{
+    const ans=norm12(a+b);
+    return {q:`${expr} = ?`,answer:ans,options:makeOptions(ans,[1,-1,6,2]),
+      explain:`${expr} = ${a+b}，加减 12 化到 -5…6，得 ${ans}。`};})}),
+ quizLevel({title:'算 M1 和 M2',
+  prompt:'用公式算 M1、M2。',
+  sub:'开始前记 6 个数。M1 = c - d；M2 = dr - r + U - L。大写是黑面，小写是白面（翻面看）。',
+  flip:true,
+  rounds:sim=>[1,2].map(i=>{
+    const ans=memoOf(DEMO)[i];
+    return {q:`${MEMO_FORMULA[i]} = ?`,answer:ans,options:makeOptions(ans,[1,-1,2,6]),
+      explain:`代入读数：${memoSub(DEMO,i)} = ${ans}（模 12）。`};})}),
+ quizLevel({title:'算 M3 和 M4',
+  prompt:'用公式算 M3、M4。',
+  sub:'M3 = L - U；M4 = d - r。',
+  flip:true,
+  rounds:sim=>[3,4].map(i=>{
+    const ans=memoOf(DEMO)[i];
+    return {q:`${MEMO_FORMULA[i]} = ?`,answer:ans,options:makeOptions(ans,[1,-1,2,6]),
+      explain:`代入读数：${memoSub(DEMO,i)} = ${ans}（模 12）。`};})}),
+ quizLevel({title:'算 M5 和 M6',
+  prompt:'用公式算 M5、M6（最长的两个）。',
+  sub:'M5 = UR - U + C - D + l - ul + r；M6 = u - c + d + UL - L + DR - R。慢慢加，点提示看代入。',
+  flip:true,
+  rounds:sim=>[5,6].map(i=>{
+    const ans=memoOf(DEMO)[i];
+    return {q:`${MEMO_FORMULA[i]} = ?`,answer:ans,options:makeOptions(ans,[1,-1,2,6]),
+      explain:`代入读数：${memoSub(DEMO,i)} = ${ans}（模 12）。`};})}),
+ execLevel(1),execLevel(2),execLevel(3),execLevel(4),
+ execLevel(5),execLevel(6),execLevel(7),
+ {title:'完整一把（全程提示）',
+  prompt:'新的一把，跟着提示走完 7 步。',
+  sub:sim=>`记数已算好：${fmtM(memoOf(DEMO))}。提示告诉你每一下点哪。`,
+  setup:sim=>planSetup(sim,DEMO,1,7),
+  check:sim=>isSolved(sim),
+  hint:sim=>describeAction(sim),
+  restrict:guidedRestrict,
+  progress:sim=>`动作 ${sim.planIdx} / ${sim.plan.actions.length}。`},
+ {title:'完整一把（只提醒阶段）',
+  prompt:'同一把，自己走，提示只说到哪一步。',
+  sub:sim=>`记数：${fmtM(memoOf(DEMO))}。针序和每步转哪个轮，自己想；卡住点提示看阶段。`,
+  setup:sim=>planSetup(sim,DEMO,1,7),
+  check:sim=>isSolved(sim),
+  hint:sim=>sim.planSynced?stageHint(sim):{text:'动作和计划对不上了。重来本关，或者回上一关看每步怎么做。',action:null}},
+ quizLevel({title:'自己算 6 个数',
+  prompt:'新打乱，自己算 M1 到 M6。',
+  sub:'公式在提示里。黑面大写、白面小写，翻面看白面。算完这 6 个数，执行时就不用再看背面了。',
+  state:sim=>{sim.memoState=randomState();return sim.memoState;},
+  rounds:sim=>{
+    const st=sim.memoState||DEMO;
+    return [1,2,3,4,5,6].map(i=>{
+      const ans=memoOf(st)[i];
+      return {q:`${MEMO_FORMULA[i]} = ?`,answer:ans,options:makeOptions(ans,[1,-1,2,6]),
+        explain:`代入读数：${memoSub(st,i)} = ${ans}（模 12）。`};});},
+  flip:true}),
+ {title:'完整自己解',
+  prompt:'新打乱：先记 6 个数，再 7 步解开。',
+  sub:'翻面读白面算记数，翻回黑面执行。提示只提醒阶段。记数公式在速查里。',
+  setup:sim=>{sim.soloState=randomState();planSetup(sim,sim.soloState,1,7);},
+  check:sim=>isSolved(sim),
+  hint:sim=>sim.planSynced?stageHint(sim):{text:'动作和计划对不上了。重来本关换一把，或者回完整提示关复习。',action:null},
+  flip:true},
+ {title:'再来一把',
+  prompt:'再解一把，提示只提醒阶段。',
+  sub:'记 6 个数，7 步同调，不翻面执行。',
+  setup:sim=>{sim.soloState=randomState();planSetup(sim,sim.soloState,1,7);},
+  check:sim=>isSolved(sim),
+  hint:sim=>sim.planSynced?stageHint(sim):{text:'动作和计划对不上了。重来本关换一把。',action:null},
+  flip:true},
+];
+
+/* ---------- level engine ---------- */
+let cur=0,unlocked=0,passed=new Set();
+try{unlocked=Math.min(LEVELS.length-1,
+  parseInt(localStorage.getItem("clock7SimulUnlocked")||"0",10)||0);
+  for(let i=0;i<unlocked;i++)passed.add(i);}catch(e){}
+const canEnter=n=>n<=unlocked;
+const $=id=>document.getElementById(id);
+function showMsg(t,kind){const m=$("msg");m.textContent=t;m.className="msg"+(kind?" "+kind:"");}
+function showHint(t){const h=$("hintbox");h.textContent=t;h.style.display=t?"block":"none";}
+let autoNextTimer=null;
+function cancelAutoNext(){if(autoNextTimer){clearTimeout(autoNextTimer);autoNextTimer=null;}}
+function scheduleAutoNext(from){
+  cancelAutoNext();
+  if(from>=LEVELS.length-1)return;
+  autoNextTimer=setTimeout(()=>{autoNextTimer=null;
+    if(cur===from&&passed.has(from))loadLevel(from+1);},1100);
+}
+function ccwWheel(){
+  try{const h=LEVELS[cur].hint(sim);
+    if(h&&h.action&&h.action.type==="turn")return h.action.q;}catch(e){}
+  return sim.lastWheel||UR;
+}
+function refreshChrome(){
+  $("progress").textContent=`第 ${cur+1} / ${LEVELS.length} 关 · ${LEVELS[cur].title}`;
+  const map=$("map");map.innerHTML="";
+  LEVELS.forEach((lv,i)=>{
+    const b=document.createElement("button");
+    b.textContent=passed.has(i)?"✓":(i+1);
+    b.title=lv.title+(canEnter(i)?"":"（未解锁）");
+    b.disabled=!canEnter(i);
+    if(i===cur)b.className="cur";else if(passed.has(i))b.className="done";
+    b.addEventListener("click",()=>loadLevel(i));
+    map.appendChild(b);
+  });
+  $("flipbtn").style.display=LEVELS[cur].flip?"":"none";
+  $("nextbtn").style.display=passed.has(cur)&&cur<LEVELS.length-1?"":"none";
+  $("ccwbtn").textContent=`${QNAME[ccwWheel().join(",")]}轮 ↺`;
+}
+const sim=new ClockSim("sim",{
+  onAction:(type,data,s)=>{
+    const lv=LEVELS[cur];
+    if(lv.restrict){
+      const msg=lv.restrict(s,type,data);
+      if(msg){showMsg(msg,"nudge");return false;}
+    }
+    trackAction(s,type,data);
+    return true;
+  },
+  onCheck:()=>afterAction(),
+  target:s=>{const lv=LEVELS[cur];
+    return lv.target?lv.target(s):[];},
+  pulsePins:s=>{const lv=LEVELS[cur];
+    return lv.pulsePins?lv.pulsePins(s):false;},
+});
+function afterAction(){
+  cancelAutoNext();
+  const lv=LEVELS[cur];
+  sim.update(false);
+  if(lv.check(sim)){
+    if(!passed.has(cur)){
+      passed.add(cur);
+      if(cur===unlocked&&unlocked<LEVELS.length-1){
+        unlocked++;
+        try{localStorage.setItem("clock7SimulUnlocked",String(unlocked));}catch(e){}
+      }
+      showMsg(cur<LEVELS.length-1
+        ?`🎉 过关！下一关：${LEVELS[cur+1].prompt}`
+        :"🎉 全部通关！你已经会 Tommy 7 Simul 了。","good");
+    }else showMsg("🎉 这一关你已经过啦。","good");
+    scheduleAutoNext(cur);
+  }else if(lv.progress){
+    showMsg(lv.progress(sim),"");
+  }
+  refreshChrome();
+}
+function loadLevel(n){
+  if(!canEnter(n))return false;
+  cancelAutoNext();
+  cur=n;const lv=LEVELS[cur];
+  $("prompt").textContent=lv.prompt;
+  $("subprompt").textContent=typeof lv.sub==="function"?lv.sub(sim):lv.sub;
+  showMsg("","");showHint("");
+  const qb=$("quizbox");qb.innerHTML="";qb.style.display="none";
+  sim.plan=null;sim.planIdx=0;sim.planSynced=true;sim.quizDone=false;
+  lv.setup(sim);
+  if(typeof lv.sub==="function")$("subprompt").textContent=lv.sub(sim);
+  sim.update(false);
+  refreshChrome();
+  return true;
+}
+$("hintbtn").addEventListener("click",()=>{
+  const h=LEVELS[cur].hint(sim);
+  showHint(h?("💡 "+h.text):"这一步已经完成了。");
+  sim.update(false);refreshChrome();
+});
+$("ccwbtn").addEventListener("click",()=>sim.turn(ccwWheel(),-1));
+$("flipbtn").addEventListener("click",()=>sim.flip());
+$("resetbtn").addEventListener("click",()=>loadLevel(cur));
+$("nextbtn").addEventListener("click",()=>loadLevel(cur+1));
+loadLevel(unlocked);
+
+</script><!-- Analytics exclusion guard: ?notrack=1 opts this browser out of GA (?track=1 undoes). -->
+<script>
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.get('notrack') === '1') localStorage.setItem('cubingpro_notrack', '1');
+      if (q.get('track') === '1') localStorage.removeItem('cubingpro_notrack');
+      if (localStorage.getItem('cubingpro_notrack') === '1') return;
+    } catch (e) {}
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-CK6MWC01K0';
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', 'G-CK6MWC01K0');
+  })();
+</script>
+</body></html>

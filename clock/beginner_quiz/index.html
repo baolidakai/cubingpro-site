@@ -1,0 +1,616 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clock 新手闯关教程 - Cubing Pro</title>
+<meta name="description" content="魔表新手闯关教程13关：针、齿轮、摆正12点，再学十字法。一关一件事，在线练习。"><style>
+body{margin:0;font-family:-apple-system,system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:#111;background:#fff;line-height:1.6}
+main{max-width:560px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:28px;margin:6px 0 2px}.sub{color:#666;margin:0 0 6px}.note{color:#666;font-size:14px}
+a{color:#06c}
+.progress{font-weight:700;margin:14px 0 6px}
+.map{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.map button{width:38px;height:38px;border-radius:50%;border:2px solid #bbb;background:#fff;font-size:15px;cursor:pointer;padding:0}
+.map button.cur{border-color:#111;background:#111;color:#fff;font-weight:700}
+.map button.done{border-color:#2e9e4f;background:#e7f6ec;color:#1c6b34}
+.map button:disabled{opacity:.38;cursor:not-allowed}
+.card{border:2px solid #111;border-radius:14px;padding:16px 14px 18px}
+.prompt{font-size:22px;font-weight:800;line-height:1.4;margin:2px 0 4px}
+.subprompt{color:#444;margin:0 0 10px;font-size:16px}
+.facelabel{text-align:center;font-weight:700;background:#111;color:#fff;border-radius:20px;padding:2px 14px;width:fit-content;margin:0 auto 8px;font-size:14px}
+.sim{margin:8px auto;max-width:440px}
+.sim svg{width:100%;height:auto;display:block}
+.sim .pin,.sim .wheelhit{cursor:pointer}
+.cwmark{animation:cwpulse 1.6s ease-in-out infinite alternate}
+@keyframes cwpulse{from{opacity:.6;transform:scale(.96)}to{opacity:1;transform:scale(1.05)}}
+.wheelhit:active .cwmark{opacity:1;animation:none}
+.wheelhit:focus{outline:none}.wheelhit:focus .cwmark{opacity:1;animation:none}
+.pinring{animation:pinpulse 1.2s ease-in-out infinite alternate}
+@keyframes pinpulse{from{opacity:.25}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.cwmark,.pinring{animation:none}}
+.hand{transition:transform .38s ease}
+.wheelg{transition:transform .38s ease}
+.msg{min-height:1.7em;text-align:center;font-size:17px;margin:8px 2px 2px}
+.msg.good{color:#1c6b34;font-weight:800}
+.msg.nudge{color:#9a5b00}
+.hintbox{display:none;background:#fff7e8;border:1px solid #f0c36d;border-radius:10px;padding:10px 14px;margin:10px 0 0;font-size:17px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.btns button{font-size:17px;padding:11px 18px;border:2px solid #111;background:#fff;border-radius:10px;cursor:pointer}
+.btns button:active{background:#eee}
+.btns button.next{background:#2e9e4f;border-color:#2e9e4f;color:#fff;font-weight:800;display:none}
+.btns button.flip{background:#111;color:#fff;font-weight:700}
+details{margin-top:34px;border-top:2px solid #111;padding-top:10px}
+summary{font-size:19px;font-weight:700;cursor:pointer}
+details p,details li{font-size:16px}
+
+/* no double-tap zoom / selection on rapid tapping */
+html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,a,input,select,label,svg,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+</style></head><body><nav style="max-width:900px;margin:0 auto;padding:10px 20px 0;font-size:14px"><a href="../../">Cubing Pro</a> · <a href="../../quiz/">闯关总览</a> · <a href="../7simul_quiz/">Clock 7-Simul 闯关</a> · <a href="../7simul_intro">7-Simul 入门</a></nav><main>
+<h1>Clock 新手闯关</h1>
+<p class="sub">不用先看教程。一关只做一件事，跟着提示点就行。过一关，下一关才开。</p>
+<p class="note">目标：两面 18 个指针全部指向 12 点（每个小钟顶上的红记号）。解法结构参考社区通用新手解法，<a href="https://ruwix.com/twisty-puzzles/rubiks-clock-mechanical-puzzle-solution-machanism/">Ruwix 教程</a>。</p>
+<div class="progress" id="progress"></div>
+<div class="map" id="map"></div>
+<div class="card">
+  <div class="prompt" id="prompt"></div>
+  <p class="subprompt" id="subprompt"></p>
+  <div class="sim" id="sim"></div>
+  <div class="msg" id="msg"></div>
+  <div class="hintbox" id="hintbox"></div>
+  <div class="btns">
+    <button id="hintbtn">💡 提示</button>
+    <button id="ccwbtn">↺ 逆转 1 格</button>
+    <button id="flipbtn" class="flip" style="display:none">⇄ 翻面</button>
+    <button id="resetbtn">重来本关</button>
+    <button id="nextbtn" class="next">下一关 →</button>
+  </div>
+</div>
+<details>
+<summary>通关后看：解法就三步（速查）</summary>
+<p><b>名字：</b>正中间叫中心钟，上下左右叫边钟，四个角叫角钟。中心 + 4 个边钟叫十字。针凸出来（白色）叫抬起，凹进去（黑色）叫按下。</p>
+<ol>
+<li><b>第一面十字：</b>一个边钟一个边钟来。把靠近它的两根针按下、另外两根抬起，转对面的齿轮，让中心追上这个边钟。4 个边都对齐后，四针全抬起，十字一起转到 12 点。</li>
+<li><b>翻面，第二面十字：</b>左右翻（像翻书页，上面还是上面），把第一步原样再做一遍。不会弄乱第一面的十字。</li>
+<li><b>角钟：</b>翻回第一面。一个角一个角来：只把这个角旁边的针按下、其余三根抬起，转别的齿轮，让其余 8 个钟追上这个角。4 个角都好后，四针全抬起，整面转到 12 点。</li>
+</ol>
+<p>只转抬起的针旁边的齿轮。某个边钟或角钟本来就对齐，就跳过它。</p>
+<p>再往后，比赛选手用 <b>7 Simul</b>：<a href="https://cubingpro.com/clock/7simul_intro">入门</a> · <a href="https://cubingpro.com/clock/7simul_simplified">简化版</a> · <a href="https://cubingpro.com/clock/7simul_flip_intro">Flip 入门</a></p>
+<p class="note">本页每关的预设和提示都用模拟器验证过；完整解法另经 20,000 个随机状态 + 5,000 个 WCA 式打乱验证，全部还原。</p>
+</details>
+</main>
+<script>
+/*MODEL-BEGIN*/
+const QUADS=[[0,0],[0,1],[1,1],[1,0]];
+const QNAME={"0,0":"左上","0,1":"右上","1,1":"右下","1,0":"左下"};
+function cornerPos(q){return [q[0]*2,q[1]*2];}
+function component(pinsUp,wheel){
+  const adj={};const key=n=>n.join(",");
+  const link=(a,b)=>{(adj[key(a)]=adj[key(a)]||[]).push(b);(adj[key(b)]=adj[key(b)]||[]).push(a);};
+  for(const q of QUADS){const [r,c]=cornerPos(q);const corner=["C",q[0],q[1]];
+    if(pinsUp.some(p=>p[0]===q[0]&&p[1]===q[1])){
+      for(const pos of [[r,1],[1,c],[1,1]])link(corner,["F",pos[0],pos[1]]);
+    }else{const br=r,bc=2-c;
+      for(const pos of [[br,1],[1,bc],[1,1]])link(corner,["B",pos[0],pos[1]]);}}
+  const seen=new Set(),out=[],stack=[["C",wheel[0],wheel[1]]];
+  while(stack.length){const n=stack.pop();if(seen.has(key(n)))continue;
+    seen.add(key(n));out.push(n);for(const m of adj[key(n)]||[])stack.push(m);}
+  return out;
+}
+function moveState(st,pinsUp,wheel,k){
+  const F=st[0].map(r=>r.slice()),B=st[1].map(r=>r.slice());
+  for(const n of component(pinsUp,wheel)){
+    if(n[0]==="F")F[n[1]][n[2]]=(F[n[1]][n[2]]+k+120)%12;
+    else if(n[0]==="B")B[n[1]][n[2]]=(B[n[1]][n[2]]-k+120)%12;
+    else{const [r,c]=cornerPos([n[1],n[2]]);
+      F[r][c]=(F[r][c]+k+120)%12;B[r][2-c]=(B[r][2-c]-k+120)%12;}}
+  return [F,B];
+}
+function flipState(st){return [st[1].map(r=>r.slice()),st[0].map(r=>r.slice())];}
+function flipPins(pins){const out=[];
+  for(const q of QUADS)if(!pins.some(p=>p[0]===q[0]&&p[1]===q[1]))out.push([q[0],1-q[1]]);
+  return out;}
+function solvedState(){return [[[0,0,0],[0,0,0],[0,0,0]],[[0,0,0],[0,0,0],[0,0,0]]];}
+/*MODEL-END*/
+
+/* realistic single-face renderer (same geometry as static figures) */
+const CENT=[102,180,258],PINP=[141,219];
+const WP={"0,0":[26,26],"0,1":[334,26],"1,1":[334,334],"1,0":[26,334]};
+let uidC=0;
+function ticksPath(cx,cy){let p="";
+  for(let i=0;i<12;i++){const a=(i*30-90)*Math.PI/180,r1=i%3===0?25:27;
+    p+=`M${(cx+r1*Math.cos(a)).toFixed(1)} ${(cy+r1*Math.sin(a)).toFixed(1)}L${(cx+29.5*Math.cos(a)).toFixed(1)} ${(cy+29.5*Math.sin(a)).toFixed(1)}`;}
+  return `<path d="${p}" stroke="#333" stroke-width="1.6" stroke-linecap="round"/>`;}
+function pinInner(x,y,up){
+  if(up)return `<ellipse cx="${x}" cy="${y+4}" rx="13" ry="11" fill="#000" opacity=".45"/>
+<circle cx="${x}" cy="${y}" r="13" fill="#dfe3e8" stroke="#8b929c" stroke-width="1.6"/>
+<circle cx="${x}" cy="${y}" r="8.5" fill="#ffffff" stroke="#b7bdc6" stroke-width="1.2"/>
+<circle cx="${x-3}" cy="${y-3.5}" r="2.6" fill="#fff"/>`;
+  return `<circle cx="${x}" cy="${y}" r="12.5" fill="#0c0e11" stroke="#000" stroke-width="1.6"/>
+<circle cx="${x}" cy="${y}" r="8" fill="#171a1f" stroke="#2c3038" stroke-width="1.2"/>
+<path d="M${x-6} ${y+4}A7.5 7.5 0 0 0 ${x+6} ${y+4}" fill="none" stroke="#454b54" stroke-width="1.4"/>`;}
+function wheelInner(cx,cy){let teeth="",spokes="";
+  for(let i=0;i<16;i++){const a=i*22.5*Math.PI/180;
+    teeth+=`M${(cx+19*Math.cos(a)).toFixed(1)} ${(cy+19*Math.sin(a)).toFixed(1)}L${(cx+23.5*Math.cos(a)).toFixed(1)} ${(cy+23.5*Math.sin(a)).toFixed(1)}`;}
+  for(let i=0;i<4;i++){const a=(i*90+20)*Math.PI/180;
+    spokes+=`M${cx} ${cy}L${(cx+16*Math.cos(a)).toFixed(1)} ${(cy+16*Math.sin(a)).toFixed(1)}`;}
+  return `<path d="${teeth}" stroke="#454b54" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="${cx}" cy="${cy}" r="20" fill="#565d67" stroke="#22252a" stroke-width="2"/>
+<circle cx="${cx}" cy="${cy}" r="16.5" fill="#3c424b"/>
+<path d="${spokes}" stroke="#22252a" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="${cx}" cy="${cy}" r="5.5" fill="#22252a" stroke="#7b838f" stroke-width="1.5"/>`;}
+
+function cwMarker(cx,cy){const r=29.5,a0=-150*Math.PI/180,a1=150*Math.PI/180;
+  const x0=(cx+r*Math.cos(a0)).toFixed(1),y0=(cy+r*Math.sin(a0)).toFixed(1);
+  const x1=cx+r*Math.cos(a1),y1=cy+r*Math.sin(a1);
+  const arc=`M${x0} ${y0}A${r} ${r} 0 1 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+  const tx=-Math.sin(a1),ty=Math.cos(a1),rx=Math.cos(a1),ry=Math.sin(a1);
+  const poly=[[x1+tx*8,y1+ty*8],[x1-tx*3+rx*6.5,y1-ty*3+ry*6.5],[x1-tx*3-rx*6.5,y1-ty*3-ry*6.5]]
+    .map(pt=>pt.map(v=>v.toFixed(1)).join(",")).join(" ");
+  return `<g class="cwmark" style="transform-origin:${cx}px ${cy}px" pointer-events="none">`
+    +`<path d="${arc}" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" opacity=".35"/>`
+    +`<path d="${arc}" fill="none" stroke="#ff8c1a" stroke-width="4.5" stroke-linecap="round"/>`
+    +`<polygon points="${poly}" fill="#ff8c1a" stroke="#111" stroke-width="1" stroke-linejoin="round"/></g>`;}
+
+class ClockSim{
+  constructor(elId,opts){
+    this.el=document.getElementById(elId);this.opts=opts||{};
+    this.st=solvedState();this.pins=[];
+    this.faceLabel="第一面";this.phase=null;
+    this.angles={};this.wheelAngles={};this.lastWheel=null;
+    this.build();this.update(false);
+  }
+  build(){
+    const u=++uidC;let dials="",pins="",wheels="";
+    for(let r=0;r<3;r++)for(let c=0;c<3;c++){const cx=CENT[c],cy=CENT[r];
+      dials+=`<circle class="hl" data-pos="${r},${c}" cx="${cx}" cy="${cy}" r="37" fill="none" stroke="#f5b301" stroke-width="5" opacity="0"/>
+<circle class="tgt" data-pos="${r},${c}" cx="${cx}" cy="${cy}" r="38.5" fill="none" stroke="#d92323" stroke-width="3" stroke-dasharray="7 6" opacity="0"/>
+<circle cx="${cx}" cy="${cy}" r="34" fill="#15171b" stroke="#000" stroke-width="1.5"/>
+<circle cx="${cx}" cy="${cy}" r="30.5" fill="#fbf8ef" stroke="#c9c2ae"/>
+${ticksPath(cx,cy)}
+<path d="M${cx-5} ${cy-29}L${cx+5} ${cy-29}L${cx} ${cy-21}Z" fill="#d92323"/>
+<text x="${cx}" y="${cy-11}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#d92323">12</text>
+<g class="hand" data-pos="${r},${c}" style="transform-origin:${cx}px ${cy}px">
+<polygon points="${cx},${cy-25} ${cx+3.2},${cy} ${cx},${cy+8} ${cx-3.2},${cy}" fill="#191b1f"/></g>
+<circle cx="${cx}" cy="${cy}" r="4" fill="#191b1f" stroke="#fbf8ef"/>`;}
+    for(const q of QUADS){const x=PINP[q[1]],y=PINP[q[0]];
+      pins+=`<g class="pin" data-pin="${q[0]},${q[1]}"><circle cx="${x}" cy="${y}" r="21" fill="transparent"/><circle class="pinring" cx="${x}" cy="${y}" r="17" fill="none" stroke="#ff8c1a" stroke-width="3.5" opacity="0"/><g class="pinin"></g></g>`;}
+    for(const q of QUADS){const [cx,cy]=WP[q.join(",")];
+      wheels+=`<g class="wheelhit" data-wheel="${q[0]},${q[1]}" tabindex="0" role="button" aria-label="点${QNAME[q.join(",")]}齿轮顺时针转 1 格"><title>点齿轮顺时针转</title><circle cx="${cx}" cy="${cy}" r="34" fill="transparent"/><g class="wheelg" data-wheel="${q[0]},${q[1]}" style="transform-origin:${cx}px ${cy}px">${wheelInner(cx,cy)}</g>${cwMarker(cx,cy)}</g>`;}
+    this.el.innerHTML=`<div class="facelabel"></div>
+<svg viewBox="-8 -8 376 376" role="img" aria-label="魔表">
+<defs><linearGradient id="bd${u}" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#343943"/><stop offset=".5" stop-color="#22262d"/><stop offset="1" stop-color="#15181d"/></linearGradient></defs>
+<rect x="24" y="24" width="312" height="312" rx="56" fill="url(#bd${u})" stroke="#0a0b0d" stroke-width="2.5"/>
+<rect x="38" y="38" width="284" height="284" rx="46" fill="#262b33" stroke="#454c57" stroke-width="1.5"/>
+${dials}${pins}${wheels}</svg>`;
+    this.el.querySelectorAll(".pin").forEach(g=>g.addEventListener("click",()=>{
+      const q=g.dataset.pin.split(",").map(Number);this.togglePin(q);}));
+    this.el.querySelectorAll(".wheelhit").forEach(g=>{
+      const q=g.dataset.wheel.split(",").map(Number);
+      g.addEventListener("click",()=>this.turn(q,1));
+      g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();this.turn(q,1);}});});
+  }
+  allowed(type,data){return !this.opts.onAction||this.opts.onAction(type,data,this)!==false;}
+  setState(st,pins,faceLabel){this.st=st;this.pins=pins.map(q=>q.slice());
+    if(faceLabel)this.faceLabel=faceLabel;
+    this.angles={};this.wheelAngles={};this.lastWheel=null;this.update(false);}
+  togglePin(q){if(!this.allowed("pin",q))return;
+    const i=this.pins.findIndex(p=>p[0]===q[0]&&p[1]===q[1]);
+    if(i>=0)this.pins.splice(i,1);else this.pins.push(q.slice());
+    this.update(false);this.check();}
+  turn(q,k){if(!this.allowed("turn",{q,k}))return;
+    this.lastWheel=q.slice();
+    for(const n of component(this.pins,q)){let pos=null;
+      if(n[0]==="F")pos=[n[1],n[2]];
+      else if(n[0]==="C")pos=cornerPos([n[1],n[2]]);
+      if(pos)this.angles[pos.join(",")]=(this.angles[pos.join(",")]||0)+k*30;}
+    this.wheelAngles[q.join(",")]=(this.wheelAngles[q.join(",")]||0)+k*30;
+    this.st=moveState(this.st,this.pins,q,k);this.update(true);this.check();}
+  flip(){if(!this.allowed("flip",null))return;
+    this.st=flipState(this.st);this.pins=flipPins(this.pins);
+    this.faceLabel=this.faceLabel==="第一面"?"第二面":"第一面";
+    this.angles={};this.lastWheel=null;this.update(false);this.check();}
+  check(){if(this.opts.onCheck)this.opts.onCheck(this);}
+  update(animate){
+    this.el.querySelector(".facelabel").textContent=this.faceLabel;
+    const F=this.st[0];
+    this.el.querySelectorAll(".hand").forEach(g=>{
+      const [r,c]=g.dataset.pos.split(",").map(Number);
+      if(!(g.dataset.pos in this.angles))this.angles[g.dataset.pos]=F[r][c]*30;
+      g.style.transition=animate?"transform .38s ease":"none";
+      g.style.transform=`rotate(${this.angles[g.dataset.pos]}deg)`;});
+    const hl=new Set();
+    if(this.lastWheel)for(const n of component(this.pins,this.lastWheel)){
+      if(n[0]==="F")hl.add(n[1]+","+n[2]);
+      else if(n[0]==="C"){const p=cornerPos([n[1],n[2]]);hl.add(p[0]+","+p[1]);}}
+    this.el.querySelectorAll(".hl").forEach(el=>{
+      el.setAttribute("opacity",hl.has(el.dataset.pos)?".85":"0");});
+    const tgt=new Set((this.opts.target?this.opts.target(this):[]).map(p=>p.join(",")));
+    this.el.querySelectorAll(".tgt").forEach(el=>{
+      el.setAttribute("opacity",tgt.has(el.dataset.pos)?"1":"0");});
+    const pulse=this.opts.pulsePins?this.opts.pulsePins(this):false;
+    this.el.querySelectorAll(".pin").forEach(g=>{
+      const q=g.dataset.pin.split(",").map(Number);
+      const up=this.pins.some(p=>p[0]===q[0]&&p[1]===q[1]);
+      g.querySelector(".pinin").innerHTML=pinInner(PINP[q[1]],PINP[q[0]],up);
+      const ring=g.querySelector(".pinring");
+      if(ring)ring.setAttribute("opacity",pulse?"1":"0");});
+    this.el.querySelectorAll(".wheelg").forEach(g=>{
+      g.style.transition=animate?"transform .38s ease":"none";
+      g.style.transform=`rotate(${this.wheelAngles[g.dataset.wheel]||0}deg)`;});
+  }
+}
+
+/* ---------- helpers ---------- */
+const UL=[0,0],UR=[0,1],DR=[1,1],DL=[1,0];
+const pinUp=(sim,q)=>sim.pins.some(p=>p[0]===q[0]&&p[1]===q[1]);
+const crossOf=F=>[F[1][1],F[0][1],F[1][2],F[2][1],F[1][0]];
+const crossDone=F=>crossOf(F).every(v=>v===0);
+const allSame=F=>F.flat().every(v=>v===F[1][1]);
+const isSolved=sim=>sim.st.flat(2).every(v=>v===0);
+function pinFixHint(sim,requiredUp){
+  for(const q of QUADS){
+    const want=requiredUp.some(p=>p[0]===q[0]&&p[1]===q[1]);
+    if(pinUp(sim,q)!==want)
+      return {text:`点${QNAME[q.join(",")]}针，把它${want?"抬起来（变白）":"按下去（变黑）"}。`,
+              action:{type:"pin",q}};
+  }
+  return null;
+}
+function turnHint(sim,wheel,pos,targetVal,what){
+  const cur=sim.st[0][pos[0]][pos[1]];
+  const after=moveState(sim.st,sim.pins,wheel,1)[0][pos[0]][pos[1]];
+  const delta=(after-cur+12)%12;
+  if(delta===0)return {text:"这个齿轮带不动目标，换个齿轮试试。",action:null};
+  const cw=delta===1?(targetVal-cur+12)%12:(cur-targetVal+12)%12;
+  if(cw===0)return {text:"已经对齐了。",action:null};
+  if(cw<=6)return {text:`点${QNAME[wheel.join(",")]}齿轮，再转 ${cw} 格，${what}。`,
+                        action:{type:"turn",q:wheel,k:cw}};
+  return {text:`点下面的「${QNAME[wheel.join(",")]}轮 ↺」按钮，再转 ${12-cw} 格，${what}。`,
+          action:{type:"turn",q:wheel,k:-(12-cw)}};
+}
+const EDGES=[
+  {pos:[0,1],name:"上边钟",down:[UL,UR],wheel:DL},
+  {pos:[1,2],name:"右边钟",down:[UR,DR],wheel:UL},
+  {pos:[2,1],name:"下边钟",down:[DL,DR],wheel:UL},
+  {pos:[1,0],name:"左边钟",down:[UL,DL],wheel:UR},
+];
+function crossHint(sim){
+  const F=sim.st[0],center=F[1][1];
+  for(const e of EDGES){
+    if(F[e.pos[0]][e.pos[1]]!==center){
+      const requiredUp=QUADS.filter(q=>!e.down.some(d=>d[0]===q[0]&&d[1]===q[1]));
+      const pf=pinFixHint(sim,requiredUp);
+      if(pf)return {text:`先对齐${e.name}。`+pf.text,action:pf.action,target:[[1,1],e.pos]};
+      const th=turnHint(sim,e.wheel,[1,1],F[e.pos[0]][e.pos[1]],
+                        `让中心钟追上${e.name}（两个指针同方向）`);
+      return {text:`对齐${e.name}：`+th.text,action:th.action,target:[[1,1],e.pos]};
+    }
+  }
+  if(center===0)return null;
+  const pf=pinFixHint(sim,QUADS);
+  if(pf)return {text:"十字已经同方向了。"+pf.text,action:pf.action,
+                target:[[1,1],[0,1],[1,2],[2,1],[1,0]]};
+  const th=turnHint(sim,UL,[1,1],0,"十字一起转到 12 点");
+  return {text:"十字已经同方向了。"+th.text,action:th.action,
+          target:[[1,1],[0,1],[1,2],[2,1],[1,0]]};
+}
+function cornerHint(sim){
+  const F=sim.st[0],center=F[1][1];
+  for(let i=0;i<4;i++){
+    const q=QUADS[i],pos=cornerPos(q);
+    if(F[pos[0]][pos[1]]!==center){
+      const requiredUp=QUADS.filter(x=>x!==q);
+      const pf=pinFixHint(sim,requiredUp);
+      if(pf)return {text:`先对齐${QNAME[q.join(",")]}角钟。`+pf.text,action:pf.action,target:[pos]};
+      const wheel=QUADS[(i+1)%4];
+      const th=turnHint(sim,wheel,[1,1],F[pos[0]][pos[1]],
+                        `让其余 8 个钟追上${QNAME[q.join(",")]}角钟`);
+      return {text:`对齐${QNAME[q.join(",")]}角钟：`+th.text,action:th.action,target:[pos]};
+    }
+  }
+  if(center===0)return null;
+  const pf=pinFixHint(sim,QUADS);
+  if(pf)return {text:"整面已经同方向了。"+pf.text,action:pf.action};
+  const th=turnHint(sim,UL,[1,1],0,"整面一起转到 12 点");
+  return {text:"整面已经同方向了。"+th.text,action:th.action};
+}
+function derivePhase(sim){
+  if(isSolved(sim))return "done";
+  if(!crossDone(sim.st[0]))return "cross";
+  if(!crossDone(sim.st[1]))return "flip";
+  if(!allSame(sim.st[0]))return "corners";
+  return "final";
+}
+function fullHint(sim){
+  switch(derivePhase(sim)){
+    case "cross": return crossHint(sim);
+    case "flip": return {text:"这一面十字好了。点「翻面」按钮，左右翻过去（像翻书页，上面还是上面），做另一面的十字。",
+                         action:{type:"flip"}};
+    case "corners": case "final": return cornerHint(sim);
+    default: return null;
+  }
+}
+function phaseReminder(sim){
+  const map={cross:"现在做这一面的十字：一个边钟一个边钟，让中心追上它。卡住就重来本关，或者回上一关看提示怎么走。",
+    flip:"这一面十字好了。翻面，做另一面的十字，做法一样。",
+    corners:"两面十字都好了。现在一个角钟一个角钟对齐：只按那个角旁边的针，转别的齿轮。",
+    final:"整面同方向了。四针全抬起，整面转到 12 点。",
+    done:"已经还原了。"};
+  return {text:map[derivePhase(sim)],action:null};
+}
+function scrambleState(moves){
+  let st=solvedState();
+  for(const [pins,wheel,k] of moves)st=moveState(st,pins,wheel,k);
+  return st;
+}
+const SCR1=[[[UR],UR,4],[[DR],DR,-3],[[DL],DL,5],[[UL],UL,-2],
+            [[UL,UR],DL,3],[[UR,DR],UL,-4],[QUADS,UL,2]];
+const SCR2=[[[DL],DL,-5],[[UL],UL,3],[[UR],UR,-4],[[DR],DR,2],
+            [[DL,DR],UL,5],[[UL,DL],UR,-3],[QUADS,UR,-2]];
+function randomScramble(){
+  const sets=[[UR],[DR],[DL],[UL],[UL,UR],[UR,DR],[DL,DR],[UL,DL],QUADS];
+  const wheels=[UR,DR,DL,UL,UL,UR,DL,UR,UL];
+  let st;
+  do{st=solvedState();
+    for(let i=0;i<9;i++)st=moveState(st,sets[i],wheels[i],
+      Math.floor(Math.random()*11)-5);
+    st=flipState(st);
+    for(const i of [4,5,6,7,8])st=moveState(st,sets[i],wheels[i],
+      Math.floor(Math.random()*11)-5);
+  }while(st.flat(2).every(v=>v===0));
+  return st;
+}
+function solveCrossState(st){
+  let s=st;
+  for(const e of EDGES){
+    const center=s[0][1][1],target=s[0][e.pos[0]][e.pos[1]];
+    if(center===target)continue;
+    const requiredUp=QUADS.filter(q=>!e.down.some(d=>d[0]===q[0]&&d[1]===q[1]));
+    const after=moveState(s,requiredUp,e.wheel,1)[0][1][1];
+    const delta=(after-center+12)%12;
+    const k=delta===1?(target-center+12)%12:-((center-target+12)%12);
+    s=moveState(s,requiredUp,e.wheel,k);
+  }
+  s=moveState(s,QUADS,UL,(12-s[0][1][1])%12);
+  return s;
+}
+const restrict=(allowPin,allowWheels,msgPin,msgWheel)=>(sim,type,data)=>{
+  if(type==="pin"&&!allowPin)return msgPin;
+  if(type==="turn"&&allowWheels&&
+     !allowWheels.some(w=>w[0]===data.q[0]&&w[1]===data.q[1]))return msgWheel;
+  if(type==="flip")return "这一关不用翻面。";
+  return null;
+};
+
+/* ---------- levels ---------- */
+const LEVELS=[
+ {title:"点一根针",
+  prompt:"点任意一根针，把它抬起来。",
+  sub:"中间 4 个小圆柱就是针。白色凸出来 = 抬起，黑色凹进去 = 按下。",
+  setup:sim=>sim.setState(solvedState(),[],"第一面"),
+  check:sim=>sim.pins.length>=1,
+  hint:sim=>({text:"点中间任意一根黑色的针，它会变白凸出来。",action:{type:"pin",q:UL}}),
+  restrict:restrict(true,[],"","这一关先别转齿轮。点中间的针。"),
+  pulsePins:()=>true},
+ {title:"四根针全抬起",
+  prompt:"把 4 根针全部抬起来。",
+  sub:"4 根都变白凸出来，就算过关。点错了再点一次就按回去。",
+  setup:sim=>sim.setState(solvedState(),[UL],"第一面"),
+  check:sim=>sim.pins.length===4,
+  hint:sim=>pinFixHint(sim,QUADS),
+  restrict:restrict(true,[],"","这一关先别转齿轮。把针都抬起来。"),
+  progress:sim=>`已经抬起 ${sim.pins.length} / 4 根。`},
+ {title:"四根针全按下",
+  prompt:"把 4 根针全部按下去。",
+  sub:"4 根都变黑凹进去。针就是这样推来推去的。",
+  setup:sim=>sim.setState(solvedState(),QUADS,"第一面"),
+  check:sim=>sim.pins.length===0,
+  hint:sim=>pinFixHint(sim,[]),
+  restrict:restrict(true,[],"","这一关先别转齿轮。把针都按下去。"),
+  progress:sim=>`还剩 ${sim.pins.length} 根抬着。`},
+ {title:"转齿轮，整面一起动",
+  prompt:"点任意一个齿轮，转几格。",
+  sub:"四根针全抬起（已摆好）。橙色箭头圈住的就是齿轮，点它顺时针转 1 格。看：整面 9 个钟一起动。",
+  setup:sim=>sim.setState(solvedState(),QUADS,"第一面"),
+  check:sim=>sim.st[0].flat().some(v=>v!==0),
+  hint:sim=>({text:"点任意一个角上的齿轮（橙色箭头圈住的）。",action:{type:"turn",q:UR,k:1}}),
+  restrict:restrict(false,null,"这一关针别动，保持全抬起。点齿轮。","")},
+ {title:"一根针，连住 4 个钟",
+  prompt:"点左上齿轮，转几格。",
+  sub:"只有左上针抬起。看黄圈：只有它周围 4 个钟一起动，其余不动。这就是针的作用。",
+  setup:sim=>sim.setState(solvedState(),[UL],"第一面"),
+  check:sim=>sim.st[0][0][0]!==0,
+  hint:sim=>({text:"点左上角的齿轮。",action:{type:"turn",q:UL,k:1}}),
+  restrict:restrict(false,[UL],"这一关针别动。","点左上齿轮，就是抬起的那根针旁边那个。"),
+  target:()=>[[0,0],[0,1],[1,0],[1,1]]},
+ {title:"把中心钟转到 12 点",
+  prompt:"转右上齿轮，把中心钟转到 12 点。",
+  sub:"只有右上针抬起（已摆好）。中心钟在正中间，红圈那个。指针朝上就是 12 点。",
+  setup:sim=>sim.setState(moveState(solvedState(),[UR],UR,3),[UR],"第一面"),
+  check:sim=>sim.st[0][1][1]===0,
+  hint:sim=>turnHint(sim,UR,[1,1],0,"中心钟就到 12 点了"),
+  restrict:restrict(false,[UR],"这一关针别动。","点右上齿轮，就是抬起的那根针旁边那个。"),
+  target:()=>[[1,1]]},
+ {title:"让中心追上上边钟",
+  prompt:"转左下齿轮，让中心钟和上边钟同方向。",
+  sub:"针已经摆好：靠近上边钟的两根按下，另外两根抬起。这样上边钟不动，中心钟跟着齿轮转，去追它。",
+  setup:sim=>{let st=moveState(solvedState(),[UR],UR,4);
+    st=moveState(st,[DL,DR],DL,3);
+    sim.setState(st,[DL,DR],"第一面");},
+  check:sim=>sim.st[0][1][1]===sim.st[0][0][1],
+  hint:sim=>turnHint(sim,DL,[1,1],sim.st[0][0][1],"中心就追上上边钟了"),
+  restrict:restrict(false,[DL],"这一关针别动，已经摆好了。","点左下齿轮，上边钟对面那个。"),
+  target:()=>[[1,1],[0,1]]},
+ {title:"第一面的十字",
+  prompt:"把这一面的十字转到 12 点。",
+  sub:"十字 = 中心 + 上下左右 4 个边钟。做法：一个边钟一个边钟，让中心追上它（上一关的动作做 4 次），最后十字一起转到 12。卡住点提示，它会告诉你下一步点哪。",
+  setup:sim=>sim.setState(scrambleState(SCR1),QUADS,"第一面"),
+  check:sim=>crossDone(sim.st[0]),
+  hint:sim=>crossHint(sim),
+  target:sim=>{const h=crossHint(sim);return h&&h.target?h.target:[];},
+  progress:sim=>{const F=sim.st[0];
+    const n=EDGES.filter(e=>F[e.pos[0]][e.pos[1]]===F[1][1]).length;
+    return `已经对齐 ${n} / 4 个边钟。`;}},
+ {title:"翻面，第二面的十字",
+  prompt:"点「翻面」，把第二面的十字也转到 12 点。",
+  sub:"左右翻，像翻书页，上面还是上面。做法和上一关一模一样。放心，不会弄乱第一面的十字。",
+  setup:sim=>sim.setState(solveCrossState(scrambleState(SCR1)),QUADS,"第一面"),
+  check:sim=>sim.faceLabel==="第二面"&&crossDone(sim.st[0])&&crossDone(sim.st[1]),
+  hint:sim=>sim.faceLabel!=="第二面"
+    ?{text:"点下面的「翻面」按钮。",action:{type:"flip"}}
+    :crossHint(sim),
+  flip:true,
+  target:sim=>{if(sim.faceLabel!=="第二面")return[];
+    const h=crossHint(sim);return h&&h.target?h.target:[];}},
+ {title:"对齐一个角钟",
+  prompt:"把左上角钟和其余 8 个钟对齐。",
+  sub:"两面十字都好了，只剩角钟。针已摆好：只按左上角旁边的针。转右上齿轮，让其余 8 个钟去追左上角。",
+  setup:sim=>sim.setState(moveState(solvedState(),[UR,DR,DL],UR,3),[UR,DR,DL],"第一面"),
+  check:sim=>allSame(sim.st[0]),
+  hint:sim=>turnHint(sim,UR,[1,1],sim.st[0][0][0],"其余 8 个钟就追上左上角了"),
+  restrict:restrict(false,[UR],"这一关针别动，已经摆好了。","点右上齿轮，别转左上角自己的齿轮。"),
+  target:()=>[[0,0]]},
+ {title:"整面转到 12 点",
+  prompt:"四根针全抬起，转齿轮，整面转到 12 点。",
+  sub:"整面已经同方向了，就差朝上。针已摆好，点任意齿轮。",
+  setup:sim=>sim.setState(moveState(solvedState(),QUADS,UL,4),QUADS,"第一面"),
+  check:sim=>isSolved(sim),
+  hint:sim=>turnHint(sim,UL,[1,1],0,"整面就到 12 点了"),
+  restrict:restrict(false,null,"这一关针别动，保持全抬起。点齿轮。","")},
+ {title:"完整解一把（有提示）",
+  prompt:"打乱好了。按三步解开它，卡住就点提示。",
+  sub:"三步：第一面十字 → 翻面第二面十字 → 翻回来对齐角钟，最后整面 12 点。提示会一步步告诉你点哪。",
+  setup:sim=>{sim.phase="cross1";
+    sim.setState(scrambleState(SCR2),QUADS,"第一面");},
+  check:sim=>isSolved(sim),
+  hint:sim=>fullHint(sim),
+  flip:true,
+  target:sim=>{const h=fullHint(sim);return h&&h.target?h.target:[];}},
+ {title:"自己解一把",
+  prompt:"新打乱。自己解，提示只提醒你现在该做哪一步。",
+  sub:"三步：第一面十字 → 翻面第二面十字 → 翻回来对齐角钟，最后整面 12 点。实在乱了就点「重来本关」换一把。",
+  setup:sim=>{sim.phase="cross1";
+    sim.setState(randomScramble(),QUADS,"第一面");},
+  check:sim=>isSolved(sim),
+  hint:sim=>phaseReminder(sim),
+  flip:true},
+];
+
+/* ---------- level engine ---------- */
+let cur=0,unlocked=0,passed=new Set();
+try{unlocked=Math.min(LEVELS.length-1,
+  parseInt(localStorage.getItem("clockBeginnerUnlocked")||"0",10)||0);
+  for(let i=0;i<unlocked;i++)passed.add(i);}catch(e){}
+const canEnter=n=>n<=unlocked;
+const $=id=>document.getElementById(id);
+
+/* auto-advance: brief celebration, then next level (button skips the wait) */
+let autoNextTimer=null;
+function cancelAutoNext(){if(autoNextTimer){clearTimeout(autoNextTimer);autoNextTimer=null;}}
+function scheduleAutoNext(from){
+  cancelAutoNext();
+  if(from>=LEVELS.length-1)return; /* final level: stay on completion */
+  autoNextTimer=setTimeout(()=>{autoNextTimer=null;
+    if(cur===from)loadLevel(from+1);},1200);
+}
+function showMsg(t,kind){const m=$("msg");m.textContent=t;m.className="msg"+(kind?" "+kind:"");}
+function showHint(t){const h=$("hintbox");h.textContent=t;h.style.display=t?"block":"none";}
+function ccwWheel(){
+  try{const h=LEVELS[cur].hint(sim);
+    if(h&&h.action&&h.action.type==="turn")return h.action.q;}catch(e){}
+  return sim.lastWheel||UR;
+}
+function refreshChrome(){
+  $("progress").textContent=`第 ${cur+1} / ${LEVELS.length} 关 · ${LEVELS[cur].title}`;
+  const map=$("map");map.innerHTML="";
+  LEVELS.forEach((lv,i)=>{
+    const b=document.createElement("button");
+    b.textContent=passed.has(i)?"✓":(i+1);
+    b.title=lv.title+(canEnter(i)?"":"（未解锁）");
+    b.disabled=!canEnter(i);
+    if(i===cur)b.className="cur";else if(passed.has(i))b.className="done";
+    b.addEventListener("click",()=>loadLevel(i));
+    map.appendChild(b);
+  });
+  $("flipbtn").style.display=LEVELS[cur].flip?"":"none";
+  $("nextbtn").style.display=passed.has(cur)&&cur<LEVELS.length-1?"":"none";
+  $("ccwbtn").textContent=`${QNAME[ccwWheel().join(",")]}轮 ↺`;
+}
+const sim=new ClockSim("sim",{
+  onAction:(type,data,s)=>{
+    const lv=LEVELS[cur];
+    if(lv.restrict){
+      const msg=lv.restrict(s,type,data);
+      if(msg){showMsg(msg,"nudge");return false;}
+    }
+    return true;
+  },
+  onCheck:()=>afterAction(),
+  target:s=>{const lv=LEVELS[cur];
+    return lv.target?lv.target(s):[];},
+  pulsePins:s=>{const lv=LEVELS[cur];
+    return lv.pulsePins?lv.pulsePins(s):false;},
+});
+function afterAction(){
+  cancelAutoNext();
+  const lv=LEVELS[cur];
+  sim.update(false);
+  if(lv.check(sim)){
+    if(!passed.has(cur)){
+      passed.add(cur);
+      if(cur===unlocked&&unlocked<LEVELS.length-1){
+        unlocked++;
+        try{localStorage.setItem("clockBeginnerUnlocked",String(unlocked));}catch(e){}
+      }
+      showMsg(cur<LEVELS.length-1
+        ?`🎉 过关！下一关：${LEVELS[cur+1].prompt}`
+        :"🎉 全部通关！你已经会解 Clock 了。","good");
+    }else showMsg("🎉 这一关你已经过啦。","good");
+    scheduleAutoNext(cur);
+  }else if(lv.progress){
+    showMsg(lv.progress(sim),"");
+  }
+  refreshChrome();
+}
+function loadLevel(n){
+  if(!canEnter(n))return false;
+  cancelAutoNext();
+  cur=n;const lv=LEVELS[cur];
+  $("prompt").textContent=lv.prompt;
+  $("subprompt").textContent=lv.sub;
+  showMsg("","");showHint("");
+  lv.setup(sim);
+  sim.update(false);
+  refreshChrome();
+  return true;
+}
+$("hintbtn").addEventListener("click",()=>{
+  const h=LEVELS[cur].hint(sim);
+  showHint(h?("💡 "+h.text):"这一步已经完成了。");
+  sim.update(false);refreshChrome();
+});
+$("ccwbtn").addEventListener("click",()=>sim.turn(ccwWheel(),-1));
+$("flipbtn").addEventListener("click",()=>sim.flip());
+$("resetbtn").addEventListener("click",()=>loadLevel(cur));
+$("nextbtn").addEventListener("click",()=>loadLevel(cur+1));
+loadLevel(unlocked);
+</script><!-- Analytics exclusion guard: ?notrack=1 opts this browser out of GA (?track=1 undoes). -->
+<script>
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.get('notrack') === '1') localStorage.setItem('cubingpro_notrack', '1');
+      if (q.get('track') === '1') localStorage.removeItem('cubingpro_notrack');
+      if (localStorage.getItem('cubingpro_notrack') === '1') return;
+    } catch (e) {}
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-CK6MWC01K0';
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', 'G-CK6MWC01K0');
+  })();
+</script>
+</body></html>

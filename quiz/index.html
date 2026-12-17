@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>闯关教程总览 - Cubing Pro</title>
+<meta name="description" content="六套闯关教程共195关：Clock新手、三阶新手、二阶新手、三阶CFOP、Clock 7-Simul、FMC。一关一件事，过关自动进下一关。">
+<style>
+*{box-sizing:border-box}
+html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#111;background:#fff;line-height:1.5}
+main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:#555;font-size:14px;margin:0 0 18px}
+a.card{display:block;border:1px solid #ddd;border-radius:10px;padding:14px 16px;margin:0 0 10px;color:inherit;text-decoration:none;touch-action:manipulation;user-select:none;-webkit-touch-callout:none}
+a.card:active{background:#f5f5f5}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.name{font-size:17px;font-weight:600}
+.levels{color:#555;font-size:13px;white-space:nowrap}
+.desc{color:#444;font-size:14px;margin-top:2px}
+.prog{color:#0a6b2d;font-size:13px;margin-top:6px;display:none}
+.bar{height:6px;background:#eee;border-radius:3px;margin-top:6px;display:none;overflow:hidden}
+.bar i{display:block;height:100%;background:#0a6b2d;width:0}
+.note{color:#666;font-size:13px;margin-top:18px}
+</style>
+</head>
+<body><nav style="max-width:900px;margin:0 auto;padding:10px 20px 0;font-size:14px"><a href="../">Cubing Pro</a> · <a href="../clock/beginner_quiz/">Clock 新手闯关</a> · <a href="../3x3x3/beginner_quiz/">三阶新手闯关</a></nav>
+<main>
+<h1>闯关教程</h1>
+<p class="sub">六套共 195 关。点一套进去玩，过关自动进下一关，连点不会放大页面。</p>
+<div id="list"></div>
+<p class="note">进度存在这台设备的浏览器里（每套独立）。换设备或清浏览器数据会重置。</p>
+</main>
+<script>
+var SETS=[
+ {name:"Clock 新手",levels:13,file:"../clock/beginner_quiz/",key:"clockBeginnerUnlocked",desc:"第一次玩魔表：针、齿轮、摆正 12 点，再学方法。"},
+ {name:"三阶 Beginner",levels:61,file:"../3x3x3/beginner_quiz/",key:"cube3BeginnerV2Unlocked",desc:"层先法。白十字限步分级，傻子搬家照做→半引导→默做。"},
+ {name:"二阶 Beginner",levels:35,file:"../2x2x2/beginner_quiz/",key:"cube2BeginnerV2Unlocked",desc:"Ortega：白面限步，Sune / PBL 跟做→凭记忆。"},
+ {name:"三阶 CFOP",levels:45,file:"../3x3x3/cfop_quiz/",key:"cfopQuizUnlockedV2",desc:"会层先法之后：Cross 预算阶梯、F2L、2-look OLL/PLL。"},
+ {name:"Clock 7-Simul",levels:21,file:"../clock/7simul_quiz/",key:"clock7SimulUnlocked",desc:"Tommy 版：记 6 个数，固定针序 7 步同调。"},
+ {name:"FMC",levels:20,file:"../fmc/quiz/",key:"fmcQuizUnlocked",desc:"EO→RZP→DR→HTR→收尾，每关 nissy 求解验证。"}
+];
+var list=document.getElementById("list");
+SETS.forEach(function(s){
+ var a=document.createElement("a");
+ a.className="card";a.href=s.file;
+ var unlocked=0;
+ try{unlocked=parseInt(localStorage.getItem(s.key)||"0",10)||0;}catch(e){}
+ var shown=Math.min(unlocked,s.levels);
+ a.innerHTML='<div class="row"><span class="name"></span><span class="levels"></span></div><div class="desc"></div><div class="prog"></div><div class="bar"><i></i></div>';
+ a.querySelector(".name").textContent=s.name;
+ a.querySelector(".levels").textContent=s.levels+" 关";
+ a.querySelector(".desc").textContent=s.desc;
+ if(shown>0){
+   var p=a.querySelector(".prog"),b=a.querySelector(".bar");
+   p.style.display="block";b.style.display="block";
+   p.textContent="已解锁 "+shown+" / "+s.levels+" 关";
+   b.querySelector("i").style.width=Math.round(shown/s.levels*100)+"%";
+ }
+ list.appendChild(a);
+});
+</script>
+<!-- Analytics exclusion guard: ?notrack=1 opts this browser out of GA (?track=1 undoes). -->
+<script>
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.get('notrack') === '1') localStorage.setItem('cubingpro_notrack', '1');
+      if (q.get('track') === '1') localStorage.removeItem('cubingpro_notrack');
+      if (localStorage.getItem('cubingpro_notrack') === '1') return;
+    } catch (e) {}
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-CK6MWC01K0';
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', 'G-CK6MWC01K0');
+  })();
+</script>
+</body>
+</html>

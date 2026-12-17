@@ -1,0 +1,237 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FMC 闯关教程 - Cubing Pro</title>
+<meta name="description" content="FMC闯关20关：EO、RZP、DR、HTR、收尾，每关nissy求解验证，含commit-or-cut决策练习。"><style>
+*{touch-action:manipulation}
+body{margin:0;font-family:-apple-system,system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:#111;background:#fff;line-height:1.6;touch-action:manipulation}
+main{max-width:560px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:28px;margin:6px 0 2px}.sub{color:#666;margin:0 0 6px}.note{color:#666;font-size:14px}
+.progress{font-weight:700;margin:14px 0 6px}
+.map{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.map button{width:38px;height:38px;border-radius:50%;border:2px solid #bbb;background:#fff;font-size:14px;cursor:pointer;padding:0;touch-action:manipulation}
+.map button.cur{border-color:#111;background:#111;color:#fff;font-weight:700}
+.map button.done{border-color:#2e9e4f;background:#e7f6ec;color:#1c6b34}
+.map button:disabled{opacity:.38}
+.card{border:2px solid #111;border-radius:14px;padding:16px 14px 18px}
+.prompt{font-size:22px;font-weight:800;line-height:1.4;margin:2px 0 4px}
+.subprompt{color:#444;margin:0 0 10px;font-size:16px}
+.counter{text-align:center;font-weight:700;font-size:16px;margin:4px 0}
+.sim{margin:4px auto;max-width:460px}.sim svg{width:100%;height:auto;display:block}
+.msg{min-height:1.7em;text-align:center;font-size:17px;margin:8px 2px 2px}
+.msg.good{color:#1c6b34;font-weight:800}.msg.nudge{color:#9a5b00}
+.hintbox{display:none;background:#fff7e8;border:1px solid #f0c36d;border-radius:10px;padding:10px 14px;margin:10px 0 0;font-size:17px}
+.moves{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:12px}
+.moves button,.btns button,.choices button{font-size:16px;padding:10px 4px;border:2px solid #111;background:#fff;border-radius:10px;cursor:pointer;font-weight:600;touch-action:manipulation}
+.moves button:active,.btns button:active{background:#eee}
+@keyframes btnpulse{from{box-shadow:0 0 0 0 rgba(255,140,26,0)}to{box-shadow:0 0 0 5px rgba(255,140,26,.55)}}
+button.target{border-color:#ff8c1a!important;background:#fff3e0!important;animation:btnpulse .8s ease-in-out infinite alternate}
+.btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.btns button{padding:11px 15px}
+.btns button.next{background:#2e9e4f;border-color:#2e9e4f;color:#fff;font-weight:800;display:none}
+.choices{display:grid;gap:8px;margin-top:12px}
+details{margin-top:34px;border-top:2px solid #111;padding-top:10px}
+summary{font-size:19px;font-weight:700;cursor:pointer}
+code{background:#f2f2f2;padding:1px 5px;border-radius:4px}
+</style></head><body><nav style="max-width:900px;margin:0 auto;padding:10px 20px 0;font-size:14px"><a href="../../">Cubing Pro</a> · <a href="../../quiz/">闯关总览</a> · <a href="../dr_htr_trainer/">FMC DR HTR Trainer</a></nav><main>
+<h1>FMC 闯关</h1>
+<p class="sub">FMC = Fewest Moves Challenge：一个打乱、一个小时，写下你能找到的最短解法。这里用 DR 路线闯关：EO → RZP → DR → HTR → 收尾。一关只做一件事，过关自动进下一关。</p>
+<p class="note">配色：白上、黄下、绿前。展开图：中间一行是左、前、右、后，上面是顶，下面是底。红圈 = 坏棱，橙圈 = 坏角（定义见各关）。每关打乱和最优步数都用 nissy 求解器验证过；提示来自求解器的最优解。</p>
+<div class="progress" id="progress"></div><div class="map" id="map"></div>
+<div class="card">
+<div class="prompt" id="prompt"></div><p class="subprompt" id="subprompt"></p>
+<div class="counter" id="counter"></div><div class="sim" id="sim"></div>
+<div class="msg" id="msg"></div><div class="hintbox" id="hintbox"></div>
+<div class="choices" id="choices"></div><div class="moves" id="moves"></div>
+<div class="btns"><button id="hintbtn">💡 提示</button><button id="undobtn">↩ 撤销一步</button>
+<button id="resetbtn">重来本关</button><button id="nextbtn" class="next">下一关 →</button></div>
+</div>
+<details><summary>速查：阶段目标与诚实说明</summary>
+<p><b>阶段目标（累计步数）</b>：EO ≤5；RZP（含 EO）≤5，差打乱 6；DR ≤11 才 commit；HTR 累计 13–16 是顶级区间。15–20 分钟 hunt EO→DR，到点 DR 累计 &gt;12 就 cut 到 block building，保总步数 &lt;35。</p>
+<p><b>EO</b>（棱定向）：所有棱变"好棱"。本页轴：F/B 四分之一转翻棱，其余转动不改变好坏、只搬位置。坏棱永远是偶数个。</p>
+<p><b>RZP</b>：EO 之后用几步把局面降到一个好 trigger 的形状，记作 xc ye（x 个坏角、y 条 U/D 棱还卡在中层），如 4c4e、3c2e。</p>
+<p><b>DR</b>（Domino Reduction）：角也定向 + 中层棱回中层。之后只剩 U/D 四分之一转 + 其余半转。</p>
+<p><b>HTR</b>（Half Turn Reduction）：再降到只用半转就能解。收尾常见 skeleton + insertion（留几块用交换子插入）或 slice 收尾。</p>
+<p><b>NISS</b>：在逆打乱上找 EO/DR，解法倒过来拼回正打乱。括号里的步数通常表示逆打乱上做的。</p>
+<p class="note">诚实说明：本页每段最优是 nissy 逐段求的，段最优拼起来不等于好解——真 FMC 要选 EO/RZP 让 DR 短。quiz 能练识别、步数感和阶段判定；一小时内的搜索策略、insertion 寻找、临场取舍，quiz 教不了，要靠整把练习。</p>
+</details></main>
+<script>
+const DATA={"chains": [{"scramble": "U2 B2 F D2 R2 F2 U' B2 D' L B' L' U' B' R' L2 R' B2 D F D2", "eo": "U2 F' R2 D B", "dr": "U L U F2 D2 R' U' F2 L", "htr": "U' F2 U' F2 U L2 U2 B2 U' B2 D", "fin": "D2 F2 R2 U2 R2 D2 B2 L2 U2 F2", "cum": [5, 14, 25, 35]}, {"scramble": "B' U' R B2 F' D' B R L2 U' B2 R2 L R' U L2 R2 B' R2 B2 D", "eo": "R L2 U F B", "dr": "R L2 U L' U L D' R", "htr": "U2 R2 L2 F2 R2 U F2 R2 D", "fin": "U2 F2 R2 D2 L2 B2 R2 F2", "cum": [5, 13, 22, 30]}, {"scramble": "B2 D2 F D2 U B R2 F' L B2 R' L2 F D' B F2 U D' R U L", "eo": "B' U R' L F", "dr": "L2 D R2 U L2 D' R", "htr": "U' R2 U L2 B2 U B2 U' F2 D", "fin": "F2 D2 F2 U2 L2 U2 B2 L2 D2 B2 D2 B2", "cum": [5, 12, 22, 34]}, {"scramble": "F' D U2 F2 R' F B2 D' B2 R U F' R F2 R' B2 F B' U2 B' F'", "eo": "B' D' B", "dr": "U F2 R2 D' R' F2 D' R", "htr": "U' F2 U F2 U2 R2 U' F2 U", "fin": "U2 F2 R2 U2 R2 B2 U2 L2 F2 L2 B2 U2", "cum": [3, 11, 20, 32]}, {"scramble": "R2 D2 F D F D' L2 R2 U2 F2 L R2 B2 R2 F B2 U' L2 D L U", "eo": "U D R L' B", "dr": "D L U' B2 R' U D' B2 R", "htr": "U' L2 U' L2 U' L2 U", "fin": "R2 B2 R2 U2 B2 U2 L2 D2 L2", "cum": [5, 14, 21, 30]}, {"scramble": "L2 D2 F2 D F D2 L D2 F L' R2 B' D' R' B L' D R' U' B R", "eo": "B U D2 L' F", "dr": "U F2 B2 D B2 L D' B2 R", "htr": "R2 U' R2 F2 U' F2 U B2 U", "fin": "U2 F2 U2 R2 F2 L2 F2 U2 R2 U2 R2", "cum": [5, 14, 23, 34]}, {"scramble": "U2 L' U L' R' L' B' F2 D B F R2 B R2 L' U F' B' U L' D'", "eo": "R L2 D' B", "dr": "F2 R U D' R L' D' L", "htr": "U' R2 U R2 U' B2 L2 U' F2 U", "fin": "U2 L2 F2 D2 F2 D2 F2 L2 D2", "cum": [4, 12, 22, 31]}, {"scramble": "R' U' F U2 F2 L' B' D' U' B L B U2 F2 D U2 R D U' R2 L'", "eo": "F R' L' B", "dr": "D2 R F2 B2 D R' U2 R", "htr": "F2 U L2 U F2 U' B2 U L2 U", "fin": "U2 F2 D2 R2 F2 U2 F2 D2 L2 F2 U2", "cum": [4, 12, 22, 33]}], "short": {"1": {"scramble": "F2 L B'", "eo": "B"}, "2": {"scramble": "U F' U' B2", "eo": "U F"}, "3": {"scramble": "D F D' U' F2", "eo": "U D F"}, "4": {"scramble": "B R' B2 R' U2 F'", "eo": "L F2 D2 F"}}, "axis": {"scramble": "B2 D' R L' R D2 F2 B' U R F' L' B' D F R' L2 B' L2 F2 U2", "res": {"UD": ["R' L F", 3], "FB": ["R' L F", 3], "RL": ["D R U B' L", 5]}}, "rzp": [5, 2]};
+const FACES={U:[0,1,0],D:[0,-1,0],R:[1,0,0],L:[-1,0,0],F:[0,0,1],B:[0,0,-1]};
+const FCOL={U:'W',D:'Y',R:'R',L:'O',F:'G',B:'B'};
+const HEX={W:'#f7f7f7',Y:'#ffd500',R:'#c41e3a',O:'#ff6b1a',G:'#009b48',B:'#0051ba'};
+const MOVES=[];for(const f of 'URFLBD')for(const s of ['','\'','2'])MOVES.push(f+s);
+function solved(){const s=[];for(const f in FACES){const n=FACES[f],ax=n.findIndex(v=>v),o=[0,1,2].filter(i=>i!==ax);
+for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const p=[0,0,0];p[ax]=n[ax];p[o[0]]=a;p[o[1]]=b;s.push({p,n:[...n],c:FCOL[f]});}}return s;}
+function rot(v,ax,d){const[x,y,z]=v;if(d===1)return[[x,-z,y],[z,y,-x],[-y,x,z]][ax];return[[x,z,-y],[-z,y,x],[y,-x,z]][ax];}
+function applyMove(st,m){const f=m[0],suf=m.slice(1),n=FACES[f],ax=n.findIndex(v=>v),layer=n[ax];
+let d=-layer;const t=suf==='2'?2:1;if(suf==="'")d=-d;let out=st;
+for(let i=0;i<t;i++)out=out.map(s=>s.p[ax]===layer?{p:rot(s.p,ax,d),n:rot(s.n,ax,d),c:s.c}:s);return out;}
+function applySeq(st,seq){for(const m of seq.trim().split(/\s+/).filter(Boolean))st=applyMove(st,m);return st;}
+const key=p=>p.join(',');
+function pieces(st){const map=new Map();for(const s of st){const k=key(s.p);if(!map.has(k))map.set(k,[]);map.get(k).push(s);}return[...map.values()];}
+function badEdges(st){const bad=[];for(const pc of pieces(st)){if(pc.length!==2)continue;
+const cols=pc.map(s=>s.c);const prim=cols.includes('W')?'W':cols.includes('Y')?'Y':cols.includes('G')?'G':'B';
+const n=pc.find(s=>s.c===prim).n,p=pc[0].p;
+if(p[1]!==0){if(n[1]===0)bad.push(key(p));}else if(n[2]===0)bad.push(key(p));}return bad;}
+function badCorners(st){const bad=[];for(const pc of pieces(st)){if(pc.length!==3)continue;
+const n=pc.find(s=>s.c==='W'||s.c==='Y').n;if(n[1]===0)bad.push(key(pc[0].p));}return bad;}
+const eoDone=st=>badEdges(st).length===0;
+function drDone(st){return eoDone(st)&&badCorners(st).length===0&&
+pieces(st).every(pc=>pc.length!==2||pc.some(s=>s.c==='W'||s.c==='Y')||pc[0].p[1]===0);}
+const HOME={};for(const pc of pieces(solved()))HOME[pc.map(s=>s.c).sort().join('')]=key(pc[0].p);
+const ORB={};{const seen=new Set();
+for(const pc of pieces(solved())){const p=pc[0].p;if(seen.has(key(p)))continue;
+const orb=new Set([key(p)]);let front=[p];
+while(front.length){const q=front.pop();for(const m of['U2','D2','R2','L2','F2','B2']){
+const r=applyMove([{p:[...q],n:[0,1,0],c:'W'}],m)[0].p;
+if(!orb.has(key(r))){orb.add(key(r));front.push(r);}}}
+for(const k of orb){seen.add(k);ORB[k]=orb;}}}
+function htrDone(st){return drDone(st)&&pieces(st).every(pc=>pc.length===1||
+ORB[key(pc[0].p)].has(HOME[pc.map(s=>s.c).sort().join('')]));}
+const isSolved=st=>Object.keys(FACES).every(f=>new Set(st.filter(s=>key(s.n)===key(FACES[f])).map(s=>s.c)).size===1);
+/* net rendering */
+const NET={U:[1,0],L:[0,1],F:[1,1],R:[2,1],B:[3,1],D:[1,2]};
+function stickerAt(st,f,i,j){ // i row 0..2 top->bottom, j col 0..2 left->right as viewed from outside
+const n=FACES[f];let p=[0,0,0];const ax=n.findIndex(v=>v);p[ax]=n[ax];
+const up=ax===1?(f==='U'?[0,0,-1]:[0,0,1]):[0,1,0];
+const right=[up[1]*n[2]-up[2]*n[1],up[2]*n[0]-up[0]*n[2],up[0]*n[1]-up[1]*n[0]];
+for(let k=0;k<3;k++)p[k]+=right[k]*(j-1)+up[k]*(1-i);
+return st.find(s=>key(s.p)===key(p)&&key(s.n)===key(n));}
+function render(st,hlE,hlC){
+let svg='<svg viewBox="0 0 480 360" role="img" aria-label="魔方展开图">';
+for(const f in NET){const[fx,fy]=NET[f];
+svg+=`<text x="${fx*120+60}" y="${fy*120+14}" text-anchor="middle" font-size="13" fill="#888" font-weight="700">${f}</text>`;
+for(let i=0;i<3;i++)for(let j=0;j<3;j++){const s=stickerAt(st,f,i,j);
+const x=fx*120+18+j*28,y=fy*120+18+i*28;
+let stroke='#222',sw=1.5;
+if(hlE&&badEdges(st).includes(key(s.p))&&s.p.filter(v=>v).length===2){stroke='#e02020';sw=3.5;}
+if(hlC&&badCorners(st).includes(key(s.p))){stroke='#ff8c1a';sw=3.5;}
+svg+=`<rect x="${x}" y="${y}" width="26" height="26" rx="4" fill="${HEX[s.c]}" stroke="${stroke}" stroke-width="${sw}"/>`;}}
+return svg+'</svg>';}
+/* levels */
+const C=DATA.chains,S=DATA.short;
+const L=[
+{type:'choice',prompt:'FMC 里一步怎么算？',sub:'解法 R U2 F′ 一共几步？（HTM：转一面算一步，半圈也算一步）',
+choices:['2 步','3 步','4 步'],answer:1,explain:'R、U2、F′ 各算 1 步，共 3 步。'},
+{type:'repro',prompt:'照着做：R U2 F′',sub:'记号：字母=顺时针转那面，′=逆时针，2=半圈。点按钮做出来。',seq:"R U2 F'"},
+{type:'choice',prompt:'数一数：几条坏棱？',sub:'坏棱 = 白/黄贴纸没朝上/下（中层棱看绿/蓝贴纸没朝前/后）。红圈标出来了。',
+scramble:S['3'].scramble,hlE:true,choices:['2 条','4 条','6 条'],answer:null,badCount:true,
+explain:'坏棱永远是偶数个。EO 就是把它们全变好。'},
+{type:'moves',prompt:'EO：1 步变好',sub:'只有 F/B 的四分之一转能改变好坏。找那一步。',scramble:S['1'].scramble,sol:S['1'].eo,goal:'eo',budget:1,hlE:true},
+{type:'moves',prompt:'EO：2 步变好',sub:'先搬位置，再翻。',scramble:S['2'].scramble,sol:S['2'].eo,goal:'eo',budget:2,hlE:true},
+{type:'moves',prompt:'EO：3 步变好',sub:'坏棱要先聚到 F 或 B 面上。',scramble:S['3'].scramble,sol:S['3'].eo,goal:'eo',budget:3,hlE:true},
+{type:'moves',prompt:'EO：4 步变好',sub:'目标 EO ≤5 步，这关最优 4 步。',scramble:S['4'].scramble,sol:S['4'].eo,goal:'eo',budget:4,hlE:true},
+{type:'moves',prompt:'完整打乱，只做 EO',sub:'别管其他块。EO ≤5 步算达标。',scramble:C[3].scramble,sol:C[3].eo,goal:'eo',budget:5,hlE:true},
+{type:'choice',prompt:'三条轴，EO 哪条最短？',sub:'同一打乱可以在不同轴上做 EO（翻棱的面不同）。nissy 三轴最优（按翻棱面命名）：U/D 翻棱 '+DATA.axis.res.UD[1]+' 步，F/B 翻棱 '+DATA.axis.res.FB[1]+' 步，R/L 翻棱 '+DATA.axis.res.RL[1]+' 步。',
+scramble:DATA.axis.scramble,choices:['U/D 翻棱','F/B 翻棱','R/L 翻棱','U/D 和 F/B 并列最短'],answer:3,
+explain:'真比赛要多看几条 EO，短不等于好——还要看 RZP/DR。'},
+{type:'choice',prompt:'读局面：这是几 c 几 e？',sub:'EO 已做完。c = 坏角数（橙圈），e = 还卡在中层的 U/D 棱数。',
+scramble:C[3].scramble+' '+C[3].eo,hlC:true,choices:['2c2e','4c4e','6c2e',DATA.rzp[0]+'c'+DATA.rzp[1]+'e'],answer:3,
+explain:'读成 '+DATA.rzp[0]+'c'+DATA.rzp[1]+'e。RZP 就是把这个数降到好 trigger 的形状。'},
+{type:'moves',prompt:'从 EO 到 DR',sub:'DR = 角也定向 + 中层棱回中层。做完后只剩 U/D 四分之一转和其余半转。',
+scramble:C[3].scramble+' '+C[3].eo,sol:C[3].dr,goal:'dr',budget:8,hlC:true},
+{type:'moves',prompt:'EO+DR 累计 ≤11',sub:'完整打乱一路做到 DR。累计 ≤11 才值得 commit 这条线。',
+scramble:C[3].scramble,sol:C[3].eo+' '+C[3].dr,goal:'dr',budget:11,hlE:true},
+{type:'choice',prompt:'这个局面是 HTR 吗？',sub:'HTR = 只用半转就能解。看块在不在自己的半转轨道里。',
+scramble:C[3].scramble+' '+C[3].eo+' '+C[3].dr,choices:['是，已经 HTR','不是，还只是 DR'],answer:1,
+explain:'还只是 DR。HTR 还要把块送进半转轨道。'},
+{type:'moves',prompt:'DR → HTR',sub:'这关最优 '+C[3].htr.split(' ').length+' 步。HTR 累计 13–16 是顶级区间，逐段最优拼起来通常到不了——选 EO/RZP 才是关键。',
+scramble:C[3].scramble+' '+C[3].eo+' '+C[3].dr,sol:C[3].htr,goal:'htr',budget:9},
+{type:'moves',prompt:'HTR 收尾：只许半转',sub:'按钮只剩半转。把魔方还原。',
+scramble:C[3].scramble+' '+C[3].eo+' '+C[3].dr+' '+C[3].htr,sol:C[3].fin,goal:'solved',budget:12,halfOnly:true},
+{type:'choice',prompt:'NISS 是什么？',sub:'解法里 (B′) 这种括号步数是什么意思？',
+choices:['在逆打乱上做的步，倒过来拼回正打乱','一种新记号','把魔方翻过来的步'],answer:0,
+explain:'NISS = 在逆打乱上找 EO/DR。括号里通常记逆打乱上的步。'},
+{type:'choice',prompt:'Skeleton + insertion 是什么？',sub:'收尾常见做法。',
+choices:['先解到只剩几块，再找交换子插进去','一种打乱方法','只转一面的解法'],answer:0,
+explain:'留 3 角或 2E2E，用 commutator insertion 收尾，步数常比直解短。'},
+{type:'choice',prompt:'Protocol 决策',sub:'20 分钟了，最好的线 DR 累计 13，还没到 HTR。怎么办？',
+choices:['继续死磕这条线','Cut：转 block building，保总步数 <35','放弃这把'],answer:1,
+explain:'15–20 分钟 hunt EO→DR；DR 累计 >12 就 cut，保 <35。'},
+{type:'moves',prompt:'完整一把（引导）',sub:'EO→DR→HTR→收尾，提示按阶段带。累计目标：EO '+C[3].cum[0]+' / DR '+C[3].cum[1]+' / HTR '+C[3].cum[2]+' / 总 '+C[3].cum[3]+'。',
+scramble:C[3].scramble,sol:C[3].eo+' '+C[3].dr+' '+C[3].htr+' '+C[3].fin,goal:'solved',budget:99,hlE:true},
+{type:'moves',prompt:'完整一把（自己来）',sub:'新打乱。自己分段，卡住再点提示。先 EO，再想 RZP/DR。',
+scramble:C[1].scramble,sol:C[1].eo+' '+C[1].dr+' '+C[1].htr+' '+C[1].fin,goal:'solved',budget:99,hlE:true},
+];
+const GOALS={eo:eoDone,dr:drDone,htr:htrDone,solved:isSolved};
+const $=id=>document.getElementById(id);
+let unlocked=0,passed=new Set();
+try{unlocked=parseInt(localStorage.getItem('fmcQuizUnlocked')||'0',10)||0;
+passed=new Set(JSON.parse(localStorage.getItem('fmcQuizPassed')||'[]'));}catch(e){}
+let cur=0,st=solved(),userMoves=[],autoTimer=null;
+function save(){try{localStorage.setItem('fmcQuizUnlocked',String(unlocked));
+localStorage.setItem('fmcQuizPassed',JSON.stringify([...passed]));}catch(e){}}
+function drawMap(){$('map').innerHTML=L.map((_,i)=>
+`<button data-i="${i}" class="${i===cur?'cur':passed.has(i)?'done':''}" ${i>unlocked?'disabled':''}>${passed.has(i)?'✓':i+1}</button>`).join('');
+document.querySelectorAll('#map button').forEach(b=>b.onclick=()=>loadLevel(+b.dataset.i));
+$('progress').textContent=`第 ${cur+1} / ${L.length} 关`;}
+function loadLevel(i){cur=i;const lv=L[i];userMoves=[];
+st=lv.scramble?applySeq(solved(),lv.scramble):solved();
+$('prompt').textContent=lv.prompt;$('subprompt').textContent=lv.sub||'';
+$('msg').textContent='';$('msg').className='msg';$('hintbox').style.display='none';
+$('nextbtn').style.display='none';
+const ch=$('choices');ch.innerHTML='';
+if(lv.type==='choice'){let ans=lv.answer;
+if(lv.badCount){const n=badEdges(st).length;ans=lv.choices.findIndex(c=>parseInt(c)===n);}
+lv.choices.forEach((c,ci)=>{const b=document.createElement('button');b.textContent=c;
+b.onclick=()=>{if(ci===ans){$('msg').textContent='🎉 对了！'+(lv.explain||'');pass();}
+else{$('msg').textContent='不对，再想想。';$('msg').className='msg nudge';}};ch.appendChild(b);});}
+const mv=$('moves');mv.innerHTML='';
+if(lv.type!=='choice'){const list=lv.halfOnly?MOVES.filter(m=>m.endsWith('2')):MOVES;
+for(const m of list){const b=document.createElement('button');b.textContent=m;b.dataset.move=m;
+b.onclick=()=>doMove(m);mv.appendChild(b);}}
+draw();drawMap();}
+function draw(){const lv=L[cur];$('sim').innerHTML=render(st,lv.hlE,lv.hlC);
+const goalName={eo:'EO',dr:'DR',htr:'HTR',solved:'还原'}[lv.goal]||'';
+$('counter').textContent=lv.type==='moves'?`已用 ${userMoves.length} 步${lv.budget<99?' · 预算 '+lv.budget+' 步':''} · 目标 ${goalName} · 坏棱 ${badEdges(st).length} · 坏角 ${badCorners(st).length}`:
+lv.type==='repro'?`已做 ${userMoves.join(' ')||'—'} / 目标 ${lv.seq}`:'';}
+function pass(){passed.add(cur);unlocked=Math.max(unlocked,Math.min(cur+1,L.length-1));save();drawMap();
+if(cur<L.length-1){$('nextbtn').style.display='';
+$('msg').innerHTML=`🎉 过关！下一关：${L[cur+1].prompt}`;
+clearTimeout(autoTimer);autoTimer=setTimeout(()=>loadLevel(cur+1),1100);}
+else $('msg').textContent='🎉 全部通关！下一步：整把计时练习。';
+$('msg').className='msg good';}
+function doMove(m){const lv=L[cur];userMoves.push(m);st=applyMove(st,m);draw();
+document.querySelectorAll('#moves button').forEach(b=>b.classList.remove('target'));
+if(lv.type==='repro'){const target=lv.seq.split(' ');
+if(userMoves.join(' ')===lv.seq){pass();return;}
+if(target[userMoves.length-1]!==m){$('msg').textContent='这步不对，撤销重来。';$('msg').className='msg nudge';}
+return;}
+if(GOALS[lv.goal](st)){
+if(userMoves.length<=lv.budget)$('msg').textContent=`🎉 ${userMoves.length} 步做到！`;
+else $('msg').textContent=`做到了，用了 ${userMoves.length} 步（预算 ${lv.budget}）。过关，想冲步数可重来。`;
+pass();}}
+$('hintbtn').onclick=()=>{const lv=L[cur];const hb=$('hintbox');hb.style.display='block';
+if(lv.type==='choice'){hb.textContent='提示：'+(lv.explain||'想想定义。');return;}
+const sol=(lv.sol||lv.seq).split(' ');
+const onPath=userMoves.every((m,i)=>sol[i]===m);
+if(!onPath){hb.textContent='你已经偏离求解器最优线了。撤销到偏离前，或重来本关。当前坏棱 '+badEdges(st).length+'、坏角 '+badCorners(st).length+'。';return;}
+const nxt=sol[userMoves.length];
+hb.textContent=nxt?`提示（nissy 最优线下一步）：${nxt}`:'已经到目标了。';
+document.querySelectorAll('#moves button').forEach(b=>b.classList.toggle('target',b.dataset.move===nxt));};
+$('undobtn').onclick=()=>{const m=userMoves.pop();if(!m)return;
+const inv=m.endsWith('2')?m:m.endsWith("'")?m[0]:m+"'";
+st=applyMove(st,inv);draw();};
+$('resetbtn').onclick=()=>loadLevel(cur);
+$('nextbtn').onclick=()=>{clearTimeout(autoTimer);loadLevel(cur+1);};
+loadLevel(Math.min(unlocked,L.length-1));
+</script><!-- Analytics exclusion guard: ?notrack=1 opts this browser out of GA (?track=1 undoes). -->
+<script>
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.get('notrack') === '1') localStorage.setItem('cubingpro_notrack', '1');
+      if (q.get('track') === '1') localStorage.removeItem('cubingpro_notrack');
+      if (localStorage.getItem('cubingpro_notrack') === '1') return;
+    } catch (e) {}
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-CK6MWC01K0';
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', 'G-CK6MWC01K0');
+  })();
+</script>
+</body></html>

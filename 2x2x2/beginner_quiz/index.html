@@ -1,0 +1,700 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>二阶魔方新手闯关教程 - Cubing Pro</title>
+<meta name="description" content="二阶魔方新手闯关35关：Ortega方法，白面限步，Sune与PBL跟做、半跟着、凭记忆。"><style>
+body{margin:0;font-family:-apple-system,system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:#111;background:#fff;line-height:1.6}
+main{max-width:560px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:28px;margin:6px 0 2px}.sub{color:#666;margin:0 0 6px}.note{color:#666;font-size:14px}
+a{color:#06c}
+.progress{font-weight:700;margin:14px 0 6px}
+.map{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.map button{width:38px;height:38px;border-radius:50%;border:2px solid #bbb;background:#fff;font-size:15px;cursor:pointer;padding:0}
+.map button.cur{border-color:#111;background:#111;color:#fff;font-weight:700}
+.map button.done{border-color:#2e9e4f;background:#e7f6ec;color:#1c6b34}
+.map button:disabled{opacity:.38;cursor:not-allowed}
+.card{border:2px solid #111;border-radius:14px;padding:16px 14px 18px}
+.prompt{font-size:22px;font-weight:800;line-height:1.4;margin:2px 0 4px}
+.subprompt{color:#444;margin:0 0 10px;font-size:16px}
+.sim{margin:8px auto;max-width:420px}
+.sim svg{width:100%;height:auto;display:block}
+.msg{min-height:1.7em;text-align:center;font-size:17px;margin:8px 2px 2px}
+.msg.good{color:#1c6b34;font-weight:800}
+.msg.nudge{color:#9a5b00}
+.hintbox{display:none;background:#fff7e8;border:1px solid #f0c36d;border-radius:10px;padding:10px 14px;margin:10px 0 0;font-size:17px}
+.legend{text-align:center;color:#555;font-size:14px;margin:6px 0 0}
+.moves{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.moves button{font-size:18px;font-weight:700;padding:13px 4px;border:2px solid #111;background:#fff;border-radius:10px;cursor:pointer;line-height:1.25}
+.moves button small{display:block;font-size:13px;font-weight:400;color:#555}
+.moves button:active{background:#eee}
+button.suggest{border-color:#ff8c1a!important;box-shadow:0 0 0 3px #ffd9ae;animation:pulse 1s ease-in-out infinite alternate}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){button.suggest{animation:none}}
+.btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.btns button{font-size:16px;padding:11px 15px;border:2px solid #111;background:#fff;border-radius:10px;cursor:pointer}
+.btns button:active{background:#eee}
+.btns button.next{background:#2e9e4f;border-color:#2e9e4f;color:#fff;font-weight:800;display:none}
+.btns button.flip{background:#111;color:#fff;font-weight:700}
+details{margin-top:34px;border-top:2px solid #111;padding-top:10px}
+summary{font-size:19px;font-weight:700;cursor:pointer}
+details p,details li{font-size:16px}
+details code{background:#f2f2f2;padding:1px 6px;border-radius:5px;font-size:15px}
+
+/* no double-tap zoom / selection on rapid tapping */
+html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,a,input,select,label,svg,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+</style></head><body><nav style="max-width:900px;margin:0 auto;padding:10px 20px 0;font-size:14px"><a href="../../">Cubing Pro</a> · <a href="../../quiz/">闯关总览</a> · <a href="../beginner/">二阶新手教程</a></nav><main>
+<h1>二阶魔方新手闯关</h1>
+<p class="sub">不用先看教程。一关只做一件事，跟着提示点就行。过一关，下一关才开。看提示不扣分，步数超了也过关，卡住一会儿会自动给你提示。</p>
+<p class="note">用 <b>Ortega 方法</b>，二阶最常用的入门方法：① 先拼好一面（只管颜色朝向，不管顺序）→ ② 把对面拼成全黄 → ③ 最后交换位置。比一层一层拼要记的东西少很多。我们固定先拼白面，熟练后再学任意颜色开头。</p>
+<div class="progress" id="progress"></div>
+<div class="map" id="map"></div>
+<div class="card">
+  <div class="prompt" id="prompt"></div>
+  <p class="subprompt" id="subprompt"></p>
+  <div class="sim" id="sim"></div>
+  <p class="legend">图里能看到上面、前面、右面。按钮就是转哪一面：<b>U</b> 上面 · <b>R</b> 右面 · <b>F</b> 前面；<b>'</b> 是逆时针，<b>2</b> 是转 180°。橙色虚线框是这一关盯住的面，橙色描边是盯住的贴纸。</p>
+  <div class="msg" id="msg"></div>
+  <div class="hintbox" id="hintbox"></div>
+  <div class="moves" id="moves"></div>
+  <div class="btns">
+    <button id="hintbtn">💡 提示</button>
+    <button id="undobtn">↩ 撤销一步</button>
+    <button id="ybtn">⟳ 换个面朝前</button>
+    <button id="flipbtn" class="flip">⇅ 上下翻</button>
+    <button id="resetbtn">重来本关</button>
+    <button id="nextbtn" class="next">下一关 →</button>
+  </div>
+</div>
+<details>
+<summary>通关后看：Ortega 就三步（速查）</summary>
+<p><b>记号：</b>U 上面、R 右面、F 前面。字母单独是顺时针转 90°（正对着那一面看），加 <code>'</code> 是逆时针，加 <code>2</code> 是转 180°。一串记号叫公式，照着顺序点就行。</p>
+<ol>
+<li><b>拼白面：</b>只让 4 个白色贴纸都朝上。侧面颜色乱序没关系——这是拼「一面」，不是拼「一层」，所以快得多。常用小串 <code>R U R' U'</code>（sexy move）能把一个角转进白面。</li>
+<li><b>翻面，黄面朝上：</b>白面朝下后，只看上面黄色有几个、什么形状，套对应公式（下面 7 种）。公式不会弄乱底下的白面。</li>
+<li><b>最后交换（PBL）：</b>上下都拼好了，只剩角的位置不对。看侧面一排排有没有同色的「bar」：上下都没 bar 是对角交换 <code>R2 F2 R2</code>；上面有 bar、下面没 bar 是相邻交换，把 bar 放前面做 <code>R U' R F2 R' U R'</code>；上下都有 bar、或只有一层要交换的情况，提示会一步步带你做。</li>
+</ol>
+<p><b>黄面 7 种公式</b>（先转 U 把形状摆到和关卡里一样，再做公式）：</p>
+<ul>
+<li>1 个黄（Sune）：<code>R U R' U R U2 R'</code></li>
+<li>1 个黄、镜像（Anti-Sune）：<code>R U2 R' U' R U' R'</code></li>
+<li>0 个黄、两边相对（H）：<code>R2 U2 R U2 R2</code></li>
+<li>0 个黄（Pi）：<code>F R U R' U' R U R' U' F'</code></li>
+<li>2 个黄相邻（T）：<code>R U R' U' R' F R F'</code></li>
+<li>2 个黄相邻、另一摆法（U）：<code>F R U R' U' F'</code></li>
+<li>2 个黄对角（L）：<code>F' R U R' U' R' F R</code></li>
+</ul>
+<p class="note">解法结构参考社区通用 Ortega 入门教程，如 <a href="https://www.jperm.net/2x2">J Perm 二阶教程</a> 与 <a href="https://ruwix.com/twisty-puzzles/2x2x2-rubiks-cube-rubiks-mini-cube/">Ruwix 二阶教程</a>。本页每关预设、步数预算和公式都用模拟器验证过；完整解法另经随机打乱验证，全部还原。</p>
+</details>
+</main>
+<script>
+/*MODEL-BEGIN*/
+const COL={'0,1,0':'W','0,-1,0':'Y','0,0,1':'G','0,0,-1':'B','1,0,0':'R','-1,0,0':'O'};
+const SLOTS=[];for(const x of[-1,1])for(const y of[-1,1])for(const z of[-1,1])
+  for(const n of [[x,0,0],[0,y,0],[0,0,z]])SLOTS.push({p:[x,y,z],n});
+const slotIdx={};SLOTS.forEach((s,i)=>slotIdx[s.p.join()+';'+s.n.join()]=i);
+const SOLVED=SLOTS.map(s=>COL[s.n.join()]);
+const ROT={R:{ax:0,layer:1,f:v=>[v[0],v[2],-v[1]]},
+           U:{ax:1,layer:1,f:v=>[-v[2],v[1],v[0]]},
+           F:{ax:2,layer:1,f:v=>[v[1],-v[0],v[2]]}};
+function permFor(face,times){const r=ROT[face];return SLOTS.map(s=>{let p=s.p,n=s.n;
+  if(p[r.ax]===r.layer)for(let t=0;t<times;t++){p=r.f(p);n=r.f(n);}
+  return slotIdx[p.join()+';'+n.join()];});}
+const PERM={};for(const f of['R','U','F']){PERM[f]=permFor(f,1);PERM[f+"'"]=permFor(f,3);PERM[f+'2']=permFor(f,2);}
+const MOVES=['U',"U'",'U2','R',"R'",'R2','F',"F'",'F2'];
+function move(st,m){const p=PERM[m],out=new Array(24);for(let i=0;i<24;i++)out[p[i]]=st[i];return out;}
+function parseAlg(a){return a&&a.trim()?a.trim().split(/\s+/):[];}
+function applyAlg(st,a){for(const m of parseAlg(a))st=move(st,m);return st;}
+function invAlg(a){return parseAlg(a).reverse().map(m=>m.endsWith("'")?m[0]:m.endsWith("2")?m:m+"'").join(" ");}
+function whole(st,kind){const f=kind==='y'?v=>[-v[2],v[1],v[0]]:v=>[v[0],-v[1],-v[2]];
+  const out=new Array(24);SLOTS.forEach((s,i)=>{out[slotIdx[f(s.p).join()+';'+f(s.n).join()]]=st[i];});return out;}
+const FLIPPED=whole(SOLVED,'x2');
+function face(st,n){const idx=SLOTS.map((s,i)=>[s,i]).filter(([s])=>s.n.join()===n.join());
+  const key=s=>n[1]!==0?[s.p[2],s.p[0]]:n[2]!==0?[-s.p[1],s.p[0]]:[-s.p[1],n[0]>0?-s.p[2]:s.p[2]];
+  return idx.sort((a,b)=>{const ka=key(a[0]),kb=key(b[0]);return ka[0]-kb[0]||ka[1]-kb[1];}).map(([,i])=>st[i]).join("");}
+const net=st=>({U:face(st,[0,1,0]),D:face(st,[0,-1,0]),F:face(st,[0,0,1]),B:face(st,[0,0,-1]),R:face(st,[1,0,0]),L:face(st,[-1,0,0])});
+const isSolved=st=>Object.values(net(st)).every(f=>f===f[0].repeat(4));
+const UIDX=SLOTS.map((s,i)=>s.n.join()==='0,1,0'?i:-1).filter(i=>i>=0);
+const whiteTop=st=>UIDX.every(i=>st[i]==='W');
+const whiteCountTop=st=>UIDX.filter(i=>st[i]==='W').length;
+const yellowCountTop=st=>UIDX.filter(i=>st[i]==='Y').length;
+/* exact shortest sequence (button presses) to get the white face on top */
+function searchWhite(st,maxDepth){maxDepth=maxDepth||8;if(whiteTop(st))return[];
+  const h=s=>Math.ceil((4-whiteCountTop(s))/2);
+  for(let bound=Math.max(1,h(st));bound<=maxDepth;bound++){
+    let found=null;const path=[],seen=new Map();
+    const dfs=(s,depth,lastFace)=>{if(found)return true;
+      if(whiteTop(s)){found=path.slice();return true;}
+      if(depth===bound||depth+h(s)>bound)return false;
+      const k=s.join('')+lastFace;
+      if(seen.has(k)&&seen.get(k)<=depth)return false;
+      seen.set(k,depth);
+      for(const m of MOVES){if(m[0]===lastFace)continue;path.push(m);
+        if(dfs(move(s,m),depth+1,m[0]))return true;path.pop();}
+      return false;};
+    if(dfs(st,0,''))return found;}
+  return null;}
+const OLL_ALGS=[["Sune","R U R' U R U2 R'"],["Anti-Sune","R U2 R' U' R U' R'"],
+  ["H","R2 U2 R U2 R2"],["Pi","F R U R' U' R U R' U' F'"],
+  ["T","R U R' U' R' F R F'"],["U","F R U R' U' F'"],["L","F' R U R' U' R' F R"]];
+const uMove=i=>i===0?null:'U'+(i===2?'2':i===3?"'":'');
+function ollMatch(st){const n=net(st);if(n.U==='YYYY'&&n.D==='WWWW')return[];
+  for(let i=0;i<4;i++)for(const pair of OLL_ALGS){
+    const seq=[...(uMove(i)?[uMove(i)]:[]),...parseAlg(pair[1])];
+    let s=st;for(const m of seq)s=move(s,m);
+    const nn=net(s);if(nn.U==='YYYY'&&nn.D==='WWWW')return seq;}
+  return null;}
+const PBL_ALGS=[["",""],["对角交换","R2 F2 R2"],["相邻交换","R U' R F2 R' U R'"],
+  ["上下都有bar","R2 U' R2 U2 F2 U' R2"],
+  ["一层相邻交换","R U R' U' R' F R2 U' R' U' R U R' F'"],
+  ["一层对角交换","F R U' R' U' R U R' F' R U R' U' R' F R F'"]];
+let PBL_MAP=null;
+function buildPblMap(){ /* candidate action lists, indexed by the state they solve */
+  PBL_MAP=new Map();
+  const orientations=[]; /* all 24 whole-cube orientations of solved */
+  for(const flipFirst of [false,true])for(let y=0;y<4;y++)
+    for(const extra of [false,true]){
+      let s=SOLVED.slice();if(flipFirst)s=whole(s,'x2');
+      for(let t=0;t<y;t++)s=whole(s,'y');
+      if(extra)s=whole(whole(s,'y'),'x2');
+      orientations.push(s);}
+  const invAction=a=>a.type==='move'?{type:'move',move:invAlg(a.move)}:
+    a.type==='flip'?{type:'flip'}:{type:'y3'};
+  const applyAny=(s,a)=>a.type==='y3'?whole(whole(whole(s,'y'),'y'),'y'):applyActionToState(s,a);
+  for(const flipFirst of [false,true])for(let y=0;y<4;y++)
+    for(let i=0;i<4;i++)for(const pair of PBL_ALGS)for(let j=0;j<4;j++){
+      const seq=[...(uMove(i)?[uMove(i)]:[]),...parseAlg(pair[1]),...(uMove(j)?[uMove(j)]:[])];
+      const acts=[];
+      if(flipFirst)acts.push({type:'flip',stage:'pbl'});
+      for(let t=0;t<y;t++)acts.push({type:'y',stage:'pbl'});
+      for(const m of seq)acts.push({type:'move',move:m,stage:'pbl'});
+      if(flipFirst)acts.push({type:'flip',stage:'pbl'});
+      for(const o of orientations){
+        let s=o;for(const a of acts.slice().reverse())s=applyAny(s,invAction(a));
+        const k=s.join('');if(!PBL_MAP.has(k))PBL_MAP.set(k,acts);}}}
+function pblActions(st){ /* both faces oriented -> actions to solved, or null */
+  if(isSolved(st))return[];
+  if(!PBL_MAP)buildPblMap();
+  return PBL_MAP.get(st.join(''))||null;}
+function planToOll(st){const actions=[];let s=st.slice();
+  const push=(seq,stage)=>{for(const m of seq){actions.push({type:'move',move:m,stage});s=move(s,m);}};
+  if(net(s).D!=='WWWW'){
+    /* try whole-cube orientations first: with only R/U/F buttons, turning the
+       cube in hand is how you reach the other faces */
+    const orientSeqs=[[],['y'],['y','y'],['y','y','y'],
+      ['flip'],['flip','y'],['flip','y','y'],['flip','y','y','y']];
+    const tries=orientSeqs.map(sq=>{let t=s;for(const ty of sq)t=applyActionToState(t,{type:ty});
+      return {sq,t,score:(net(t).D==='WWWW'?10:0)+whiteCountTop(t)
+        +(sq.length===0?3:-sq.length*0.5)};})
+      .sort((a,b)=>b.score-a.score);
+    let best=null;
+    for(const tr of tries){
+      if(net(tr.t).D==='WWWW'){best={sq:tr.sq,seq:null};break;}
+      const seq=searchWhite(tr.t,6);
+      if(seq&&(!best||seq.length<best.seq.length))best={sq:tr.sq,seq};
+      if(best&&best.seq&&best.seq.length+best.sq.length<=6)break;}
+    if(!best)return null;
+    for(const ty of best.sq){actions.push({type:ty,stage:'face'});s=applyActionToState(s,{type:ty});}
+    if(best.seq){push(best.seq,'face');
+      actions.push({type:'flip',stage:'flip'});s=whole(s,'x2');}}
+  if(net(s).U!=='YYYY'){const seq=ollMatch(s);if(!seq)return null;push(seq,'oll');}
+  return actions;}
+function planSolve(st){const head=planToOll(st);if(!head)return null;
+  let s=st.slice();for(const a of head)s=applyActionToState(s,a);
+  const tail=pblActions(s);if(!tail)return null;
+  return head.concat(tail);}
+function applyActionToState(st,a){
+  if(a.type==='move')return move(st,a.move);
+  if(a.type==='flip')return whole(st,'x2');
+  if(a.type==='y')return whole(st,'y');
+  return st;}
+function randomScramble(rng){rng=rng||Math.random;const seq=[];let last='';
+  for(let i=0;i<12;i++){const opts=MOVES.filter(m=>m[0]!==last);
+    const m=opts[Math.min(opts.length-1,Math.floor(rng()*opts.length))];
+    last=m[0];seq.push(m);}
+  return seq;}
+const MOVE_DESC={U:'上面顺时针 90°',"U'":'上面逆时针 90°',U2:'上面转 180°',
+  R:'右面顺时针 90°',"R'":'右面逆时针 90°',R2:'右面转 180°',
+  F:'前面顺时针 90°',"F'":'前面逆时针 90°',F2:'前面转 180°'};
+const STAGE_TEXT={face:'第一步，拼白面',flip:'翻面',oll:'第二步，黄面朝上',pbl:'第三步，最后交换位置'};
+/*MODEL-END*/
+
+/*LEVELS-BEGIN*/
+const SUNE="R U R' U R U2 R'",PI_ALG="F R U R' U' R U R' U' F'";
+const PBL_ADJ="R U' R F2 R' U R'",PBL_DIAG="R2 F2 R2";
+const WHITE_PRESETS={2:"U' R U' F' R' U' F2",3:"F U' R F2 R' F2 R2",
+  4:"U R' F2 U F2 R' U'",5:"U' F R2 U' F' U' R2"};
+const MEMO_SUB="按钮不闪了。忘了就点提示——看提示不扣分、不算失败。走偏了点「撤销一步」退回来。";
+const LEVELS=[
+ {title:"转右面 R",kind:"seq",mode:"prompted",seq:["R"],targetFace:"R",
+  prompt:"点 R，把右面顺时针转 90°。",
+  sub:"R 是右面，橙色虚线框住它。闪的按钮就是它。看：右面的红色跑到上面去了。",
+  setup:{base:"solved"}},
+ {title:"转回来 R'",kind:"seq",mode:"prompted",seq:["R'"],targetFace:"R",
+  prompt:"点 R'，把右面逆时针转回来。",
+  sub:"字母后面加一撇，读作 prime，意思是反方向转。转回来就还原了。",
+  setup:{base:"solved",alg:"R"}},
+ {title:"转上面 U",kind:"seq",mode:"prompted",seq:["U"],targetFace:"U",
+  prompt:"点 U，把上面顺时针转 90°。",
+  sub:"U 是上面，橙色虚线框住它。顺时针是站在上面往下看的顺时针：前面那排跑到左面去了。",
+  setup:{base:"solved"}},
+ {title:"转前面 F",kind:"seq",mode:"prompted",seq:["F"],targetFace:"F",
+  prompt:"点 F，把前面顺时针转 90°。",
+  sub:"F 是前面，正对着你。顺时针就是你眼睛看到的顺时针：上面那排跑到右面去了。",
+  setup:{base:"solved"}},
+ {title:"转 180° R2",kind:"seq",mode:"prompted",seq:["R2"],targetFace:"R",
+  prompt:"点 R2，把右面转 180°。",
+  sub:"字母后面加 2，就是转半圈。U2、F2 也是同一个意思。转半圈不分顺逆。",
+  setup:{base:"solved"}},
+ {title:"sexy move（跟着做）",kind:"seq",mode:"prompted",seq:parseAlg("R U R' U'"),targetFace:"R",
+  prompt:"跟着闪的按钮，做 R U R' U'。",
+  sub:"这一串叫 sexy move。以后拼白面经常用它把一个角转上去。先跟着做一遍。",
+  setup:{base:"solved"}},
+ {title:"sexy move（半跟着）",kind:"seq",mode:"half",promptedCount:2,seq:parseAlg("R U R' U'"),targetFace:"R",
+  prompt:"前两步跟着闪的按钮，后两步自己想。",
+  sub:"公式是 R U R' U'。前两步 R、U 按钮会闪，后两步不闪。忘了点提示，不扣分。",
+  setup:{base:"solved"}},
+ {title:"sexy move（凭记忆）",kind:"seq",mode:"memory",seq:parseAlg("R U R' U'"),targetFace:"R",
+  prompt:"凭记忆，再做一遍 sexy move。",
+  sub:MEMO_SUB,
+  setup:{base:"solved"}},
+ {title:"白面练习 · 不限步",kind:"budget",budget:null,targetFace:"U",highlightColor:"W",
+  prompt:"把白面拼到上面，不限步数。",
+  sub:"只看上面 4 个是不是全白，橙色描边的是白色贴纸。侧面颜色顺序不管——拼一面，不是拼一层。随便试，走远了撤销或点提示。",
+  setup:{base:"solved",alg:"R"}},
+ {title:"白面练习 · 2 步局面",kind:"budget",budget:null,targetFace:"U",highlightColor:"W",
+  prompt:"把白面拼到上面，不限步数。",
+  sub:"先不限步练一遍这个局面，下一关还是它，再试着 2 步内拼好。橙色描边的是白色贴纸。",
+  setup:{base:"solved",alg:WHITE_PRESETS[2]}},
+ {title:"白面挑战 · 2 步",kind:"budget",budget:2,targetFace:"U",highlightColor:"W",
+  prompt:"试着 2 步内，把白面拼到上面。",
+  sub:"和上一关同一个局面。2 步是挑战目标，不是门槛：超了不会卡住，拼好一样过关、进度照算。",
+  setup:{base:"solved",alg:WHITE_PRESETS[2]}},
+ {title:"白面练习 · 3 步局面",kind:"budget",budget:null,targetFace:"U",highlightColor:"W",
+  prompt:"把白面拼到上面，不限步数。",
+  sub:"先不限步练一遍，下一关同一局面冲 3 步。先找橙色描边的白色贴纸在哪。",
+  setup:{base:"solved",alg:WHITE_PRESETS[3]}},
+ {title:"白面挑战 · 3 步",kind:"budget",budget:3,targetFace:"U",highlightColor:"W",
+  prompt:"试着 3 步内，把白面拼到上面。",
+  sub:"和上一关同一个局面。超了没关系，拼好一样过关；想冲 3 步可以重来。",
+  setup:{base:"solved",alg:WHITE_PRESETS[3]}},
+ {title:"白面练习 · 4 步局面",kind:"budget",budget:null,targetFace:"U",highlightColor:"W",
+  prompt:"把白面拼到上面，不限步数。",
+  sub:"先不限步练一遍，下一关同一局面冲 4 步。想想 sexy move，或者点提示看接下来几步。",
+  setup:{base:"solved",alg:WHITE_PRESETS[4]}},
+ {title:"白面挑战 · 4 步",kind:"budget",budget:4,targetFace:"U",highlightColor:"W",
+  prompt:"试着 4 步内，把白面拼到上面。",
+  sub:"和上一关同一个局面。超了不会失败，拼好一样过关、进度照算。",
+  setup:{base:"solved",alg:WHITE_PRESETS[4]}},
+ {title:"白面练习 · 5 步局面",kind:"budget",budget:null,targetFace:"U",highlightColor:"W",
+  prompt:"把白面拼到上面，不限步数。",
+  sub:"这就是 Ortega 第一步：先拼好一面。我们固定拼白面。先不限步练，下一关同一局面冲 5 步。",
+  setup:{base:"solved",alg:WHITE_PRESETS[5]}},
+ {title:"白面挑战 · 5 步",kind:"budget",budget:5,targetFace:"U",highlightColor:"W",
+  prompt:"试着 5 步内，把白面拼到上面。",
+  sub:"和上一关同一个局面。超了没关系，拼好一样过关；5 步只是挑战目标。",
+  setup:{base:"solved",alg:WHITE_PRESETS[5]}},
+ {title:"翻面",kind:"flip",targetFace:"U",highlightColor:"W",
+  prompt:"点「上下翻」，让黄面朝上、白面朝下。",
+  sub:"白面拼好了（侧面乱序没关系）。翻过来之后，白面在底下不用管，接下来只拼上面的黄面。",
+  setup:{base:"flipped",alg:invAlg(PBL_ADJ),flipAfter:true}},
+ {title:"Sune（跟着做）",kind:"seq",mode:"prompted",seq:parseAlg(SUNE),targetFace:"U",highlightColor:"Y",
+  prompt:"跟着闪的按钮，做一遍 Sune。",
+  sub:"上面只有 1 个黄（橙色描边），在左前角。这种形状的公式叫 Sune：R U R' U R U2 R'。做完上面全黄，底下白面不动。",
+  setup:{base:"flipped",alg:invAlg(SUNE)}},
+ {title:"Sune（半跟着）",kind:"seq",mode:"half",promptedCount:3,seq:parseAlg(SUNE),targetFace:"U",highlightColor:"Y",
+  prompt:"前三步跟着闪的按钮，后面自己想。",
+  sub:"公式 R U R' U R U2 R'。前三步 R U R' 会闪，后四步不闪。忘了点提示，不扣分。",
+  setup:{base:"flipped",alg:invAlg(SUNE)}},
+ {title:"Sune（凭记忆）",kind:"seq",mode:"memory",seq:parseAlg(SUNE),targetFace:"U",highlightColor:"Y",
+  prompt:"凭记忆，做一遍 Sune。",
+  sub:"黄角已经在左前了，只做公式。"+MEMO_SUB,
+  setup:{base:"flipped",alg:invAlg(SUNE)}},
+ {title:"Sune 前先摆位",kind:"seq",mode:"prompted",seq:["U'"],targetFace:"U",highlightColor:"Y",
+  prompt:"点 U'，把唯一的黄角转到左前。",
+  sub:"这次黄角在左后。做 Sune 之前，先转上面把黄角带到左前——就这一步。",
+  setup:{base:"flipped",alg:invAlg(SUNE)+" U"}},
+ {title:"Sune（摆位+记忆）",kind:"seq",mode:"memory",seq:["U'"].concat(parseAlg(SUNE)),targetFace:"U",highlightColor:"Y",
+  prompt:"先把黄角转回左前，再凭记忆做 Sune。",
+  sub:"把刚才两件事连起来：先摆位，再公式。"+MEMO_SUB,
+  setup:{base:"flipped",alg:invAlg(SUNE)+" U"}},
+ {title:"另一种黄面 Pi（跟着做）",kind:"seq",mode:"prompted",seq:parseAlg(PI_ALG),targetFace:"U",highlightColor:"Y",
+  prompt:"跟着闪的按钮，做一遍 Pi 公式。",
+  sub:"上面 0 个黄，这是另一种形状，叫 Pi：F R U R' U' R U R' U' F'。不用背，跟着闪的点。做完上面全黄。",
+  setup:{base:"flipped",alg:invAlg(PI_ALG)}},
+ {title:"另一种黄面（Pi）",kind:"oll",targetFace:"U",highlightColor:"Y",
+  prompt:"把上面拼成全黄，白面保持在底下。",
+  sub:"和上一关同一个局面，这次按钮不闪。点提示会告诉你接下来几步，走偏了提示也能把你带回来。",
+  setup:{base:"flipped",alg:invAlg(PI_ALG)}},
+ {title:"相邻交换（跟着做）",kind:"seq",mode:"prompted",seq:parseAlg(PBL_ADJ),targetFace:"F",highlightTopRow:"F",
+  prompt:"跟着闪的按钮，做相邻交换公式。",
+  sub:"上下都拼好了，只剩角的位置不对。前面上面一排蓝蓝（橙色描边），同色的叫一条 bar；下面一排排都没有同色。这叫相邻交换，公式 R U' R F2 R' U R'。",
+  setup:{base:"flipped",alg:invAlg(PBL_ADJ)}},
+ {title:"相邻交换（半跟着）",kind:"seq",mode:"half",promptedCount:3,seq:parseAlg(PBL_ADJ),targetFace:"F",highlightTopRow:"F",
+  prompt:"前三步跟着闪的按钮，后面自己想。",
+  sub:"公式 R U' R F2 R' U R'，bar 已经在前面了。前三步会闪，后四步不闪。忘了点提示，不扣分。",
+  setup:{base:"flipped",alg:invAlg(PBL_ADJ)}},
+ {title:"相邻交换（凭记忆）",kind:"seq",mode:"memory",seq:parseAlg(PBL_ADJ),targetFace:"F",highlightTopRow:"F",
+  prompt:"凭记忆，做相邻交换公式。",
+  sub:"bar 已经在前面了，只做公式。"+MEMO_SUB,
+  setup:{base:"flipped",alg:invAlg(PBL_ADJ)}},
+ {title:"相邻交换前先摆 bar",kind:"seq",mode:"prompted",seq:["U2"],targetFace:"F",highlightTopRow:"F",
+  prompt:"点 U2，把 bar 转到前面。",
+  sub:"这次 bar 在后面，前面上面一排不是同色。先转上面半圈，把 bar 带到前面——就这一步。",
+  setup:{base:"flipped",alg:invAlg(PBL_ADJ)+" U2"}},
+ {title:"相邻交换（摆位+记忆）",kind:"seq",mode:"memory",seq:["U2"].concat(parseAlg(PBL_ADJ)),targetFace:"F",highlightTopRow:"F",
+  prompt:"先把 bar 转回前面，再凭记忆做相邻交换。",
+  sub:"把刚才两件事连起来：先摆 bar，再公式。"+MEMO_SUB,
+  setup:{base:"flipped",alg:invAlg(PBL_ADJ)+" U2"}},
+ {title:"对角交换（跟着做）",kind:"seq",mode:"prompted",seq:parseAlg(PBL_DIAG),targetFace:"F",highlightTopRow:"F",
+  prompt:"跟着闪的按钮，做对角交换 R2 F2 R2。",
+  sub:"上面下面都没有 bar，说明是对角交换。这个公式最短，只有 3 步。",
+  setup:{base:"flipped",alg:invAlg(PBL_DIAG)}},
+ {title:"对角交换（半跟着）",kind:"seq",mode:"half",promptedCount:1,seq:parseAlg(PBL_DIAG),targetFace:"F",highlightTopRow:"F",
+  prompt:"第一步跟着闪的按钮，后两步自己想。",
+  sub:"公式 R2 F2 R2。第一步会闪，后两步不闪。忘了点提示，不扣分。",
+  setup:{base:"flipped",alg:invAlg(PBL_DIAG)}},
+ {title:"对角交换（凭记忆）",kind:"seq",mode:"memory",seq:parseAlg(PBL_DIAG),targetFace:"F",highlightTopRow:"F",
+  prompt:"凭记忆，做对角交换。",
+  sub:MEMO_SUB,
+  setup:{base:"flipped",alg:invAlg(PBL_DIAG)}},
+ {title:"完整解一把（有提示）",kind:"guided",
+  prompt:"打乱好了。按三步解开它，卡住就点提示。",
+  sub:"三步：① 拼白面朝上 → ② 上下翻，拼黄面 → ③ 最后交换位置。每完成一步会有检查点提醒你。提示会告诉你接下来几步。",
+  setup:{base:"solved",alg:"R U' F2 R' U F' R2 U F R'"}},
+ {title:"自己解一把",kind:"solo",
+  prompt:"新打乱。自己解，卡住就点提示。",
+  sub:"三步：拼白面 → 翻面拼黄面 → 最后交换。提示先提醒你现在该做哪一步，再点一次直接告诉你下一步——不扣分。实在乱了就点「重来本关」换一把新打乱。",
+  setup:{base:"solved",random:true}},
+];
+function levelSetupState(lv,rng){
+  let st=lv.setup.base==='flipped'?FLIPPED.slice():SOLVED.slice();
+  if(lv.setup.random){do{st=SOLVED.slice();
+      for(const m of randomScramble(rng))st=move(st,m);}
+    while(isSolved(st)||whiteTop(st));}
+  else st=applyAlg(st,lv.setup.alg||"");
+  if(lv.setup.flipAfter)st=whole(st,'x2');
+  return st;}
+function stageCheckpoints(st){const n=net(st);
+  const oriented=(n.U==='WWWW'&&n.D==='YYYY')||(n.D==='WWWW'&&n.U==='YYYY');
+  return [n.U==='WWWW'||n.D==='WWWW',oriented,isSolved(st)];}
+function promptedCount(lv){return lv.mode==='prompted'?lv.seq.length:
+  lv.mode==='half'?(lv.promptedCount||0):0;}
+function createCtx(lv,rng){const st=levelSetupState(lv,rng);
+  return {state:st,moves:0,seqIndex:0,deviated:false,plan:null,history:[],
+    wrongStreak:0,hintLevel:0,checkpointsSeen:stageCheckpoints(st)};}
+function isPassed(lv,ctx){
+  switch(lv.kind){
+    case 'seq':return ctx.seqIndex>=lv.seq.length;
+    case 'budget':return whiteTop(ctx.state); /* over budget still passes */
+    case 'flip':{const n=net(ctx.state);return n.U==='YYYY'&&n.D==='WWWW';}
+    case 'oll':{const n=net(ctx.state);return n.U==='YYYY'&&n.D==='WWWW';}
+    default:return isSolved(ctx.state);}}
+function snapshot(ctx){return {state:ctx.state.slice(),moves:ctx.moves,seqIndex:ctx.seqIndex,
+  deviated:ctx.deviated,plan:ctx.plan?ctx.plan.slice():null,
+  wrongStreak:ctx.wrongStreak,hintLevel:ctx.hintLevel,
+  checkpointsSeen:ctx.checkpointsSeen.slice()};}
+function isWrongAction(lv,ctx,a){ /* only decides when to auto-offer a hint; never a fail */
+  if(a.type==='undo')return false;
+  if(lv.kind==='seq')return ctx.deviated||a.type!=='move'||a.move!==lv.seq[ctx.seqIndex];
+  if(lv.kind==='budget'){if(a.type!=='move')return true;
+    const before=searchWhite(ctx.state),after=searchWhite(move(ctx.state,a.move));
+    return !!(before&&(!after||after.length>=before.length));} /* no progress toward white face */
+  if(lv.kind==='flip')return a.type!=='flip';
+  if(lv.kind==='oll'||lv.kind==='guided'||lv.kind==='solo'){
+    if(!ctx.plan||!ctx.plan.length)
+      ctx.plan=(lv.kind==='oll'?planToOll(ctx.state):planSolve(ctx.state))||[];
+    if(!ctx.plan.length)return false;
+    const p=ctx.plan[0];
+    return p.type!==a.type||(a.type==='move'&&p.move!==a.move);}
+  return false;}
+function applyUserAction(lv,ctx,a){ /* returns {ok,msg,autoHint} ; intercept = ok:false, state unchanged */
+  if(a.type==='undo'){
+    if(!ctx.history.length)return {ok:false,msg:"没有可以撤销的了。"};
+    Object.assign(ctx,ctx.history.pop());return {ok:true,msg:"撤销了一步。" };}
+  const fail=msg=>{ctx.wrongStreak++;
+    return {ok:false,msg,autoHint:ctx.wrongStreak>=2};};
+  if(lv.kind==='seq'&&ctx.seqIndex<promptedCount(lv)){
+    if(a.type!=='move')return fail("这一关先别翻魔方。跟着闪的按钮点。");
+    const want=lv.seq[ctx.seqIndex];
+    if(a.move!==want)return fail("这一步先点 "+want+"（"+MOVE_DESC[want]+"）。");}
+  if(lv.kind==='seq'&&a.type!=='move')
+    return fail("这一关先别翻魔方。"+(lv.mode==='memory'?"凭记忆点公式，忘了点提示。":"点公式按钮。"));
+  if(lv.kind==='budget'&&a.type!=='move')
+    return fail("这一关先别翻魔方。白面要拼到上面。");
+  if(lv.kind==='flip'&&a.type!=='flip')
+    return fail("这一关只点「上下翻」按钮。");
+  const wrong=isWrongAction(lv,ctx,a);
+  ctx.history.push(snapshot(ctx));
+  ctx.state=applyActionToState(ctx.state,a);
+  if(a.type==='move')ctx.moves++;
+  if(lv.kind==='seq'){
+    if(!ctx.deviated&&a.type==='move'&&a.move===lv.seq[ctx.seqIndex])ctx.seqIndex++;
+    else ctx.deviated=true;}
+  if(ctx.plan&&ctx.plan.length){
+    const p=ctx.plan[0];
+    if(p.type===a.type&&(a.type!=='move'||p.move===a.move))ctx.plan.shift();
+    else ctx.plan=null;}
+  ctx.wrongStreak=wrong?ctx.wrongStreak+1:0;
+  return {ok:true,msg:"",autoHint:ctx.wrongStreak>=2&&!isPassed(lv,ctx)};}
+function actionText(a){
+  if(a.type==='move')return "点 "+a.move+"（"+MOVE_DESC[a.move]+"）";
+  if(a.type==='flip')return "点「上下翻」";
+  if(a.type==='y')return "点「换个面朝前」";
+  if(a.type==='undo')return "点「撤销一步」";
+  return "";}
+function shortAction(a){return a.type==='move'?a.move:
+  a.type==='flip'?'上下翻':a.type==='y'?'换个面朝前':'撤销一步';}
+function hintFor(lv,ctx){
+  if(isPassed(lv,ctx))return {type:'none',text:"这一关已经完成了。"};
+  if(lv.kind==='seq'){
+    const rest=lv.seq.slice(ctx.seqIndex).join(' ');
+    if(ctx.deviated)return {type:'undo',
+      text:"走偏了，没关系。"+actionText({type:'undo'})+"，回到公式上。剩下的是："+rest+"。"};
+    const m=lv.seq[ctx.seqIndex];
+    return {type:'move',move:m,
+      text:"下一步："+actionText({type:'move',move:m})+"。剩下整串："+rest+"。看提示不扣分。"};}
+  if(lv.kind==='budget'){
+    const sol=searchWhite(ctx.state);
+    if(!sol)return {type:'undo',
+      text:"走得有点远了。"+actionText({type:'undo'})+"几步，或者重来本关。不会失败。"};
+    const total=ctx.moves+sol.length;
+    const note=!lv.budget?"这一关不限步，慢慢来。":
+      total<=lv.budget?"这样走在 "+lv.budget+" 步挑战内。":
+      "这样走会超过 "+lv.budget+" 步挑战，但拼好一样过关、进度照算。";
+    return {type:'move',move:sol[0],
+      text:"上面已有 "+whiteCountTop(ctx.state)+" / 4 个白。下一步："+
+        actionText({type:'move',move:sol[0]})+"。接下来整串："+sol.join(' ')+"。"+note};}
+  if(lv.kind==='flip')return {type:'flip',text:actionText({type:'flip'})+"，黄面就朝上了，白面到下面。"};
+  if(lv.kind==='solo'&&ctx.hintLevel<1){
+    const n=net(ctx.state);let t;
+    if(n.D==='WWWW'&&n.U==='YYYY')t="上下都拼好了。现在是第三步：看侧面有没有 bar，做最后交换。";
+    else if(n.D==='WWWW')t="白面在底下。现在是第二步：看上面黄的形状，套黄面公式。";
+    else if(n.U==='WWWW')t="白面拼好了。上下翻，让黄面朝上。";
+    else t="现在是第一步：先把白面拼到上面，侧面顺序不管。";
+    return {type:'none',text:t+"再点一次提示，我直接告诉你下一步，不扣分。"};}
+  /* oll / guided / solo(second hint) : concrete plan, recomputed after any deviation */
+  if(!ctx.plan||!ctx.plan.length)
+    ctx.plan=(lv.kind==='oll'?planToOll(ctx.state):planSolve(ctx.state))||[];
+  if(!ctx.plan.length)return {type:'none',text:"这一步已经完成了。"};
+  const a=ctx.plan[0];
+  const ahead=ctx.plan.slice(0,4).map(shortAction).join(' → ');
+  return {type:a.type,move:a.move,
+    text:(STAGE_TEXT[a.stage]||"")+"："+actionText(a)+"。接下来几步："+ahead+"。"};}
+function progressText(lv,ctx){
+  if(lv.kind==='budget'){
+    const head="上面已有 "+whiteCountTop(ctx.state)+" / 4 个白。";
+    if(!lv.budget)return "已用 "+ctx.moves+" 步（不限步）。"+head;
+    return ctx.moves<=lv.budget?
+      "已用 "+ctx.moves+" / "+lv.budget+" 步挑战。"+head:
+      "已用 "+ctx.moves+" 步，超过 "+lv.budget+" 步挑战了——没关系，拼好一样过关。"+head;}
+  if(lv.kind==='seq'){
+    const pc=promptedCount(lv);
+    const mode=lv.mode==='half'?"（前 "+pc+" 步跟着闪，后面凭记忆）":
+      lv.mode==='memory'?"（凭记忆，提示不扣分）":"";
+    return "已做 "+ctx.seqIndex+" / "+lv.seq.length+" 步"+mode+"。";}
+  if(lv.kind==='oll')return "上面已有 "+yellowCountTop(ctx.state)+" / 4 个黄。";
+  if(lv.kind==='guided'||lv.kind==='solo'){
+    const c=stageCheckpoints(ctx.state);
+    return "检查点：①白面 "+(c[0]?"✅":"⬜")+" ②黄面 "+(c[1]?"✅":"⬜")+
+      " ③最后交换 "+(c[2]?"✅":"⬜")+"。";}
+  return "";}
+/*LEVELS-END*/
+
+/* ---------- renderer: one viewpoint (top / front / right) ---------- */
+const COLCSS={W:'#ffffff',Y:'#ffd500',G:'#009b48',B:'#0051ba',R:'#c41e3a',O:'#ff5800'};
+const VX=[54,31],VZ=[-54,31],VY=[0,-62],CTR=[180,150];
+function proj(p){return [CTR[0]+VX[0]*p[0]+VY[0]*p[1]+VZ[0]*p[2],
+                        CTR[1]+VX[1]*p[0]+VY[1]*p[1]+VZ[1]*p[2]];}
+function stickerPoly(s){
+  const c=[s.p[0]/2+s.n[0]*0.51,s.p[1]/2+s.n[1]*0.51,s.p[2]/2+s.n[2]*0.51];
+  const axes=[[1,0,0],[0,1,0],[0,0,1]].filter(a=>a.join()!==s.n.map(Math.abs).join());
+  const pts=[];
+  for(const sa of[1,-1])for(const sb of[1,-1]){
+    const q=[0,1,2].map(i=>c[i]+sa*axes[0][i]*0.5+sb*axes[1][i]*0.5);pts.push(proj(q));}
+  const ordered=[pts[0],pts[1],pts[3],pts[2]];
+  const cen=[ordered.reduce((t,p)=>t+p[0],0)/4,ordered.reduce((t,p)=>t+p[1],0)/4];
+  return ordered.map(p=>[cen[0]+(p[0]-cen[0])*0.86,cen[1]+(p[1]-cen[1])*0.86])
+    .map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ');}
+function faceOutline(n){
+  const corners=[];
+  for(const a of[-1,1])for(const b of[-1,1]){
+    const p=[0,0,0];const ax=n.findIndex(v=>v!==0);p[ax]=n[ax];
+    const others=[0,1,2].filter(i=>i!==ax);p[others[0]]=a;p[others[1]]=b;corners.push(proj(p));}
+  return [corners[0],corners[1],corners[3],corners[2]].map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ');}
+function renderCube(st,targetFace,highlightColor,highlightTopRow){
+  const vis=n=>n[0]===1||n[1]===1||n[2]===1;
+  let polys='';
+  SLOTS.forEach((s,i)=>{if(!vis(s.n))return;
+    polys+='<polygon points="'+stickerPoly(s)+'" fill="'+COLCSS[st[i]]+
+      '" stroke="#111" stroke-width="3" stroke-linejoin="round"/>';});
+  let hl='';
+  SLOTS.forEach((s,i)=>{if(!vis(s.n))return;
+    const topRow=highlightTopRow&&s.p[1]===1&&
+      s.n.join()===(highlightTopRow==='F'?'0,0,1':highlightTopRow==='R'?'1,0,0':'0,1,0');
+    if((highlightColor&&st[i]===highlightColor)||topRow)
+      hl+='<polygon points="'+stickerPoly(s)+'" fill="none" stroke="#ff8c1a" stroke-width="5" stroke-linejoin="round"/>';});
+  const tgt=targetFace?'<polygon points="'+faceOutline(
+      targetFace==='U'?[0,1,0]:targetFace==='F'?[0,0,1]:[1,0,0])+
+      '" fill="none" stroke="#ff8c1a" stroke-width="4" stroke-dasharray="9 7" stroke-linejoin="round"/>':'';
+  const outline=[[180,26],[288,88],[288,212],[180,274],[72,212],[72,88]]
+    .map(p=>p.join(',')).join(' ');
+  return '<svg viewBox="0 0 360 300" role="img" aria-label="二阶魔方">'
+    +'<polygon points="'+outline+'" fill="#111" stroke="#111" stroke-width="6" stroke-linejoin="round"/>'
+    +polys+hl+tgt
+    +'<text x="180" y="18" text-anchor="middle" font-size="15" font-weight="700">上面 U</text>'
+    +'<text x="62" y="248" text-anchor="middle" font-size="15" font-weight="700">前面 F</text>'
+    +'<text x="298" y="248" text-anchor="middle" font-size="15" font-weight="700">右面 R</text>'
+    +'</svg>';}
+
+/* ---------- level engine ---------- */
+let cur=0,unlocked=0,passed=new Set(),ctx=null,suggest=null,idleTimer=null;
+/* v2: level list changed (split into smaller levels), old progress keys retired */
+try{unlocked=Math.min(LEVELS.length-1,parseInt(localStorage.getItem("cube2BeginnerV2Unlocked")||"0",10)||0);
+  (JSON.parse(localStorage.getItem("cube2BeginnerV2Passed")||"[]"))
+    .forEach(i=>{if(i<LEVELS.length)passed.add(i);});
+  for(let i=0;i<unlocked;i++)passed.add(i);}catch(e){}
+const canEnter=n=>n<=unlocked;
+const $=id=>document.getElementById(id);
+
+/* auto-advance: brief celebration, then next level (button skips the wait) */
+let autoNextTimer=null;
+function cancelAutoNext(){if(autoNextTimer){clearTimeout(autoNextTimer);autoNextTimer=null;}}
+function scheduleAutoNext(from){
+  cancelAutoNext();
+  if(from>=LEVELS.length-1)return; /* final level: stay on completion */
+  autoNextTimer=setTimeout(()=>{autoNextTimer=null;
+    if(cur===from)loadLevel(from+1);},1200);
+}
+function showMsg(t,kind){const m=$("msg");m.textContent=t;m.className="msg"+(kind?" "+kind:"");}
+function showHint(t){const h=$("hintbox");h.textContent=t;h.style.display=t?"block":"none";}
+const moveBtns={};
+MOVES.forEach(m=>{
+  const b=document.createElement("button");
+  b.innerHTML=m+"<small>"+MOVE_DESC[m].replace(/顺时针|逆时针|转/g,'')+
+    (m.endsWith("'")?" ↺":m.endsWith("2")?" ⟲⟲":" ↻")+"</small>";
+  b.setAttribute("aria-label","点 "+m+"，"+MOVE_DESC[m]);
+  b.addEventListener("click",()=>doAction({type:'move',move:m}));
+  $("moves").appendChild(b);moveBtns[m]=b;});
+function refreshChrome(){
+  $("progress").textContent="第 "+(cur+1)+" / "+LEVELS.length+" 关 · "+LEVELS[cur].title;
+  const map=$("map");map.innerHTML="";
+  LEVELS.forEach((lv,i)=>{
+    const b=document.createElement("button");
+    b.textContent=passed.has(i)?"✓":(i+1);
+    b.title=lv.title+(canEnter(i)?"":"（未解锁）");
+    b.disabled=!canEnter(i);
+    if(i===cur)b.className="cur";else if(passed.has(i))b.className="done";
+    b.addEventListener("click",()=>loadLevel(i));
+    map.appendChild(b);});
+  $("nextbtn").style.display=passed.has(cur)&&cur<LEVELS.length-1?"":"none";
+  /* suggestion highlight: prompted drill always, otherwise last hint */
+  let sug=suggest;
+  const lv=LEVELS[cur];
+  if(lv.kind==='seq'&&ctx&&ctx.seqIndex<promptedCount(lv)&&!isPassed(lv,ctx))
+    sug={type:'move',move:lv.seq[ctx.seqIndex]};
+  MOVES.forEach(m=>moveBtns[m].classList.toggle("suggest",
+    !!(sug&&sug.type==='move'&&sug.move===m)));
+  $("flipbtn").classList.toggle("suggest",!!(sug&&sug.type==='flip'));
+  $("ybtn").classList.toggle("suggest",!!(sug&&sug.type==='y'));
+  $("undobtn").classList.toggle("suggest",!!(sug&&sug.type==='undo'));
+}
+function render(){const lv=LEVELS[cur];
+  $("sim").innerHTML=renderCube(ctx.state,lv.targetFace,lv.highlightColor,lv.highlightTopRow);}
+function showAutoHint(prefix){
+  const lv=LEVELS[cur];if(!ctx||isPassed(lv,ctx))return;
+  if(lv.kind==='solo')ctx.hintLevel=Math.max(1,ctx.hintLevel);
+  const h=hintFor(lv,ctx);
+  showHint("💡 "+prefix+h.text);
+  suggest=h.type==='none'?null:h;
+  ctx.wrongStreak=0;
+  refreshChrome();}
+function armIdle(){clearTimeout(idleTimer);
+  if(!ctx||isPassed(LEVELS[cur],ctx))return;
+  idleTimer=setTimeout(()=>showAutoHint("卡住了没关系。"),20000);}
+function afterAction(){
+  cancelAutoNext();
+  const lv=LEVELS[cur];render();
+  const cps=stageCheckpoints(ctx.state);
+  const newly=cps.map((c,i)=>c&&!ctx.checkpointsSeen[i]);
+  ctx.checkpointsSeen=ctx.checkpointsSeen.map((c,i)=>c||cps[i]);
+  if(isPassed(lv,ctx)){
+    clearTimeout(idleTimer);
+    if(!passed.has(cur)){
+      passed.add(cur);
+      if(cur===unlocked&&unlocked<LEVELS.length-1)unlocked++;
+      try{localStorage.setItem("cube2BeginnerV2Unlocked",String(unlocked));
+          localStorage.setItem("cube2BeginnerV2Passed",JSON.stringify([...passed]));}catch(e){}
+      let msg;
+      if(lv.kind==='budget'&&lv.budget&&ctx.moves>lv.budget)
+        msg="🎉 拼好了！用了 "+ctx.moves+" 步，超过 "+lv.budget+
+          " 步挑战也没关系，一样过关、进度照算。想冲预算可以重来，不想就点下一关。";
+      else if(lv.kind==='budget'&&lv.budget)
+        msg="🎉 过关！用了 "+ctx.moves+" / "+lv.budget+" 步。"+
+          (cur<LEVELS.length-1?"下一关："+LEVELS[cur+1].prompt:"");
+      else msg=cur<LEVELS.length-1?"🎉 过关！下一关："+LEVELS[cur+1].prompt
+        :"🎉 全部通关！你已经会用 Ortega 解二阶了。";
+      showMsg(msg,"good");
+    }else showMsg("🎉 这一关你已经过啦。","good");
+    scheduleAutoNext(cur);
+  }else if((lv.kind==='guided'||lv.kind==='solo')&&newly[1]){
+    showMsg("✅ 检查点 2/3：黄面也拼好了，白面在底下。最后看侧面有没有 bar，做交换。","good");
+  }else if((lv.kind==='guided'||lv.kind==='solo')&&newly[0]){
+    showMsg(net(ctx.state).U==='WWWW'?
+      "✅ 检查点 1/3：白面拼好了！下一步点「上下翻」，让黄面朝上。":
+      "✅ 检查点 1/3：白面已经在底下了。接下来拼上面的黄面。","good");
+  }else if(ctx.deviated&&lv.kind==='seq'){
+    showMsg("好像走偏了。点提示，或者撤销一步。看提示不扣分。","nudge");
+  }else showMsg(progressText(lv,ctx),"");
+  refreshChrome();}
+function doAction(a){
+  const lv=LEVELS[cur];
+  const r=applyUserAction(lv,ctx,a);
+  suggest=null;showHint("");
+  if(!r.ok){showMsg(r.msg,"nudge");refreshChrome();
+    if(r.autoHint)showAutoHint("这一步先别急。");else armIdle();
+    return;}
+  afterAction();
+  if(r.autoHint)showAutoHint("好像有点绕。");else armIdle();}
+function loadLevel(n){
+  if(!canEnter(n))return false;
+  cancelAutoNext();
+  cur=n;const lv=LEVELS[cur];
+  $("prompt").textContent=lv.prompt;
+  $("subprompt").textContent=lv.sub;
+  showMsg("","");showHint("");suggest=null;
+  ctx=createCtx(lv);render();refreshChrome();armIdle();
+  return true;}
+$("hintbtn").addEventListener("click",()=>{
+  clearTimeout(idleTimer);
+  const lv=LEVELS[cur];
+  const h=hintFor(lv,ctx);
+  if(lv.kind==='solo'&&ctx.hintLevel<1)ctx.hintLevel=1; /* next press: concrete */
+  showHint("💡 "+h.text);
+  suggest=h.type==='none'?null:h;
+  refreshChrome();});
+$("undobtn").addEventListener("click",()=>doAction({type:'undo'}));
+$("ybtn").addEventListener("click",()=>doAction({type:'y'}));
+$("flipbtn").addEventListener("click",()=>doAction({type:'flip'}));
+$("resetbtn").addEventListener("click",()=>loadLevel(cur));
+$("nextbtn").addEventListener("click",()=>loadLevel(cur+1));
+loadLevel(unlocked);
+</script><!-- Analytics exclusion guard: ?notrack=1 opts this browser out of GA (?track=1 undoes). -->
+<script>
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.get('notrack') === '1') localStorage.setItem('cubingpro_notrack', '1');
+      if (q.get('track') === '1') localStorage.removeItem('cubingpro_notrack');
+      if (localStorage.getItem('cubingpro_notrack') === '1') return;
+    } catch (e) {}
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-CK6MWC01K0';
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', 'G-CK6MWC01K0');
+  })();
+</script>
+</body></html>

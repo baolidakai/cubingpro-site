@@ -1,0 +1,984 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三阶魔方新手闯关教程 - Cubing Pro</title>
+<meta name="description" content="三阶魔方新手闯关61关：层先法，白十字限步分级，中层傻子搬家照做、半引导、默做。"><style>
+body{margin:0;font-family:-apple-system,system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:#111;background:#fff;line-height:1.6}
+main{max-width:560px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:28px;margin:6px 0 2px}.sub{color:#666;margin:0 0 6px}.note{color:#666;font-size:14px}
+a{color:#06c}
+.progress{font-weight:700;margin:14px 0 6px}
+.map{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.map button{width:38px;height:38px;border-radius:50%;border:2px solid #bbb;background:#fff;font-size:14px;cursor:pointer;padding:0}
+.map button.cur{border-color:#111;background:#111;color:#fff;font-weight:700}
+.map button.done{border-color:#2e9e4f;background:#e7f6ec;color:#1c6b34}
+.map button:disabled{opacity:.38;cursor:not-allowed}
+.card{border:2px solid #111;border-radius:14px;padding:16px 14px 18px}
+.prompt{font-size:22px;font-weight:800;line-height:1.4;margin:2px 0 4px}
+.subprompt{color:#444;margin:0 0 10px;font-size:16px}
+.counter{text-align:center;font-weight:700;font-size:16px;margin:4px 0}
+.counter .over{color:#9a5b00}
+.sim{margin:4px auto;max-width:420px}
+.sim svg{width:100%;height:auto;display:block}
+.sim .sticker{cursor:pointer}
+.sim .sticker:hover{opacity:.82}
+@keyframes hlpulse{from{stroke-opacity:.35}to{stroke-opacity:1}}
+.sim .hl{animation:hlpulse 1s ease-in-out infinite alternate}
+.sim .hlsoft{stroke-opacity:.55}
+@keyframes flashin{from{opacity:.35}to{opacity:1}}
+.sim .flash{animation:flashin .35s ease}
+@media (prefers-reduced-motion:reduce){.sim .hl,.sim .flash{animation:none}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0 2px;min-height:34px}
+.chips span{border:2px solid #bbb;border-radius:8px;padding:2px 10px;font-weight:700;font-size:17px;color:#888}
+.chips span.cur{border-color:#ff8c1a;color:#111;background:#fff3e0;box-shadow:0 0 0 2px #ffd9ae}
+.chips span.done{border-color:#2e9e4f;color:#1c6b34;background:#e7f6ec}
+.msg{min-height:1.7em;text-align:center;font-size:17px;margin:8px 2px 2px}
+.msg.good{color:#1c6b34;font-weight:800}
+.msg.nudge{color:#9a5b00}
+.hintbox{display:none;background:#fff7e8;border:1px solid #f0c36d;border-radius:10px;padding:10px 14px;margin:10px 0 0;font-size:17px}
+.moves{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:12px}
+.moves button{font-size:16px;padding:10px 4px;border:2px solid #111;background:#fff;border-radius:10px;cursor:pointer;font-weight:600}
+.moves button:active{background:#eee}
+.moves button small{display:block;font-size:12px;color:#666;font-weight:400}
+@keyframes btnpulse{from{box-shadow:0 0 0 0 rgba(255,140,26,.0)}to{box-shadow:0 0 0 5px rgba(255,140,26,.55)}}
+button.target{border-color:#ff8c1a!important;background:#fff3e0!important;animation:btnpulse .8s ease-in-out infinite alternate}
+.btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.btns button{font-size:16px;padding:11px 15px;border:2px solid #111;background:#fff;border-radius:10px;cursor:pointer}
+.btns button:active{background:#eee}
+.btns button.next{background:#2e9e4f;border-color:#2e9e4f;color:#fff;font-weight:800;display:none}
+.btns button.retry{border-color:#ff8c1a;background:#fff3e0;font-weight:700;display:none}
+.btns button.view{background:#111;color:#fff;font-weight:700}
+details{margin-top:34px;border-top:2px solid #111;padding-top:10px}
+summary{font-size:19px;font-weight:700;cursor:pointer}
+details p,details li{font-size:16px}
+
+/* no double-tap zoom / selection on rapid tapping */
+html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,a,input,select,label,svg,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+</style></head><body><nav style="max-width:900px;margin:0 auto;padding:10px 20px 0;font-size:14px"><a href="../../">Cubing Pro</a> · <a href="../../quiz/">闯关总览</a> · <a href="../beginner/">三阶新手教程</a> · <a href="../cfop_quiz/">三阶 CFOP 闯关</a></nav><main>
+<h1>三阶魔方新手闯关</h1>
+<p class="sub">不用先看教程。一关只做一件事：先不限步数练习，再挑战限步数；公式先照着做、再半引导、最后凭记忆做。超过步数、看提示、点错都不会失败，做对就过关。过一关，下一关才开。</p>
+<p class="note">方法：社区通用的层先法（先白十字 → 白角 → 中层 → 黄十字 → 黄角朝向 → 角块换位 → 棱块换位），结构参考 <a href="https://jperm.net/3x3">J Perm 新手教程</a>、Ruwix 等社区教程；中层左右插入公式与<a href="https://3dcubesolver.com/zh-cn/how-to-solve/3x3">中文新手教程</a>一致。全程白色朝下、黄色朝上。</p>
+<div class="progress" id="progress"></div>
+<div class="map" id="map"></div>
+<div class="card">
+  <div class="prompt" id="prompt"></div>
+  <p class="subprompt" id="subprompt"></p>
+  <div class="counter" id="counter"></div>
+  <div class="sim" id="sim"></div>
+  <div class="chips" id="chips"></div>
+  <div class="msg" id="msg"></div>
+  <div class="hintbox" id="hintbox"></div>
+  <div class="moves" id="moves"></div>
+  <div class="btns">
+    <button id="hintbtn">💡 提示</button>
+    <button id="undobtn">↩ 撤销一步</button>
+    <button id="resetbtn">重来本关</button>
+    <button id="retrybtn" class="retry">↻ 重来试更少步数</button>
+    <button id="nextbtn" class="next">下一关 →</button>
+  </div>
+  <div class="btns">
+    <button id="rotlbtn">⟲ 整个向左转</button>
+    <button id="rotrbtn">⟳ 整个向右转</button>
+    <button id="viewbtn" class="view">👀 看底面</button>
+  </div>
+  <p class="note" style="text-align:center">点魔方的面 = 顺时针转那一面。橙色描边的块是这一关要盯的块，越往后描边越淡。卡住 20 秒或点错两次，提示会自动出现。</p>
+</div>
+<details>
+<summary>通关后看：全部公式速查</summary>
+<p><b>名字：</b>每面正中间叫中心块，它永远不换位置，决定这一面最后是什么颜色。带 2 片贴纸的叫棱块，带 3 片的叫角块。一串固定转法叫公式，字母 R/L/U/D/F/B = 右/左/上/下/前/后面，带 ′ 是逆时针，带 2 是转半圈。顺时针以正对着那一面看为准。</p>
+<ol>
+<li><b>白十字：</b>把 4 条带白色的棱块送到底面，侧面颜色和中心块对齐。没有公式，靠想：先把棱块转到顶层，对齐颜色，再转半圈送下去。</li>
+<li><b>白角：</b>白色角块转到它家正上方，家在右下角，重复右手小连招 <b>R U R′ U′</b>。白贴纸朝右做 1 遍，朝上 3 遍，朝前 5 遍。</li>
+<li><b>中层（傻子搬家）：</b>顶层找不带黄色的棱块，转顶层让它前面颜色和中心对齐。顶上颜色和右面同色往右搬：<b>U R U′ R′ U′ F′ U F</b>；和左面同色往左搬：<b>U′ L′ U L U F U′ F′</b>。卡在中层的棱块，用搬家公式随便搬一条顶层棱进去，它就被顶出来了。</li>
+<li><b>黄十字：</b><b>F R U R′ U′ F′</b>。图案从一个点 → 小拐弯 → 一条线 → 十字，摆对方向再做（拐弯放左后，线横着放）。</li>
+<li><b>黄角朝向（小鱼 Sune）：</b><b>R U R′ U R U2 R′</b>，转顶层摆好方向重复做，直到黄面全黄。</li>
+<li><b>角块换位：</b><b>R′ F R′ B2 R F′ R′ B2 R2</b>，配合转顶层重复做，直到四个角都回家。</li>
+<li><b>棱块换位：</b><b>R U′ R U R U R U′ R′ U′ R2</b>，配合转顶层重复做，直到全部还原。</li>
+</ol>
+<p class="note">本页每关预设、限步最优步数和提示都用模拟器验证过；完整解法另经随机打乱验证。提示一次只带你到下一个检查点。</p>
+</details>
+</main>
+<script>
+/*MODEL-BEGIN*/
+const FACES={U:[0,1,0],D:[0,-1,0],R:[1,0,0],L:[-1,0,0],F:[0,0,1],B:[0,0,-1]};
+const FCOL={U:'Y',D:'W',R:'R',L:'O',F:'G',B:'B'};
+const COLNAME={W:'白',Y:'黄',R:'红',O:'橙',G:'绿',B:'蓝'};
+const MOVES=[];for(const f of 'URFLBD')for(const suf of ['','\'','2'])MOVES.push(f+suf);
+const MOVE_INFO={U:['上层向左','上层向右'],R:['右层向上','右层向下'],F:['前层顺时针','前层逆时针'],
+  L:['左层向下','左层向上'],B:['后层顺时针','后层逆时针'],D:['下层向右','下层向左']};
+function solved(){const s=[];for(const f in FACES){const n=FACES[f];
+  for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const p=[0,0,0];const ax=n.findIndex(v=>v!==0);
+    p[ax]=n[ax];const o=[0,1,2].filter(i=>i!==ax);p[o[0]]=a;p[o[1]]=b;
+    s.push({p,n:[...n],c:FCOL[f]});}}return s;}
+function rot(v,axis,dir){const[x,y,z]=v;
+  if(dir===1){if(axis===0)return[x,-z,y];if(axis===1)return[z,y,-x];return[-y,x,z];}
+  if(axis===0)return[x,z,-y];if(axis===1)return[-z,y,x];return[y,-x,z];}
+function applyMove(st,m){
+  if(m==='y'||m==="y'"||m==='y2'){const d=m==="y'"?1:-1;const t=m==='y2'?2:1;let out=st;
+    for(let i=0;i<t;i++)out=out.map(s=>({p:rot(s.p,1,d),n:rot(s.n,1,d),c:s.c}));return out;}
+  if(m==='x2')return st.map(s=>({p:rot(rot(s.p,0,1),0,1),n:rot(rot(s.n,0,1),0,1),c:s.c}));
+  const f=m[0],suf=m.slice(1),n=FACES[f],ax=n.findIndex(v=>v!==0),layer=n[ax];
+  let dir=-layer;const times=suf==='2'?2:1;if(suf==="'")dir=-dir;
+  let out=st;
+  for(let t=0;t<times;t++)out=out.map(s=>s.p[ax]===layer?{p:rot(s.p,ax,dir),n:rot(s.n,ax,dir),c:s.c}:s);
+  return out;}
+function applySeq(st,seq){for(const m of seq.trim().split(/\s+/).filter(Boolean))st=applyMove(st,m);return st;}
+function invSeq(seq){return seq.trim().split(/\s+/).reverse()
+  .map(m=>m.endsWith('2')?m:m.endsWith("'")?m[0]:m+"'").join(' ');}
+const key=p=>p.join(',');
+function pieces(st){const map=new Map();
+  for(const s of st){const k=key(s.p);if(!map.has(k))map.set(k,[]);map.get(k).push(s);}
+  return[...map.values()];}
+function findPiece(st,cols){return pieces(st).find(pc=>pc.length===cols.length&&cols.every(c=>pc.some(x=>x.c===c)));}
+function centerColor(st,n){return st.find(s=>key(s.p)===key(n)&&key(s.n)===key(n)).c;}
+function faceStickers(st,f){const n=FACES[f];return st.filter(s=>key(s.n)===key(n));}
+function isSolved(st){return Object.keys(FACES).every(f=>new Set(faceStickers(st,f).map(s=>s.c)).size===1);}
+function crossDone(st){if(centerColor(st,FACES.D)!=='W')return false;
+  for(const f of['F','R','B','L']){const n=FACES[f];const pc=findPiece(st,['W',centerColor(st,n)]);
+    if(!pc||key(pc[0].p)!==key([n[0],-1,n[2]]))return false;
+    if(!pc.some(s=>s.c==='W'&&key(s.n)==='0,-1,0'))return false;}
+  return true;}
+function firstDone(st){return crossDone(st)&&faceStickers(st,'D').every(s=>s.c==='W')&&
+  ['F','R','B','L'].every(f=>{const n=FACES[f];
+    return st.filter(s=>key(s.n)===key(n)&&s.p[1]===-1).every(s=>s.c===centerColor(st,n));});}
+function secondDone(st){return firstDone(st)&&['F','R','B','L'].every(f=>{const n=FACES[f];
+  return st.filter(s=>key(s.n)===key(n)&&s.p[1]===0).every(s=>s.c===centerColor(st,n));});}
+function yellowCross(st){return centerColor(st,FACES.U)==='Y'&&
+  st.filter(s=>key(s.n)==='0,1,0'&&Math.abs(s.p[0])+Math.abs(s.p[2])===1).every(s=>s.c==='Y');}
+function yellowFace(st){return centerColor(st,FACES.U)==='Y'&&faceStickers(st,'U').every(s=>s.c==='Y');}
+function cornersOK(st){return secondDone(st)&&yellowFace(st)&&
+  pieces(st).filter(pc=>pc.length===3&&pc[0].p[1]===1)
+    .every(pc=>pc.every(x=>centerColor(st,x.n)===x.c));}
+/* --- white-cross optimal distance: BFS over the 4 white edges (190080 states) --- */
+const edgeSlots=[];for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)for(let z=-1;z<=1;z++){
+  const v=[x,y,z];if(v.filter(t=>t!==0).length===2)edgeSlots.push(v);}
+const slotIdx=new Map(edgeSlots.map((p,i)=>[key(p),i]));
+function slotNormals(p){return[0,1,2].filter(i=>p[i]!==0).map(i=>{const n=[0,0,0];n[i]=p[i];return n;});}
+const TRANS={};for(const m of MOVES){TRANS[m]=new Int16Array(24);
+  for(let si=0;si<12;si++)for(let bit=0;bit<2;bit++){
+    const p=edgeSlots[si],wn=slotNormals(p)[bit];
+    const out=applyMove([{p:[...p],n:[...wn],c:'W'}],m)[0];
+    TRANS[m][si*2+bit]=slotIdx.get(key(out.p))*2+slotNormals(out.p).findIndex(n=>key(n)===key(out.n));}}
+const crossDistArr=(()=>{const dist=new Int8Array(24*24*24*24).fill(-1);
+  const goal=[[0,-1,1],[1,-1,0],[0,-1,-1],[-1,-1,0]].map(p=>
+    slotIdx.get(key(p))*2+slotNormals(p).findIndex(n=>key(n)==='0,-1,0'));
+  const enc=a=>a[0]+a[1]*24+a[2]*576+a[3]*13824;
+  dist[enc(goal)]=0;let front=[goal];
+  while(front.length){const next=[];
+    for(const s of front){const d=dist[enc(s)];
+      for(const m of MOVES){const t=[TRANS[m][s[0]],TRANS[m][s[1]],TRANS[m][s[2]],TRANS[m][s[3]]];
+        const k=enc(t);if(dist[k]<0){dist[k]=d+1;next.push(t);}}}
+    front=next;}
+  return dist;})();
+function canonicalYaw(st){let out=st;
+  for(let i=0;i<4;i++){if(centerColor(out,FACES.F)==='G')return out;out=applyMove(out,'y');}
+  return out;}
+function crossDistance(st){const c=canonicalYaw(st);
+  const abs=['G','R','B','O'].map(col=>{const pc=findPiece(c,['W',col]);
+    const si=slotIdx.get(key(pc[0].p));
+    const bit=slotNormals(pc[0].p).findIndex(n=>key(n)===key(pc.find(s=>s.c==='W').n));
+    return si*2+bit;});
+  return crossDistArr[abs[0]+abs[1]*24+abs[2]*576+abs[3]*13824];}
+/* merge consecutive turns of the same face/axis (U U -> U2, U U U -> U', cancels).
+   y+y stays two clicks (there is no y2 button), y+y+y -> y'. */
+function simplifyActs(acts){
+  const out=[];
+  const expOf=m=>m==='x2'?2:m.endsWith('2')?2:m.endsWith("'")?3:1;
+  const baseOf=m=>m==='x2'?'x':m[0];
+  for(const m of acts){
+    const b=baseOf(m);let e=expOf(m);
+    while(out.length&&baseOf(out[out.length-1])===b){e=(e+expOf(out.pop()))%4;}
+    if(e===0)continue;
+    if(b==='y'&&e===2){out.push('y','y');continue;}
+    out.push(e===1?b:e===2?b+'2':b+"'");
+  }
+  return out;
+}
+function buttonLabel(m){
+  if(m==='y')return'「整个向右转」按钮';
+  if(m==="y'")return'「整个向左转」按钮';
+  if(m==='y2')return'「整个向左转」按钮（点两次）';
+  if(m==='x2')return'「上下翻面」按钮';
+  const f=m[0],suf=m.slice(1);
+  const small=suf==='2'?{U:'上层转半圈',R:'右层转半圈',F:'前层转半圈',L:'左层转半圈',B:'后层转半圈',D:'下层转半圈'}[f]
+    :MOVE_INFO[f][suf==="'"?1:0];
+  return`「${m} · ${small}」按钮`;
+}
+/* --- beginner-method solver (the taught method, stage by stage) --- */
+const SEXY="R U R' U'",RIGHT="U R U' R' U' F' U F",LEFT="U' L' U L U F U' F'",
+  YCROSS="F R U R' U' F'",SUNE="R U R' U R U2 R'",APERM="R' F R' B2 R F' R' B2 R2",
+  UPERM="R U' R U R U R U' R' U' R2";
+const STAGE_NAMES=['白十字','白角（第一层）','中层','黄十字','黄角朝向','角块换位','棱块换位（还原）'];
+const STAGE_GOALS=[crossDone,firstDone,secondDone,yellowCross,yellowFace,cornersOK,isSolved];
+function currentStage(st){for(let i=0;i<7;i++)if(!STAGE_GOALS[i](st))return i;return 7;}
+function solveTo(st0,stage){
+  let st=st0;const acts=[];
+  const doM=m=>{acts.push(m);st=applyMove(st,m);};
+  const doSeq=seq=>{for(const m of seq.split(' '))doM(m);};
+  if(centerColor(st,FACES.U)!=='Y')doM('x2');
+  let guard=0;
+  while(!crossDone(st)&&guard++<20){const d=crossDistance(st);let best=null;
+    for(const m of MOVES)if(crossDistance(applyMove(st,m))===d-1){best=m;break;}
+    if(!best)throw new Error('cross stuck');doM(best);}
+  if(stage===0)return{acts:simplifyActs(acts),st};
+  const yawActs=k=>k===0?[]:k===1?['y']:k===2?['y','y']:["y'"];
+  const uActs=k=>k===0?[]:k===1?['U']:k===2?['U2']:["U'"];
+  // plan for one white corner on a clone; returns action list that homes it
+  function planCorner(st0,cols){
+    let t=st0;const a=[];
+    const d=m=>{a.push(m);t=applyMove(t,m);};
+    const dSeq=seq=>{for(const m of seq.split(' '))d(m);};
+    const home=()=>{const pc=findPiece(t,cols);
+      return pc[0].p[1]===-1&&pc.find(x=>x.c==='W').n[1]===-1&&
+        pc.filter(x=>x.c!=='W').every(x=>centerColor(t,x.n)===x.c);};
+    for(let iter=0;iter<4&&!home();iter++){
+      const pc=findPiece(t,cols);
+      if(pc[0].p[1]===-1){ // stuck in bottom layer: yaw its slot to front-right, pop it out
+        let best=null;
+        for(let yaw=0;yaw<4;yaw++){let q=t;for(let i=0;i<yaw;i++)q=applyMove(q,'y');
+          const pp=findPiece(q,cols)[0].p;
+          if(pp[0]===1&&pp[2]===1){const c=yawActs(yaw).length;
+            if(!best||c<best.c)best={yaw,c};}}
+        for(const m of yawActs(best.yaw))d(m);
+        dSeq(SEXY);
+      }else{ // top layer: cheapest yaw+U combo putting home at front-right, corner above it
+        const side=cols.filter(c=>c!=='W');let best=null;
+        for(let yaw=0;yaw<4;yaw++)for(let u=0;u<4;u++){
+          let q=t;for(let i=0;i<yaw;i++)q=applyMove(q,'y');
+          for(let i=0;i<u;i++)q=applyMove(q,'U');
+          const pp=findPiece(q,cols)[0].p;
+          if(pp[0]===1&&pp[1]===1&&pp[2]===1&&
+             side.includes(centerColor(q,FACES.F))&&side.includes(centerColor(q,FACES.R))){
+            const c=yawActs(yaw).length+uActs(u).length;
+            if(!best||c<best.c)best={yaw,u,c};}}
+        if(!best)throw new Error('corner setup not found');
+        for(const m of yawActs(best.yaw))d(m);
+        for(const m of uActs(best.u))d(m);
+        for(let k=0;k<6&&!home();k++)dSeq(SEXY);
+      }
+    }
+    return a;
+  }
+  guard=0;
+  while(!firstDone(st)&&guard++<20){
+    const bad=pieces(st).filter(pc=>pc.length===3&&pc.some(s=>s.c==='W')&&
+      !(pc[0].p[1]===-1&&pc.find(s=>s.c==='W').n[1]===-1&&
+        pc.filter(s=>s.c!=='W').every(s=>centerColor(st,s.n)===s.c)));
+    if(!bad.length)break;
+    let best=null;
+    for(const pc of bad){const a=planCorner(st,pc.map(s=>s.c));
+      if(!best||simplifyActs(a).length<simplifyActs(best).length)best=a;}
+    for(const m of best)doM(m);
+  }
+  if(stage===1)return{acts:simplifyActs(acts),st};
+  // plan for one middle edge on a clone
+  function planEdge(st0,cols){
+    let t=st0;const a=[];
+    const d=m=>{a.push(m);t=applyMove(t,m);};
+    const dSeq=seq=>{for(const m of seq.split(' '))d(m);};
+    const home=()=>{const pc=findPiece(t,cols);
+      return pc[0].p[1]===0&&pc.every(x=>centerColor(t,x.n)===x.c);};
+    for(let iter=0;iter<4&&!home();iter++){
+      const pc=findPiece(t,cols);
+      if(pc[0].p[1]===0){ // stuck in middle: yaw slot to front-right, insert a top edge to pop it out
+        let best=null;
+        for(let yaw=0;yaw<4;yaw++){let q=t;for(let i=0;i<yaw;i++)q=applyMove(q,'y');
+          const pp=findPiece(q,cols)[0].p;
+          if(pp[0]===1&&pp[2]===1){const c=yawActs(yaw).length;
+            if(!best||c<best.c)best={yaw,c};}}
+        for(const m of yawActs(best.yaw))d(m);
+        dSeq(RIGHT);
+      }else{
+        let best=null;
+        for(let yaw=0;yaw<4;yaw++)for(let u=0;u<4;u++){
+          let q=t;for(let i=0;i<yaw;i++)q=applyMove(q,'y');
+          for(let i=0;i<u;i++)q=applyMove(q,'U');
+          const pp=findPiece(q,cols);
+          if(key(pp[0].p)==='0,1,1'){
+            const front=pp.find(x=>key(x.n)==='0,0,1').c,top=pp.find(x=>key(x.n)==='0,1,0').c;
+            let alg=null;
+            if(front===centerColor(q,FACES.F)&&top===centerColor(q,FACES.R))alg=RIGHT;
+            else if(front===centerColor(q,FACES.F)&&top===centerColor(q,FACES.L))alg=LEFT;
+            if(alg){const c=yawActs(yaw).length+uActs(u).length;
+              if(!best||c<best.c)best={yaw,u,alg,c};}}
+        }
+        if(!best)throw new Error('second setup not found');
+        for(const m of yawActs(best.yaw))d(m);
+        for(const m of uActs(best.u))d(m);
+        dSeq(best.alg);
+      }
+    }
+    return a;
+  }
+  guard=0;
+  while(!secondDone(st)&&guard++<20){
+    const bad=pieces(st).filter(pc=>pc.length===2&&!pc.some(s=>s.c==='W'||s.c==='Y')&&
+      !(pc[0].p[1]===0&&pc.every(s=>centerColor(st,s.n)===s.c)));
+    if(!bad.length)break;
+    let best=null;
+    for(const pc of bad){const a=planEdge(st,pc.map(s=>s.c));
+      if(!best||simplifyActs(a).length<simplifyActs(best).length)best=a;}
+    for(const m of best)doM(m);
+  }
+  if(stage===2)return{acts:simplifyActs(acts),st};
+  macroBFS(yellowCross,YCROSS,s=>[[0,1,1],[1,1,0],[0,1,-1],[-1,1,0]].map(p=>{
+    const pc=pieces(s).find(pc=>key(pc[0].p)===key(p));
+    return pc.some(x=>x.c==='Y'&&key(x.n)==='0,1,0')?'1':'0';}).join(''));
+  if(stage===3)return{acts:simplifyActs(acts),st};
+  macroBFS(yellowFace,SUNE,s=>[[1,1,1],[-1,1,1],[-1,1,-1],[1,1,-1]].map(p=>{
+    const pc=pieces(s).find(pc=>key(pc[0].p)===key(p));
+    const y=pc.find(x=>x.c==='Y');return y?key(y.n):'none';}).join(';'));
+  if(stage===4)return{acts:simplifyActs(acts),st};
+  macroBFS(cornersOK,APERM,s=>[[1,1,1],[-1,1,1],[-1,1,-1],[1,1,-1]]
+    .map(p=>pieces(s).find(pc=>key(pc[0].p)===key(p)).map(x=>x.c).sort().join('')).join(';'));
+  if(stage===5)return{acts:simplifyActs(acts),st};
+  macroBFS(isSolved,UPERM,s=>pieces(s).filter(pc=>pc[0].p[1]===1)
+    .map(pc=>key(pc[0].p)+pc.map(x=>x.c).sort().join('')).sort().join(';'));
+  return{acts:simplifyActs(acts),st};
+  function macroBFS(goal,alg,keyFn){
+    let g=0;
+    while(!goal(st)&&g++<5){
+      const seen=new Map([[keyFn(st),[]]]);let front=[st],sol=null;
+      for(let depth=0;depth<14&&!sol;depth++){const next=[];
+        for(const s of front){const path=seen.get(keyFn(s));
+          for(const a of['U',"U'",'U2',alg]){
+            const t=a===alg?applySeq(s,alg):applyMove(s,a);
+            const k=keyFn(t);if(seen.has(k))continue;
+            const p=[...path,a];seen.set(k,p);
+            if(goal(t)){sol=p;break;}next.push(t);}
+          if(sol)break;}
+        front=next;}
+      if(!sol)throw new Error('macro BFS fail '+alg);
+      for(const a of sol){if(a===alg)doSeq(alg);else doM(a);}
+    }
+  }
+}
+function actionText(a){
+  if(a==='y')return'整个魔方以黄色为轴向左转（前面换到左面）';
+  if(a==="y'")return'整个魔方以黄色为轴向右转（前面换到右面）';
+  if(a==='y2')return'整个魔方以黄色为轴向左转两次';
+  if(a==='x2')return'把魔方上下翻面，让白色朝下、黄色朝上';
+  const f=a[0],suf=a.slice(1);
+  if(suf==='2')return`把${'URFLBD'.includes(f)?'':''}${{U:'上层',R:'右层',F:'前层',L:'左层',B:'后层',D:'下层'}[f]}转半圈（${a}）`;
+  return`${MOVE_INFO[f][suf==="'"?1:0]}（${a}）`;
+}
+/* --- levels ---
+   Difficulty ramp: every budgeted / from-memory challenge is preceded by an
+   unlimited or half-guided practice of the same skill. Over-budget still
+   passes; hints never fail a level. hlLv: 2 strong highlight, 1 soft, 0 none
+   (fades as levels progress). */
+const LEVELS=[
+ // basics: one move / one idea at a time
+ {title:'转右层',prompt:'点「右层向上」，把右层转一下。',
+  sub:'字母 R 就是右层（Right）。不带符号 = 顺时针转四分之一圈。点魔方的右面也可以。',
+  preset:'',mode:'seqPrompt',seq:'R',goal:'any',view:'top',hl:'none',hlLv:2},
+ {title:'撤销',prompt:'刚才转过头了。把右层转回来。',
+  sub:'R′ 读作 R 一撇，是 R 的反方向：右层向下。转错了就反着转回来，这是最重要的一招。',
+  preset:'R',mode:'seqPrompt',seq:"R'",goal:'solved',view:'top',hl:'none',hlLv:2},
+ {title:'转顶层',prompt:'把顶层向左转一下。',
+  sub:'U 是顶层（Up）。U = 顶层向左。照着橙色按钮点。',
+  preset:'',mode:'seqPrompt',seq:'U',goal:'any',view:'top',hl:'none',hlLv:2},
+ {title:'顶层转回',prompt:'把顶层转回来。',
+  sub:'U′ = 顶层向右，正好把刚才的 U 撤销。',
+  preset:'U',mode:'seqPrompt',seq:"U'",goal:'solved',view:'top',hl:'none',hlLv:2},
+ {title:'转半圈',prompt:'右层转了半圈。点「R2」把它转回来。',
+  sub:'字母后面带 2 = 转半圈（180°）。半圈转两次就回来了，方向不用管。',
+  preset:'R2',mode:'seqPrompt',seq:'R2',goal:'solved',view:'top',hl:'none',hlLv:2},
+ {title:'小连招前半',prompt:'先做右手小连招的前半：R U。',
+  sub:'一串固定转法叫公式。右手小连招一共 4 步，先只做前 2 步。',
+  preset:'',mode:'seqPrompt',seq:'R U',goal:'any',view:'top',hl:'none',hlLv:2},
+ {title:'小连招后半',prompt:'再单独做后半：R′ U′。',
+  sub:'完整公式是 R U R′ U′。前半、后半都练过了，下一步把它们连起来。',
+  preset:'',mode:'seqPrompt',seq:"R' U'",goal:'any',view:'top',hl:'none',hlLv:2},
+ {title:'小连招照做',prompt:'照着做一遍完整小连招：R U R′ U′。',
+  sub:'这个公式后面要用很多次。照着橙色按钮走一遍。',
+  preset:'',mode:'seqPrompt',seq:SEXY,goal:'any',view:'top',hl:'none',hlLv:2},
+ {title:'小连招半引导',prompt:'再做一遍 R U R′ U′。第一步已经给你了。',
+  sub:'第一步看橙色按钮，后面自己想。想不起来点提示，它会亮出下一步——看提示不算失败。',
+  preset:'',mode:'seqHalf',seq:SEXY,goal:'any',view:'top',hl:'none',hlLv:2},
+ {title:'小连招默做',prompt:'不看提示，凭记忆做一遍 R U R′ U′。',
+  sub:'点错了不会失败，也不会弄乱魔方，再想想就行。实在想不起来可以点提示。',
+  preset:'',mode:'seqMemory',seq:SEXY,goal:'any',view:'top',hl:'none',hlLv:1},
+ {title:'认识中心',prompt:'转整个魔方，让绿色中心朝向你（在前面）。',
+  sub:'每面正中间叫中心块，永远不换相对位置：中心是什么颜色，这一面最后就是什么颜色。这关只转整个魔方，不转层。',
+  preset:'y',mode:'rotate',goal:'frontGreen',view:'top',hl:'center',hlLv:2},
+ {title:'白色朝下',prompt:'把魔方翻面，让白色朝下、黄色朝上。',
+  sub:'我们的拿法从头到尾不变：白下黄上。点「看底面」只是换个角度看，不改变拿法；这关要真的翻过来——点提示看按哪个按钮。',
+  preset:'x2',mode:'rotate',goal:'whiteDown',view:'top',hl:'center',hlLv:2,flip:true},
+ // white cross: unlimited practice first, then the step-budget challenge.
+ // Over budget never fails: finishing the cross always passes.
+ {title:'白十字练习',prompt:'练习：不限步数，完成白色十字。',
+  sub:'十字 = 底面中心 + 4 条带白色的棱块（橙色描边），棱块侧面颜色还要和中心对齐。现在只差 1 步，随便试，错了撤销。',
+  preset:'F',mode:'practice',stage:0,goal:'cross',view:'bottom',hl:'cross',hlLv:2},
+ {title:'白十字 1 步',prompt:'挑战：1 步完成白色十字。',
+  sub:'一步 = 转一个面，转半圈也算一步。超过 1 步也没关系，做对十字就算过关，还可以重来挑战更少步数。',
+  preset:'R',mode:'budget',budget:1,goal:'cross',view:'bottom',hl:'cross',hlLv:1},
+ {title:'白十字练习·2步',prompt:'练习：不限步数，完成白色十字。',
+  sub:'这次最少要 2 步。先想好再动手，卡住点提示，它会告诉你下一步点哪个按钮。',
+  preset:'F R',mode:'practice',stage:0,goal:'cross',view:'bottom',hl:'cross',hlLv:2},
+ {title:'白十字 2 步',prompt:'挑战：2 步完成白色十字。',
+  sub:'超过 2 步做对也过关。想挑战自己就重来，试试正好 2 步。',
+  preset:'R U F',mode:'budget',budget:2,goal:'cross',view:'bottom',hl:'cross',hlLv:1},
+ {title:'白十字练习·3步',prompt:'练习：不限步数，完成白色十字。',
+  sub:'盯住 4 条白色棱块去哪了。其他块乱不乱，这一关不管。',
+  preset:"R U2 F L",mode:'practice',stage:0,goal:'cross',view:'bottom',hl:'cross',hlLv:2},
+ {title:'白十字 3 步',prompt:'挑战：3 步完成白色十字。',
+  sub:'超过 3 步做对也过关，不会失败。',
+  preset:"L B2 F",mode:'budget',budget:3,goal:'cross',view:'bottom',hl:'cross',hlLv:1},
+ {title:'白十字练习·4步',prompt:'练习：不限步数，完成白色十字。',
+  sub:'一条一条送：先把白色棱块转到顶层，对齐侧面颜色，再转半圈送到底面。',
+  preset:"F2 L' F' U' D2 B2",mode:'practice',stage:0,goal:'cross',view:'bottom',hl:'cross',hlLv:2},
+ {title:'白十字 4 步',prompt:'挑战：4 步完成白色十字。',
+  sub:'卡住就点提示，它会告诉你最优的下一步。超过 4 步做对也过关。',
+  preset:"D B2 U' R",mode:'budget',budget:4,goal:'cross',view:'bottom',hl:'cross',hlLv:1},
+ {title:'白十字练习·打乱',prompt:'练习：打乱了，不限步数完成白色十字。',
+  sub:'只看十字，其他全不管。慢慢来，提示会一步步带你走。',
+  preset:"D' U2 F' B D U2 D F B2 L",mode:'practice',stage:0,goal:'cross',view:'bottom',hl:'cross',hlLv:2},
+ {title:'白十字 6 步',prompt:'挑战：6 步完成白色十字。',
+  sub:'最优就是 6 步。超过了也没关系，做对就过关；想练到正好 6 步可以重来。',
+  preset:"F U2 F2 R D2 F U' B R D' L2 R2 L' B' R2 B2 U' L' U2 L'",
+  mode:'budget',budget:6,goal:'cross',view:'bottom',hl:'cross',hlLv:1},
+ {title:'白十字练习·新打乱',prompt:'练习：新打乱，不限步数完成白色十字。',
+  sub:'真实还原时十字一般 8 步以内都能做完。先不限步数练一遍。',
+  preset:"F U F U B' R2 D' U F' B R' L",mode:'practice',stage:0,goal:'cross',view:'bottom',hl:'cross',hlLv:2},
+ {title:'白十字 8 步内',prompt:'挑战：8 步以内完成白色十字。',
+  sub:'这次有 1 步余量。超过 8 步做对也过关。',
+  preset:"B F D' U' R2 B F D L R2 B' U2",
+  mode:'budget',budget:8,goal:'cross',view:'bottom',hl:'cross',hlLv:1},
+ // white corners / first layer, one corner at a time
+ {title:'白角照做',prompt:'照着做小连招，把右下角的白色角块送回家。',
+  sub:'角块带 3 片贴纸。白绿红角块的家在右下角（绿、红中心之间）。它现在在家正上方，白贴纸朝右，做 1 遍小连招就下去，十字不会散。',
+  preset:invSeq(SEXY),mode:'seqPrompt',seq:SEXY,goal:'first',view:'top',hl:'corner',hlLv:2},
+ {title:'白角半引导',prompt:'换个角块。第一步给你了，用小连招把它送回家。',
+  sub:'还是在家正上方、白贴纸朝右。想不起来点提示看下一步，不算失败。',
+  preset:'y '+invSeq(SEXY),mode:'seqHalf',seq:SEXY,goal:'first',view:'top',hl:'corner',hlLv:2},
+ {title:'白角找家',prompt:'这个白色角块不在它家上方。先转顶层把它送到家正上方，再做小连招。',
+  sub:'角块的家看它另外两片颜色：和哪两个中心同色，家就在那两个中心之间。卡住点提示。',
+  preset:invSeq(SEXY)+' U',mode:'free',stage:1,goal:'first',view:'top',hl:'corner',hlLv:1},
+ {title:'白角朝上',prompt:'这个角块白贴纸朝上。重复小连招，直到它回家。',
+  sub:'规律：白贴纸朝右做 1 遍，朝上 3 遍，朝前 5 遍。中间它会跑开，别慌，继续做。',
+  preset:SEXY+' '+SEXY+' '+SEXY,mode:'free',stage:1,goal:'first',view:'top',hl:'corner',hlLv:1},
+ {title:'两个白角',prompt:'把两个白色角块都送回家。',
+  sub:'一个一个来。提示的小计划只带你送回家一个角，到检查点再点一次提示。',
+  preset:invSeq(SEXY)+' y '+invSeq(SEXY),mode:'free',stage:1,goal:'first',view:'top',hl:'corner',hlLv:1},
+ {title:'第一层',prompt:'十字已经好了。把白色角块都送回家，完成第一层。',
+  sub:'转顶层把角块放到它家正上方，转整个魔方让家在右下角，重复小连招。卡住点提示。',
+  preset:SEXY+' '+SEXY+' '+SEXY+' y '+invSeq(SEXY),mode:'free',stage:1,goal:'first',view:'top',hl:'corner',hlLv:1},
+ // middle layer: guided -> half-guided -> memory, right then left
+ {title:'傻子搬家·右',prompt:'照着做傻子搬家（往右搬）：U R U′ R′ U′ F′ U F。',
+  sub:'中层棱块不带白色也不带黄色。顶层这条棱前面颜色和绿中心对齐，顶上是红色、和右面同色，所以往右搬进中层。照橙色按钮走。',
+  preset:invSeq(RIGHT),mode:'seqPrompt',seq:RIGHT,goal:'second',view:'top',hl:'second',hlLv:2},
+ {title:'往右搬半引导',prompt:'换个方向往右搬。第一步给你了。',
+  sub:'想不起来点提示，它会亮出下一步——看提示不算失败。',
+  preset:"y' "+invSeq(RIGHT),mode:'seqHalf',seq:RIGHT,goal:'second',view:'top',hl:'second',hlLv:2},
+ {title:'往右搬默做',prompt:'不看提示，凭记忆把这条棱块往右搬进中层。',
+  sub:'点错了不会失败，也不会弄乱魔方。实在想不起来可以点提示。',
+  preset:'y '+invSeq(RIGHT),mode:'seqMemory',seq:RIGHT,goal:'second',view:'top',hl:'second',hlLv:1},
+ {title:'傻子搬家·左',prompt:'照着做傻子搬家（往左搬）：U′ L′ U L U F U′ F′。',
+  sub:'顶上颜色和左面同色，就往左搬。左版是右版的镜像。',
+  preset:invSeq(LEFT),mode:'seqPrompt',seq:LEFT,goal:'second',view:'top',hl:'second',hlLv:2},
+ {title:'往左搬半引导',prompt:'换个方向往左搬。第一步给你了。',
+  sub:'卡住点提示看下一步，不算失败。',
+  preset:'y '+invSeq(LEFT),mode:'seqHalf',seq:LEFT,goal:'second',view:'top',hl:'second',hlLv:2},
+ {title:'往左搬默做',prompt:'不看提示，凭记忆把这条棱块往左搬进中层。',
+  sub:'点错了不会失败。想不起来点提示，它只告诉你下一步。',
+  preset:"y' "+invSeq(LEFT),mode:'seqMemory',seq:LEFT,goal:'second',view:'top',hl:'second',hlLv:1},
+ {title:'先对齐再搬',prompt:'顶层有一条不带黄色的棱块。先转顶层对齐颜色，再把它搬进中层。',
+  sub:'转顶层，让它前面颜色和中心对齐；再看顶上颜色决定往左还是往右搬。卡住点提示。',
+  preset:invSeq(RIGHT)+' U',mode:'free',stage:2,goal:'second',view:'top',hl:'second',hlLv:1},
+ {title:'中层一条实战',prompt:'再来一条：把它搬进中层。',
+  sub:'这次往哪边搬，自己判断。提示会告诉你具体下一步。',
+  preset:invSeq(LEFT)+" U'",mode:'free',stage:2,goal:'second',view:'top',hl:'second',hlLv:1},
+ {title:'卡在中层',prompt:'有一条棱块卡在中层、位置不对。把它弄出来再搬好。',
+  sub:'办法：用搬家公式随便搬一条顶层棱进去，卡住的那条就被顶出来了，再正常搬。卡住点提示。',
+  preset:RIGHT,mode:'free',stage:2,goal:'second',view:'top',hl:'second',hlLv:1},
+ {title:'中层两条',prompt:'把两条中层棱块都搬好。',
+  sub:'一条一条来，提示的小计划只带你搬好一条。',
+  preset:invSeq(RIGHT)+' y '+invSeq(RIGHT),mode:'free',stage:2,goal:'second',view:'top',hl:'second',hlLv:1},
+ {title:'中层完成',prompt:'把中层棱块都搬好，前两层完成。',
+  sub:'顶层找不到不带黄色的棱块，说明它卡在中层了：随便搬一条顶层棱进去，把它顶出来再搬。',
+  preset:invSeq(LEFT)+' y '+invSeq(LEFT),mode:'free',stage:2,goal:'second',view:'top',hl:'second',hlLv:1},
+ // yellow cross: guided -> half-guided -> patterns one at a time
+ {title:'黄十字照做',prompt:'照着做黄十字公式：F R U R′ U′ F′。',
+  sub:'黄面现在是一条线，横着放，做一遍公式就成十字。公式里藏着小连招：F + R U R′ U′ + F′。',
+  preset:invSeq(YCROSS),mode:'seqPrompt',seq:YCROSS,goal:'ycross',view:'top',hl:'ycross',hlLv:2},
+ {title:'黄十字半引导',prompt:'再做一遍黄十字公式。第一步给你了。',
+  sub:'想不起来点提示看下一步，不算失败。',
+  preset:'U2 '+invSeq(YCROSS),mode:'seqHalf',seq:YCROSS,goal:'ycross',view:'top',hl:'ycross',hlLv:1},
+ {title:'黄十字·线',prompt:'黄面是一条线，但方向不对。摆好方向，用公式变成十字。',
+  sub:'线要横着放（左右方向）。先转顶层摆方向，再做公式。',
+  preset:invSeq(YCROSS)+' U',mode:'free',stage:3,goal:'ycross',view:'top',hl:'ycross',hlLv:1},
+ {title:'黄十字·拐弯',prompt:'黄面是个小拐弯。用黄十字公式把它变成十字。',
+  sub:'拐弯放左后方再做公式，就变成一条线；线横着放再做一遍，就成十字。',
+  preset:invSeq(YCROSS)+' '+invSeq(YCROSS),mode:'free',stage:3,goal:'ycross',view:'top',hl:'ycross',hlLv:1},
+ {title:'黄十字·一个点',prompt:'黄面只有一个点。用黄十字公式把它变成十字。',
+  sub:'图案变化：一个点 → 小拐弯 → 一条线 → 十字。摆不对方向会变回点，点提示看下一步。',
+  preset:invSeq(YCROSS)+' '+invSeq(YCROSS)+' U2 '+invSeq(YCROSS),
+  mode:'free',stage:3,goal:'ycross',view:'top',hl:'ycross',hlLv:1},
+ // Sune: guided -> half-guided -> memory -> practice
+ {title:'小鱼照做',prompt:'照着做小鱼公式（Sune）：R U R′ U R U2 R′。',
+  sub:'这一步让黄角的黄色都朝上，黄面全黄。照橙色按钮走一遍。',
+  preset:invSeq(SUNE),mode:'seqPrompt',seq:SUNE,goal:'yface',view:'top',hl:'yface',hlLv:2},
+ {title:'小鱼半引导',prompt:'再做一遍小鱼。第一步给你了。',
+  sub:'想不起来点提示看下一步，不算失败。',
+  preset:'y '+invSeq(SUNE),mode:'seqHalf',seq:SUNE,goal:'yface',view:'top',hl:'yface',hlLv:1},
+ {title:'小鱼默做',prompt:'不看提示，凭记忆做一遍小鱼。',
+  sub:'点错了不会失败，也不会弄乱魔方。实在想不起来可以点提示。',
+  preset:'U2 '+invSeq(SUNE),mode:'seqMemory',seq:SUNE,goal:'yface',view:'top',hl:'yface',hlLv:1},
+ {title:'小鱼实战',prompt:'转顶层摆好方向，用小鱼公式把黄面全变黄。',
+  sub:'先转顶层摆方向，再做小鱼。卡住点提示。',
+  preset:'U '+invSeq(SUNE),mode:'free',stage:4,goal:'yface',view:'top',hl:'yface',hlLv:1},
+ {title:'小鱼两遍',prompt:'这次可能要做两遍小鱼。把黄面全变黄。',
+  sub:'每遍之前先转顶层摆方向。卡住点提示，它会带你走下一步。',
+  preset:invSeq(SUNE)+' '+invSeq(SUNE),mode:'free',stage:4,goal:'yface',view:'top',hl:'yface',hlLv:1},
+ // corner permutation: guided -> half-guided -> memory -> practice
+ {title:'角块换位照做',prompt:'照着做角块换位公式：R′ F R′ B2 R F′ R′ B2 R2。',
+  sub:'黄面全黄了，但四个角位置不对。这个公式换三个角的位置，不破坏黄面。B 是后面。',
+  preset:invSeq(APERM),mode:'seqPrompt',seq:APERM,goal:'corners',view:'top',hl:'corners',hlLv:1},
+ {title:'角块换位半引导',prompt:'再做一遍角块换位。第一步给你了。',
+  sub:'公式长，慢慢来。想不起来点提示看下一步，不算失败。',
+  preset:'y '+invSeq(APERM),mode:'seqHalf',seq:APERM,goal:'corners',view:'top',hl:'corners',hlLv:1},
+ {title:'角块换位默做',prompt:'不看提示，凭记忆做一遍角块换位。',
+  sub:'点错了不会失败，也不会弄乱魔方。实在想不起来可以点提示。',
+  preset:"y' "+invSeq(APERM),mode:'seqMemory',seq:APERM,goal:'corners',view:'top',hl:'corners',hlLv:0},
+ {title:'角块换位实战',prompt:'用角块换位公式，把四个角都送回家。',
+  sub:'配合转顶层，可能要做两遍。角回家 = 侧面颜色和中心都对上。',
+  preset:'U '+invSeq(APERM),mode:'free',stage:5,goal:'corners',view:'top',hl:'corners',hlLv:1},
+ // edge permutation: guided -> half-guided -> memory -> practice
+ {title:'棱块换位照做',prompt:'照着做棱块换位公式：R U′ R U R U R U′ R′ U′ R2。',
+  sub:'最后一步：换顶层棱块的位置。做完就还原了。',
+  preset:invSeq(UPERM),mode:'seqPrompt',seq:UPERM,goal:'solved',view:'top',hl:'edges',hlLv:1},
+ {title:'棱块换位半引导',prompt:'再做一遍棱块换位。第一步给你了。',
+  sub:'想不起来点提示看下一步，不算失败。',
+  preset:'y '+invSeq(UPERM),mode:'seqHalf',seq:UPERM,goal:'solved',view:'top',hl:'edges',hlLv:1},
+ {title:'棱块换位默做',prompt:'不看提示，凭记忆做一遍棱块换位。',
+  sub:'点错了不会失败，也不会弄乱魔方。实在想不起来可以点提示。',
+  preset:"y' "+invSeq(UPERM),mode:'seqMemory',seq:UPERM,goal:'solved',view:'top',hl:'edges',hlLv:0},
+ {title:'棱块换位实战',prompt:'用棱块换位公式，把魔方还原。',
+  sub:'配合转顶层，可能要做两遍。',
+  preset:'U2 '+invSeq(UPERM),mode:'free',stage:6,goal:'solved',view:'top',hl:'edges',hlLv:1},
+ // full solves
+ {title:'完整引导解',prompt:'打乱好了。按七步解开它，卡住就点提示。',
+  sub:'顺序：白十字 → 白角 → 中层 → 黄十字 → 黄角朝向 → 角块换位 → 棱块换位。提示一次只带你到下一个检查点（送回家一个块，或完成一步），不用一次走完。',
+  preset:"R U2 F' L D B2 R' U F2 D' L2 B U R' F D2 L' U2 B' R",
+  mode:'free',stage:6,goal:'solved',view:'top',hl:'none',hlLv:0},
+ {title:'完整自己解',prompt:'新打乱。自己解，提示只提醒你现在该做哪一步。',
+  sub:'最后一关。解完你就真的会还原三阶魔方了。',
+  preset:"F' L U B' R2 F2 U2 B' D2 U' D U' F' L' U R' F2 R' D",
+  mode:'solo',stage:6,goal:'solved',view:'top',hl:'none',hlLv:0},
+];
+function goalDone(goal,st){
+  switch(goal){
+    case 'any':return true;
+    case 'solved':return isSolved(st);
+    case 'cross':return crossDone(st);
+    case 'first':return firstDone(st);
+    case 'second':return secondDone(st);
+    case 'ycross':return yellowCross(st);
+    case 'yface':return yellowFace(st);
+    case 'corners':return cornersOK(st);
+    case 'frontGreen':return centerColor(st,FACES.F)==='G'&&centerColor(st,FACES.U)==='Y';
+    case 'whiteDown':return centerColor(st,FACES.D)==='W'&&centerColor(st,FACES.U)==='Y';
+  }
+  return false;
+}
+const SEQ_MODES=['seqPrompt','seqHalf','seqMemory'];
+function levelPassed(lv,st,ctx){
+  if(SEQ_MODES.includes(lv.mode))
+    return ctx.seqIndex>=lv.seq.split(' ').length&&goalDone(lv.goal,st);
+  // budget: finishing the cross always passes, over budget included
+  if(lv.mode==='budget')return crossDone(st);
+  return goalDone(lv.goal,st);
+}
+function budgetStatus(lv,moves,done){
+  const over=lv.mode==='budget'&&moves>lv.budget;
+  return{over,passed:!!done,failed:false,
+    message:!done?(over?`已经 ${moves} 步，超过目标 ${lv.budget} 步了——没关系，做对十字就算过关，也可以重来试更少步数。`:'')
+      :over?`做对了！用了 ${moves} 步（目标 ${lv.budget} 步）。可以进下一关，也可以重来试试用更少步数。`
+      :`做对了！${moves} 步，达到 ${lv.budget} 步目标！`};
+}
+function shouldAutoHint(wrongMoves,idleMs,passed){
+  return !passed&&(wrongMoves>=2||idleMs>=20000);
+}
+const STAGE_EFFECTS=[
+  '底面出现白色十字，4 条白色棱块侧面颜色和中心对齐',
+  '白色角块回家，第一层完成',
+  '中层棱块回家，前两层完成',
+  '黄面出现黄色十字',
+  '黄面全部变黄',
+  '四个黄角都回家',
+  '顶层棱块回家，魔方全部还原'];
+const STAGE_FORMULAS=[
+  '没有公式：白色棱块先转到顶层、对齐侧面颜色，再转半圈送下去',
+  '角块放家正上方、家在右下角，重复小连招 R U R′ U′（白朝右 1 遍、朝上 3 遍、朝前 5 遍）',
+  '傻子搬家：往右 U R U′ R′ U′ F′ U F，往左 U′ L′ U L U F U′ F′',
+  'F R U R′ U′ F′（拐弯放左后，线横着放）',
+  '小鱼 R U R′ U R U2 R′，转顶层摆方向重复做',
+  'R′ F R′ B2 R F′ R′ B2 R2，配合转顶层重复做',
+  'R U′ R U R U R U′ R′ U′ R2，配合转顶层重复做'];
+function homeWhiteCorners(st){
+  return pieces(st).filter(pc=>pc.length===3&&pc.some(x=>x.c==='W')&&
+    pc[0].p[1]===-1&&pc.find(x=>x.c==='W').n[1]===-1&&
+    pc.filter(x=>x.c!=='W').every(x=>centerColor(st,x.n)===x.c)).length;
+}
+function homeMiddleEdges(st){
+  return pieces(st).filter(pc=>pc.length===2&&!pc.some(x=>x.c==='W'||x.c==='Y')&&
+    pc[0].p[1]===0&&pc.every(x=>centerColor(st,x.n)===x.c)).length;
+}
+/* Hint plan only goes to the next checkpoint: one corner / one middle edge
+   home, or the end of the current stage -- never the whole solve at once. */
+function checkpointPlan(lv,st){
+  const s=currentStage(st);
+  const target=Math.min(s,lv.stage==null?s:lv.stage);
+  const full=solveTo(st,target).acts;
+  let acts=full;
+  if(target===1||target===2){
+    const count=target===1?homeWhiteCorners:homeMiddleEdges;
+    const before=count(st);let t=st;
+    for(let i=0;i<full.length;i++){t=applyMove(t,full[i]);
+      // checkpoint only when a piece lands home AND earlier stages stay done
+      // (mid-formula a corner can land while the cross is temporarily broken)
+      if((count(t)>before&&STAGE_GOALS[target-1](t))||STAGE_GOALS[target](t)){
+        acts=full.slice(0,i+1);break;}}
+  }
+  return{acts,fullActs:full,stage:target};
+}
+function levelHint(lv,st,ctx){
+  if(SEQ_MODES.includes(lv.mode)){
+    const seq=lv.seq.split(' ');
+    if(ctx.seqIndex>=seq.length)return{text:'公式已经做完了。',action:null};
+    const m=seq[ctx.seqIndex];
+    const tail=lv.mode==='seqPrompt'?'照着橙色按钮点就行。':'看提示不算失败，记住这一步再继续。';
+    return{text:`公式第 ${ctx.seqIndex+1}/${seq.length} 步：点${buttonLabel(m)}（${actionText(m)}）。做完公式进度到 ${ctx.seqIndex+1}/${seq.length}。${tail}`,action:m};
+  }
+  if(lv.mode==='budget'||lv.mode==='practice'){
+    if(crossDone(st))return{text:'十字已经好了。',action:null};
+    const d=crossDistance(st);const plan=[];let t=st;
+    while(!crossDone(t)){const dd=crossDistance(t);
+      for(const m of MOVES)if(crossDistance(applyMove(t,m))===dd-1){plan.push(m);t=applyMove(t,m);break;}}
+    const over=lv.mode==='budget'&&ctx.moves>lv.budget;
+    return{text:`${over?'超过目标步数也没关系，做对就算过关。':''}下一步：点${buttonLabel(plan[0])}（${actionText(plan[0])}）。做完十字最优还剩 ${d-1} 步（现在 ${d} 步），白色棱块会更靠近底面。`,action:plan[0],plan};
+  }
+  if(lv.mode==='rotate'){
+    if(lv.goal==='frontGreen'){
+      if(goalDone(lv.goal,st))return{text:'绿色已经在前面了。',action:null};
+      return{text:'点「整个向左转」按钮，绿色中心就转到前面了。',action:"y'"};
+    }
+    if(goalDone(lv.goal,st))return{text:'白色已经朝下了。',action:null};
+    return{text:'点下面的「上下翻面」按钮，白色就朝下了、黄色朝上。',action:'x2'};
+  }
+  if(lv.mode==='solo'){
+    const s=currentStage(st);
+    if(s>=7)return{text:'已经还原了！',action:null};
+    return{text:`你现在在第 ${s+1} 步「${STAGE_NAMES[s]}」，目标是${STAGE_EFFECTS[s]}。这一阶段的做法：${STAGE_FORMULAS[s]}。`,action:null};
+  }
+  // free
+  if(goalDone(lv.goal,st))return{text:'这一关的目标已经达到了。',action:null};
+  const cp=checkpointPlan(lv,st);
+  if(!cp.acts.length)return{text:'目标已经达到了。',action:null};
+  const a=cp.acts[0],s=cp.stage;
+  const pieceNote=s===1?'这个小计划送回家一个白色角块就到检查点，到了再点提示看下一个。'
+    :s===2?'这个小计划搬好一条中层棱块就到检查点，到了再点提示看下一条。'
+    :`这个小计划 ${cp.acts.length} 步走完「${STAGE_NAMES[s]}」这一步。`;
+  return{text:`现在是第 ${s+1}/7 步「${STAGE_NAMES[s]}」，目标是${STAGE_EFFECTS[s]}。下一步：点${buttonLabel(a)}（${actionText(a)}）。${pieceNote}`,action:a,plan:cp.acts,stage:s};
+}
+if(typeof module!=='undefined'&&module.exports){
+  module.exports={FACES,FCOL,MOVES,SEXY,RIGHT,LEFT,YCROSS,SUNE,APERM,UPERM,LEVELS,
+    STAGE_NAMES,SEQ_MODES,solved,applyMove,applySeq,invSeq,pieces,findPiece,centerColor,
+    isSolved,crossDone,firstDone,secondDone,yellowCross,yellowFace,cornersOK,crossDistance,
+    solveTo,currentStage,goalDone,levelPassed,levelHint,actionText,buttonLabel,simplifyActs,
+    budgetStatus,shouldAutoHint,checkpointPlan,homeWhiteCorners,homeMiddleEdges};
+}
+/*MODEL-END*/
+
+/* --- UI --- */
+const $=id=>document.getElementById(id);
+const COLHEX={W:'#f7f7f7',Y:'#ffd500',R:'#d92323',O:'#ff7b1c',G:'#009b48',B:'#0051ba'};
+let unlocked=0,passed=new Set();
+try{unlocked=Math.min(LEVELS.length-1,parseInt(localStorage.getItem('cube3BeginnerV2Unlocked')||'0',10)||0);
+  passed=new Set(JSON.parse(localStorage.getItem('cube3BeginnerV2Passed')||'[]'));}catch(e){}
+let cur=unlocked,st=solved(),moves=0,seqIndex=0,isPassed=false,
+  viewPitch='top',history=[],lastFace=null,hintAction=null,plan=[],
+  wrongCount=0,ghostIndex=-1,idleTimer=null,stageBefore=0,maxStage=0;
+
+/* auto-advance: brief celebration, then next level (button skips the wait) */
+let autoNextTimer=null;
+function cancelAutoNext(){if(autoNextTimer){clearTimeout(autoNextTimer);autoNextTimer=null;}}
+function scheduleAutoNext(from){
+  cancelAutoNext();
+  if(from>=LEVELS.length-1)return; /* final level: stay on completion */
+  autoNextTimer=setTimeout(()=>{autoNextTimer=null;
+    if(cur===from)loadLevel(from+1);},1200);
+}
+function save(){try{localStorage.setItem('cube3BeginnerV2Unlocked',String(unlocked));
+  localStorage.setItem('cube3BeginnerV2Passed',JSON.stringify([...passed]));}catch(e){}}
+function showMsg(t,cls){const m=$('msg');m.textContent=t;m.className='msg '+(cls||'');}
+function showHint(t){const h=$('hintbox');h.textContent=t;h.style.display=t?'block':'none';}
+function hlSticker(lv,s,pc){
+  switch(lv.hl){
+    case 'cross':return (pc.length===2&&pc.some(x=>x.c==='W'))||(pc.length===1&&s.c==='W');
+    case 'corner':return pc.length===3&&pc.some(x=>x.c==='W');
+    case 'second':return pc.length===2&&!pc.some(x=>x.c==='W'||x.c==='Y');
+    case 'ycross':return (pc.length===2&&pc.some(x=>x.c==='Y'))||(pc.length===1&&s.c==='Y');
+    case 'yface':return pc.length===3&&pc.some(x=>x.c==='Y');
+    case 'corners':return pc.length===3&&pc[0].p[1]===1;
+    case 'edges':return pc.length===2&&pc[0].p[1]===1;
+    case 'center':return pc.length===1;
+    default:return false;
+  }
+}
+function render(){
+  const lv=LEVELS[cur];
+  const top=viewPitch==='top';
+  const basis=top?[[0.866,0.5],[0,-1],[-0.866,0.5]]:[[0.866,0.5],[0,1],[-0.866,0.5]];
+  const cam=top?[1,1,1]:[1,-1,1];
+  const proj=p=>[180+58*(basis[0][0]*p[0]+basis[1][0]*p[1]+basis[2][0]*p[2]),
+                 158+58*(basis[0][1]*p[0]+basis[1][1]*p[1]+basis[2][1]*p[2])];
+  const pcOf=new Map();for(const pc of pieces(st))for(const s of pc)pcOf.set(s,pc);
+  const vis=st.filter(s=>s.n[0]*cam[0]+s.n[1]*cam[1]+s.n[2]*cam[2]>0)
+    .sort((a,b)=>(a.p[0]*cam[0]+a.p[1]*cam[1]+a.p[2]*cam[2])-(b.p[0]*cam[0]+b.p[1]*cam[1]+b.p[2]*cam[2]));
+  let svg='';
+  // silhouette
+  const sil=[[-1.5,1.5,1.5],[1.5,1.5,1.5],[1.5,-1.5,1.5],[1.5,-1.5,-1.5],[-1.5,-1.5,-1.5],[-1.5,1.5,-1.5]]
+    .map(p=>proj(p).map(v=>v.toFixed(1)).join(',')).join(' ');
+  svg+=`<polygon points="${sil}" fill="#15171b"/>`;
+  for(const s of vis){
+    const ax=s.n.findIndex(v=>v!==0),tan=[0,1,2].filter(i=>i!==ax);
+    const ctr=[s.p[0]+s.n[0]*0.5,s.p[1]+s.n[1]*0.5,s.p[2]+s.n[2]*0.5];
+    const corners=[];
+    for(const[a,b]of[[-1,-1],[1,-1],[1,1],[-1,1]]){
+      const p=[...ctr];p[tan[0]]+=a*0.46;p[tan[1]]+=b*0.46;
+      const q=proj(p),c=proj(ctr);
+      corners.push([c[0]+(q[0]-c[0])*0.92,c[1]+(q[1]-c[1])*0.92]);
+    }
+    const pts=corners.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ');
+    const face=Object.keys(FACES).find(f=>key(FACES[f])===key(s.n));
+    const hlLv=lv.hlLv==null?1:lv.hlLv;
+    const hl=hlLv>0&&hlSticker(lv,s,pcOf.get(s));
+    const flash=lastFace===face;
+    svg+=`<polygon class="sticker${flash?' flash':''}" data-face="${face}" points="${pts}" fill="${COLHEX[s.c]}" stroke="#111" stroke-width="2" stroke-linejoin="round"><title>点${face}面顺时针转</title></polygon>`;
+    if(hl)svg+=`<polygon class="${hlLv>=2?'hl':'hlsoft'}" points="${pts}" fill="none" stroke="#ff8c1a" stroke-width="${hlLv>=2?3.5:2}" stroke-linejoin="round" pointer-events="none"/>`;
+  }
+  const labels=top?[['上面',FACES.U,[0,2.15,0]],['前面',FACES.F,[0,-0.2,2.3]],['右面',FACES.R,[2.3,-0.2,0]]]
+                  :[['底面',FACES.D,[0,-2.15,0]],['前面',FACES.F,[0,0.2,2.3]],['右面',FACES.R,[2.3,0.2,0]]];
+  for(const[name,n,pos]of labels){const[x,y]=proj(pos);
+    svg+=`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="15" font-weight="700" fill="#333">${name}·${COLNAME[centerColor(st,n)]}色</text>`;}
+  $('sim').innerHTML=`<svg viewBox="0 0 360 330" role="img" aria-label="三阶魔方">${svg}</svg>`;
+  document.querySelectorAll('#sim .sticker').forEach(el=>
+    el.addEventListener('click',()=>doMove(el.dataset.face)));
+  // counter
+  let ct=`已转 ${moves} 步`;
+  if(lv.mode==='budget')ct=moves>lv.budget
+    ?`<span class="over">已转 ${moves} 步 / 目标 ${lv.budget} 步（超过也没关系，做对就过关）</span>`
+    :`已转 ${moves} 步 / 目标 ${lv.budget} 步`;
+  if(lv.mode==='practice')ct=`已转 ${moves} 步 · 不限步数，慢慢来`;
+  if(SEQ_MODES.includes(lv.mode))ct=`公式进度 ${seqIndex} / ${lv.seq.split(' ').length}`;
+  $('counter').innerHTML=ct;
+  // chips
+  const chips=$('chips');chips.innerHTML='';
+  if(SEQ_MODES.includes(lv.mode)){
+    lv.seq.split(' ').forEach((m,i)=>{
+      const sp=document.createElement('span');
+      const hidden=i>=seqIndex&&i!==ghostIndex&&
+        (lv.mode==='seqMemory'||(lv.mode==='seqHalf'&&i>0));
+      sp.textContent=hidden?'?':m;
+      sp.className=i<seqIndex?'done':i===seqIndex?'cur':'';
+      chips.appendChild(sp);});
+  }
+  // button highlights
+  document.querySelectorAll('#moves button').forEach(b=>{
+    let target=false;
+    if(hintAction&&b.dataset.move===hintAction)target=true;
+    if(!isPassed&&(lv.mode==='seqPrompt'||(lv.mode==='seqHalf'&&seqIndex===0))&&
+       b.dataset.move===lv.seq.split(' ')[seqIndex])target=true;
+    b.classList.toggle('target',target);
+  });
+  $('rotlbtn').classList.toggle('target',hintAction==="y'");
+  $('rotrbtn').classList.toggle('target',hintAction==='y');
+  $('viewbtn').textContent=top?'👀 看底面':'👀 看顶面';
+  $('retrybtn').style.display=isPassed&&lv.mode==='budget'&&moves>lv.budget?'':'none';
+  $('nextbtn').style.display=isPassed&&cur<LEVELS.length-1?'':'none';
+  $('progress').textContent=`第 ${cur+1} / ${LEVELS.length} 关 · ${lv.title}`;
+  const map=$('map');map.innerHTML='';
+  LEVELS.forEach((l,i)=>{
+    const b=document.createElement('button');
+    b.textContent=passed.has(i)?'✓':String(i+1);
+    b.className=i===cur?'cur':passed.has(i)?'done':'';
+    b.disabled=i>unlocked;
+    b.title=l.title;
+    b.addEventListener('click',()=>loadLevel(i));
+    map.appendChild(b);});
+}
+function checkPass(){
+  const lv=LEVELS[cur];
+  if(!isPassed&&levelPassed(lv,st,{moves,seqIndex})){
+    isPassed=true;passed.add(cur);
+    if(cur===unlocked&&unlocked<LEVELS.length-1)unlocked++;
+    save();clearTimeout(idleTimer);
+    if(lv.mode==='budget'){
+      showMsg('🎉 '+budgetStatus(lv,moves,true).message+
+        (cur<LEVELS.length-1?` 下一关：${LEVELS[cur+1].prompt}`:''),'good');
+    }else{
+      showMsg(cur<LEVELS.length-1?`🎉 过关！下一关：${LEVELS[cur+1].prompt}`:'🏆 全部通关！你会还原三阶魔方了。','good');
+    }
+    showHint('');
+    scheduleAutoNext(cur);
+    return true;
+  }
+  return false;
+}
+function requestHint(auto){
+  const lv=LEVELS[cur];
+  // Continue the cached checkpoint plan: recomputing mid-formula would see a
+  // temporarily broken earlier stage and undo the formula instead.
+  if(plan.length&&(lv.mode==='free'||lv.mode==='budget'||lv.mode==='practice')&&!isPassed){
+    const a=plan[0];
+    showHint((auto?'💡 卡住了？没关系，提示来了（不算失败）：':'💡 ')+
+      `按刚才的小计划继续：点${buttonLabel(a)}（${actionText(a)}）。这个小计划还剩 ${plan.length} 步到检查点。`);
+    hintAction=a;wrongCount=0;render();return;
+  }
+  try{
+    const h=levelHint(lv,st,{moves,seqIndex});
+    if(h.plan)plan=[...h.plan];
+    if((lv.mode==='seqHalf'||lv.mode==='seqMemory')&&h.action)ghostIndex=seqIndex;
+    showHint((auto?'💡 卡住了？没关系，提示来了（不算失败）：':'💡 ')+h.text);
+    hintAction=h.action;wrongCount=0;render();
+  }catch(e){showHint('💡 提示算不出来了，点「重来本关」试试。');}
+}
+function noteWrong(){
+  wrongCount++;
+  if(shouldAutoHint(wrongCount,0,isPassed))requestHint(true);
+}
+function resetIdle(){
+  clearTimeout(idleTimer);
+  if(isPassed)return;
+  idleTimer=setTimeout(()=>{if(shouldAutoHint(0,20000,isPassed))requestHint(true);},20000);
+}
+function doMove(m){
+  cancelAutoNext();
+  const lv=LEVELS[cur];
+  resetIdle();
+  if(lv.mode==='rotate'){showMsg('这关只转整个魔方，不转层。点下面「整个向左/右转」。','nudge');noteWrong();render();return;}
+  if(SEQ_MODES.includes(lv.mode)&&!isPassed){
+    const exp=lv.seq.split(' ')[seqIndex];
+    if(m!==exp){ // wrong move is intercepted: no fail, cube unchanged
+      showMsg(lv.mode==='seqPrompt'?`这一步先${actionText(exp)}。点橙色按钮。`
+        :'这一步不对，魔方没被弄乱。再想想，或者点提示看下一步（不算失败）。','nudge');
+      if(lv.mode==='seqPrompt')hintAction=exp;
+      noteWrong();render();return;
+    }
+  }
+  const distBefore=(lv.mode==='budget'||lv.mode==='practice')?crossDistance(st):null;
+  let planBefore=null;
+  if(lv.mode==='free'&&!isPassed){try{planBefore=checkpointPlan(lv,st).acts.length;}catch(e){}}
+  stageBefore=currentStage(st);
+  history.push({st,moves,seqIndex});
+  if(plan[0]===m)plan.shift();else plan=[];
+  st=applyMove(st,m);lastFace=m[0];hintAction=null;ghostIndex=-1;
+  if(SEQ_MODES.includes(lv.mode)){seqIndex++;moves++;}
+  else moves++;
+  const nowPassed=checkPass();
+  if(!nowPassed&&!isPassed){
+    const stageNow=currentStage(st);
+    if(lv.mode==='free'&&stageNow>maxStage&&stageNow<7){
+      maxStage=stageNow;
+      showMsg(`✅ 检查点到：${STAGE_NAMES[stageNow-1]}完成！下一步做「${STAGE_NAMES[stageNow]}」，卡住点提示。`,'good');
+    }else if(lv.mode==='budget'&&moves>lv.budget){
+      showMsg(budgetStatus(lv,moves,false).message,'nudge');
+    }else showMsg('');
+    // wrong-move tracking for the auto-hint (2 wrong -> hint appears)
+    let wrong=false;
+    if(distBefore!=null&&crossDistance(st)>distBefore)wrong=true;
+    if(planBefore!=null){try{if(checkpointPlan(lv,st).acts.length>planBefore)wrong=true;}catch(e){}}
+    if(wrong)noteWrong();else if(distBefore!=null||planBefore!=null)wrongCount=0;
+  }
+  render();
+}
+function doRotate(r){
+  cancelAutoNext();
+  const lv=LEVELS[cur];
+  resetIdle();
+  if(SEQ_MODES.includes(lv.mode)&&!isPassed){
+    showMsg('这一关先别换拿法，照着公式走。','nudge');noteWrong();render();return;}
+  if(r==='x2'&&lv.mode!=='rotate'&&!isPassed){
+    showMsg('先保持白下黄上的拿法，不要翻面。','nudge');return;}
+  history.push({st,moves,seqIndex});
+  if(plan[0]===r)plan.shift();else plan=[];
+  st=applyMove(st,r);lastFace=null;hintAction=null;ghostIndex=-1;
+  const nowPassed=checkPass();
+  if(!nowPassed&&!isPassed){
+    showMsg('');
+    if(lv.mode==='rotate'&&r!=='x2')noteWrong(); // turned the wrong way
+  }
+  render();
+}
+function loadLevel(n){
+  cancelAutoNext();
+  cur=n;const lv=LEVELS[cur];
+  st=applySeq(solved(),lv.preset||'');
+  moves=0;seqIndex=0;isPassed=false;history=[];lastFace=null;hintAction=null;plan=[];
+  wrongCount=0;ghostIndex=-1;stageBefore=currentStage(st);maxStage=stageBefore;
+  if(lv.mode==='seqHalf')hintAction=lv.seq.split(' ')[0]; // first move given
+  viewPitch=lv.view||'top';
+  $('prompt').textContent=lv.prompt;
+  $('subprompt').textContent=lv.sub;
+  showMsg(lv.mode==='seqHalf'?'第一步已经给你了：点橙色按钮，后面自己想。卡住点提示，不算失败。':'');
+  showHint('');render();resetIdle();
+}
+// move buttons
+const FACE_LABEL={U:'上',R:'右',F:'前',L:'左',B:'后',D:'下'};
+const movesEl=$('moves');
+for(const f of 'URFLBD'){
+  for(const suf of ['','\'','2']){
+    const m=f+suf,b=document.createElement('button');
+    b.dataset.move=m;
+    const small=suf==='2'?`${FACE_LABEL[f]}层转半圈`:MOVE_INFO[f][suf==="'"?1:0];
+    b.innerHTML=`${m}<small>${small}</small>`;
+    b.addEventListener('click',()=>doMove(m));
+    movesEl.appendChild(b);
+  }
+}
+// flip button appears only on the flip level (added dynamically in hint flow via rotate row)
+const flipBtn=document.createElement('button');
+flipBtn.textContent='⇅ 上下翻面';flipBtn.style.display='none';
+flipBtn.addEventListener('click',()=>doRotate('x2'));
+document.querySelectorAll('.btns')[1].appendChild(flipBtn);
+const origRender=render;
+render=function(){origRender();
+  flipBtn.style.display=LEVELS[cur].flip?'':'none';
+  flipBtn.classList.toggle('target',hintAction==='x2');};
+$('hintbtn').addEventListener('click',()=>{resetIdle();requestHint(false);});
+$('resetbtn').addEventListener('click',()=>loadLevel(cur));
+$('retrybtn').addEventListener('click',()=>loadLevel(cur));
+$('undobtn').addEventListener('click',()=>{
+  cancelAutoNext();
+  const h=history.pop();if(!h)return;
+  st=h.st;moves=h.moves;seqIndex=h.seqIndex;lastFace=null;hintAction=null;plan=[];ghostIndex=-1;
+  showMsg('');render();resetIdle();
+});
+$('nextbtn').addEventListener('click',()=>{if(cur<LEVELS.length-1)loadLevel(cur+1);});
+$('rotlbtn').addEventListener('click',()=>doRotate("y'"));
+$('rotrbtn').addEventListener('click',()=>doRotate('y'));
+$('viewbtn').addEventListener('click',()=>{
+  viewPitch=viewPitch==='top'?'bottom':'top';render();});
+loadLevel(cur);
+</script><!-- Analytics exclusion guard: ?notrack=1 opts this browser out of GA (?track=1 undoes). -->
+<script>
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.get('notrack') === '1') localStorage.setItem('cubingpro_notrack', '1');
+      if (q.get('track') === '1') localStorage.removeItem('cubingpro_notrack');
+      if (localStorage.getItem('cubingpro_notrack') === '1') return;
+    } catch (e) {}
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-CK6MWC01K0';
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', 'G-CK6MWC01K0');
+  })();
+</script>
+</body></html>
