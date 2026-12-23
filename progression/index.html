@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>进步顾问 Progression Advisor - Cubing Pro</title>
+<meta name="description" content="魔方进步顾问：选项目、当前平均、目标和方法，回答几个追问，得到下一步学什么、怎么练的规则化建议。13个项目，中英双语。">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{touch-action:manipulation}
+body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f6f7f9;color:#1a1d21}
+.wrap{max-width:640px;margin:0 auto;padding:16px 14px 48px}
+header{display:flex;justify-content:space-between;align-items:center;margin:6px 0 4px}
+h1{font-size:21px;margin:0}
+.langbtn{border:1px solid #c9ced6;background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer;touch-action:manipulation}
+.sub{color:#5b6470;font-size:13px;line-height:1.55;margin:6px 0 14px}
+.bar{height:6px;background:#e3e7ec;border-radius:3px;overflow:hidden;margin:10px 0 16px}
+.bar i{display:block;height:100%;background:#2f6fed;border-radius:3px;transition:width .25s}
+.card{background:#fff;border:1px solid #e3e7ec;border-radius:14px;padding:18px 16px}
+.q{font-size:18px;font-weight:600;margin:0 0 4px;line-height:1.4}
+.qhint{color:#5b6470;font-size:13px;margin:0 0 14px;line-height:1.5}
+.opts{display:grid;gap:10px}
+.opts.grid2{grid-template-columns:1fr 1fr}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid #d5dae1;background:#fff;border-radius:12px;padding:15px 14px;font-size:16px;cursor:pointer;touch-action:manipulation;user-select:none}
+.opt small{display:block;color:#5b6470;font-size:12.5px;margin-top:3px;line-height:1.45}
+.opt:active,.opt.sel{border-color:#2f6fed;background:#eef4ff}
+.row{display:flex;gap:10px;margin-top:16px}
+.btn{flex:1;border:0;border-radius:12px;padding:14px;font-size:16px;cursor:pointer;touch-action:manipulation;user-select:none}
+.btn.primary{background:#2f6fed;color:#fff;font-weight:600}
+.btn.ghost{background:#fff;border:1.5px solid #d5dae1;color:#333}
+input[type=number]{width:100%;font-size:20px;padding:13px;border:1.5px solid #d5dae1;border-radius:12px;margin-top:10px}
+.res h2{font-size:19px;margin:2px 0 8px;line-height:1.4}
+.res h3{font-size:14px;color:#2f6fed;margin:16px 0 6px}
+.res p,.res li{font-size:15px;line-height:1.65}
+.res ul{margin:4px 0;padding-left:20px}
+.tag{display:inline-block;background:#eef4ff;color:#2f6fed;border-radius:999px;padding:3px 10px;font-size:12.5px;margin:0 6px 6px 0}
+.gain{background:#f0f8f0;border:1px solid #cfe6cf;border-radius:10px;padding:10px 12px}
+.notyet{background:#fdf3f0;border:1px solid #f2d5cb;border-radius:10px;padding:10px 12px}
+a{color:#2f6fed;text-decoration:none}
+.foot{color:#8a929d;font-size:12px;line-height:1.6;margin-top:18px}
+</style>
+</head>
+<body><nav style="max-width:900px;margin:0 auto;padding:10px 20px 0;font-size:14px"><a href="../">Cubing Pro</a> · <a href="../quiz/">闯关教程总览</a> · <a href="../3bld/progression.html">3BLD Progression</a></nav>
+<div class="wrap">
+<header><h1 id="title"></h1><button class="langbtn" id="langbtn"></button></header>
+<p class="sub" id="subtitle"></p>
+<div class="bar"><i id="prog" style="width:8%"></i></div>
+<div class="card" id="app"></div>
+<p class="foot" id="foot"></p>
+</div>
+<script>
+/*ENGINE_START*/
+// L(zh,en) bilingual string; rec = {t,why,gain,drills[],notYet}
+function L(zh,en){return [zh,en];}
+var EVENTS = [
+{id:"333",name:L("三阶","3x3"),unit:"s",
+ bands:[[999,"60+"],[60,"40–60"],[40,"30–40"],[30,"25–30"],[25,"20–25"],[20,"15–20"],[15,"12–15"],[12,"10–12"],[10,"<10"]],
+ methods:[["lbl","层先法","Beginner layer-by-layer"],["cfop4","CFOP + 四步顶层（2-look OLL/PLL）","CFOP + 4-look LL"],["cfopP","CFOP + 全 PLL","CFOP + full PLL"],["cfopF","CFOP + 全 OLL/PLL","CFOP + full OLL/PLL"],["cfopA","CFOP + COLL/ZBLL 子集","CFOP + COLL/ZBLL subsets"],["roux","Roux","Roux"],["zz","ZZ","ZZ"]],
+ questions:[
+  {id:"crossBottom",q:L("十字在底面做吗？","Cross on bottom?"),opts:[["y","是","Yes"],["n","否 / 小花","No / daisy"]],when:{avgMin:25}},
+  {id:"crossPlan",q:L("观察时能计划整个十字并盲拧执行吗？","Plan full cross in inspection, execute blind?"),opts:[["y","能","Yes"],["n","不能","No"]],when:{avgMin:15,avgMax:60}},
+  {id:"pause",q:L("F2L 时你是哪种？","In F2L, which are you?"),opts:[["pause","组间停顿找块","Pauses between pairs"],["slow","连续但转得慢","Continuous but slow turning"],["smooth","连续且快","Continuous and fast"]],when:{avgMax:35}},
+  {id:"cn",q:L("十字颜色？","Cross colour?"),opts:[["white","只做白色","White only"],["dual","白黄双色","Dual (W/Y)"],["full","全色中立","Full CN"]],when:{avgMax:30}},
+  {id:"llRecog",q:L("顶层识别会犹豫超过 0.5 秒吗？","Hesitate >0.5s recognizing OLL/PLL?"),opts:[["y","会","Yes"],["n","不会","No"]],when:{avgMax:20}}],
+ rules:[
+  {when:{methods:["lbl"],avgMax:70},rec:{t:L("转 CFOP：直觉 F2L + 四步顶层","Switch to CFOP: intuitive F2L + 4-look LL"),why:L("层先法步数约 120–155，CFOP 约 75–85，这是魔方里最大的一次单项提升。先变慢 1–3 周是正常的。","LBL is ~120–155 moves vs CFOP ~75–85. Biggest single gain in cubing; expect 1–3 slower weeks."),gain:L("数周内通常降 30–50%","Typically 30–50% off within weeks"),drills:[L("直觉 F2L，不要背 41 个 F2L 公式","Intuitive F2L, not 41 F2L algs"),L("十字改到底面，观察时计划好","Cross on bottom, planned in inspection"),L("2-look OLL（10）+ 2-look PLL（6）","2-look OLL (10) + 2-look PLL (6)")],notYet:L("全 OLL/PLL、COLL、ZBLL、全色中立","Full OLL/PLL, COLL, ZBLL, full CN")}},
+  {when:{ans:{crossBottom:"n"}},rec:{t:L("先把十字改到底面","Move cross to the bottom first"),why:L("省掉翻面，还能在做十字时扫 F2L 块。","Removes the flip and lets you scan F2L during cross."),gain:L("约 2–5 秒","~2–5s"),drills:[L("只练十字：计划好、闭眼执行、≤8 步","Cross-only reps: plan, execute blind, ≤8 moves")],notYet:L("新公式集","New alg sets")}},
+  {when:{methods:["cfop4"],avgMax:40},rec:{t:L("学全 PLL（21 个），先于全 OLL","Full PLL (21) before full OLL"),why:L("PLL 每把都用、只有 21 个；OLL 57 个收益还更小。顺序别反。","PLL is used every solve and only 21 algs; OLL is 57 for less gain."),gain:L("约 1–2 秒","~1–2s"),drills:[L("G-perm 最后学，识别用双面识别","G-perms last; 2-sided recognition"),L("PLL 识别训练器刷到 <0.5 秒","PLL trainer to <0.5s recognition")],notYet:L("全 OLL（PLL 稳了再说）、ZBLL","Full OLL until PLL is solid; ZBLL")}},
+  {when:{methods:["cfopP"],avgMax:25},rec:{t:L("补全 OLL + 开始 lookahead 慢拧","Finish OLL + lookahead slow solves"),why:L("这个阶段瓶颈通常是组间停顿，不是手速。","Bottleneck here is usually pauses between pairs, not TPS."),gain:L("OLL 约 0.5–1.5 秒；lookahead 更大","OLL ~0.5–1.5s; lookahead more"),drills:[L("70% 速度慢拧，强迫提前找下一组","Slow solves at 70% speed, spot next pair early"),L("后槽插入、减少转体（F2L 转体 ≤2 次）","Back-slot inserts, ≤2 rotations in F2L")],notYet:L("全 ZBLL（493）","Full ZBLL (493)")}},
+  {when:{ans:{pause:"pause"},avgMax:25},rec:{t:L("治停顿：慢拧 + 盲拧一组","Fix pauses: slow solves + blind pair execution"),why:L("停顿说明眼睛没在下一组上。降速到不停顿，再慢慢加速。","Pauses mean your eyes aren't on the next pair. Slow down until continuous."),gain:L("通常是这个阶段最大的一项","Usually the biggest item at this level"),drills:[L("节拍器 1–2 TPS 不停顿拧","Metronome 1–2 TPS, never stop"),L("看好一组、闭眼做完，同时找下一组","Spot a pair, execute blind while finding next")],notYet:L("靠提 TPS 硬冲","Pushing raw TPS")}},
+  {when:{ans:{llRecog:"y"},avgMax:20},rec:{t:L("顶层识别专项","Last-layer recognition drills"),why:L("识别犹豫 0.5 秒 × 两步 = 每把白扔 1 秒。","0.5s hesitation × 2 steps = 1s thrown away per solve."),gain:L("约 0.5–1 秒","~0.5–1s"),drills:[L("双面 PLL 识别训练","2-sided PLL recognition trainer"),L("换掉最别扭的 5 个 OLL/PLL 公式","Replace your 5 worst OLL/PLL algs")],notYet:L("COLL/ZBLL（识别先过关）","COLL/ZBLL until recognition is instant")}},
+  {when:{methods:["cfopF","cfopA"],avgMax:15},rec:{t:L("F2L 步数审计 + cross+1","F2L move-count audit + cross+1"),why:L("sub-15 的差距在 F2L 效率和观察深度，不在公式量。目标总步数 50–55。","Sub-15 gaps are F2L efficiency and inspection depth, not alg count. Target 50–55 moves total."),gain:L("cross+1 成功三成 ≈ 每把约 1 秒","Cross+1 at 30% success ≈ ~1s/solve"),drills:[L("复盘 50 把的步数，找最浪费的 case","Audit 50 solves' move counts"),L("每天 5 次 cross+1 观察练习","5 cross+1 inspection reps/day"),L("空槽、多槽、X-cross 机会","Empty-slot, multi-slotting, X-cross chances")],notYet:L("全 ZBLL 代替 F2L 审计","Full ZBLL instead of F2L audit")}},
+  {when:{methods:["roux"]},rec:{t:L("Roux：CMLL 全套 + LSE 识别","Roux: full CMLL + LSE recognition"),why:L("Roux 的瓶颈通常是第二块 lookahead 和 LSE 的 EO 识别。","Roux bottlenecks: second-block lookahead and LSE EO recognition."),gain:L("视阶段 1–3 秒","1–3s depending on stage"),drills:[L("观察计划第一块","Plan first block in inspection"),L("EOLR 子集","EOLR subsets")],notYet:L("为 OH 转方法（除非你本就是 Roux）","Switching method for OH unless already Roux")}}],
+ bandRecs:[
+  {t:L("手法 + 底面十字，先稳定 sub-60","Finger tricks + bottom cross, stabilize sub-60"),why:L("这个阶段公式回忆和 regrip 吃掉大半时间。","Recall pauses and regrips eat most of the time here."),gain:L("手法清理常有 20–40%","Finger-trick cleanup often 20–40%"),drills:[L("R/U/F 不 regrip 的手法","Regrip-free R/U/F finger tricks")],notYet:L("任何高级公式集","Any advanced alg set")},
+  {t:L("直觉 F2L + 四步顶层","Intuitive F2L + 4-look LL"),why:L("见方法菜单建议。","See method advice."),gain:L("30–50%","30–50%"),drills:[L("慢拧 F2L","Slow F2L solves")],notYet:L("全 OLL/PLL","Full OLL/PLL")},
+  {t:L("全 PLL + F2L 减少转体","Full PLL + fewer F2L rotations"),why:L("PLL 每把都用。","PLL every solve."),gain:L("1–2 秒","1–2s"),drills:[L("后槽插入","Back-slot inserts")],notYet:L("ZBLL","ZBLL")},
+  {t:L("全 PLL 识别 + F2L 效率审计","PLL recognition + F2L efficiency"),why:L("停顿 > 手速。","Pauses > TPS."),gain:L("1–3 秒","1–3s"),drills:[L("只计时 cross+F2L","Cross+F2L-only timed sessions")],notYet:L("WV/VLS 全套","Full WV/VLS")},
+  {t:L("全 OLL + lookahead","Full OLL + lookahead"),why:L("组间停顿是主瓶颈。","Pair-to-pair pauses dominate."),gain:L("1–3 秒","1–3s"),drills:[L("慢拧找下一组","Slow solves spotting next pair")],notYet:L("全 ZBLL","Full ZBLL")},
+  {t:L("高级 F2L + cross+1 意识","Advanced F2L + cross+1 awareness"),why:L("步数 60+ 是信号。","60+ moves is the signal."),gain:L("1–2 秒","1–2s"),drills:[L("空槽技巧","Empty-slot techniques")],notYet:L("全 ZBLL","Full ZBLL")},
+  {t:L("步数审计到 50–55 + COLL 入门","Audit to 50–55 moves + start COLL"),why:L("微停顿和解法质量。","Micro-pauses and solution quality."),gain:L("0.5–1.5 秒","0.5–1.5s"),drills:[L("复盘步数","Move-count audits")],notYet:L("全 ZBLL 优先于 F2L","ZBLL before F2L")},
+  {t:L("cross+2 跟踪 + 顶层微优化","Cross+2 tracking + LL micro-opt"),why:L("50–100ms 微停顿累积。","50–100ms micro-pauses add up."),gain:L("零点几秒","Tenths"),drills:[L("观察深度练习","Inspection depth drills")],notYet:L("盲目加公式","Blindly adding algs")},
+  {t:L("复盘分析 + 比赛模拟","Reconstruction analysis + comp simulation"),why:L("精英阶段靠个人化分析，通用建议到顶了。","Elite level needs personal analysis; generic advice tops out."),gain:L("边际","Marginal"),drills:[L("Ao5 比赛格式模拟","Ao5 comp-format simulation")],notYet:L("—","—")}],
+ links:[[L("三阶新手闯关","3x3 beginner quiz"),"/3x3x3/beginner_quiz/"],[L("CFOP 闯关","CFOP quiz"),"/3x3x3/cfop_quiz/"],[L("OLL 公式","OLL algs"),"/3x3x3/oll/"],[L("PLL 公式","PLL algs"),"/3x3x3/pll/"]]},
+{id:"222",name:L("二阶","2x2"),unit:"s",
+ bands:[[999,"15+"],[15,"10–15"],[10,"7–10"],[7,"5–7"],[5,"4–5"],[4,"3–4"],[3,"2.5–3"],[2.5,"2–2.5"],[2,"<2"]],
+ methods:[["lbl","层先法","LBL"],["ortega","Ortega","Ortega"],["cll","CLL","CLL"],["eg1","CLL + EG-1","CLL + EG-1"],["eg","全 EG","Full EG"]],
+ questions:[
+  {id:"cn",q:L("色中立吗（任意颜色做面）？","Colour neutral (any colour face)?"),opts:[["y","是","Yes"],["n","否","No"]],when:{avgMin:4}},
+  {id:"plan",q:L("观察时计划好第一面吗？","Plan first face in inspection?"),opts:[["y","能","Yes"],["n","不能","No"]],when:{avgMin:5}},
+  {id:"predict",q:L("做面时能预判 OLL/PBL 吗？","Predict OLL/PBL while building face?"),opts:[["y","能","Yes"],["n","不能","No"]],when:{methods:["ortega"]}},
+  {id:"onelook",q:L("1-look（观察后盲拧全程）？","1-look attempts?"),opts:[["never","从不","Never"],["easy","简单打乱才试","Easy scrambles"],["most","大多数把","Most solves"],["auf","含 AUF 预判","With AUF prediction"]],when:{avgMax:4}},
+  {id:"diag",q:L("对角交换的面怎么处理？","Diagonal-swap faces?"),opts:[["avoid","避开","Avoid them"],["anti","Anti-CLL","Anti-CLL"],["eg2","EG-2","EG-2"]],when:{avgMax:3.5}}],
+ rules:[
+  {when:{methods:["lbl"]},rec:{t:L("学 Ortega（12 个公式）","Learn Ortega (12 algs)"),why:L("面不需要排列好，少一个 look。1–2 周学会。","Face needn't be permuted; one fewer look. 1–2 weeks to learn."),gain:L("首月通常降 30–50%","Typically 30–50% in first month"),drills:[L("7 个 OLL 识别刷到 <1 秒","7 OLL cases recognition <1s"),L("从一开始就色中立（二阶很便宜）","Colour neutrality from the start (cheap on 2x2)")],notYet:L("CLL（Ortega 流畅前）","CLL before Ortega is fluent")}},
+  {when:{ans:{cn:"n"},avgMin:4},rec:{t:L("先色中立，再学新公式集","Colour neutrality before new alg sets"),why:L("二阶色中立成本极低，收益是每把更短的面。识别要按相对颜色记，别按颜色名。","CN is nearly free on 2x2 and shortens every face. Recognize by relative colours, not names."),gain:L("约 20–40%（配合观察计划）","~20–40% with inspection planning"),drills:[L("强制颜色练习局","Forced-colour sessions")],notYet:L("CLL","CLL")}},
+  {when:{methods:["ortega"],avgMax:5.5},rec:{t:L("学 CLL（42 个），按子集学","Learn CLL (42) by subset"),why:L("Ortega sub-5 后，少一个 look 是主要收益。H/Pi/U/T/L/S/AS 顺序。","After Ortega sub-5, removing one look is the gain. Order: H/Pi/U/T/L/S/AS."),gain:L("约 0.5–1 秒","~0.5–1s"),drills:[L("双面识别","2-sided recognition"),L("保留 Ortega 处理 OLL-skip","Keep Ortega for OLL-skip cases")],notYet:L("EG（CLL 舒服前别同时学）","EG before CLL is comfortable")}},
+  {when:{methods:["cll"],avgMax:4},rec:{t:L("学 EG-1 + 开始简单把 1-look","EG-1 + start 1-look on easy faces"),why:L("色中立面平均 2.97 步 vs 层 4.03 步——EG 的优势来源。相邻交换是最常见的面。","CN face averages 2.97 moves vs layer 4.03 — that's EG's edge. Adjacent swap is the commonest face."),gain:L("约 0.3–0.7 秒","~0.3–0.7s"),drills:[L("追踪 6–7 个贴纸，闭眼拧完","Trace 6–7 stickers, solve blind")],notYet:L("EG-2（Anti-CLL 先）","EG-2 before Anti-CLL")}},
+  {when:{ans:{diag:"avoid"},avgMax:3.5},rec:{t:L("学 Anti-CLL 处理对角交换","Anti-CLL for diagonal swaps"),why:L("几天学会，收益大；EG-2 等 sub-2.5 再说，很多顶尖选手认为 EG-2 不如 Anti-CLL 值。","Days to learn, big payoff; EG-2 waits until sub-2.5 — many top solvers rate Anti-CLL higher."),gain:L("约 0.2–0.5 秒","~0.2–0.5s"),drills:[L("对角面专项","Diagonal-face drills")],notYet:L("EG-2 / TCLL","EG-2 / TCLL")}},
+  {when:{ans:{onelook:"never"},avgMax:3.5},rec:{t:L("开始 1-look 追踪","Start 1-look tracing"),why:L("sub-2 必须 1-look，sub-3 就该在简单把上练。先 EG 再认真 1-look，CLL 追踪太难。","Sub-2 requires 1-look; practise on easy scrambles from sub-3. EG first — CLL tracing is too hard."),gain:L("约 0.2–0.5 秒","~0.2–0.5s"),drills:[L("观察后闭眼全程","Inspect, close eyes, full solve")],notYet:L("每把强行 1-look","Forcing 1-look every solve")}}],
+ bandRecs:[
+  {t:L("色中立 + 观察计划第一面","CN + plan first face"),why:L("没计划就没速度。","No plan, no speed."),gain:L("20–40%","20–40%"),drills:[L("面-only 练习","Face-only reps")],notYet:L("CLL","CLL")},
+  {t:L("Ortega","Ortega"),why:L("12 个公式换一个 look。","12 algs for one fewer look."),gain:L("30–50%","30–50%"),drills:[L("OLL/PBL 识别","OLL/PBL recognition")],notYet:L("CLL","CLL")},
+  {t:L("识别刷到 <1 秒 + 预判 PBL","Recognition <1s + predict PBL"),why:L("停顿吃掉 Ortega 收益。","Pauses eat Ortega's gain."),gain:L("1–3 秒","1–3s"),drills:[L("识别训练器","Recognition trainer")],notYet:L("CLL（sub-7 前）","CLL before ~sub-7")},
+  {t:L("面效率 ≤4 步 + 预判 OLL","Face ≤4 moves + predict OLL"),why:L("三步之间的停顿。","Pauses between the 3 steps."),gain:L("0.5–1.5 秒","0.5–1.5s"),drills:[L("面-only 盲拧","Blind face execution")],notYet:L("EG","EG")},
+  {t:L("CLL","CLL"),why:L("少一个 look。","One fewer look."),gain:L("0.5–1 秒","0.5–1s"),drills:[L("子集间隔重复","Subset spaced repetition")],notYet:L("EG 同时学","EG simultaneously")},
+  {t:L("EG-1 + 1-look 入门","EG-1 + 1-look basics"),why:L("面比层短 1 步。","Face is ~1 move shorter than layer."),gain:L("0.3–0.7 秒","0.3–0.7s"),drills:[L("追踪练习","Tracing drills")],notYet:L("EG-2","EG-2")},
+  {t:L("Anti-CLL + 1-look 含 AUF","Anti-CLL + 1-look with AUF"),why:L("对角面不再是慢把。","Diagonal faces stop being slow solves."),gain:L("0.2–0.5 秒","0.2–0.5s"),drills:[L("AUF 预判","AUF prediction")],notYet:L("TCLL","TCLL")},
+  {t:L("EG-2 + 多解法选最快执行","EG-2 + fastest-execution choices"),why:L("最快 ≠ 最短。","Fastest ≠ shortest."),gain:L("0.1–0.3 秒","0.1–0.3s"),drills:[L("最差 case 专项","Worst-case drilling")],notYet:L("赛前 2 天学新公式","New algs 2 days before comp")},
+  {t:L("TCLL/LS 子集 + 比赛模拟","TCLL/LS subsets + comp sim"),why:L("精英边际收益。","Elite marginal gains."),gain:L("零点几秒","Tenths"),drills:[L("Ao5 格式","Ao5 format")],notYet:L("—","—")}],
+ links:[[L("二阶新手闯关","2x2 beginner quiz"),"/2x2x2/beginner_quiz/"],[L("EG 入门","EG intro"),"/2x2x2/eg_intro/"],[L("EG 训练器","EG trainer"),"/2x2x2/eg_trainer/"]]},
+{id:"oh",name:L("单手 OH","OH"),unit:"s",
+ bands:[[999,"60+"],[60,"40–60"],[40,"30–40"],[30,"25–30"],[25,"20–25"],[20,"15–20"],[15,"12–15"],[12,"<12"]],
+ methods:[["cfop2h","CFOP，但用双手公式","CFOP with 2H algs"],["cfopoh","CFOP + OH 专用公式","CFOP + OH algs"],["roux","Roux","Roux"],["zz","ZZ","ZZ"]],
+ questions:[
+  {id:"hand",q:L("用哪只手？","Which hand?"),opts:[["L","左手","Left"],["R","右手","Right"]]},
+  {id:"avg2h",q:L("双手平均大约？","Your 2H average?"),opts:[["20","sub-20 以外（>20）",">20"],["15","15–20","15–20"],["12","12–15","12–15"],["10","sub-12","sub-12"]]},
+  {id:"table",q:L("用桌子辅助转动（table abuse）吗？","Use table abuse?"),opts:[["y","用","Yes"],["n","不用","No"]],when:{avgMin:20}},
+  {id:"regrip",q:L("F2L 中途经常 regrip/转体吗？","Frequent mid-pair regrips/rotations?"),opts:[["y","经常","Yes"],["n","很少","Rarely"]],when:{avgMin:15,avgMax:45}},
+  {id:"pain",q:L("手会疼/疲劳吗？","Hand pain or fatigue?"),opts:[["y","会","Yes"],["n","不会","No"]]}],
+ rules:[
+  {when:{ans:{pain:"y"}},rec:{t:L("先处理手：松一点的魔方 + 限时练习","Hand first: looser cube + capped sessions"),why:L("疼就停。更小/更松的魔方、缩短单次练习时长，带疼硬练只会退步。","Stop when it hurts. Smaller/looser cube, shorter sessions; pushing through pain regresses you."),gain:L("避免伤停","Avoid injury layoff"),drills:[L("单次 ≤20 分钟，间隔休息","≤20 min sessions with breaks")],notYet:L("TPS 冲刺","TPS sprints")}},
+  {when:{methods:["cfop2h"]},rec:{t:L("换 OH 专用 PLL（先 PLL 后 OLL）","OH-specific PLLs first, then OLL"),why:L("双手公式里的 L/B/M 转动单手极别扭。OH 上限约是双手平均的 1.7–2 倍，先把公式换对。","L/B/M moves in 2H algs are awful one-handed. OH ceiling ≈1.7–2× your 2H average; fix algs first."),gain:L("OH PLL 约 3–8 秒","OH PLLs ~3–8s"),drills:[L("sexy move / Sune 手指自动化","Sexy-move / Sune finger automation"),L("十字选 R/U/D 走向、少 regrip 的解法","Cross solutions in R/U/D gen, minimal regrips")],notYet:L("为 OH 换方法（CFOP 就够）","Switching method for OH")}},
+  {when:{ans:{table:"n"},methods:["roux"]},rec:{t:L("学 table abuse，Roux OH 必备","Learn table abuse — mandatory for Roux OH"),why:L("M 层单手靠桌子推，规则允许（WCA C1b4）。不用桌子 Roux OH 走不远。","M-slices one-handed push against the table; it's legal (WCA C1b4). Without it Roux OH stalls."),gain:L("解锁 LSE 速度","Unlocks LSE speed"),drills:[L("桌推 M/M' 专项","Table-push M/M' drills"),L("全 CMLL（42，与二阶 CLL 同套）","Full CMLL (42, same cases as 2x2 CLL)")],notYet:L("EOLR（table abuse 熟练前）","EOLR before table abuse is fluent")}},
+  {when:{ans:{regrip:"y"},avgMax:40},rec:{t:L("OH F2L：R/U 走向解法 + 后槽不转体","OH F2L: R/U-gen solutions, back slots without rotation"),why:L("每次 regrip 约 0.3–0.5 秒，一把几次就是几秒。转体只放在组与组之间。","Each regrip is ~0.3–0.5s; several per solve is seconds. Rotate only between pairs."),gain:L("约 3–6 秒","~3–6s"),drills:[L("后槽插入专项","Back-slot insert drills"),L("慢拧 lookahead（TPS 更低版）","Slow-solve lookahead at lower TPS")],notYet:L("ZBLL/COLL 全套","Full ZBLL/COLL")}},
+  {when:{methods:["cfopoh"],avgMax:20},rec:{t:L("cross+1 观察 + COLL 子集","Cross+1 in inspection + COLL subsets"),why:L("这个阶段拼观察深度和顶层一步化概率。EPLL 收尾单手很快。","Now it's inspection depth and 1-look LL chances. EPLL finishes are fast OH."),gain:L("约 1–2 秒","~1–2s"),drills:[L("U2 双指、R2 小指+无名指","U2 double-flick, R2 pinky+ring"),L("Ao5 耐力模拟","Ao5 endurance simulation")],notYet:L("全 ZBLL（顶层不是实测弱项就别）","Full ZBLL unless LL is measured weak")}}],
+ bandRecs:[
+  {t:L("握持 + 手指自动化","Grip + finger automation"),why:L("拇指+中指握持，食指 U/U'，小指或无名指 R/R'，选一派练到底。","Thumb+middle hold, index U/U', pinky or ring R/R' — pick one school."),gain:L("30–50%","30–50%"),drills:[L("R U R' U' ×24 连做","R U R' U' ×24 reps")],notYet:L("换方法","Method switch")},
+  {t:L("OH 专用 PLL","OH-specific PLLs"),why:L("换掉 L/B/M 重的公式。","Replace L/B/M-heavy algs."),gain:L("3–8 秒","3–8s"),drills:[L("OH PLL time-attack","OH PLL time-attack")],notYet:L("ZBLL","ZBLL")},
+  {t:L("OH F2L 解法 + 全 OH OLL 起步","OH F2L solutions + start full OH OLL"),why:L("regrip 是主成本。","Regrips are the main cost."),gain:L("3–6 秒","3–6s"),drills:[L("后槽不转体","Back slots, no rotation")],notYet:L("COLL 全套","Full COLL")},
+  {t:L("补全 OH OLL + 十字 <2.5 秒","Finish OH OLL + cross <2.5s"),why:L("顶层识别+执行。","LL recognition + execution."),gain:L("2–4 秒","2–4s"),drills:[L("十字-only 练习","Cross-only reps")],notYet:L("ZBLL","ZBLL")},
+  {t:L("公式审计换最差 5 个 + TPS 技巧","Alg audit (worst 5) + TPS technique"),why:L("微 regrip 和 AUF。","Micro-regrips and AUF."),gain:L("1.5–3 秒","1.5–3s"),drills:[L("U2/R2 双指","U2/R2 double-flicks")],notYet:L("全 ZBLL","Full ZBLL")},
+  {t:L("cross+1 + COLL 子集","Cross+1 + COLL subsets"),why:L("观察深度。","Inspection depth."),gain:L("1–2 秒","1–2s"),drills:[L("比赛模拟","Comp simulation")],notYet:L("—","—")},
+  {t:L("个人化公式 + 复盘","Personalized algs + recon"),why:L("精英边际。","Elite marginal."),gain:L("零点几–1 秒","Tenths–1s"),drills:[L("复盘分析","Recon analysis")],notYet:L("—","—")},
+  {t:L("专项教练领域","Specialist territory"),why:L("通用建议到顶。","Generic advice tops out."),gain:L("边际","Marginal"),drills:[L("比赛模拟","Comp sim")],notYet:L("—","—")}],
+ links:[[L("OH PLL","OH PLL"),"/3x3x3/oh_pll/"],[L("OH CMLL","OH CMLL"),"/3x3x3/oh_cmll/"]]},
+{id:"444",name:L("四阶","4x4"),unit:"s",
+ bands:[[999,"2:30+"],[150,"1:30–2:30"],[90,"1:00–1:30"],[60,"45–60"],[45,"35–45"],[35,"28–35"],[28,"<28"]],
+ methods:[["red","Reduction 降阶","Reduction"],["redfree","Reduction + freeslice","Reduction + freeslice"],["yau","Yau","Yau"],["hoya","Hoya","Hoya"]],
+ questions:[
+  {id:"parity",q:L("两个 parity 公式自动吗？","Both parity algs automatic?"),opts:[["y","自动","Yes"],["n","还要想/查","Still think/look up"]],when:{avgMin:45}},
+  {id:"pair323",q:L("会 3-2-3 配棱吗？","Know 3-2-3 edge pairing?"),opts:[["y","会","Yes"],["n","不会","No"]],when:{methods:["yau","hoya"]}},
+  {id:"pause",q:L("停顿最久在哪？","Longest pause where?"),opts:[["centers","中心","Centers"],["edges","配棱找 wing","Finding wings"],["trans","进 F2L 的过渡","Transition into F2L"],["stage3","三阶阶段","3x3 stage"]]},
+  {id:"avg3",q:L("三阶平均大约？","Your 3x3 average?"),opts:[["25","25+","25+"],["18","18–25","18–25"],["13","13–18","13–18"],["10","sub-13","sub-13"]]}],
+ rules:[
+  {when:{ans:{parity:"n"}},rec:{t:L("先把两个 parity 练到自动","Drill both parity algs to automatic first"),why:L("parity 不是高级技巧，是完赛必需。OLL parity 在 OLL 前做。","Parity isn't advanced — it's required to finish. OLL parity before OLL."),gain:L("消除 DNF 和 10 秒+ 卡顿","Removes DNFs and 10s+ stalls"),drills:[L("两个 parity 各 ×20","Each parity alg ×20"),L("目标：OLL parity <2.5 秒，PLL parity <1.5 秒","Targets: OLL parity <2.5s, PLL parity <1.5s")],notYet:L("Yau / 3-2-3","Yau / 3-2-3")}},
+  {when:{methods:["red"],avgMax:150},rec:{t:L("学 freeslice 配棱","Learn freeslice pairing"),why:L("一条条配棱是这个阶段最大浪费。","One-at-a-time pairing is the biggest waste here."),gain:L("约 10–20%","~10–20%"),drills:[L("前 8 棱 freeslice 专项","First-8-edges freeslice drill"),L("慢拧：配当前棱时盯下一条 wing","Slow solves tracking next wing")],notYet:L("全 L2E 公式集","Full L2E set")}},
+  {when:{methods:["red","redfree"],avgMax:90},rec:{t:L("决策点：学 Yau 或 Hoya，选一","Decision point: Yau or Hoya, pick one"),why:L("Reduction 到十字的过渡停顿是天花板。Yau 主流；Hoya 过渡更平滑、lookahead 好。选定后投入 200+ 把，别来回换。头 1–3 周变慢正常。","Reduction→cross transition is the ceiling. Yau is dominant; Hoya transitions smoother. Commit 200+ solves; 1–3 slower weeks is normal."),gain:L("适应后约 5–15 秒","~5–15s after adaptation"),drills:[L("分阶段练：双中心+3 十字棱 / L4C 保十字 / 3-2-3","Stage drills: F2C+3 cross edges / L4C / 3-2-3")],notYet:L("Yau↔Hoya 来回换；6-2 配棱","Switching Yau↔Hoya; 6-2 pairing")}},
+  {when:{ans:{pair323:"n"},methods:["yau","hoya"]},rec:{t:L("补 3-2-3 配棱","Learn 3-2-3 pairing"),why:L("Yau/Hoya 的配棱核心就是 3-2-3，没它等于没学完。","3-2-3 is the pairing core of Yau/Hoya; without it the method is incomplete."),gain:L("约 5–10 秒","~5–10s"),drills:[L("3-2-3 不计时慢练到不停顿","Untimed no-pause 3-2-3")],notYet:L("6-2 变体","6-2 variants")}},
+  {when:{ans:{pause:"edges"},avgMax:60},rec:{t:L("3-2-3 不停顿 lookahead","No-pause 3-2-3 lookahead"),why:L("配棱停顿通常比手法问题大。降速到不停。","Pairing pauses beat technique issues. Slow down until continuous."),gain:L("约 5–10 秒","~5–10s"),drills:[L("节拍器慢速 3-2-3","Metronome slow 3-2-3"),L("L4C half-center case","L4C half-center cases")],notYet:L("冷门 L8E 公式","Exotic L8E algs")}},
+  {when:{ans:{pause:"stage3"}},rec:{t:L("先看比例：四阶 ≈ 4× 三阶吗？","Check ratio: 4x4 ≈ 4× your 3x3?"),why:L("J Perm 经验：好四阶约三阶的 4 倍。比例远大于 4 说明降阶阶段有问题；接近 4 说明练三阶同时抬两个项目。","J Perm rule: good 4x4 ≈ 4× 3x3. Ratio ≫4 → reduction stages; ≈4 → improving 3x3 lifts both."),gain:L("看三阶进步","Tracks 3x3 gains"),drills:[L("在四阶上只计时三阶阶段","Time 3x3 stage only, on the 4x4")],notYet:L("为三阶阶段学 ZBLL","ZBLL for the 3x3 stage")}}],
+ bandRecs:[
+  {t:L("中心/配棱分开练 + parity 自动","Centers/edges-only reps + parity fluency"),why:L("找块和 parity 恐慌。","Searching and parity panic."),gain:L("可靠性优先","Reliability first"),drills:[L("只做中心","Centers-only solves")],notYet:L("Yau","Yau")},
+  {t:L("freeslice","Freeslice"),why:L("配棱停顿。","Pairing pauses."),gain:L("10–20%","10–20%"),drills:[L("前 8 棱专项","First-8 drill")],notYet:L("全 L2E","Full L2E")},
+  {t:L("转 Yau/Hoya","Switch to Yau/Hoya"),why:L("过渡停顿天花板。","Transition ceiling."),gain:L("5–15 秒","5–15s"),drills:[L("分阶段专项","Stage drills")],notYet:L("来回换方法","Method-hopping")},
+  {t:L("不停顿 3-2-3 + L4C 效率","No-pause 3-2-3 + L4C efficiency"),why:L("最大 split 优先。","Biggest split first."),gain:L("5–10 秒","5–10s"),drills:[L("慢速不停顿","Slow no-pause")],notYet:L("one-look cross+1","One-look cross+1")},
+  {t:L("F3E/L4C 过渡 + 观察计划双中心","F3E/L4C transitions + plan F2C"),why:L("过渡累积。","Transitions add up."),gain:L("每处 3–6 秒","3–6s per transition"),drills:[L("观察计划","Inspection planning")],notYet:L("ZBLL","ZBLL")},
+  {t:L("L2E 剩余 case + parity 识别速度","Remaining L2E + parity recognition"),why:L("识别速度。","Recognition speed."),gain:L("2–4 秒","2–4s"),drills:[L("复盘对比精英解法","Recon vs elite solves")],notYet:L("—","—")},
+  {t:L("个人化复盘","Personalized recon work"),why:L("精英边际。","Elite marginal."),gain:L("边际","Marginal"),drills:[L("弱 split 专项","Weak-split work")],notYet:L("—","—")}],
+ links:[[L("四阶新手教程","4x4 beginner"),"/4x4x4/beginner/"],[L("Yau 方法","Yau method"),"/big_cube/yau.html"]]},
+{id:"555",name:L("五阶","5x5"),unit:"s",
+ bands:[[999,"3:00+"],[180,"2:00–3:00"],[120,"1:30–2:00"],[90,"1:10–1:30"],[70,"55–70"],[55,"<55"]],
+ methods:[["red","Reduction","Reduction"],["free","Reduction + freeslice","Reduction + freeslice"],["yau5","Yau5","Yau5"]],
+ questions:[
+  {id:"pause",q:L("停顿最久在哪？","Longest pause where?"),opts:[["centers","中心","Centers"],["edges","配棱","Edge pairing"],["l4e","最后四棱 L4E/L2E","L4E/L2E"],["stage3","三阶阶段","3x3 stage"]]},
+  {id:"plan",q:L("观察时计划第一个中心吗？","Plan first center in inspection?"),opts:[["y","计划","Yes"],["n","不计划","No"]],when:{avgMax:150}},
+  {id:"l2e",q:L("L2E 怎么处理？","L2E handling?"),opts:[["intuit","直觉","Intuitive"],["basic","基础 case","Basic cases"],["full","全套","Full set"]],when:{avgMax:120}},
+  {id:"yau4",q:L("四阶用 Yau 吗？","Yau on 4x4?"),opts:[["y","用","Yes"],["n","不用","No"]],when:{methods:["red","free"],avgMax:120}}],
+ rules:[
+  {when:{ans:{pause:"centers"},avgMax:150},rec:{t:L("中心效率：观察计划 + bar 构建","Center efficiency: inspection plan + bars"),why:L("中心占 40–50 秒是这个阶段典型画像。别把块打散到处找。","Centers at 40–50s is the typical profile. Stop scattering pieces."),gain:L("约 10–20 秒","~10–20s"),drills:[L("只计时中心","Centers-only timed"),L("观察计划第一个中心","Plan first center in inspection")],notYet:L("全 L2C 公式集","Full L2C set")}},
+  {when:{methods:["red"],avgMax:180},rec:{t:L("学 freeslice + 基础 L2E","Freeslice + basic L2E"),why:L("前 8 棱存 U/D 不还原中心；五阶只有一个 parity（L2E wing），没有 PLL parity。","Store first 8 edges in U/D without restoring centers. 5x5 has one parity only, no PLL parity."),gain:L("约 15–30 秒","~15–30s"),drills:[L("freeslice 存储专项","Freeslice storage drill"),L("L2E 识别卡","L2E recognition cards")],notYet:L("Yau5","Yau5")}},
+  {when:{ans:{l2e:"intuit"},avgMax:90},rec:{t:L("补全 L2E 公式集","Complete the L2E set"),why:L("L2E 直觉处理的最差 case 吃掉平均。CubeSkills 的 L2E 集是 sub-1 推进的标配。","Worst-case intuitive L2E eats the average. CubeSkills L2E set is standard for sub-1 push."),gain:L("约 3–6 秒（消最差 case）","~3–6s (removes worst cases)"),drills:[L("L2E case 专项","L2E case drills")],notYet:L("L2C 高级公式","Advanced L2C algs")}},
+  {when:{methods:["free"],ans:{yau4:"y"},avgMax:120,avgMin:70},rec:{t:L("Yau5 可选试，不必强转","Yau5 optional — don't force it"),why:L("五阶 Yau 优势比四阶小，纯 freeslice reduction 能到 sub-1。你四阶会 Yau 可以试，但别反复横跳。","Yau's edge is smaller on 5x5; freeslice reduction reaches sub-1. Try it since you Yau on 4x4, but don't flip-flop."),gain:L("不确定，看个人","Uncertain, personal"),drills:[L("试 100 把再决定","Trial 100 solves, then decide")],notYet:L("反复换方法","Repeated method switches")}}],
+ bandRecs:[
+  {t:L("中心 bar 构建 + 唯一 parity","Center bars + the one parity"),why:L("找块成本。","Search cost."),gain:L("可靠性","Reliability"),drills:[L("只做中心","Centers-only")],notYet:L("Yau5","Yau5")},
+  {t:L("freeslice 存储 + 基础 L2E","Freeslice storage + basic L2E"),why:L("棱占 50%+。","Edges are 50%+."),gain:L("15–30 秒","15–30s"),drills:[L("慢拧找第三块","Slow solves, find 3rd piece early")],notYet:L("全 L2C","Full L2C")},
+  {t:L("中心效率或配棱 lookahead（看 split）","Centers or edge lookahead (by split)"),why:L("中心 40–50 / 棱 60 / 三阶 20 是典型。","Typical: centers 40–50 / edges 60 / 3x3 20."),gain:L("10–20 秒","10–20s"),drills:[L("分段计时","Split timing")],notYet:L("换方法","Method switch")},
+  {t:L("L2E 全套 + L2C 换位子 case","Full L2E + L2C commutators"),why:L("最后四棱停顿。","L4E pauses."),gain:L("3–6 秒","3–6s"),drills:[L("L4C case 学习","L4C case study")],notYet:L("高级中心公式","Advanced center algs")},
+  {t:L("复盘效率：中心解法 + 配棱预设","Recon efficiency: centers + pairing setups"),why:L("lookahead 密度。","Lookahead density."),gain:L("5–10 秒","5–10s"),drills:[L("慢拧 lookahead","Slow-solve lookahead")],notYet:L("—","—")},
+  {t:L("个人化复盘","Personalized recon"),why:L("精英边际。","Elite marginal."),gain:L("边际","Marginal"),drills:[L("复盘","Recon")],notYet:L("—","—")}],
+ links:[[L("大魔方 Yau","Big-cube Yau"),"/big_cube/yau.html"]]},
+{id:"mega",name:L("五魔方 Megaminx","Megaminx"),unit:"s",
+ bands:[[999,"2:30+"],[150,"1:30–2:30"],[90,"1:00–1:30"],[60,"50–60"],[50,"<50"]],
+ methods:[["lbl","层先 / 即兴 S2L","LBL / improvised S2L"],["balint","Bálint S2L","Bálint S2L"],["west","Westlund / Yu S2L","Westlund / Yu S2L"]],
+ questions:[
+  {id:"ll",q:L("顶层 LL 怎么处理？","Last layer?"),opts:[["begin","新手重复公式","Beginner repeats"],["4lllsub","4LLL 子集","4LLL subset"],["4lll","全 4LLL","Full 4LLL"],["pll","部分 PLL","Partial PLL"]]},
+  {id:"s2lshare",q:L("S2L 占整把一半以上吗？","S2L over half the solve?"),opts:[["y","是","Yes"],["n","不是","No"]],when:{avgMax:150}},
+  {id:"insert",q:L("配对插入只用三阶式角度吗？","Pair inserts only 3x3-style angles?"),opts:[["y","只用三阶式","3x3-style only"],["n","多角度","Multi-angle"]],when:{avgMax:90}}],
+ rules:[
+  {when:{methods:["lbl"]},rec:{t:L("固定 S2L 顺序 + 4LLL 结构","Fixed S2L order + 4LLL structure"),why:L("固定顺序本身就是升级——砍掉搜索。LL 改 EO→CO→EP→CP，CP 用换位子入门。","Fixed order itself is the upgrade — it cuts searching. LL as EO→CO→EP→CP, CP via commutators."),gain:L("约 20–40 秒","~20–40s"),drills:[L("固定顺序 S2L 不计时走通","Fixed-order S2L walkthroughs"),L("4LLL 子集专项","4LLL subset drills")],notYet:L("PLL / OLL 公式集","PLL / OLL sets")}},
+  {when:{ans:{s2lshare:"y"}},rec:{t:L("S2L 效率专项","S2L efficiency work"),why:L("S2L 约占整把一半，是默认嫌疑人。三阶式插入、转体、停车块都在浪费。","S2L is ~half the solve — default suspect. 3x3-style inserts, rotations, parking pieces waste time."),gain:L("约 15–30 秒","~15–30s"),drills:[L("只拧到 LL 前停（S2L-only）","S2L-only solves, stop at LL"),L("多种插入角度练习","Insert-variety drills")],notYet:L("全 PLL","Full PLL")}},
+  {when:{ans:{ll:"4lllsub"},avgMax:90},rec:{t:L("补全 CO（16）+ CP，顺手学易 PLL","Complete CO (16) + CP; easy PLLs opportunistically"),why:L("LL 识别停顿；PLL 比 OLL 值钱（EO/CO 本来就快）。","LL recognition pauses; PLL beats OLL value since EO/CO are already fast."),gain:L("LL 补全约 3–6 秒","LL completion ~3–6s"),drills:[L("按子集刷 LL case","LL drills by subset")],notYet:L("全 OLL（260）","Full OLL (260)")}},
+  {when:{avgMax:60},rec:{t:L("扩 PLL 子集 + 多角度插入","Expand PLL subset + multi-angle inserts"),why:L("sub-50 左右开始 one-look PLL 是社区常态；2LLL（411）连顶尖都几乎没人用，别当目标。","One-look PLL learning starts ~sub-50; 2LLL (411) is used by almost nobody — don't target it."),gain:L("约 4–8 秒","~4–8s"),drills:[L("S2L-2 + LL 连练","S2L-2 + LL combined drills")],notYet:L("2LLL","2LLL")}}],
+ bandRecs:[
+  {t:L("固定 S2L 顺序 + 4LLL","Fixed S2L order + 4LLL"),why:L("搜索成本。","Search cost."),gain:L("20–40 秒","20–40s"),drills:[L("S2L 走通","S2L walkthroughs")],notYet:L("PLL","PLL")},
+  {t:L("S2L 解法效率","S2L solution efficiency"),why:L("S2L 占一半。","S2L is half."),gain:L("15–30 秒","15–30s"),drills:[L("S2L-only","S2L-only solves")],notYet:L("全 PLL","Full PLL")},
+  {t:L("补全 4LLL + S2L lookahead","Complete 4LLL + S2L lookahead"),why:L("识别停顿。","Recognition pauses."),gain:L("5–10 秒","5–10s"),drills:[L("慢速 S2L 盯下一对","Slow S2L tracking next pair")],notYet:L("全 OLL","Full OLL")},
+  {t:L("PLL 子集扩张","PLL subset expansion"),why:L("PLL > OLL 价值。","PLL > OLL value."),gain:L("4–8 秒","4–8s"),drills:[L("PLL 子集专项","PLL subset drills")],notYet:L("2LLL","2LLL")},
+  {t:L("补全 PLL（如果接近）+ 精英 S2L 复盘","Finish PLL if close + elite S2L recon"),why:L("识别+TPS 天花板。","Recognition + TPS ceiling."),gain:L("2–5 秒","2–5s"),drills:[L("复盘","Recon review")],notYet:L("全 OLL（除非精英且无聊）","Full OLL unless elite and bored")}],
+ links:[]},
+{id:"pyra",name:L("金字塔 Pyraminx","Pyraminx"),unit:"s",
+ bands:[[999,"15+"],[15,"10–15"],[10,"7–10"],[7,"5–7"],[5,"3.5–5"],[3.5,"<3.5"]],
+ methods:[["lbl","LBL 层先","LBL"],["l4e","L4E（V-first）","L4E (V-first)"],["key","Keyhole（top-first）","Keyhole (top-first)"],["both","双系统按打乱选","Both families, choose by scramble"]],
+ questions:[
+  {id:"cn",q:L("色中立吗？","Colour neutral?"),opts:[["y","是","Yes"],["n","否","No"]],when:{avgMin:5}},
+  {id:"plan",q:L("观察能计划多少？","Inspection planning depth?"),opts:[["tips","只有尖","Tips only"],["v","尖 + V/顶","Tips + V/top"],["full","整把","Full solve"]]},
+  {id:"pause",q:L("停顿在哪？","Where's the pause?"),opts:[["first","第一步","First step"],["recog","识别公式","Case recognition"],["tips","尖","Tips"]]}],
+ rules:[
+  {when:{methods:["lbl"],avgMax:15},rec:{t:L("学直觉 L4E 或 Keyhole，二选一","Intuitive L4E or Keyhole — pick one"),why:L("整层底面步数太重。两个家族都比 LBL 强，按口味选；同时开始全色中立。","Full bottom layer is move-heavy. Both families beat LBL; pick by taste. Start full CN."),gain:L("约 2–4 秒","~2–4s"),drills:[L("V 构建专项","V-building drills"),L("强制颜色局","Forced-colour sessions")],notYet:L("WO / Nutella","WO / Nutella")}},
+  {when:{ans:{plan:"tips"},avgMax:10},rec:{t:L("观察计划尖+V，预判 L4E case","Plan tips+V, predict L4E case"),why:L("一把只有 10–15 步，0.5 秒停顿就是 sub-5 的 10%。识别/计划 > TPS。","Solves are 10–15 moves; a 0.5s pause is 10% of sub-5. Planning > TPS."),gain:L("约 1.5–3 秒","~1.5–3s"),drills:[L("开始前喊出 L4E case","Call the L4E case before starting")],notYet:L("同时学所有 top-first 系统","All top-first systems at once")}},
+  {when:{methods:["l4e","key"],avgMax:7},rec:{t:L("补第二个家族，按打乱选系统","Add the second family, choose by scramble"),why:L("单系统有坏打乱。V-first 补 Keyhole/WO，top-first 补 L4E。参考门槛：1-Flip ~sub-10、WO ~sub-8、Nutella ~sub-7。","One family has bad scrambles. V-first adds Keyhole/WO; top-first adds L4E. Thresholds: 1-Flip ~sub-10, WO ~sub-8, Nutella ~sub-7."),gain:L("约 0.7–1.5 秒","~0.7–1.5s"),drills:[L("观察时决定 V 还是 top 并说理由","Decide V vs top in inspection, justify")],notYet:L("—","—")}},
+  {when:{ans:{cn:"n"},avgMax:7},rec:{t:L("色中立是 sub-5 的近必需品","CN is near-mandatory sub-5"),why:L("四个面都能起手，坏打乱减半。","Starting on any face halves bad scrambles."),gain:L("约 0.5–1 秒","~0.5–1s"),drills:[L("强制颜色局","Forced-colour sessions")],notYet:L("新公式集（识别先瞬时）","New sets before instant recognition")}}],
+ bandRecs:[
+  {t:L("5 个 L3E case + 观察计划中心","5 L3E cases + plan centers"),why:L("搜索成本。","Search cost."),gain:L("3–6 秒","3–6s"),drills:[L("只练观察计划","Inspection-planning reps")],notYet:L("L4E 全套","Full L4E")},
+  {t:L("直觉 L4E 或 Keyhole + 色中立","Intuitive L4E or Keyhole + CN"),why:L("LBL 步数重。","LBL is move-heavy."),gain:L("2–4 秒","2–4s"),drills:[L("V 构建","V-building")],notYet:L("WO/Nutella","WO/Nutella")},
+  {t:L("补全 L4E 分组 + 预判 case","Complete L4E groups + predict case"),why:L("识别停顿。","Recognition pauses."),gain:L("1.5–3 秒","1.5–3s"),drills:[L("逆 setup 刷 case","Inverse-setup case drills")],notYet:L("全 top-first 系统","All top-first systems")},
+  {t:L("双家族按打乱选","Both families by scramble"),why:L("单系统坏打乱。","Single-family bad scrambles."),gain:L("0.7–1.5 秒","0.7–1.5s"),drills:[L("选系统专项","System-choice drills")],notYet:L("—","—")},
+  {t:L("整把计划 + 尖融入 regrip","Full-solve planning + tips in regrips"),why:L("观察深度。","Inspection depth."),gain:L("0.5–1 秒","0.5–1s"),drills:[L("ao50 追踪（方差大）","Track ao50 (huge variance)")],notYet:L("识别未瞬时先加公式","Algs before instant recognition")},
+  {t:L("个人化复盘","Personalized recon"),why:L("执行+打乱运气。","Execution + scramble luck."),gain:L("边际","Marginal"),drills:[L("复盘","Recon")],notYet:L("—","—")}],
+ links:[[L("Pyraminx corner-first","Pyraminx corner-first"),"/pyraminx/corner_first_intro.html"],[L("Pyraminx V-first 公式","Pyraminx V-first algs"),"/pyraminx/v_first_alg.html"]]},
+{id:"skewb",name:L("斜转 Skewb","Skewb"),unit:"s",
+ bands:[[999,"20+"],[20,"12–20"],[12,"8–12"],[8,"5–8"],[5,"3.5–5"],[3.5,"<3.5"]],
+ methods:[["beg","Sarah Beginner","Sarah Beginner"],["int","Sarah Intermediate","Sarah Intermediate"],["adv","Sarah Advanced（部分组）","Sarah Advanced (partial)"],["ns","NS / 全 Advanced","NS / full Advanced"]],
+ questions:[
+  {id:"cn",q:L("起手颜色？","Starting colours?"),opts:[["one","一色","One"],["two","两对色","Two opposite"],["full","全色中立","Full CN"]]},
+  {id:"plan",q:L("观察计划好第一层吗？","Plan first layer in inspection?"),opts:[["y","能","Yes"],["n","不能","No"]],when:{avgMax:20}},
+  {id:"pause",q:L("停顿在哪？","Where's the pause?"),opts:[["layer","第一层","First layer"],["recog","识别","Recognition"],["centers","中心","Centers"]]}],
+ rules:[
+  {when:{methods:["beg"],avgMax:20},rec:{t:L("学 Sarah Intermediate（11+4 case）","Sarah Intermediate (11+4 cases)"),why:L("层后最多 2 个公式，平均步数约 30→26。同时开始观察计划第一层（≤7 步，平均 <5）。","At most 2 algs after layer; ~30→26 moves. Start planning layer in inspection (≤7 moves, avg <5)."),gain:L("约 3–6 秒","~3–6s"),drills:[L("Intermediate case 专项","Intermediate case drills"),L("计划层、近闭眼执行","Plan layer, execute near-blind")],notYet:L("Advanced 134","Advanced 134")}},
+  {when:{ans:{plan:"n"},avgMax:12},rec:{t:L("第一层观察计划 + 对色中立","Layer planning + opposite-colour CN"),why:L("任意色第一层 ≤6 步。sub-10 只靠 Intermediate 就能到，计划是关键。","Any-colour layer ≤6 moves. Sub-10 is reachable on Intermediate alone; planning is key."),gain:L("约 2–4 秒","~2–4s"),drills:[L("层步数审计：同打乱重拧更短","Layer move-count audit"),L("强制颜色局","Forced-colour sessions")],notYet:L("Intermediate 识别未瞬时先学 Advanced","Advanced before instant Intermediate recognition")}},
+  {when:{methods:["int"],avgMax:8},rec:{t:L("按组学 Advanced，先学高覆盖组","Advanced by groups, high-coverage first"),why:L("前约 40 case 覆盖约 29% 的把，其余 fallback Intermediate——这是设计成部分覆盖的公式集。","First ~40 cases cover ~29% of solves, fallback Intermediate otherwise — designed as partial coverage."),gain:L("约 1–2.5 秒","~1–2.5s"),drills:[L("Advanced 分组专项","Advanced group drills"),L("拧层时预判 case","Predict case during layer")],notYet:L("NS / EG / TCLL","NS / EG / TCLL")}},
+  {when:{methods:["adv"],avgMax:5},rec:{t:L("补全 Advanced 或把慢 case 换 NS 公式","Complete Advanced or swap slow cases to NS"),why:L("sledge 组合公式慢的地方用 NS 优化公式替换；观察计划层+预判 case。","Replace slow sledge-compositions with NS optimized algs; plan layer + predict case."),gain:L("约 0.5–1.2 秒","~0.5–1.2s"),drills:[L("观察预判专项","Inspection prediction drills")],notYet:L("TCLL/EG（Advanced 未全）","TCLL/EG before full Advanced")}}],
+ bandRecs:[
+  {t:L("sledge/hedge 双向自动 + 拧层不只是面","Sledge/hedge automatic both ways; layer not just face"),why:L("层要带相邻中心正确。","Layer includes adjacent centers."),gain:L("5–10 秒","5–10s"),drills:[L("sledge/hedge 执行专项","Sledge/hedge execution drills")],notYet:L("Intermediate case","Intermediate cases")},
+  {t:L("Sarah Intermediate","Sarah Intermediate"),why:L("层后公式数减半。","Halves post-layer algs."),gain:L("3–6 秒","3–6s"),drills:[L("case 专项","Case drills")],notYet:L("Advanced","Advanced")},
+  {t:L("层计划 + 对色中立 + 识别瞬时","Layer planning + opposite CN + instant recognition"),why:L("sub-10 靠 Intermediate 可达。","Sub-10 on Intermediate alone."),gain:L("2–4 秒","2–4s"),drills:[L("强制颜色","Forced colours")],notYet:L("全 Advanced","Full Advanced")},
+  {t:L("Advanced 分组","Advanced groups"),why:L("两次识别变一次。","Two recognitions become one."),gain:L("1–2.5 秒","1–2.5s"),drills:[L("分组专项","Group drills")],notYet:L("NS/EG","NS/EG")},
+  {t:L("NS 替换慢 case","NS replacements for slow cases"),why:L("执行速度。","Execution speed."),gain:L("0.5–1.2 秒","0.5–1.2s"),drills:[L("预判专项","Prediction drills")],notYet:L("TCLL","TCLL")},
+  {t:L("EG/TCLL 好 case + 整把计划","EG/TCLL good cases + full planning"),why:L("精英边际。","Elite marginal."),gain:L("边际","Marginal"),drills:[L("ao50/100","ao50/100 tracking")],notYet:L("—","—")}],
+ links:[[L("Sarah Beginner","Sarah Beginner"),"/skewb/sarah_beginner.html"],[L("Sarah Intermediate","Sarah Intermediate"),"/skewb/sarah_intermediate.html"],[L("Sarah Advanced","Sarah Advanced"),"/skewb/sarah_advanced.html"]]},
+{id:"clock",name:L("魔表 Clock","Clock"),unit:"s",
+ bands:[[999,"20+"],[20,"15–20"],[15,"10–15"],[10,"7–10"],[7,"5.5–7"],[5.5,"4.5–5.5"],[4.5,"3.5–4.5"],[3.5,"<3.5"]],
+ methods:[["flip","Flip 新手/优化 flip","Flip / optimized flip"],["7flip","7-Simul Flip","7-Simul Flip"],["tommy","Tommy 7-Simul（不翻面）","Tommy 7-Simul no-flip"],["other7","其他 7-Simul","Other 7-Simul"]],
+ questions:[
+  {id:"memoN",q:L("观察记几个数？","Numbers memorized in inspection?"),opts:[["0","0","0"],["13","1–3","1–3"],["4","4","4"],["56","5–6","5–6"],["78","7–8","7–8"]],when:{methods:["7flip","tommy","other7"]}},
+  {id:"memoT",q:L("记数通常花多久？","Memo time usually?"),opts:[["8","<8 秒","<8s"],["812","8–12 秒","8–12s"],["1215","12–15 秒","12–15s"],["over","常超观察","Often over inspection"]],when:{methods:["7flip","tommy","other7"]}},
+  {id:"err",q:L("最常毁把的是？","What ruins solves?"),opts:[["memo","记错数","Memo error"],["pin","按错针","Wrong pin"],["pinky","小指/底轮慢","Slow pinky/bottom dial"],["match","目测对齐停顿","Visual matching pause"],["regrip","regrip/翻面","Regrip/flip"]]},
+  {id:"pinkyOk",q:L("愿意用小指转底轮吗？","Willing to use pinkies on bottom dials?"),opts:[["y","愿意","Yes"],["n","不愿意","No"],["u","不确定","Unsure"]],when:{methods:["flip"]}}],
+ rules:[
+  {when:{methods:["flip"],avgMax:15},rec:{t:L("转 7-Simul：选 Tommy 还是 7-Simul Flip","Switch to 7-Simul: Tommy vs 7-Simul Flip"),why:L("flip 有天花板，目标 sub-6 就别再优化 flip。愿意练小指→Tommy 不翻面（记 6 个数）；不想碰底轮→7-Simul Flip（翻一次面）。12 秒左右开始学合理，头几周变慢正常。","Flip has a ceiling; for sub-6 stop optimizing it. Pinkies OK → Tommy no-flip (6 numbers); avoid bottom dials → 7-Simul Flip. Starting ~12s is reasonable."),gain:L("8–12 秒段通常降 2–5 秒","Often 2–5s from the 8–12s range"),drills:[L("记数和执行分开练","Memo and execution drilled separately"),L("固定针序 7 步肌肉记忆","Fixed pin sequence muscle memory")],notYet:L("同时学 Tommy 和 7-Simul Flip","Both Tommy and 7-Simul Flip at once")}},
+  {when:{ans:{memoT:"1215"}},rec:{t:L("记数专项先于执行专项","Memo drills before execution drills"),why:L("记数 >12 秒说明观察在挤压执行。固定编码（带符号数/字母/低音节词）选一种。","Memo >12s squeezes execution. Pick one encoding: signed numbers, letters, or low-syllable words."),gain:L("约 0.5–1.5 秒 + 少 DNF","~0.5–1.5s + fewer DNFs"),drills:[L("只记数不拧，记完核对","Memo-only reps, verify before solving")],notYet:L("靠加量解决记错","More volume to fix memo errors")}},
+  {when:{ans:{err:"memo"},methods:["7flip","tommy","other7"]},rec:{t:L("换编码/记数顺序，别只加量","Change encoding/memo order, not just volume"),why:L("记错频繁是编码问题不是量的问题。","Frequent memo errors are an encoding problem, not volume."),gain:L("少 DNF","Fewer DNFs"),drills:[L("记数-only 核对练习","Memo-only verification reps")],notYet:L("记全部 14 步（那是盲拧魔表）","Memorizing all 14 moves (that's BLD clock)")}},
+  {when:{ans:{err:"pinky"},methods:["tommy"]},rec:{t:L("隔离练底轮 ±1..±6","Isolate bottom-dial turns ±1..±6"),why:L("小指步是 Tommy 的执行瓶颈。若长期硬约束，评估 7-Simul Flip。","Pinky moves are Tommy's execution bottleneck. If a hard constraint, evaluate 7-Simul Flip."),gain:L("约 0.3–1 秒","~0.3–1s"),drills:[L("底轮双向 ±1 到 ±6","Bottom wheels ±1..±6 both directions")],notYet:L("sub-5 前按打乱选方法","Scramble-based method choice before sub-5")}},
+  {when:{ans:{err:"match"},methods:["7flip"]},rec:{t:L("多记数：6 个 → 8 个","Memorize more: 6 → 8 numbers"),why:L("目测对齐停顿靠把直觉步也记下来消除。","Visual matching pauses vanish when intuitive moves are memorized too."),gain:L("约 0.5–1 秒","~0.5–1s"),drills:[L("只练第 4–7 步（用观察记的值）","Moves 4–7 only from inspection values")],notYet:L("学第二套完整方法","A second full method")}},
+  {when:{methods:["tommy","7flip"],avgMax:5.5},rec:{t:L("零/skip 识别 + 执行微优化","Zero/skip recognition + execution micro-opt"),why:L("sub-5.5 后收益在 skip 识别和无停顿执行。","Sub-5.5 gains are skip recognition and pause-free execution."),gain:L("零点几秒","Tenths"),drills:[L("观察找零","Zero-spotting in inspection"),L("视频/split 找最慢一步","Video/splits for slowest move")],notYet:L("按打乱换方法（双方法未自动前）","Method selection by scramble before both automatic")}}],
+ bandRecs:[
+  {t:L("固定针序+角序，练对齐不只对 12","Fixed pin/corner order; matching, not just to 12"),why:L("理解针和轮。","Understanding pins and wheels."),gain:L("15–30%","15–30%"),drills:[L("同序列 25 把不即兴","25 solves, same sequence, no improvisation")],notYet:L("7-Simul","7-Simul")},
+  {t:L("同序列自动化，减少底轮","Automate sequence, reduce bottom-wheel use"),why:L("角前停顿。","Pauses before corners."),gain:L("10–20%","10–20%"),drills:[L("每天 10–25 把定序","10–25 fixed-order solves/day")],notYet:L("双 7-Simul 同学","Both 7-Simuls at once")},
+  {t:L("选分支转 7-Simul","Choose branch, switch to 7-Simul"),why:L("flip 天花板。","Flip ceiling."),gain:L("2–5 秒","2–5s"),drills:[L("记数分开练","Separate memo drills")],notYet:L("继续优化 flip 冲 sub-6","Optimizing flip toward sub-6")},
+  {t:L("记数编码固定 + 弱针转换专项","Fixed encoding + weakest pin transition"),why:L("记数错误/算术慢。","Memo errors / slow arithmetic."),gain:L("0.5–1.5 秒","0.5–1.5s"),drills:[L("记数计时","Timed memo")],notYet:L("记 14 步","14-move memo")},
+  {t:L("记数进 15 秒观察内 + 弱步专项","Memo inside inspection + weakest-move drills"),why:L("观察速度。","Inspection speed."),gain:L("0.3–0.8 秒","0.3–0.8s"),drills:[L("弱针转换专项","Weak pin-transition drills")],notYet:L("—","—")},
+  {t:L("多记直觉步 + skip 识别","Memorize intuitive moves + skip recognition"),why:L("对齐停顿。","Matching pauses."),gain:L("0.3–0.7 秒","0.3–0.7s"),drills:[L("零识别","Zero recognition")],notYet:L("—","—")},
+  {t:L("打乱级优化 + 硬件调校","Scramble-level opt + hardware setup"),why:L("边际执行差。","Marginal execution."),gain:L("零点几秒","Tenths"),drills:[L("高量计时练习","High-volume timed practice")],notYet:L("—","—")},
+  {t:L("比赛模拟，记数可靠性","Comp sim, memo reliability"),why:L("压力下一致性。","Consistency under pressure."),gain:L("边际","Marginal"),drills:[L("比赛格式","Comp format")],notYet:L("—","—")}],
+ links:[[L("Clock 新手闯关","Clock beginner quiz"),"/clock/beginner_quiz/"],[L("7-Simul 闯关","7-Simul quiz"),"/clock/7simul_quiz/"],[L("7-Simul 入门","7-Simul intro"),"/clock/7simul_intro.html"]]},
+{id:"sq1",name:L("SQ1","Square-1"),unit:"s",
+ bands:[[999,"60+"],[60,"40–60"],[40,"25–40"],[25,"18–25"],[18,"13–18"],[13,"10–13"],[10,"8–10"],[8,"<8"]],
+ methods:[["beg","Vandenbergh 新手","Beginner Vandenbergh"],["int","Vandenbergh 中级（全 EO/CP）","Intermediate (full EO/CP)"],["adv","高级 cubeshape，无 CSP","Advanced cubeshape, no CSP"],["csp","CSP","CSP"],["lin","Lin / PBL","Lin / PBL"]],
+ questions:[
+  {id:"eocp",q:L("全 EO 和全 CP 会吗？","Full EO and CP?"),opts:[["none","都不会","Neither"],["eo","只有 EO","EO only"],["bothslow","都会但识别慢","Both, slow recognition"],["both","都流畅","Both fluent"]],when:{avgMin:13}},
+  {id:"parity",q:L("parity 怎么处理？","Parity handling?"),opts:[["long","长 parity 公式","Long parity alg"],["adjopp","相邻/相对 parity EP","Adj/opp parity EP"],["cp","CP parity","CP parity"],["csp","CSP 已解","CSP solves it"]],when:{methods:["beg","int","adv"]}},
+  {id:"stage",q:L("哪阶段最久/停顿最大？","Longest stage / biggest pause?"),opts:[["shape","Cubeshape","Cubeshape"],["eocp","EO/CP","EO/CP"],["ep","EP","EP"],["parity","Parity","Parity"],["recog","阶段间识别","Between-stage recognition"]]},
+  {id:"ep",q:L("EP 会多少？","EP coverage?"),opts:[["basic","只有 adj/adj、opp/opp","Adj/adj, opp/opp only"],["sub","基础子集 U/O/W/Z/H","Basic U/O/W/Z/H"],["many","很多常见 case","Many common"],["most","大部分无 parity EP","Most parity-free"],["full","全 EP","Full EP"]],when:{avgMax:25}}],
+ rules:[
+  {when:{ans:{eocp:"none"},avgMin:25},rec:{t:L("先学全 EO + 全 CP","Full EO + full CP first"),why:L("EO 7 case、CP 8 case，小公式集大收益。CSP 之前先把这个补完。","EO 7 cases, CP 8 cases — small sets, big gain. Before CSP."),gain:L("约 2–5 秒","~2–5s"),drills:[L("阶段训练器：先认 case 再动手","Stage trainer: recognize before turning")],notYet:L("CSP / 全 EP","CSP / full EP")}},
+  {when:{ans:{stage:"shape"},avgMin:18},rec:{t:L("高级 cubeshape 先于 CSP","Advanced cubeshape before CSP"),why:L("形状认不稳就 CSP 追踪会过载。先 scallop-kite 和常见形状对。","CSP tracing on unrecognized shapes overloads. Scallop-kite and common pairs first."),gain:L("30–60 秒段约 3–8 秒","~3–8s in 30–60s range"),drills:[L("只练 cubeshape：动手前喊出两边形状","Cubeshape-only: name both shapes first")],notYet:L("冷门最优 cubeshape case","Rare optimal-cubeshape cases")}},
+  {when:{methods:["adv"],avgMax:18,avgMin:10},rec:{t:L("学 CSP","Learn CSP"),why:L("13–18 秒、形状识别可靠时，CSP 消掉长 parity 并把 EP 限在无 parity 子集。sub-13 没 CSP 时 CSP 通常比补 parity EP 值。","At 13–18s with reliable shapes, CSP removes long parity and restricts EP. Sub-13 without CSP, CSP beats completing parity EP."),gain:L("约 1–3 秒 + 方差变小","~1–3s + lower variance"),drills:[L("按形状家族一个个学追踪","Tracing by shape family"),L("CSP 训练器","CSP trainer")],notYet:L("背全部 parity EP（CSP 后用不上）","All parity EP (useless after CSP)")}},
+  {when:{ans:{parity:"cp"}},rec:{t:L("CP parity 不是长期解，转向 CSP","CP parity isn't the long game — go CSP"),why:L("除非明确拒绝 CSP，否则 CP parity 是绕路。相邻/相对 parity EP 可作过渡。","Unless rejecting CSP outright, CP parity is a detour. Adj/opp parity EP is a fine interim."),gain:L("长期 1–3 秒","1–3s long-term"),drills:[L("CSP 追踪入门","CSP tracing basics")],notYet:L("深挖 CP parity","Deep CP parity")}},
+  {when:{ans:{stage:"ep"},avgMax:18},rec:{t:L("按频率扩 EP 家族","Expand EP by frequency/family"),why:L("EP 按 M2 类 + U-perm 类组合理解，不是 99 个孤立公式。","EP as M2-like + U-perm-like components, not 99 isolated algs."),gain:L("约 2–4 秒（基础→常见）","~2–4s basic→common"),drills:[L("按频率排的 EP 训练器，练识别","Frequency-sorted EP trainer, recognition focus")],notYet:L("全 EP（EO/CP 和 cubeshape 未稳前）","Full EP before EO/CP + cubeshape solid")}},
+  {when:{methods:["csp"],avgMax:10},rec:{t:L("全/近全无 parity EP + 观察计划更深","Full parity-free EP + deeper inspection planning"),why:L("sub-10 全 EP 开始值。观察计划到 cubeshape+CO 甚至 EO。","Sub-10 full EP pays. Plan through cubeshape+CO, into EO."),gain:L("约 0.5–1.5 秒","~0.5–1.5s"),drills:[L("EP 识别计时即执行","Timed EP recognition → execute")],notYet:L("因平台期换 Lin/PBL（先定位瓶颈）","Switching to Lin/PBL for a plateau")}}],
+ bandRecs:[
+  {t:L("只练 cubeshape + adj/adj、opp/opp、一个 parity","Cubeshape-only + adj/adj, opp/opp, one parity"),why:L("形状识别。","Shape recognition."),gain:L("可靠性","Reliability"),drills:[L("cubeshape-only 打乱","Cubeshape-only scrambles")],notYet:L("CSP","CSP")},
+  {t:L("全 EO/CP + U-perm EP","Full EO/CP + U-perm EP"),why:L("重复单交换太慢。","Repeated single swaps are slow."),gain:L("2–5 秒","2–5s"),drills:[L("阶段训练器","Stage trainer")],notYet:L("CSP","CSP")},
+  {t:L("scallop-kite/常见形状对 + 高频 EP","Scallop-kite/common pairs + frequent EP"),why:L("cubeshape 路线长。","Long cubeshape routes."),gain:L("3–8 秒","3–8s"),drills:[L("形状对识别","Shape-pair recognition")],notYet:L("全 EP","Full EP")},
+  {t:L("CO 一眼 + EO/CP 识别速度 + EP 家族","One-look CO + EO/CP recognition + EP families"),why:L("阶段间停顿。","Between-stage pauses."),gain:L("2–4 秒","2–4s"),drills:[L("阶段过渡专项","Transition drills")],notYet:L("CP parity 深挖","Deep CP parity")},
+  {t:L("CSP（形状可靠时）","CSP (when shapes reliable)"),why:L("parity 成本。","Parity cost."),gain:L("1–3 秒","1–3s"),drills:[L("追踪专项","Tracing drills")],notYet:L("全部 parity EP","All parity EP")},
+  {t:L("CSP 追踪进观察 + 扩无 parity EP","CSP tracing in inspection + expand EP"),why:L("追踪速度。","Tracing speed."),gain:L("1–2 秒","1–2s"),drills:[L("观察追踪计时","Timed inspection tracing")],notYet:L("—","—")},
+  {t:L("全无 parity EP + CP 保块","Full parity-free EP + CP preservation"),why:L("一眼识别。","One-look recognition."),gain:L("0.5–1.5 秒","0.5–1.5s"),drills:[L("EP 识别计时","EP recognition timing")],notYet:L("—","—")},
+  {t:L("最优 cubeshape + 深观察计划","Optimal cubeshape + deep planning"),why:L("精英边际。","Elite marginal."),gain:L("边际","Marginal"),drills:[L("比赛模拟","Comp sim")],notYet:L("—","—")}],
+ links:[[L("SQ1 新手","SQ1 beginner"),"/sq1/beginner/"],[L("CSP 教程","CSP tutorial"),"/sq1/csp/"],[L("CSP 训练器","CSP trainer"),"/sq1/csp_trainer/"],[L("SQ1 进阶","SQ1 advanced"),"/sq1/advanced/"]]},
+{id:"fmc",name:L("最少步 FMC","FMC"),unit:"moves",
+ bands:[[999,"45+"],[45,"38–45"],[38,"33–38"],[33,"30–33"],[30,"27–30"],[27,"25–27"],[25,"23–25"],[23,"<23"]],
+ methods:[["speed","速拧方法硬拧","Speedsolving method"],["block","Blockbuilding","Blockbuilding"],["blockins","Blockbuilding + insertion","Blockbuilding + insertions"],["dr","EO / DR","EO / DR"],["htr","EO / DR / HTR","EO / DR / HTR"]],
+ questions:[
+  {id:"eo",q:L("EO 查几个轴、通常几步？","EO axes checked / typical length?"),opts:[["one","一个轴","One axis"],["two","两个轴","Two axes"],["three56","三轴，通常 5–6","Three axes, 5–6"],["three35","三轴，通常 3–5","Three axes, 3–5"]],when:{methods:["dr","htr","blockins"]}},
+  {id:"drcum",q:L("到 DR 累计通常几步？","Typical cumulative at DR?"),opts:[["none","不用 DR","No DR"],["14","14+","14+"],["1213","12–13","12–13"],["11","11","11"],["10","≤10","≤10"]],when:{methods:["dr","htr"]}},
+  {id:"subset",q:L("能判断 DR subset 好坏吗？","Evaluate DR subset quality?"),opts:[["n","不能","No"],["after","到 DR 后能","After reaching DR"],["during","选 trigger 时能","While choosing trigger"]],when:{methods:["dr","htr"]}},
+  {id:"backup",q:L("多久有保底解？","Safe backup by when?"),opts:[["none","没有保底","No backup"],["45","45 分钟后","After 45 min"],["30","30 分钟后","After 30 min"],["20","20 分钟内","Within 20 min"]]},
+  {id:"fail",q:L("最常丢步在哪？","Where do you lose moves?"),opts:[["eo","EO 选得差","Bad EO choice"],["drlong","DR 太长","DR too long"],["subset","DR 好但 subset 差","Good DR, bad subset"],["htr","HTR 太长","HTR too long"],["finish","收尾/insertion","Finish/insertion"],["time","没时间","Running out of time"],["write","写错/验证错","Writing/verification errors"]]}],
+ rules:[
+  {when:{ans:{fail:"write"}},rec:{t:L("验证协议优先于一切省步技巧","Verification protocol outranks move-saving"),why:L("写错一把 = 全部白费。固定检查流程：逆打乱验证、步数复核。","One writing error wastes everything. Fixed check: inverse-scramble verify, recount."),gain:L("消 DNF","Eliminates DNFs"),drills:[L("每把强制验证清单","Mandatory verification checklist")],notYet:L("新技巧","New techniques")}},
+  {when:{ans:{backup:"none"}},rec:{t:L("先建立保底解纪律","Backup-solution discipline first"),why:L("优化 40 分钟没写保底是 FMC 第一大忌。20–30 分钟内先落一个有效解。","Optimizing 40 min with nothing written is FMC's cardinal sin. Bank a valid solve by 20–30 min."),gain:L("消 DNF/崩盘","Eliminates blow-ups"),drills:[L("15–20 分钟找不到 DR≤12 就切 blockbuilding 保 <35","No DR ≤12 by 15–20 min → cut to blocks, protect <35")],notYet:L("DR bounding","DR bounding")}},
+  {when:{methods:["speed","block"],avgMin:38},rec:{t:L("Blockbuilding + 三角 insertion","Blockbuilding + 3-corner insertions"),why:L("38+ 先别上 DR/HTR。2x2x2→2x2x3、多起点、premove、留三角 skeleton。","Above 38, skip DR/HTR. 2x2x2→2x2x3, multiple starts, premoves, 3-corner skeletons."),gain:L("约 5–15 步","~5–15 moves"),drills:[L("20 分钟只练到三角 skeleton","20-min attempts to 3-corner skeleton only"),L("动手前列 5 个起点","List 5 starts before committing")],notYet:L("正式 DR/HTR","Formal DR/HTR")}},
+  {when:{ans:{eo:"one"}},rec:{t:L("EO 三轴全查","Check EO on all three axes"),why:L("EO 通常 6+ 步说明轴没查全。目标 EO ≤5。","EO at 6+ means axes unchecked. Target EO ≤5."),gain:L("约 2–4 步","~2–4 moves"),drills:[L("EO-only：每轴找全部 ≤5 的 EO","EO-only: all EOs ≤5 per axis")],notYet:L("高级 HTR","Advanced HTR")}},
+  {when:{ans:{drcum:"14"}},rec:{t:L("RZP + DR trigger 识别","RZP + DR trigger recognition"),why:L("DR 累计 14+ 是搜索问题不是 subset 问题。分开记 EO/RZP/DR 累计。","DR 14+ is a search problem, not subset. Track EO/RZP/DR cumulative separately."),gain:L("约 2–4 步","~2–4 moves"),drills:[L("给 EO 找 DR，记累计+subset","Given EO, find DR, record cumulative+subset")],notYet:L("subset 专项 HTR 清单","Subset HTR checklists")}},
+  {when:{ans:{fail:"subset"}},rec:{t:L("Subset 感知选路线：别拿第一个 DR","Subset-aware routing: don't take first DR"),why:L("10 步 DR 进坏 subset 不如 11–12 步进好 subset。时间允许至少比两条 EO/DR 路线。","A 10-move DR into a bad subset loses to 11–12 into a good one. Compare ≥2 routes."),gain:L("约 1–3 步","~1–3 moves"),drills:[L("生成 3 个 DR，预判哪个收尾最好","Generate 3 DRs, predict best finish")],notYet:L("冷门 HTR subset","Obscure HTR subsets")}},
+  {when:{methods:["htr"],avgMax:27},rec:{t:L("NISS HTR + DR 末步变体 + slice 收尾","NISS HTR + DR variations + slice finishes"),why:L("27 以下线性 HTR 是瓶颈。EO/RZP/DR 后都试 NISS。","Below 27, linear-only HTR bottlenecks. Try NISS after EO/RZP/DR."),gain:L("约 0.5–2 步","~0.5–2 moves"),drills:[L("同一 DR 线性 vs NISS 对比","Same DR linear vs NISS")],notYet:L("DR bounding（EO/RZP/DR/HTR 未稳前）","DR bounding before basics solid")}}],
+ bandRecs:[
+  {t:L("Blockbuilding + skeleton + 验证","Blockbuilding + skeleton + verification"),why:L("无可靠 skeleton 系统。","No reliable skeleton system."),gain:L("5–15 步","5–15 moves"),drills:[L("三角 skeleton 专项","3-corner skeleton drills")],notYet:L("DR/HTR","DR/HTR")},
+  {t:L("多起点 + 三角 insertion","Multiple starts + 3-corner insertions"),why:L("只试一个起点。","Committing to first start."),gain:L("2–5 步","2–5 moves"),drills:[L("列 5 起点","List 5 starts")],notYet:L("HTR","HTR")},
+  {t:L("三轴 EO + EO 型 blockbuilding","3-axis EO + EO-based blocks"),why:L("EO 未系统化。","EO unsystematic."),gain:L("2–4 步","2–4 moves"),drills:[L("EO-only 训练","EO-only trainer")],notYet:L("DR bounding","DR bounding")},
+  {t:L("RZP + 常见 DR trigger","RZP + common DR triggers"),why:L("DR 搜索慢。","Slow DR search."),gain:L("2–4 步","2–4 moves"),drills:[L("EO→DR 专项","EO→DR drills")],notYet:L("冷门 subset","Obscure subsets")},
+  {t:L("Subset 识别 + 常见 subset HTR trigger","Subset ID + common-subset HTR triggers"),why:L("subset 选择差。","Poor subset selection."),gain:L("1–3 步","1–3 moves"),drills:[L("按 subset 的 DR 状态训练","DR-state trainer by subset")],notYet:L("DR bounding","DR bounding")},
+  {t:L("NISS 多点 + HTR 变体 + slice","Multi-point NISS + HTR variations + slice"),why:L("路线选择。","Route selection."),gain:L("0.5–2 步","0.5–2 moves"),drills:[L("线性 vs NISS 对比","Linear vs NISS")],notYet:L("—","—")},
+  {t:L("Subset HTR 清单 + DR 变体 + 时间分配","Subset HTR checklists + DR variations + time mgmt"),why:L("一小时内找最优路线。","Finding optimal route in the hour."),gain:L("0.5–1 步","0.5–1 move"),drills:[L("限时路线管理","Time-boxed route management")],notYet:L("放弃 blockbuilding 保底","Abandoning block backup")},
+  {t:L("DR bounding + 穷举候选管理","DR bounding + exhaustive candidate mgmt"),why:L("精英边际。","Elite marginal."),gain:L("边际","Marginal"),drills:[L("赛后与最优路线复盘","Post-attempt optimal-route review")],notYet:L("—","—")}],
+ links:[[L("FMC 闯关","FMC quiz"),"/fmc/quiz/"],[L("DR/HTR 训练器","DR/HTR trainer"),"/fmc/dr_htr_trainer/"],[L("DR 教程","DR tutorial"),"/fmc/dr.html"]]},
+{id:"fto",name:L("FTO","FTO"),unit:"s",
+ bands:[[999,"90+"],[90,"60–90"],[60,"45–60"],[45,"35–45"],[35,"28–35"],[28,"22–28"],[22,"17–22"],[17,"<17"]],
+ methods:[["beg","新手 / 未完整 Bencisco","Beginner / incomplete Bencisco"],["3look","Bencisco 3-look（PF+TL+LT）","Bencisco 3-look (PF+TL+LT)"],["2look","Bencisco 2-look（PF+TCP）","Bencisco 2-look (PF+TCP)"],["1lpart","部分 1L3T","Partial 1L3T"],["1lfull","全 1L3T","Full 1L3T"]],
+ questions:[
+  {id:"tcp",q:L("TCP 18 个会多少？","TCP cases known (of 18)?"),opts:[["none","不会","None"],["few","几个","A few"],["group","一组","One group"],["slow","全会但识别慢","All, slow recognition"],["fluent","全会且流畅","All fluent"]],when:{methods:["3look","2look"]}},
+  {id:"pf",q:L("PF 怎么做？","Pair Formation?"),opts:[["2flip","直觉，常踩 2-flip","Intuitive, often 2-flip"],["avoid","直觉，避开 2-flip","Intuitive, avoids 2-flip"],["cases","会常见 PF case","Common PF cases"],["opf","用 OPF","OPF"]],when:{methods:["3look","2look","1lpart"]}},
+  {id:"stage",q:L("最大瓶颈阶段？","Biggest bottleneck stage?"),opts:[["early","First Center/F2T","First Center/F2T"],["l2c","L2C","L2C"],["lbt","LBT","LBT"],["l3t","PF/TCP/L3T","PF/TCP/L3T"],["recog","阶段间识别","Between-stage recognition"]]},
+  {id:"l2clbt",q:L("L2C/LBT 公式子集？","L2C/LBT alg subsets?"),opts:[["none","都不会","Neither"],["common","常见 case","Common cases"],["ext"," extensive 子集","Extensive subsets"]],when:{avgMax:60}}],
+ rules:[
+  {when:{methods:["beg"]},rec:{t:L("学 Bencisco 结构 + sledge/hedge","Bencisco structure + sledge/hedge"),why:L("先可靠完赛：First Center→F2T→Second Center→L2C→LBT→L3T。","Reliable completion first: FC→F2T→SC→L2C→LBT→L3T."),gain:L("约 30–60%","~30–60%"),drills:[L("First Center + F2T 分开练","FC + F2T separately")],notYet:L("TCP","TCP")}},
+  {when:{ans:{stage:"l2c"}},rec:{t:L("L2C 常见 case 先于 1L3T","Common L2C cases before 1L3T"),why:L("35–60 秒段 L2C/LBT 停顿通常比 L3T 更贵。","At 35–60s, L2C/LBT pauses usually cost more than L3T."),gain:L("40–70 秒段约 3–8 秒","~3–8s in 40–70s range"),drills:[L("L2C-only 训练，记步数和时间","L2C-only trainer, log moves+time")],notYet:L("1L3T","1L3T")}},
+  {when:{methods:["3look"],avgMax:45,avgMin:28},rec:{t:L("学 TCP 18，转 2-look","Learn TCP 18, go 2-look"),why:L("3-look L3T 约 25.7 步+3 次识别，2-look 约 18.9 步+2 次。先认 A/B/C：黄顶绿前，右条=A、左条=B、没条=C。","3-look L3T ≈25.7 moves+3 recognitions; 2-look ≈18.9+2. A/B/C: yellow top, green front — right bar=A, left bar=B, no bar=C."),gain:L("sub-45 通常 3–6 秒","Often 3–6s at sub-45"),drills:[L("TCP 按角组练（顺/逆/原地）","TCP by corner group"),L("PF→TCP 过渡连练","PF→TCP transitions")],notYet:L("1L3T（PF+TCP 流畅前）","1L3T before fluent PF+TCP")}},
+  {when:{ans:{pf:"2flip"}},rec:{t:L("先修 PF 的 2-flip 陷阱","Fix PF 2-flip trap first"),why:L("PF 常踩 2-flip 时，扩 L2C 公式收益被吃掉。","Frequent 2-flip eats gains from expanding L2C."),gain:L("约 1–3 秒","~1–3s"),drills:[L("PF-only：分类 flip 数、避 2-flip","PF-only: classify flips, avoid 2-flip")],notYet:L("OPF（普通 PF 未稳前）","OPF before solid PF")}},
+  {when:{methods:["2look"],avgMin:28},rec:{t:L("瓶颈多半在早期 Bencisco/lookahead，不是缺 1L3T","Bottleneck is early Bencisco/lookahead, not missing 1L3T"),why:L("2-look 流畅但 >28 秒，先查 L2C/LBT 和阶段过渡。","Fluent 2-look but >28s: check L2C/LBT and transitions first."),gain:L("lookahead 约 2–5 秒","Lookahead ~2–5s"),drills:[L("慢拧时提前喊下一 triple/center","Name next triple/center while solving current")],notYet:L("全 1L3T（179 case）","Full 1L3T (179 cases)")}},
+  {when:{methods:["2look","1lpart"],avgMax:22},rec:{t:L("按家族系统学 1L3T","Systematic 1L3T by family"),why:L("1L3T 约 13.2 步+1 次识别，比 2-look 少约 5.7 步。识别停顿 >1 秒的 case 实际不比 2-look 快。","1L3T ≈13.2 moves+1 recognition, ~5.7 fewer than 2-look. Cases with >1s recognition aren't actually faster."),gain:L("识别瞬时后约 1–3 秒","~1–3s once recognition instant"),drills:[L("1L3T 家族训练，识别超时就 fallback 2-look","Family trainer with recognition cutoff")],notYet:L("随机背 1L3T","Random-order 1L3T")}}],
+ bandRecs:[
+  {t:L("Bencisco 结构","Bencisco structure"),why:L("块/orbit 理解。","Piece/orbit understanding."),gain:L("30–60%","30–60%"),drills:[L("分阶段练","Stage drills")],notYet:L("TCP","TCP")},
+  {t:L("中心分阶段 + LBT 标准插入","Centers by stage + standard LBT inserts"),why:L("L2C/LBT 低效。","L2C/LBT inefficiency."),gain:L("5–15 秒","5–15s"),drills:[L("LBT-only","LBT-only")],notYet:L("1L3T","1L3T")},
+  {t:L("First Center/F2T 计划 + L2C case","FC/F2T planning + L2C cases"),why:L("早期步数。","Early move count."),gain:L("3–8 秒","3–8s"),drills:[L("记 split","Track splits")],notYet:L("1L3T","1L3T")},
+  {t:L("TCP 18 转 2-look","TCP 18 → 2-look"),why:L("L3T 三次识别。","Three L3T recognitions."),gain:L("3–6 秒","3–6s"),drills:[L("TCP 分组","TCP by group")],notYet:L("1L3T","1L3T")},
+  {t:L("PF case + TCP 识别 + L2C/LBT 常见公式","PF cases + TCP recognition + L2C/LBT commons"),why:L("识别停顿。","Recognition pauses."),gain:L("2–4 秒","2–4s"),drills:[L("PF/TCP 分开刷识别","Separate PF/TCP recognition")],notYet:L("全 1L3T","Full 1L3T")},
+  {t:L("OPF + backwards L2C + 过渡 lookahead","OPF + backwards L2C + transition lookahead"),why:L("lookahead。","Lookahead."),gain:L("2–5 秒","2–5s"),drills:[L("慢拧喊下一块","Name next piece slow solves")],notYet:L("全 1L3T 一次背完","Full 1L3T in one go")},
+  {t:L("1L3T 按家族","1L3T by family"),why:L("L3T 步数 vs 识别。","L3T moves vs recognition."),gain:L("1–3 秒","1–3s"),drills:[L("识别超时 fallback","Recognition cutoff fallback")],notYet:L("—","—")},
+  {t:L("全 1L3T 流畅 + 深 lookahead","Full 1L3T fluency + deep lookahead"),why:L("精英边际。","Elite marginal."),gain:L("边际","Marginal"),drills:[L("比赛模拟","Comp sim")],notYet:L("—","—")}],
+ links:[[L("FTO 教程","FTO tutorial"),"/fto/tutorial/"],[L("FTO 公式集","FTO algorithms"),"/fto/algorithms/"]]},
+{id:"3bld",name:L("三阶盲拧 3BLD","3BLD"),unit:"s",
+ bands:[[999,"3:00+"],[180,"2:00–3:00"],[120,"1:30–2:00"],[90,"1:00–1:30"],[60,"45–60"],[45,"35–45"],[35,"28–35"],[28,"22–28"],[22,"<22"]],
+ methods:[["opop","OP / OP（Old Pochmann 角+棱）","OP/OP"],["m2op","M2 / OP","M2/OP"],["m2oroz","M2 / Orozco 角","M2/Orozco corners"],["3corner","3-style 角 + M2 棱","3-style corners + M2 edges"],["3full","全 3-style（角+棱）","Full 3-style"]],
+ questions:[
+  {id:"optimal",q:L("3-style 公式是 optimal 的吗？","Are your 3-style algs optimal?"),opts:[["opt","是，BLDDB optimal/balance","Yes, BLDDB optimal/balance"],["setup","自己 setup 凑的","Self-made setups"],["mixed","一部分 optimal","Partly optimal"]],when:{methods:["3corner","3full"]}},
+  {id:"floating",q:L("会 floating buffer / LTCT 吗？","Floating buffers / LTCT?"),opts:[["y","会","Yes"],["n","不会","No"]],when:{methods:["3full"],avgMax:40}},
+  {id:"memo",q:L("Memo 系统？","Memo system?"),opts:[["pairs","字母对（letter pairs）","Letter pairs"],["image","字母对+图像","Pairs + images"],["audio","音频 memo 分工","Audio memo split"],["slow","memo 是主要耗时","Memo is main cost"]]},
+  {id:"success",q:L("成功率大约？","Success rate?"),opts:[["low","<50%","<50%"],["mid","50–80%","50–80%"],["high",">80%",">80%"]]},
+  {id:"parity",q:L("Parity / 翻棱扭角处理？","Parity / flip-twist handling?"),opts:[["basic","基础处理","Basic"],["fluent","流畅","Fluent"],["weak","经常在这里 DNF","Frequent DNF here"]]}],
+ rules:[
+  {when:{ans:{success:"low"}},rec:{t:L("先修成功率，再谈速度","Fix success rate before speed"),why:L("成功率 <50% 时换方法只会更低。先定位 DNF 类型：memo 错、执行错、parity。","Below 50% success, switching methods lowers it further. Classify DNFs: memo, execution, parity."),gain:L("成功率先到 70%+","Success to 70%+ first"),drills:[L("每把记录 DNF 原因","Log every DNF cause"),L("降速执行、memo 复核一遍","Slower execution, memo double-check")],notYet:L("换方法/学新公式集","Method switch / new sets")}},
+  {when:{methods:["opop"],avgMax:150},rec:{t:L("M2/OP：最便宜的一次大提升（或直跳 Orozco）","M2/OP: cheapest big jump (or skip to Orozco)"),why:L("社区两派：目标 sub-2~sub-1 走 M2/OP 很值；确定冲 sub-40 内，M2 的 DF buffer 以后要扔，可 OP 后直上 UF/UFR Orozco。","Two camps: sub-2~sub-1 target → M2/OP pays; committed sub-40 → DF buffer gets discarded, consider straight to UF/UFR Orozco."),gain:L("M2/OP 通常 sub-1 可达","M2/OP makes sub-1 reachable"),drills:[L("M2 特殊 case（DF/UB 等）专项","M2 special cases drills")],notYet:L("Orozco 棱（会 M2 就别学）","Orozco edges if you know M2")}},
+  {when:{methods:["m2op"],avgMax:75},rec:{t:L("角转 Orozco（UFR buffer），棱保留 M2","Corners to Orozco (UFR), keep M2 edges"),why:L("Orozco 是 3-style 的严格子集（helper 固定），是过渡训练轮，没有切换日。Jack Cai 建议 3-style 角比以为的更早并行学。","Orozco is a strict subset of 3-style (fixed helper) — training wheels with no switch day. Jack Cai: start 3-style corners earlier than you think."),gain:L("M2/Orozco sub-1 明确可行，低 40 有报告","Sub-1 clearly feasible, low-40s reported"),drills:[L("Orozco 角按 helper 家族练","Orozco by helper family")],notYet:L("一次全换 3-style","Switching everything at once")}},
+  {when:{methods:["m2oroz","3corner"],avgMax:60},rec:{t:L("Orozco 逐 pair 替换成 3-style 角","Replace Orozco pair-by-pair with 3-style corners"),why:L("不知道的 pair 用两步 Orozco 兜底。顺序：pure/A-perm 类 → orthogonal → A9 → column/cyclic/Per Specials + 基础 2-twist。","Unknown pairs fall back to 2-step Orozco. Order: pure/A-perm → orthogonal → A9 → column/cyclic/Per Specials + basic 2-twist."),gain:L("每对少一步 setup","One fewer setup per pair"),drills:[L("按 first letter/家族刷，AB/BA 成对","By first letter/family, AB/BA pairs"),L("CustomBLD 限制打乱","CustomBLD restricted scrambles")],notYet:L("背表不懂 commutator 结构","Rote tables without commutator structure")}},
+  {when:{ans:{optimal:"setup"}},rec:{t:L("把自凑公式换成 BLDDB optimal/balance","Replace self-made algs with BLDDB optimal/balance"),why:L("自己 setup 凑的 commutator 通常多 2–4 步且手法差。选 Balance 风格而非 Nightmare，识别和执行平衡。","Self-made setups usually cost 2–4 extra moves with worse finger tricks. Balance style over Nightmare."),gain:L("每对省 2–4 步，sub-40 段约 2–5 秒","2–4 moves/pair, ~2–5s at sub-40"),drills:[L("按家族逐组替换，先角后棱","Replace family by family, corners first"),L("AB/BA 成对刷","AB/BA paired drilling")],notYet:L("Floating/LTCT（optimal 未齐前）","Floating/LTCT before optimal set complete")}},
+  {when:{methods:["3full"],ans:{floating:"n"},avgMax:28},rec:{t:L("Floating buffer / LTCT（sub-25 后再碰）","Floating / LTCT (after sub-25)"),why:L("BLDDB 建议 floating 放 sub-25 后。28–35 段先把 basic 818 刷流畅——原话 basic 够 sub-30 甚至 sub-20。","BLDDB: floating after sub-25. At 28–35, fluency in basic 818 first — it suffices for sub-30, even sub-20."),gain:L("进阶件约 1–3 秒","Advanced pieces ~1–3s"),drills:[L("按 BLDDB 推荐 floating 顺序","BLDDB floating order")],notYet:L("full parity 技巧（basic 未流畅前）","Full parity tricks before basic fluency")}},
+  {when:{ans:{memo:"slow"}},rec:{t:L("Memo progression：图像 + 音频分工","Memo progression: images + audio split"),why:L("字母对图像化提速；最后记的用音频、最先执行，减少保持负担。方法再快 memo 慢也白搭。","Image-based pairs; audio for last-memoed/first-executed. Fast method can't save slow memo."),gain:L("视 memo 占比 3–10 秒","3–10s depending on memo share"),drills:[L("字母对图像表补全","Complete letter-pair image list"),L("memo-only 计时","Memo-only timing")],notYet:L("只刷执行","Execution-only grinding")}},
+  {when:{ans:{parity:"weak"}},rec:{t:L("Parity/翻扭专项","Parity / flip-twist drills"),why:L("在这里 DNF 说明处理没自动化。单独刷 parity case 和 2-flip/2-twist。","DNFs here mean it's not automatic. Drill parity cases and 2-flip/2-twist separately."),gain:L("成功率 + 数秒","Success rate + seconds"),drills:[L("限制打乱只出 parity","Restricted scrambles, parity only")],notYet:L("新公式集","New sets")}}],
+ bandRecs:[
+  {t:L("OP/OP 先学会盲，成功率优先","OP/OP, learn to blind, success first"),why:L("先能稳定完赛。","Stable finishes first."),gain:L("可靠性","Reliability"),drills:[L("字母对 memo 表","Letter-pair memo list")],notYet:L("M2（OP 未稳前）","M2 before OP stable")},
+  {t:L("M2/OP","M2/OP"),why:L("最便宜大提升。","Cheapest big jump."),gain:L("sub-1 可达","Sub-1 reachable"),drills:[L("M2 特殊 case","M2 special cases")],notYet:L("Orozco 棱","Orozco edges")},
+  {t:L("M2/OP 流畅或角转 Orozco","Fluent M2/OP or Orozco corners"),why:L("角是下一步。","Corners next."),gain:L("5–15 秒","5–15s"),drills:[L("Orozco 家族","Orozco families")],notYet:L("一次全换","All-at-once switch")},
+  {t:L("Orozco 角 + 3-style 角并行","Orozco + parallel 3-style corners"),why:L("逐 pair 替换。","Pair-by-pair replacement."),gain:L("5–10 秒","5–10s"),drills:[L("AB/BA 成对","AB/BA pairs")],notYet:L("背表不懂结构","Rote without structure")},
+  {t:L("3-style 角补全，棱转 3-style","Complete corner 3-style, edges to 3-style"),why:L("棱顺序：half slice-plane → M-interchange → U/E/S → A9/B9/orthogonal + 2-flip。","Edges: half slice-plane → M-interchange → U/E/S → A9/B9/orthogonal + 2-flip."),gain:L("3–8 秒","3–8s"),drills:[L("棱按家族","Edge families")],notYet:L("Floating","Floating")},
+  {t:L("Optimal 公式齐 + memo 提速","Optimal algs complete + memo speed"),why:L("basic 818 够 sub-30。","Basic 818 suffices sub-30."),gain:L("2–5 秒","2–5s"),drills:[L("memo-only 计时","Memo-only timing")],notYet:L("LTCT/full parity","LTCT/full parity")},
+  {t:L("Basic 流畅度 + 识别速度","Basic fluency + recognition speed"),why:L("执行停顿。","Execution pauses."),gain:L("1–3 秒","1–3s"),drills:[L("限制打乱刷弱家族","Restricted scrambles, weak families")],notYet:L("—","—")},
+  {t:L("Floating/LTCT/full parity","Floating/LTCT/full parity"),why:L("sub-25 后进阶件。","Advanced pieces after sub-25."),gain:L("1–3 秒","1–3s"),drills:[L("BLDDB floating 顺序","BLDDB floating order")],notYet:L("—","—")},
+  {t:L("个人化：memo 极限 + 执行 TPS","Personalized: memo ceiling + TPS"),why:L("精英边际。","Elite marginal."),gain:L("边际","Marginal"),drills:[L("比赛模拟 Bo5","Bo5 comp sim")],notYet:L("—","—")}],
+ links:[[L("3BLD Progression 教程","3BLD progression"),"/3bld/progression.html"],[L("M2/OP","M2/OP"),"/3bld/m2op.html"],[L("Orozco 角","Orozco corners"),"/3bld/orozco.html"],[L("Memo","Memo"),"/3bld/memo.html"]]}
+];
+function bandIndex(ev,avg){for(var i=0;i<ev.bands.length;i++){if(avg>ev.bands[i][0])return i;}return ev.bands.length-1;}
+function ruleMatch(when,st){
+ if(when.methods&&when.methods.indexOf(st.method)<0)return false;
+ if(when.avgMax!==undefined&&st.avg>when.avgMax)return false;
+ if(when.avgMin!==undefined&&st.avg<when.avgMin)return false;
+ if(when.ans){for(var k in when.ans){if(st.answers[k]!==when.ans[k])return false;}}
+ return true;
+}
+function recommend(st){
+ var ev=null;for(var i=0;i<EVENTS.length;i++)if(EVENTS[i].id===st.event)ev=EVENTS[i];
+ if(!ev)return null;
+ var bi=bandIndex(ev,st.avg);
+ var rec=null,src="band";
+ for(var j=0;j<ev.rules.length;j++){if(ruleMatch(ev.rules[j].when,st)){rec=ev.rules[j].rec;src="rule";break;}}
+ if(!rec)rec=ev.bandRecs[bi];
+ var nextBand=(bi+1<ev.bandRecs.length)?ev.bandRecs[bi+1]:null;
+ return {event:ev,band:bi,bandLabel:ev.bands[bi][1],rec:rec,src:src,nextBand:nextBand};
+}
+function visibleQuestions(ev,st){
+ return ev.questions.filter(function(q){
+  if(!q.when)return true;
+  if(q.when.methods&&q.when.methods.indexOf(st.method)<0)return false;
+  if(q.when.avgMax!==undefined&&st.avg>q.when.avgMax)return false;
+  if(q.when.avgMin!==undefined&&st.avg<q.when.avgMin)return false;
+  return true;
+ }).slice(0,4);
+}
+/*ENGINE_END*/
+</script>
+<script>
+var lang=0; // 0 zh 1 en
+var UI={
+ title:["进步顾问 Progression Advisor","Progression Advisor"],
+ sub:["选项目、报水平、选方法，回答几个追问，给你下一步练什么。规则写死、基于社区 progression 调研，不是 AI 聊天；收益是典型区间，不是承诺。","Pick an event, level and method, answer a few follow-ups, get your next step. Hardcoded rules from community progression research — not AI chat. Gains are typical ranges, not promises."],
+ foot:["数据来源：CubeSkills/J Perm progression、SpeedSolving 论坛与 wiki、BLDDB、Sarah Strong、CubingPro 站内教程等。平均指 Ao12 以上稳定平均，FMC 指 mean。换方法通常先慢 1–3 周。","Sources: CubeSkills/J Perm progressions, SpeedSolving forum & wiki, BLDDB, Sarah Strong, CubingPro tutorials. Averages = stable Ao12+; FMC = mean. Method switches usually slow you 1–3 weeks first."],
+ qEvent:["你想研究哪个项目？","Which event?"],
+ qLevel:["你现在平均多少？","Your current average?"],
+ levelHint:["选最接近的区间，或在下面填准确平均（秒；FMC 填步数）。","Pick the closest band, or enter exact average below (seconds; FMC = moves)."],
+ custom:["准确平均","Exact average"],
+ qGoal:["目标是？","Your goal?"],
+ goalNext:["就告诉我下一步练什么","Just tell me the next step"],
+ goalImprove:["再进步一点（约 5–10%）","Improve a bit (~5–10%)"],
+ goalBand:["进下一个区间","Reach the next band"],
+ goalBig:["大目标（跨两个区间以上）","Big goal (2+ bands)"],
+ qMethod:["你现在用的方法？","Your current method?"],
+ back:["← 上一步","← Back"],
+ result:["你的下一步","Your next step"],
+ bottleneck:["为什么是这一步","Why this step"],
+ gain:["预期收益","Expected gain"],
+ drills:["怎么练","How to practise"],
+ notYet:["先别学","Not yet"],
+ after:["这步稳了之后","After this step"],
+ links:["站内相关页面","On CubingPro"],
+ copy:["复制建议摘要","Copy summary"],
+ copied:["已复制 ✓","Copied ✓"],
+ restart:["重新测","Start over"],
+ cur:["当前","Now"],goal:["目标","Goal"]
+};
+function t(a){return a[lang];}
+var st={event:null,avg:null,goal:null,method:null,answers:{}};
+var step=0, qList=[], qIdx=0;
+var app=document.getElementById("app");
+function ev(){for(var i=0;i<EVENTS.length;i++)if(EVENTS[i].id===st.event)return EVENTS[i];return null;}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function renderChrome(){
+ document.getElementById("title").textContent=t(UI.title);
+ document.getElementById("subtitle").textContent=t(UI.sub);
+ document.getElementById("foot").textContent=t(UI.foot);
+ document.getElementById("langbtn").textContent=lang===0?"EN":"中文";
+ var total=5+qList.length;
+ var cur=step<4?step+1:(step===4?5+qIdx:total);
+ document.getElementById("prog").style.width=Math.round(100*cur/Math.max(total,1))+"%";
+}
+function optsHTML(list,grid){
+ var h='<div class="opts'+(grid?" grid2":"")+'">';
+ list.forEach(function(o,i){h+='<button class="opt" data-i="'+i+'">'+esc(o[0])+(o[1]?'<small>'+esc(o[1])+'</small>':'')+'</button>';});
+ return h+"</div>";
+}
+function bindOpts(fn){
+ var bs=app.querySelectorAll(".opt");
+ bs.forEach(function(b){b.onclick=function(){fn(parseInt(b.dataset.i,10));};});
+}
+function backBtn(){return step>0?'<div class="row"><button class="btn ghost" id="back">'+t(UI.back)+'</button></div>':"";}
+function bindBack(){var b=document.getElementById("back");if(b)b.onclick=function(){goBack();};}
+function goBack(){
+ if(step===5){step=4;qIdx=qList.length-1;if(qIdx<0){step=3;}}
+ else if(step===4){if(qIdx>0)qIdx--;else step=3;}
+ else if(step>0)step--;
+ render();
+}
+function render(){
+ renderChrome();
+ if(step===0){
+  app.innerHTML='<p class="q">'+t(UI.qEvent)+'</p>'+optsHTML(EVENTS.map(function(e){return [t(e.name),""];}),true);
+  bindOpts(function(i){st.event=EVENTS[i].id;st.method=null;st.answers={};step=1;render();});
+ }else if(step===1){
+  var e=ev();
+  var bands=e.bands.map(function(b){return [b[1]+(e.unit==="moves"?" 步":"s"),""];});
+  app.innerHTML='<p class="q">'+t(UI.qLevel)+'</p><p class="qhint">'+t(UI.levelHint)+'</p>'+optsHTML(bands,true)
+   +'<input type="number" id="customAvg" inputmode="decimal" placeholder="'+t(UI.custom)+'">'
+   +'<div class="row"><button class="btn primary" id="customGo">OK</button></div>'+backBtn();
+  bindOpts(function(i){
+   var b=e.bands[i];
+   st.avg=(i===0)?b[0]+30:((b[0]+ (e.bands[i-1]?e.bands[i-1][0]:b[0]*1.5))/2);
+   if(i===e.bands.length-1)st.avg=b[0]*0.85;
+   step=2;render();
+  });
+  document.getElementById("customGo").onclick=function(){
+   var v=parseFloat(document.getElementById("customAvg").value);
+   if(v>0){st.avg=v;step=2;render();}
+  };
+  bindBack();
+ }else if(step===2){
+  var goals=[UI.goalNext,UI.goalImprove,UI.goalBand,UI.goalBig];
+  app.innerHTML='<p class="q">'+t(UI.qGoal)+'</p>'+optsHTML(goals.map(function(g){return [t(g),""];}))+backBtn();
+  bindOpts(function(i){st.goal=["next","improve","band","big"][i];step=3;render();});
+  bindBack();
+ }else if(step===3){
+  var e2=ev();
+  app.innerHTML='<p class="q">'+t(UI.qMethod)+'</p>'+optsHTML(e2.methods.map(function(m){return [t([m[1],m[2]]),""];}))+backBtn();
+  bindOpts(function(i){
+   st.method=e2.methods[i][0];st.answers={};
+   qList=visibleQuestions(e2,st);qIdx=0;
+   step=qList.length?4:5;render();
+  });
+  bindBack();
+ }else if(step===4){
+  var q=qList[qIdx];
+  app.innerHTML='<p class="q">'+esc(t(q.q))+'</p>'+optsHTML(q.opts.map(function(o){return [t([o[1],o[2]]),""];}))+backBtn();
+  bindOpts(function(i){
+   st.answers[q.id]=q.opts[i][0];
+   if(qIdx+1<qList.length)qIdx++;else step=5;
+   render();
+  });
+  bindBack();
+ }else{
+  renderResult();
+ }
+}
+function fmtAvg(e,v){return e.unit==="moves"?(Math.round(v*10)/10)+" "+(lang===0?"步":"moves"):(v>=60?Math.floor(v/60)+":"+String(Math.round(v%60)).padStart(2,"0"):Math.round(v*10)/10+"s");}
+function renderResult(){
+ var r=recommend(st),e=r.event,rec=r.rec;
+ var methodName="";e.methods.forEach(function(m){if(m[0]===st.method)methodName=t([m[1],m[2]]);});
+ var goalTxt={next:t(UI.goalNext),improve:t(UI.goalImprove),band:t(UI.goalBand),big:t(UI.goalBig)}[st.goal];
+ var h='<div class="res"><span class="tag">'+esc(t(e.name))+'</span><span class="tag">'+t(UI.cur)+" "+fmtAvg(e,st.avg)+'</span><span class="tag">'+esc(methodName)+'</span><span class="tag">'+t(UI.goal)+": "+esc(goalTxt)+'</span>';
+ h+='<h2>'+esc(t(rec.t))+'</h2>';
+ h+='<h3>'+t(UI.bottleneck)+'</h3><p>'+esc(t(rec.why))+'</p>';
+ h+='<div class="gain"><b>'+t(UI.gain)+":</b> "+esc(t(rec.gain))+'</div>';
+ h+='<h3>'+t(UI.drills)+'</h3><ul>'+rec.drills.map(function(d){return "<li>"+esc(t(d))+"</li>";}).join("")+"</ul>";
+ if(rec.notYet&&t(rec.notYet)!=="—")h+='<div class="notyet"><b>'+t(UI.notYet)+":</b> "+esc(t(rec.notYet))+"</div>";
+ if(st.goal==="big"&&r.nextBand){
+  h+='<h3>'+t(UI.after)+'</h3><p><b>'+esc(t(r.nextBand.t))+"</b> — "+esc(t(r.nextBand.why))+"</p>";
+ }
+ if(e.links.length){
+  h+='<h3>'+t(UI.links)+'</h3><p>'+e.links.map(function(l){return '<a href="https://cubingpro.com'+l[1]+'">'+esc(t(l[0]))+"</a>";}).join(" · ")+"</p>";
+ }
+ h+='<div class="row"><button class="btn primary" id="copyBtn">'+t(UI.copy)+'</button><button class="btn ghost" id="restartBtn">'+t(UI.restart)+'</button></div>';
+ h+=backBtn()+"</div>";
+ app.innerHTML=h;
+ document.getElementById("copyBtn").onclick=function(){
+  var txt=t(e.name)+" "+fmtAvg(e,st.avg)+" / "+methodName+"\n"+t(rec.t)+"\n"+t(rec.why)+"\n"+t(UI.gain)+": "+t(rec.gain)+"\n"+rec.drills.map(function(d){return "- "+t(d);}).join("\n");
+  if(navigator.clipboard)navigator.clipboard.writeText(txt);
+  this.textContent=t(UI.copied);
+ };
+ document.getElementById("restartBtn").onclick=function(){st={event:null,avg:null,goal:null,method:null,answers:{}};step=0;qList=[];qIdx=0;render();};
+ bindBack();
+}
+document.getElementById("langbtn").onclick=function(){lang=lang===0?1:0;render();};
+render();
+</script>
+<!-- Analytics exclusion guard: ?notrack=1 opts this browser out of GA (?track=1 undoes). -->
+<script>
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.get('notrack') === '1') localStorage.setItem('cubingpro_notrack', '1');
+      if (q.get('track') === '1') localStorage.removeItem('cubingpro_notrack');
+      if (localStorage.getItem('cubingpro_notrack') === '1') return;
+    } catch (e) {}
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-CK6MWC01K0';
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', 'G-CK6MWC01K0');
+  })();
+</script>
+</body>
+</html>

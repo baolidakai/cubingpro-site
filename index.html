@@ -1,283 +1,499 @@
-
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cubing Pro</title>
-<meta name="description" content="Home for competitive speedcubers.">
-<meta name="keywords" content="rubik's cube, cubing, speedcubing, algorithms, algs">
-<!-- Baidu site verification: replace with your code from zhanjiang.baidu.com -->
-<!-- <meta name="baidu-site-verification" content="YOUR_CODE_HERE"> -->
-<link rel="stylesheet" href="static/css/main.css">
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cube Timer - Online Rubik's Cube Timer | Cubing Pro</title>
+<meta name="description" content="Free online cube timer for speedcubing: 3x3 and 2x2 scrambles, fixed 15-second WCA inspection, Ao5/Ao12/Ao100 averages and a scramble net diagram. 魔方计时器在线使用，含15秒观察与平均成绩统计。">
+<meta name="keywords" content="cube timer,rubik's cube timer,online cube timer,speedcube timer,魔方计时器,魔方计时器在线,三阶魔方计时器,二阶魔方计时器,魔方秒表">
+<link rel="canonical" href="https://cubingpro.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cubing Pro">
+<meta property="og:title" content="Cube Timer - Online Rubik's Cube Timer">
+<meta property="og:description" content="Free online cube timer: 3x3 and 2x2 scrambles, 15-second inspection, Ao5/Ao12/Ao100 averages.">
+<meta property="og:url" content="https://cubingpro.com/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Cube Timer - Online Rubik's Cube Timer">
+<meta name="twitter:description" content="Free online cube timer for 3x3 and 2x2 speedcubing, with 15-second inspection and averages.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Cubing Pro Cube Timer",
+"alternateName":"魔方计时器","url":"https://cubingpro.com/","applicationCategory":"UtilitiesApplication",
+"operatingSystem":"Any","browserRequirements":"Requires JavaScript",
+"inLanguage":["en","zh-CN","zh-TW","ja","de","fr","it"],
+"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+"description":"Free online Rubik's cube timer with 3x3 and 2x2 scrambles, fixed 15-second WCA inspection, and Ao5, Ao12, Ao100 and mean statistics."}
+</script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;background:#eef1f6;color:#111;touch-action:manipulation}
+a{text-decoration:none}
+/* site header + sidebar (mirrors static/css/main.css) */
+.site-header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:.8em;padding:.7em 1.2em;background:#fff;border-bottom:1px solid #e9ecef}
+.site-title{font-weight:800;font-size:18px;color:#111}
+#nav-toggle{display:none;font-size:1.3em;line-height:1;background:none;border:1px solid #dee2e6;border-radius:8px;padding:.35em .6em;cursor:pointer;color:#1c1c1e}
+.layout{display:flex;align-items:flex-start}
+#site-nav{width:264px;flex:none;position:sticky;top:57px;max-height:calc(100vh - 57px);overflow-y:auto;padding:1em .8em 2em 1.2em;border-right:1px solid #e9ecef;font-size:.94em;background:#fff}
+.nav-cats,.nav-cats ul{list-style:none;margin:0;padding:0}
+.nav-cats details{margin-bottom:.15em}
+.nav-cats summary{cursor:pointer;padding:.4em .5em;border-radius:6px;font-weight:600;color:#343a40;list-style:none}
+.nav-cats summary::-webkit-details-marker{display:none}
+.nav-cats summary::before{content:"▸ ";color:#868e96;font-size:.85em}
+.nav-cats details[open]>summary::before{content:"▾ "}
+.nav-cats summary:hover{background:#f1f3f5}
+.nav-cats details ul{padding:.15em 0 .5em 1.1em}
+.nav-cats details li a{display:block;padding:.28em .5em;border-radius:6px;color:#495057}
+.nav-cats details li a:hover{background:#f1f3f5;color:#1c1c1e}
+@media(max-width:820px){
+ #nav-toggle{display:inline-block}
+ #site-nav{display:none;position:fixed;top:57px;left:0;bottom:0;z-index:60;width:min(300px,84vw);box-shadow:8px 0 24px rgba(0,0,0,.08);max-height:none}
+ #site-nav.open{display:block}
+}
+/* timer main */
+.timer-main{flex:1;min-width:0;display:flex;flex-direction:column;min-height:calc(100dvh - 57px);user-select:none;-webkit-user-select:none}
+.timer-top{display:flex;align-items:center;gap:10px;padding:12px 16px 0}
+select{font-size:17px;font-weight:700;padding:8px 12px;border:0;border-radius:12px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+#pad{flex:1;display:flex;flex-direction:column;align-items:center;padding:0 16px;cursor:pointer}
+#scramble{margin-top:5vh;font-size:clamp(17px,4.6vw,26px);font-weight:600;text-align:center;line-height:1.55;max-width:900px;min-height:2.6em;word-spacing:.15em}
+#note{font-size:12px;color:#888;margin-top:4px}
+#time{margin:auto;font-size:clamp(72px,18vw,150px);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#time.ready{color:#16a34a}#time.hold{color:#dc2626}#time.inspect{color:#d97706}
+#hint{color:#999;font-size:13px;margin-bottom:10px;text-align:center}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:760px;margin:0 auto;padding:0 16px}
+.card{background:#fff;border-radius:18px;padding:14px;box-shadow:0 1px 5px rgba(0,0,0,.06);min-height:118px;display:flex;align-items:center;justify-content:center}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;text-align:center;width:100%}
+.stats b{display:block;font-size:clamp(19px,5vw,27px);font-variant-numeric:tabular-nums}
+.stats span{font-size:12px;color:#777;font-weight:700;letter-spacing:.06em}
+.bar{display:flex;justify-content:center;gap:8px;padding:14px 10px calc(14px + env(safe-area-inset-bottom));flex-wrap:wrap}
+.bar button{font-size:15px;font-weight:600;padding:10px 16px;border:0;border-radius:999px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.08);cursor:pointer}
+.bar button.on{background:#2563eb;color:#fff}
+#list{max-width:760px;margin:0 auto;width:100%;padding:8px 16px 0;color:#555;font-size:14px;text-align:center;font-variant-numeric:tabular-nums}
 
-</head>
-<body>
+/* ===== Language toggle: big, obvious, site-wide component ===== */
+.lang-wrap{margin-left:auto;position:relative}
+#lang-btn{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:700;
+ padding:9px 16px 9px 11px;border:2px solid #2563eb;border-radius:999px;background:#fff;
+ color:#1d4ed8;cursor:pointer;box-shadow:0 2px 8px rgba(37,99,235,.18);touch-action:manipulation}
+#lang-btn:hover{background:#eff6ff}
+#lang-btn .chev{font-size:12px;transition:transform .15s}
+#lang-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+#lang-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:80;min-width:240px;
+ background:#fff;border:1px solid #e5e7eb;border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,.16);
+ padding:8px;display:none}
+#lang-menu.open{display:block}
+#lang-menu button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+ font-size:16px;font-weight:600;padding:11px 12px;border:0;border-radius:10px;background:none;
+ cursor:pointer;touch-action:manipulation;color:#111}
+#lang-menu button:hover{background:#f1f5f9}
+#lang-menu button .en{margin-left:auto;font-size:12px;color:#94a3b8;font-weight:500}
+#lang-menu button .tick{width:18px;color:#2563eb;font-weight:800;visibility:hidden}
+#lang-menu button.active{background:#eff6ff;color:#1d4ed8}
+#lang-menu button.active .tick{visibility:visible}
+@media(max-width:520px){#lang-btn{font-size:15px;padding:8px 13px 8px 9px}}
+
+.timer-top h1{font-size:20px;margin:0;font-weight:800}
+.seo{max-width:760px;margin:0 auto;width:100%;padding:0 16px 28px;color:#555;font-size:14px;line-height:1.65}
+.seo summary{cursor:pointer;font-weight:700;color:#777;text-align:center;padding:6px}
+.seo h2{font-size:17px;color:#333;margin:14px 0 6px}
+.seo p{margin:6px 0}
+</style></head><body>
 <header class="site-header">
   <button id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">&#9776;</button>
   <a class="site-title" href="./">Cubing Pro</a>
+<div class="lang-wrap"><button id="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language / 语言 / 言語 / Sprache / Langue / Lingua / 언어"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="11" cy="11" r="9.5" fill="#2563eb"/><g fill="none" stroke="#fff" stroke-width="1.5"><ellipse cx="11" cy="11" rx="4.4" ry="9.5"/><path d="M1.8 7.6h18.4M1.8 14.4h18.4M11 1.5v19"/></g><circle cx="19.5" cy="19.5" r="6" fill="#fff" stroke="#2563eb" stroke-width="1.6"/><text x="19.5" y="22.6" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1d4ed8">文</text></svg><span id="lang-cur">English</span><span class="chev">▾</span></button><div id="lang-menu" role="listbox" aria-label="Language"><button role="option" data-lang="en"><span class="tick">✓</span>English<span class="en">English</span></button><button role="option" data-lang="zh-cn"><span class="tick">✓</span>简体中文<span class="en">Simplified Chinese</span></button><button role="option" data-lang="zh-tw"><span class="tick">✓</span>繁體中文<span class="en">Traditional Chinese</span></button><button role="option" data-lang="ja"><span class="tick">✓</span>日本語<span class="en">Japanese</span></button><button role="option" data-lang="de"><span class="tick">✓</span>Deutsch<span class="en">German</span></button><button role="option" data-lang="fr"><span class="tick">✓</span>Français<span class="en">French</span></button><button role="option" data-lang="it"><span class="tick">✓</span>Italiano<span class="en">Italian</span></button><button role="option" data-lang="ko"><span class="tick">✓</span>한국어<span class="en">Korean</span></button></div></div>
 </header>
 <div class="layout">
-  <nav id="site-nav" aria-label="Tutorials"><ul class="nav-cats"><li><details><summary>Timer</summary><ul><li><a href="timer">Rubik&#x27;s Cube Timer</a></li></ul></details></li><li><details><summary>闯关教程 Quiz</summary><ul><li><a href="quiz">闯关教程总览 (195关)</a></li><li><a href="clock/beginner_quiz">Clock 新手闯关</a></li><li><a href="3x3x3/beginner_quiz">三阶新手闯关</a></li><li><a href="2x2x2/beginner_quiz">二阶新手闯关</a></li><li><a href="3x3x3/cfop_quiz">三阶 CFOP 闯关</a></li><li><a href="clock/7simul_quiz">Clock 7-Simul 闯关</a></li><li><a href="fmc/quiz">FMC 闯关</a></li></ul></details></li><li><details><summary>3x3x3 Rubik&#x27;s Cube</summary><ul><li><a href="fmc/dr.html">FMC Domino Reduction</a></li><li><a href="fmc/recon.html">FMC Recon</a></li><li><a href="fmc/theory.html">FMC Theory</a></li><li><a href="3x3x3/oh_pll">OH PLL algorithms</a></li><li><a href="3x3x3/beginner">Beginner tutorial</a></li><li><a href="3x3x3/cfop">CFOP method</a></li><li><a href="3x3x3/cfop_basics">CFOP basics</a></li><li><a href="3x3x3/cross">Cross tutorial</a></li><li><a href="3x3x3/f2l">F2L algorithms</a></li><li><a href="3x3x3/oll">OLL algorithms</a></li><li><a href="3x3x3/roadmap">Progression roadmap</a></li><li><a href="3x3x3/pll">PLL algorithms</a></li><li><a href="3x3x3/oh_cmll">OH CMLL algorithms</a></li><li><a href="3x3x3/cll_vs_cmll">CLL vs CMLL comparison</a></li><li><a href="3x3x3/roux">Roux Method</a></li><li><a href="3x3x3/zb_stepping_stone">VHLS + COLL</a></li><li><a href="fmc/dr_htr_trainer">FMC DR HTR Trainer</a></li><li><a href="3x3x3/beginner_quiz">三阶新手闯关</a></li><li><a href="3x3x3/cfop_quiz">三阶 CFOP 闯关</a></li><li><a href="fmc/quiz">FMC 闯关</a></li></ul></details></li><li><details><summary>2x2x2</summary><ul><li><a href="2x2x2/beginner">2x2 Beginner tutorial</a></li><li><a href="2x2x2/beginner_quiz">二阶新手闯关</a></li><li><a href="2x2x2/eg_intro">EG method</a></li><li><a href="2x2x2/eg_alg">EG algorithms</a></li><li><a href="2x2x2/eg_trainer">EG trainer</a></li></ul></details></li><li><details><summary>Big Cube</summary><ul><li><a href="4x4x4/beginner">4x4 Beginner tutorial</a></li><li><a href="big_cube/yau.html">Yau method</a></li><li><a href="big_cube/l2c_6x6.html">6x6 Last Two Centers</a></li></ul></details></li><li><details><summary>Blindfolded</summary><ul><li><a href="3bld/memo.html">3x3x3 blindfolded memo</a></li><li><a href="3bld/exec_trainer.html">3x3x3 blindfolded exec trainer</a></li><li><a href="3bld/m2op.html">3x3x3 blindfolded with M2 and OP</a></li><li><a href="3bld/orozco.html">3x3x3 blindfolded with Orozco</a></li><li><a href="4bld/u2r2.html">4x4x4 blindfolded with U2 and r2</a></li><li><a href="5bld/u2r2.html">5x5x5 blindfolded with U2 and r2</a></li><li><a href="5bld/trainer.html">5x5x5 blindfolded trainer</a></li></ul></details></li><li><details><summary>Clock</summary><ul><li><a href="clock/beginner_quiz">Clock 新手闯关</a></li><li><a href="clock/7simul_quiz">Clock 7-Simul 闯关</a></li><li><a href="clock/7simul_intro.html">Tommy&#x27;s 7 Simul</a></li><li><a href="clock/7simul_simplified.html">7 Simul Simplified (4 Memo)</a></li><li><a href="clock/7simul_flip_intro.html">7 Simul Flip</a></li><li><a href="clock/7simul_flip_2letter.html">7sf 2-Letter Memo</a></li><li><a href="clock/7simul_flip_improved.html">7sf+ and speed BLD</a></li><li><a href="clock/7simul_flip_theory.html">Why Tommy is optimal</a></li><li><a href="clock/7simul_flip_tool.html">7 Simul Flip Tool</a></li></ul></details></li><li><details><summary>Pyraminx</summary><ul><li><a href="pyraminx/corner_first_intro.html">Corner First method</a></li><li><a href="pyraminx/corner_first_alg.html">Corner First algorithms</a></li><li><a href="pyraminx/v_first_alg.html">V-first algorithms</a></li></ul></details></li><li><details><summary>Skewb</summary><ul><li><a href="skewb/sarah_beginner.html">Sarah&#x27;s Beginner</a></li><li><a href="skewb/sarah_intermediate.html">Sarah&#x27;s Intermediate</a></li><li><a href="skewb/sarah_advanced.html">Sarah&#x27;s Advanced with Trainer</a></li></ul></details></li><li><details><summary>Face-Turning Octahedron (FTO)</summary><ul><li><a href="fto/tutorial">FTO Beginner Tutorial</a></li><li><a href="fto/algorithms">FTO Algorithms</a></li><li><a href="fto/notation">FTO Notation Tutorial</a></li><li><a href="fto/bencisco.html">Bencisco Method &amp; Hardware</a></li></ul></details></li><li><details><summary>Square-1</summary><ul><li><a href="sq1/beginner">SQ1 Beginner Tutorial</a></li><li><a href="sq1/csp">SQ1 Cube Shape Parity (CSP)</a></li><li><a href="sq1/csp_trainer">SQ1 CSP Trainer</a></li><li><a href="sq1/advanced">SQ1 Advanced Tutorial</a></li><li><a href="sq1/ep_sarah">SQ1 EP Algorithms (Sarah)</a></li><li><a href="sq1/ep">SQ1 EP Algorithms</a></li><li><a href="sq1/cube_shape">Cube Shape (WIP)</a></li><li><a href="sq1/eo">EO</a></li><li><a href="sq1/obl">OBL</a></li><li><a href="sq1/trainer">SQ1 Trainer</a></li></ul></details></li><li><details><summary>Competition Tools</summary><ul><li><a href="comp_visualization.html">WCA visualization</a></li></ul></details></li><li><details><summary>Misc</summary><ul><li><a href="game/geoguesser.html">GeoGuesser Tips</a></li><li><a href="game/flag_trainer.html">Flag Trainer</a></li><li><a href="game/turtle_soup.html">海龟汤题库</a></li></ul></details></li></ul></nav>
-  <main class="content">
-    
-
-<div id="lang-toggle" role="group" aria-label="Language toggle"
-     data-title-en="Cubing Pro" data-title-zh-cn="Cubing Pro" data-title-zh-tw="Cubing Pro" data-title-ja="Cubing Pro" data-title-de="Cubing Pro" data-title-fr="Cubing Pro" data-title-it="Cubing Pro" data-title-ko="Cubing Pro">
-  <button id="btn-en" aria-pressed="false">English</button>
-  <button id="btn-zh-cn" aria-pressed="false">简体</button>
-  <button id="btn-zh-tw" aria-pressed="false">繁體</button>
-  <button id="btn-ja" aria-pressed="false">日本語</button>
-  <button id="btn-de" aria-pressed="false">Deutsch</button>
-  <button id="btn-fr" aria-pressed="false">Français</button>
-  <button id="btn-it" aria-pressed="false">Italiano</button>
-  <button id="btn-ko" aria-pressed="false">한국어</button>
+<nav id="site-nav" aria-label="Tutorials"><ul class="nav-cats"><li><details><summary>Timer</summary><ul><li><a href="timer">Rubik&#x27;s Cube Timer</a></li></ul></details></li><li><details><summary>进步顾问 Progression</summary><ul><li><a href="progression">进步顾问 Progression Advisor</a></li></ul></details></li><li><details><summary>闯关教程 Quiz</summary><ul><li><a href="quiz">闯关教程总览 (195关)</a></li><li><a href="clock/beginner_quiz">Clock 新手闯关</a></li><li><a href="3x3x3/beginner_quiz">三阶新手闯关</a></li><li><a href="2x2x2/beginner_quiz">二阶新手闯关</a></li><li><a href="3x3x3/cfop_quiz">三阶 CFOP 闯关</a></li><li><a href="clock/7simul_quiz">Clock 7-Simul 闯关</a></li><li><a href="fmc/quiz">FMC 闯关</a></li></ul></details></li><li><details><summary>3x3x3 Rubik&#x27;s Cube</summary><ul><li><a href="fmc/dr.html">FMC Domino Reduction</a></li><li><a href="fmc/recon.html">FMC Recon</a></li><li><a href="fmc/theory.html">FMC Theory</a></li><li><a href="3x3x3/oh_pll">OH PLL algorithms</a></li><li><a href="3x3x3/beginner">Beginner tutorial</a></li><li><a href="3x3x3/cfop">CFOP method</a></li><li><a href="3x3x3/cfop_basics">CFOP basics</a></li><li><a href="3x3x3/cross">Cross tutorial</a></li><li><a href="3x3x3/f2l">F2L algorithms</a></li><li><a href="3x3x3/oll">OLL algorithms</a></li><li><a href="3x3x3/roadmap">Progression roadmap</a></li><li><a href="3x3x3/pll">PLL algorithms</a></li><li><a href="3x3x3/oh_cmll">OH CMLL algorithms</a></li><li><a href="3x3x3/cll_vs_cmll">CLL vs CMLL comparison</a></li><li><a href="3x3x3/roux">Roux Method</a></li><li><a href="3x3x3/zb_stepping_stone">VHLS + COLL</a></li><li><a href="fmc/dr_htr_trainer">FMC DR HTR Trainer</a></li><li><a href="3x3x3/beginner_quiz">三阶新手闯关</a></li><li><a href="3x3x3/cfop_quiz">三阶 CFOP 闯关</a></li><li><a href="fmc/quiz">FMC 闯关</a></li></ul></details></li><li><details><summary>2x2x2</summary><ul><li><a href="2x2x2/beginner">2x2 Beginner tutorial</a></li><li><a href="2x2x2/beginner_quiz">二阶新手闯关</a></li><li><a href="2x2x2/eg_intro">EG method</a></li><li><a href="2x2x2/eg_alg">EG algorithms</a></li><li><a href="2x2x2/eg_trainer">EG trainer</a></li></ul></details></li><li><details><summary>Big Cube</summary><ul><li><a href="4x4x4/beginner">4x4 Beginner tutorial</a></li><li><a href="big_cube/yau.html">Yau method</a></li><li><a href="big_cube/l2c_6x6.html">6x6 Last Two Centers</a></li></ul></details></li><li><details><summary>Blindfolded</summary><ul><li><a href="3bld/progression.html">3BLD Progression (OP to 3-Style)</a></li><li><a href="3bld/memo.html">3x3x3 blindfolded memo</a></li><li><a href="3bld/exec_trainer.html">3x3x3 blindfolded exec trainer</a></li><li><a href="3bld/m2op.html">3x3x3 blindfolded with M2 and OP</a></li><li><a href="3bld/orozco.html">3x3x3 blindfolded with Orozco</a></li><li><a href="4bld/u2r2.html">4x4x4 blindfolded with U2 and r2</a></li><li><a href="5bld/u2r2.html">5x5x5 blindfolded with U2 and r2</a></li><li><a href="5bld/trainer.html">5x5x5 blindfolded trainer</a></li></ul></details></li><li><details><summary>Clock</summary><ul><li><a href="clock/beginner_quiz">Clock 新手闯关</a></li><li><a href="clock/7simul_quiz">Clock 7-Simul 闯关</a></li><li><a href="clock/7simul_intro.html">Tommy&#x27;s 7 Simul</a></li><li><a href="clock/7simul_simplified.html">7 Simul Simplified (4 Memo)</a></li><li><a href="clock/7simul_flip_intro.html">7 Simul Flip</a></li><li><a href="clock/7simul_flip_2letter.html">7sf 2-Letter Memo</a></li><li><a href="clock/7simul_flip_improved.html">7sf+ and speed BLD</a></li><li><a href="clock/7simul_flip_theory.html">Why Tommy is optimal</a></li><li><a href="clock/7simul_flip_tool.html">7 Simul Flip Tool</a></li></ul></details></li><li><details><summary>Pyraminx</summary><ul><li><a href="pyraminx/corner_first_intro.html">Corner First method</a></li><li><a href="pyraminx/corner_first_alg.html">Corner First algorithms</a></li><li><a href="pyraminx/v_first_alg.html">V-first algorithms</a></li></ul></details></li><li><details><summary>Skewb</summary><ul><li><a href="skewb/sarah_beginner.html">Sarah&#x27;s Beginner</a></li><li><a href="skewb/sarah_intermediate.html">Sarah&#x27;s Intermediate</a></li><li><a href="skewb/sarah_advanced.html">Sarah&#x27;s Advanced with Trainer</a></li></ul></details></li><li><details><summary>Face-Turning Octahedron (FTO)</summary><ul><li><a href="fto/tutorial">FTO Beginner Tutorial</a></li><li><a href="fto/algorithms">FTO Algorithms</a></li><li><a href="fto/notation">FTO Notation Tutorial</a></li><li><a href="fto/bencisco.html">Bencisco Method &amp; Hardware</a></li></ul></details></li><li><details><summary>Square-1</summary><ul><li><a href="sq1/beginner">SQ1 Beginner Tutorial</a></li><li><a href="sq1/csp">SQ1 Cube Shape Parity (CSP)</a></li><li><a href="sq1/csp_trainer">SQ1 CSP Trainer</a></li><li><a href="sq1/advanced">SQ1 Advanced Tutorial</a></li><li><a href="sq1/ep_sarah">SQ1 EP Algorithms (Sarah)</a></li><li><a href="sq1/ep">SQ1 EP Algorithms</a></li><li><a href="sq1/cube_shape">Cube Shape (WIP)</a></li><li><a href="sq1/eo">EO</a></li><li><a href="sq1/obl">OBL</a></li><li><a href="sq1/trainer">SQ1 Trainer</a></li></ul></details></li><li><details><summary>Competition Tools</summary><ul><li><a href="comp_visualization.html">WCA visualization</a></li></ul></details></li><li><details><summary>Misc</summary><ul><li><a href="game/geoguesser.html">GeoGuesser Tips</a></li><li><a href="game/flag_trainer.html">Flag Trainer</a></li><li><a href="game/turtle_soup.html">海龟汤题库</a></li></ul></details></li></ul></nav>
+<main class="timer-main">
+<div class="timer-top"><h1 data-i18n="h1">Cube Timer</h1><select id="event" aria-label="Event"></select></div>
+<div id="pad">
+<div id="scramble"></div><div id="note" data-i18n="note">Random-move scramble (not random-state)</div>
+<div id="time">0.000</div><div id="hint" data-i18n="hint">Press to start the 15s inspection; hold until green, release to start; press again to stop</div>
 </div>
-
-<div id="content-en" style="display:none;">
-  <p>
-    Hi. I'm <a href="https://www.worldcubeassociation.org/persons/2009DENG01" target="_blank"
-      rel="noopener noreferrer">Bowen Deng</a>. I've been
-    speedcubing since 2007.
-  </p>
-
-  <p>
-    My ultimate goal with this site is to sync with the state-of-the-arts for competitive cubings. It's intended as the
-    home for advanced speedcubers to regularly check latest algorithms, learn practical cubing theories, and help make
-    improvement plans.
-  </p>
-
-  <p>
-    Email me at my WCA ID @ gmail.com.
-  </p>
+<div class="cards"><div class="card" id="net"></div>
+<div class="card"><div class="stats">
+<div><span>AO5</span><b id="ao5">–</b></div><div><span>AO12</span><b id="ao12">–</b></div>
+<div><span>AO100</span><b id="ao100">–</b></div><div><span>MEAN</span><b id="mean">–</b></div>
+</div></div></div>
+<div id="list"></div>
+<div class="bar">
+<button id="plus2">+2</button><button id="dnf">DNF</button>
+<button id="del" data-i18n="del">Delete last</button><button id="newScr" data-i18n="newScr">New scramble</button><button id="clear" data-i18n="clear">Clear</button>
 </div>
-
-<div id="content-zh-cn" style="display:none;">
-  <p>
-    你好，我是 <a href="https://www.worldcubeassociation.org/persons/2009DENG01" target="_blank"
-      rel="noopener noreferrer">Bowen Deng</a>。我从2007年开始速拧。
-  </p>
-
-  <p>
-    我建立这个网站的最终目标是与竞速魔方的最新技术同步。它旨在为高级速拧者提供一个平台，定期查看最新的公式，学习实用的魔方理论，并帮助制定改进计划。
-  </p>
-
-  <p>
-    可以通过我的 WCA ID @ gmail.com 给我发邮件。
-  </p>
-</div>
-
-<div id="content-zh-tw" style="display:none;">
-  <p>
-    你好，我是 <a href="https://www.worldcubeassociation.org/persons/2009DENG01" target="_blank"
-      rel="noopener noreferrer">Bowen Deng</a>。我從2007年開始速擰。
-  </p>
-
-  <p>
-    我建立這個網站的最終目標是與競速魔方的最新技術同步。它旨在為高級速擰者提供一個平台，定期查看最新的公式，學習實用的魔方理論，並幫助制定改進計劃。
-  </p>
-
-  <p>
-    可以通過我的 WCA ID @ gmail.com 給我發郵件。
-  </p>
-</div>
-
-<div id="content-ja" style="display:none;">
-  <p>
-    こんにちは、<a href="https://www.worldcubeassociation.org/persons/2009DENG01" target="_blank"
-      rel="noopener noreferrer">Bowen Deng</a> です。2007年からスピードキュービングをしています。
-  </p>
-
-  <p>
-    このサイトの最終目標は、競技キュービングの最先端と同期することです。上級スピードキューバーのためのホームとして、最新のアルゴリズムを定期的にチェックし、実用的なキュービング理論を学び、改善計画を立てる手助けをしたいと思っています。
-  </p>
-
-  <p>
-    連絡は私の WCA ID @ gmail.com までメールでお願いします。
-  </p>
-</div>
-
-<div id="content-de" style="display:none;">
-  <p>
-    Hi, ich bin <a href="https://www.worldcubeassociation.org/persons/2009DENG01" target="_blank"
-      rel="noopener noreferrer">Bowen Deng</a>. Ich bin seit 2007 Speedcuber.
-  </p>
-
-  <p>
-    Mein Ziel mit dieser Website ist es, mit dem aktuellen Stand des Competitive Cubing Schritt zu halten.
-    Sie soll die Heimat für fortgeschrittene Speedcuber sein, um regelmäßig die neuesten Algorithmen zu
-    checken, praktische Cubing-Theorie zu lernen und Verbesserungspläne zu erstellen.
-  </p>
-
-  <p>
-    Schreib mir an meine WCA-ID @ gmail.com.
-  </p>
-</div>
-
-<div id="content-fr" style="display:none;">
-  <p>
-    Salut, je suis <a href="https://www.worldcubeassociation.org/persons/2009DENG01" target="_blank"
-      rel="noopener noreferrer">Bowen Deng</a>. Je fais du speedcubing depuis 2007.
-  </p>
-
-  <p>
-    Mon objectif ultime avec ce site est de rester synchronisé avec l'état de l'art du speedcubing de compétition.
-    Il se veut le point de ralliement des speedcubers avancés pour consulter régulièrement les derniers algorithmes,
-    apprendre la théorie pratique du cubing et élaborer des plans de progression.
-  </p>
-
-  <p>
-    Contactez-moi à mon ID WCA @ gmail.com.
-  </p>
-</div>
-
-<div id="content-it" style="display:none;">
-  <p>
-    Ciao, sono <a href="https://www.worldcubeassociation.org/persons/2009DENG01" target="_blank"
-      rel="noopener noreferrer">Bowen Deng</a>. Faccio speedcubing dal 2007.
-  </p>
-
-  <p>
-    Il mio obiettivo finale con questo sito è rimanere sincronizzato con lo stato dell'arte dello speedcubing
-    competitivo. Vuole essere la casa degli speedcuber avanzati per controllare regolarmente gli ultimi algoritmi,
-    imparare la teoria pratica del cubing e creare piani di miglioramento.
-  </p>
-
-  <p>
-    Scrivimi al mio ID WCA @ gmail.com.
-  </p>
-</div>
-
-<div id="content-ko" style="display:none;">
-  <p>
-    안녕하세요, 저는 <a href="https://www.worldcubeassociation.org/persons/2009DENG01" target="_blank"
-      rel="noopener noreferrer">Bowen Deng</a>입니다. 2007년부터 스피드큐빙을 하고 있습니다.
-  </p>
-
-  <p>
-    이 사이트의 최종 목표는 경쟁 스피드큐빙의 최첨단과 함께 나아가는 것입니다. 상급 스피드큐버들이 최신 알고리즘을 정기적으로 확인하고, 실용적인 큐빙 이론을 배우며, 실력 향상 계획을 세우는 데 도움이 되는 공간이 되고자 합니다.
-  </p>
-
-  <p>
-    연락은 제 WCA ID @ gmail.com으로 메일 주세요.
-  </p>
+<details class="seo"><summary data-i18n="about">About this cube timer</summary><div data-lang-block="en"><h2>Online Rubik's Cube Timer</h2><p>This free online cube timer is built for everyday speedcubing practice. Pick 3x3 or 2x2, read the scramble, and check your setup against the cube net diagram before you start.</p><p>Every attempt follows competition flow: a fixed 15-second inspection countdown, then hold until the timer turns green and release to start. Starting after 15 seconds adds a +2 penalty and after 17 seconds is a DNF, just like a WCA event. Your session is saved in your browser with Ao5, Ao12, Ao100 and mean averages, no sign-up needed.</p></div><div data-lang-block="zh-cn" style="display:none"><h2>魔方计时器在线使用</h2><p>这是一个免费的在线魔方计时器，适合日常速拧练习。选择三阶或二阶，照着打乱公式打乱魔方，开始前可以对照展开图检查打乱是否正确。</p><p>每一把都按比赛流程走：先是固定的15秒观察倒计时，然后按住等计时器变绿，松开开始计时。超过15秒开始记+2罚时，超过17秒记DNF，和WCA比赛规则一致。成绩保存在浏览器本地，自动计算Ao5、Ao12、Ao100和平均成绩，无需注册。</p></div><div data-lang-block="zh-tw" style="display:none"><h2>魔方計時器線上使用</h2><p>這是一個免費的線上魔方計時器，適合日常速解練習。選擇三階或二階，照著打亂公式打亂魔方，開始前可以對照展開圖檢查打亂是否正確。</p><p>每一把都按比賽流程走：先是固定的15秒觀察倒數計時，然後按住等計時器變綠，放開開始計時。超過15秒開始記+2罰時，超過17秒記DNF，和WCA比賽規則一致。成績保存在瀏覽器本地，自動計算Ao5、Ao12、Ao100和平均成績，無需註冊。</p></div><div data-lang-block="ja" style="display:none"><h2>オンライン・キューブタイマー</h2><p>日常のスピードキューブ練習のための無料オンラインタイマーです。3x3か2x2を選んでスクランブル通りに回し、開始前に展開図で状態を確認できます。</p><p>毎回、大会と同じ流れです。固定15秒のインスペクションカウントダウンのあと、タイマーが緑になるまで長押しして離すと計測開始。15秒を過ぎて開始すると+2、17秒を過ぎるとDNFで、WCAのルール通りです。記録はブラウザに保存され、Ao5、Ao12、Ao100、平均が自動計算されます。登録は不要です。</p></div><div data-lang-block="de" style="display:none"><h2>Online Cube-Timer</h2><p>Dieser kostenlose Online-Cube-Timer ist für das tägliche Speedcubing-Training gemacht. Wähle 3x3 oder 2x2, führe den Scramble aus und prüfe den Zustand am Würfelnetz, bevor du startest.</p><p>Jeder Versuch läuft wie im Wettkampf: fester 15-Sekunden-Inspektions-Countdown, dann halten, bis der Timer grün wird, und loslassen zum Starten. Start nach 15 Sekunden bedeutet +2, nach 17 Sekunden DNF, genau wie bei der WCA. Deine Session wird im Browser gespeichert, mit Ao5, Ao12, Ao100 und Mittelwert, ganz ohne Anmeldung.</p></div><div data-lang-block="fr" style="display:none"><h2>Chronomètre de cube en ligne</h2><p>Ce chronomètre de cube en ligne gratuit est fait pour l'entraînement quotidien au speedcubing. Choisissez 3x3 ou 2x2, appliquez le mélange et vérifiez l'état sur le patron du cube avant de commencer.</p><p>Chaque essai suit le déroulement d'une compétition : compte à rebours d'inspection fixe de 15 secondes, puis maintenez jusqu'au vert et relâchez pour démarrer. Démarrer après 15 secondes donne un +2, après 17 secondes un DNF, comme en compétition WCA. Votre session est enregistrée dans le navigateur avec les moyennes Ao5, Ao12, Ao100 et la moyenne générale, sans inscription.</p></div><div data-lang-block="it" style="display:none"><h2>Timer per cubo online</h2><p>Questo timer per cubo online gratuito è pensato per l'allenamento quotidiano di speedcubing. Scegli 3x3 o 2x2, esegui lo scramble e controlla lo stato sulla rete del cubo prima di partire.</p><p>Ogni tentativo segue il flusso di gara: conto alla rovescia di ispezione fisso di 15 secondi, poi tieni premuto finché il timer diventa verde e rilascia per partire. Partire dopo 15 secondi vale un +2, dopo 17 secondi un DNF, come nelle gare WCA. La sessione è salvata nel browser con medie Ao5, Ao12, Ao100 e media generale, senza registrazione.</p></div></details>
+</main>
 </div>
 
 <script>
-(function () {
-  var KEY = 'cubingpro-lang';
-  var LANGS = ['en', 'zh-cn', 'zh-tw', 'ja', 'de', 'fr', 'it', 'ko'];
-  var HTML_LANG = {'en': 'en', 'zh-cn': 'zh-CN', 'zh-tw': 'zh-TW',
-                   'ja': 'ja', 'de': 'de', 'fr': 'fr', 'it': 'it', 'ko': 'ko'};
-  function defaultLang() {
-    try {
-      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-      if (/Asia\/(Shanghai|Chongqing|Urumqi)/.test(tz)) return 'zh-cn';
-      if (/Asia\/(Taipei|Hong_Kong|Macau)/.test(tz)) return 'zh-tw';
-      if (tz === 'Asia/Seoul') return 'ko';
-      if (tz === 'Asia/Tokyo') return 'ja';
-      if (/Europe\/(Berlin|Vienna|Zurich)/.test(tz)) return 'de';
-      if (/Europe\/(Paris|Brussels|Monaco|Luxembourg)/.test(tz)) return 'fr';
-      if (/Europe\/(Rome|Vatican|San_Marino)/.test(tz)) return 'it';
-    } catch (e) {}
-    try {
-      var nav = (navigator.language || navigator.userLanguage || '').toLowerCase();
-      if (nav.indexOf('ko') === 0) return 'ko';
-      if (nav.indexOf('ja') === 0) return 'ja';
-      if (nav.indexOf('zh-tw') === 0 || nav.indexOf('zh-hk') === 0 || nav.indexOf('zh-mo') === 0) return 'zh-tw';
-      if (nav.indexOf('zh') === 0) return 'zh-cn';
-      if (nav.indexOf('de') === 0) return 'de';
-      if (nav.indexOf('fr') === 0) return 'fr';
-      if (nav.indexOf('it') === 0) return 'it';
-    } catch (e) {}
-    var off = new Date().getTimezoneOffset();
-    if (off / 60 === -8) return 'zh-cn';
-    if (off / 60 === -9) return 'ja';
-    return 'en';
-  }
-  var lang = null;
-  try { lang = localStorage.getItem(KEY); } catch (e) {}
-  if (LANGS.indexOf(lang) === -1) lang = defaultLang();
-
-  var toggle = document.getElementById('lang-toggle');
-  var btns = {};
-  LANGS.forEach(function (k) {
-    btns[k] = document.getElementById('btn-' + k);
+"use strict";
+/* Site-wide language toggle. Stored preference wins; otherwise the
+   existing LANG_JS timezone/browser guessing is kept (user decision
+   2026-12-22: 保留时区猜测). Same localStorage key as LANG_JS. */
+const LANG_KEY = "cubingpro-lang";
+const LANG_NAMES = {en:"English","zh-cn":"简体中文","zh-tw":"繁體中文",ja:"日本語",
+  de:"Deutsch",fr:"Français",it:"Italiano",ko:"한국어"};
+const HTML_LANG = {en:"en","zh-cn":"zh-CN","zh-tw":"zh-TW",ja:"ja",de:"de",fr:"fr",it:"it",ko:"ko"};
+const STR = {
+ en:{note:"Random-move scramble (not random-state)",
+  h1:"Cube Timer",about:"About this cube timer",
+  hint:"Hold screen or space, release when green to start; press again to stop",del:"Delete last",newScr:"New scramble",clear:"Clear",
+  clearConfirm:"Clear all {ev} solves in this session?",
+  nav_progression:"Progression Advisor",nav_quiz:"Quiz Tutorials",nav_quiz_hub:"Quiz Hub (195 levels)",
+  nav_clock_beginner:"Clock Beginner Quiz",nav_333_beginner:"3x3 Beginner Quiz",
+  nav_222_beginner:"2x2 Beginner Quiz",nav_cfop:"3x3 CFOP Quiz",nav_7simul:"Clock 7-Simul Quiz",
+  nav_fmc:"FMC Quiz",nav_turtle:"Turtle Soup Puzzles"},
+ "zh-cn":{note:"随机步数打乱（非随机状态）",
+  h1:"魔方计时器",about:"关于这个魔方计时器",
+  hint:"按一下开始15秒观察；按住变绿后松开开始计时；再按一下停",del:"删上一把",newScr:"新打乱",clear:"清空",
+  clearConfirm:"清空 {ev} 本次记录？",
+  nav_progression:"进步顾问",nav_quiz:"闯关教程",nav_quiz_hub:"闯关教程总览（195关）",
+  nav_clock_beginner:"Clock 新手闯关",nav_333_beginner:"三阶新手闯关",
+  nav_222_beginner:"二阶新手闯关",nav_cfop:"三阶 CFOP 闯关",nav_7simul:"Clock 7-Simul 闯关",
+  nav_fmc:"FMC 闯关",nav_turtle:"海龟汤题库"},
+ "zh-tw":{note:"隨機步數打亂（非隨機狀態）",
+  h1:"魔方計時器",about:"關於這個魔方計時器",
+  hint:"按一下開始15秒觀察；按住變綠後放開開始計時；再按一下停止",del:"刪除上一把",newScr:"新打亂",clear:"清空",
+  clearConfirm:"清空 {ev} 本次紀錄？",
+  nav_progression:"進步顧問",nav_quiz:"闖關教程",nav_quiz_hub:"闖關教程總覽（195關）",
+  nav_clock_beginner:"Clock 新手闖關",nav_333_beginner:"三階新手闖關",
+  nav_222_beginner:"二階新手闖關",nav_cfop:"三階 CFOP 闖關",nav_7simul:"Clock 7-Simul 闖關",
+  nav_fmc:"FMC 闖關",nav_turtle:"海龜湯題庫"},
+ ja:{note:"ランダムムーブ・スクランブル（ランダムステートではありません）",
+  h1:"キューブタイマー",about:"このキューブタイマーについて",
+  hint:"押して15秒インスペクション開始。緑になるまで長押しして離すと計測開始、もう一度押して停止",del:"直前を削除",newScr:"新しいスクランブル",clear:"クリア",
+  clearConfirm:"{ev} の記録をすべて消去しますか？",
+  nav_progression:"上達アドバイザー",nav_quiz:"クイズチュートリアル",nav_quiz_hub:"クイズ一覧（195レベル）",
+  nav_clock_beginner:"クロック入門クイズ",nav_333_beginner:"3x3入門クイズ",
+  nav_222_beginner:"2x2入門クイズ",nav_cfop:"3x3 CFOPクイズ",nav_7simul:"クロック 7-Simulクイズ",
+  nav_fmc:"FMCクイズ",nav_turtle:"ウミガメのスープ"},
+ de:{note:"Zufalls-Zug-Scramble (kein zufälliger Zustand)",
+  h1:"Cube-Timer",about:"Über diesen Cube-Timer",
+  hint:"Drücken für 15s Inspektion; halten bis Grün, loslassen zum Starten; erneut drücken zum Stoppen",del:"Letzte löschen",newScr:"Neuer Scramble",clear:"Leeren",
+  clearConfirm:"Alle {ev}-Zeiten dieser Session löschen?",
+  nav_progression:"Fortschritts-Berater",nav_quiz:"Quiz-Tutorials",nav_quiz_hub:"Quiz-Übersicht (195 Level)",
+  nav_clock_beginner:"Clock Anfänger-Quiz",nav_333_beginner:"3x3 Anfänger-Quiz",
+  nav_222_beginner:"2x2 Anfänger-Quiz",nav_cfop:"3x3 CFOP-Quiz",nav_7simul:"Clock 7-Simul-Quiz",
+  nav_fmc:"FMC-Quiz",nav_turtle:"Turtle-Soup-Rätsel"},
+ fr:{note:"Mélange en coups aléatoires (pas un état aléatoire)",
+  h1:"Chronomètre de cube",about:"À propos de ce chronomètre",
+  hint:"Appuyez pour l'inspection de 15s ; maintenez jusqu'au vert, relâchez pour démarrer ; appuyez pour arrêter",del:"Supprimer le dernier",newScr:"Nouveau mélange",clear:"Effacer",
+  clearConfirm:"Effacer tous les temps {ev} de cette session ?",
+  nav_progression:"Conseiller de progression",nav_quiz:"Tutoriels quiz",nav_quiz_hub:"Tous les quiz (195 niveaux)",
+  nav_clock_beginner:"Quiz Clock débutant",nav_333_beginner:"Quiz 3x3 débutant",
+  nav_222_beginner:"Quiz 2x2 débutant",nav_cfop:"Quiz 3x3 CFOP",nav_7simul:"Quiz Clock 7-Simul",
+  nav_fmc:"Quiz FMC",nav_turtle:"Énigmes Turtle Soup"},
+ it:{note:"Scramble a mosse casuali (non uno stato casuale)",
+  h1:"Timer per cubo",about:"Informazioni su questo timer",
+  hint:"Premi per l'ispezione di 15s; tieni premuto fino al verde, rilascia per partire; premi di nuovo per fermare",del:"Elimina ultimo",newScr:"Nuovo scramble",clear:"Cancella",
+  clearConfirm:"Cancellare tutti i tempi {ev} di questa sessione?",
+  nav_progression:"Consulente di progressione",nav_quiz:"Tutorial quiz",nav_quiz_hub:"Tutti i quiz (195 livelli)",
+  nav_clock_beginner:"Quiz Clock principianti",nav_333_beginner:"Quiz 3x3 principianti",
+  nav_222_beginner:"Quiz 2x2 principianti",nav_cfop:"Quiz 3x3 CFOP",nav_7simul:"Quiz Clock 7-Simul",
+  nav_fmc:"Quiz FMC",nav_turtle:"Indovinelli Turtle Soup"}
+};
+/* ko: English fallback, per existing site convention */
+let T = STR.en, curLang = "en";
+function applyLang(l) {
+  if (!LANG_NAMES[l]) l = "en";
+  curLang = l; T = STR[l] || STR.en;
+  try { localStorage.setItem(LANG_KEY, l); } catch (e) {}
+  document.documentElement.lang = HTML_LANG[l];
+  document.getElementById("lang-cur").textContent = LANG_NAMES[l];
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const v = T[el.getAttribute("data-i18n")];
+    if (v) el.textContent = v;
   });
-
-  function show(l) {
-    lang = l;
-    try { localStorage.setItem(KEY, l); } catch (e) {}
-    LANGS.forEach(function (k) {
-      var el = document.getElementById('content-' + k);
-      if (el) el.style.display = (k === l ? 'block' : 'none');
-      var b = btns[k];
-      if (b) {
-        b.classList.toggle('active', k === l);
-        b.setAttribute('aria-pressed', k === l ? 'true' : 'false');
+  document.querySelectorAll("[data-lang-block]").forEach(el => {
+    el.style.display = el.getAttribute("data-lang-block") === (STR[l] ? l : "en") ? "" : "none";
+  });
+  document.querySelectorAll("#lang-menu button").forEach(b => {
+    const on = b.getAttribute("data-lang") === l;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-selected", on ? "true" : "false");
+  });
+}
+function defaultLang() {
+  /* Verbatim logic of the site's existing LANG_JS defaultLang(). */
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    if (/Asia\/(Shanghai|Chongqing|Urumqi)/.test(tz)) return "zh-cn";
+    if (/Asia\/(Taipei|Hong_Kong|Macau)/.test(tz)) return "zh-tw";
+    if (tz === "Asia/Seoul") return "ko";
+    if (tz === "Asia/Tokyo") return "ja";
+    if (/Europe\/(Berlin|Vienna|Zurich)/.test(tz)) return "de";
+    if (/Europe\/(Paris|Brussels|Monaco|Luxembourg)/.test(tz)) return "fr";
+    if (/Europe\/(Rome|Vatican|San_Marino)/.test(tz)) return "it";
+  } catch (e) {}
+  try {
+    const nav = (navigator.language || navigator.userLanguage || "").toLowerCase();
+    if (nav.indexOf("ko") === 0) return "ko";
+    if (nav.indexOf("ja") === 0) return "ja";
+    if (nav.indexOf("zh-tw") === 0 || nav.indexOf("zh-hk") === 0 || nav.indexOf("zh-mo") === 0) return "zh-tw";
+    if (nav.indexOf("zh") === 0) return "zh-cn";
+    if (nav.indexOf("de") === 0) return "de";
+    if (nav.indexOf("fr") === 0) return "fr";
+    if (nav.indexOf("it") === 0) return "it";
+  } catch (e) {}
+  const off = new Date().getTimezoneOffset();
+  if (off / 60 === -8) return "zh-cn";
+  if (off / 60 === -9) return "ja";
+  return "en";
+}
+(function initLang() {
+  let saved = null;
+  try { saved = localStorage.getItem(LANG_KEY); } catch (e) {}
+  applyLang(LANG_NAMES[saved] ? saved : defaultLang());
+  const btn = document.getElementById("lang-btn"), menu = document.getElementById("lang-menu");
+  btn.addEventListener("click", e => {
+    e.stopPropagation();
+    const open = menu.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  menu.addEventListener("click", e => {
+    const b = e.target.closest("button[data-lang]");
+    if (!b) return;
+    applyLang(b.getAttribute("data-lang"));
+    menu.classList.remove("open");
+    btn.setAttribute("aria-expanded", "false");
+  });
+  document.addEventListener("click", e => {
+    if (!e.target.closest(".lang-wrap")) {
+      menu.classList.remove("open");
+      btn.setAttribute("aria-expanded", "false");
+    }
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") { menu.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); }
+  });
+})();
+if (typeof module !== "undefined") module.exports = { STR, LANG_NAMES, applyLang, defaultLang };
+</script>
+<script>
+"use strict";
+/* Pure timer logic (node-testable). Scrambles are random-MOVE, not
+   random-state — labelled as such on the page (user decision 2026-12-22). */
+const EVENTS = {
+  "333": { label: "3x3", n: 3, len: 21 },
+  "222": { label: "2x2", n: 2, len: 11 }
+};
+function rnd(a) { return a[Math.floor(Math.random() * a.length)]; }
+function scramble(ev) {
+  const e = EVENTS[ev], faces = "UDLRFB",
+        axis = { U:0, D:0, L:1, R:1, F:2, B:2 }, out = [];
+  let lastAxis = -1, lastFace = "";
+  while (out.length < e.len) {
+    const f = rnd(faces);
+    if (f === lastFace) continue;
+    // avoid three moves on same axis in a row (e.g. R L R)
+    if (axis[f] === lastAxis && out.length > 1 && axis[out[out.length-2][0]] === lastAxis) continue;
+    out.push(f + rnd(["", "'", "2"]));
+    lastAxis = axis[f]; lastFace = f;
+  }
+  return out.join(" ");
+}
+/* NxN sticker model: {p:[x,y,z], n:[nx,ny,nz], c} half-integer coords */
+const FACEDEF = { U:{n:[0,1,0],c:"#f8fafc"}, D:{n:[0,-1,0],c:"#facc15"},
+  F:{n:[0,0,1],c:"#22c55e"}, B:{n:[0,0,-1],c:"#2563eb"},
+  R:{n:[1,0,0],c:"#ef4444"}, L:{n:[-1,0,0],c:"#f97316"} };
+function solvedStickers(n) {
+  const s = [], h = (n - 1) / 2;
+  for (const f in FACEDEF) {
+    const nm = FACEDEF[f].n;
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+      const p = [0,0,0]; let k = 0;
+      for (let a = 0; a < 3; a++) p[a] = nm[a] !== 0 ? nm[a]*h : (k++ === 0 ? i : j) - h;
+      s.push({ p, n: nm.slice(), c: FACEDEF[f].c, face: f });
+    }
+  }
+  return s;
+}
+function rot(v, axis, dir) {
+  const x = v[0], y = v[1], z = v[2];
+  if (axis === 0) return [x, -dir*z, dir*y];
+  if (axis === 1) return [dir*z, y, -dir*x];
+  return [-dir*y, dir*x, z];
+}
+const MOVEDEF = { U:{axis:1,layer:1,dir:-1}, D:{axis:1,layer:-1,dir:1},
+  R:{axis:0,layer:1,dir:-1}, L:{axis:0,layer:-1,dir:1},
+  F:{axis:2,layer:1,dir:-1}, B:{axis:2,layer:-1,dir:1} };
+function applyMove(st, n, token) {
+  const m = token.match(/^([UDLRFB])(2|')?$/); if (!m) return st;
+  const d = MOVEDEF[m[1]], h = (n - 1) / 2;
+  const turns = m[2] === "2" ? 2 : (m[2] === "'" ? 3 : 1);
+  for (let t = 0; t < turns; t++)
+    for (const s of st)
+      if (Math.abs(s.p[d.axis] - d.layer * h) < 1e-9) {
+        s.p = rot(s.p, d.axis, d.dir); s.n = rot(s.n, d.axis, d.dir);
       }
-    });
-    document.querySelectorAll('.i18n').forEach(function (el) {
-      var t = el.getAttribute('data-' + l);
-      if (t) el.textContent = t;
-    });
-    if (toggle) {
-      var tt = toggle.getAttribute('data-title-' + l);
-      if (tt) document.title = tt;
-    }
-    document.documentElement.lang = HTML_LANG[l] || 'en';
+  return st;
+}
+function netSVG(n, scr) {
+  const st = solvedStickers(n);
+  scr.split(/\s+/).forEach(t => applyMove(st, n, t));
+  const h = (n - 1) / 2, cell = 13, gap = 3;
+  const W = 4*n*cell + 3*gap, H = 3*n*cell + 2*gap;
+  const pos = { U:[1,0], L:[0,1], F:[1,1], R:[2,1], B:[3,1], D:[1,2] };
+  let r = '<svg width="' + Math.min(W, 300) + '" viewBox="0 0 ' + W + ' ' + H +
+          '" role="img" aria-label="scramble net">';
+  for (const s of st) {
+    const f = Object.keys(FACEDEF).find(k => FACEDEF[k].n.join() === s.n.join());
+    const fx = pos[f][0], fy = pos[f][1];
+    let i, j; const x = s.p[0], y = s.p[1], z = s.p[2];
+    if (f === "U") { i = x+h; j = z+h; }
+    else if (f === "D") { i = x+h; j = h-z; }
+    else if (f === "F") { i = x+h; j = h-y; }
+    else if (f === "B") { i = h-x; j = h-y; }
+    else if (f === "R") { i = h-z; j = h-y; }
+    else { i = z+h; j = h-y; }
+    const X = fx*(n*cell+gap) + i*cell, Y = fy*(n*cell+gap) + j*cell;
+    r += '<rect x="' + X + '" y="' + Y + '" width="' + (cell-1) + '" height="' +
+         (cell-1) + '" rx="2" fill="' + s.c + '" stroke="#111" stroke-width=".6"/>';
   }
+  return r + "</svg>";
+}
+/* stats: entries {t:ms, pen:0|2000|'dnf'} */
+function eff(e) { return e.pen === "dnf" ? Infinity : e.t + (e.pen || 0); }
+function ao(list, k) {
+  if (list.length < k) return null;
+  const v = list.slice(-k).map(eff).sort((a,b) => a-b);
+  const trim = Math.ceil(k * 0.05), mid = v.slice(trim, k - trim);
+  if (mid.some(x => x === Infinity)) return Infinity;
+  return mid.reduce((a,b) => a+b, 0) / mid.length;
+}
+function mean(list) {
+  if (!list.length) return null;
+  const v = list.map(eff);
+  if (v.some(x => x === Infinity)) return Infinity;
+  return v.reduce((a,b) => a+b, 0) / v.length;
+}
+function fmt(ms) {
+  if (ms === null || ms === undefined) return "–";
+  if (ms === Infinity) return "DNF";
+  const s = ms / 1000;
+  if (s < 60) return s.toFixed(3);
+  return Math.floor(s/60) + ":" + (s%60).toFixed(3).padStart(6, "0");
+}
+/* timer state machine: idle|inspect|holding|ready|running|stopped */
+/* Fixed 15s inspection, no config: press -> inspect countdown,
+   press again and hold -> ready, release -> running, press -> stopped. */
+function nextState(state, action) {
+  if (action === "down") {
+    if (state === "running") return "stopped";
+    if (state === "idle" || state === "stopped") return "inspect";
+    if (state === "inspect") return "holding";
+    return state;
+  }
+  if (action === "holdReady") return state === "holding" ? "ready" : state;
+  if (action === "up") {
+    if (state === "ready") return "running";
+    if (state === "holding") return "inspect";
+    return state;
+  }
+  return state;
+}
+if (typeof module !== "undefined")
+  module.exports = { EVENTS, scramble, solvedStickers, applyMove, netSVG,
+                     ao, mean, fmt, nextState, FACEDEF };
 
-  LANGS.forEach(function (k) {
-    if (btns[k]) btns[k].addEventListener('click', function () { if (lang !== k) show(k); });
-  });
 
-  show(lang);
-})();
-</script>
-
-<!-- <div id="index-page" class="sidebar-menu active">
-</div> -->
-
-
-  </main>
-</div>
-<footer class="site-footer">
-  <span>&copy; 2025 Bowen Deng</span>
-  <span class="dot">&middot;</span>
-  <span>Cubing Pro</span>
-  <span class="dot">&middot;</span>
-  <span>&#129352; 5% off at TheCubicle &amp; SpeedCubeShop with code <button id="discount-code" title="Click to copy">CUBINGPRO</button></span>
-</footer>
-<script>
-(function () {
-  var toggle = document.getElementById('nav-toggle');
-  var nav = document.getElementById('site-nav');
-  toggle.addEventListener('click', function () {
-    var open = nav.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-  nav.addEventListener('click', function (e) {
-    if (e.target.tagName === 'A' && window.innerWidth <= 900) {
-      nav.classList.remove('open');
-      toggle.setAttribute('aria-expanded', 'false');
+/* ---------- UI ---------- */
+if (typeof document !== "undefined") {
+const $ = id => document.getElementById(id);
+let ev = localStorage.getItem("cp-timer-ev") || "333";
+if (!EVENTS[ev]) ev = "333";
+let state = "idle", scr = "", t0 = 0, raf = 0, holdTimer = 0, inspStart = 0, inspPen = 0;
+const sel = $("event");
+for (const k in EVENTS) {
+  const o = document.createElement("option");
+  o.value = k; o.textContent = EVENTS[k].label; sel.appendChild(o);
+}
+sel.value = ev;
+function solves() { try { return JSON.parse(localStorage.getItem("cp-timer-" + ev) || "[]"); } catch(e) { return []; } }
+function save(a) { localStorage.setItem("cp-timer-" + ev, JSON.stringify(a.slice(-500))); }
+function newScr() {
+  scr = scramble(ev);
+  $("scramble").textContent = scr;
+  $("net").innerHTML = netSVG(EVENTS[ev].n, scr);
+}
+function render() {
+  const a = solves();
+  $("ao5").textContent = fmt(ao(a,5));
+  $("ao12").textContent = fmt(ao(a,12));
+  $("ao100").textContent = fmt(ao(a,100));
+  $("mean").textContent = fmt(mean(a));
+  $("list").textContent = a.slice(-12).map(e =>
+    e.pen === "dnf" ? "DNF" : fmt(eff(e)) + (e.pen ? "+" : "")).join("  ");
+}
+function show(txt, cls) { const t = $("time"); t.textContent = txt; t.className = cls || ""; }
+function tick() {
+  if (state === "running") { show(fmt(performance.now() - t0)); raf = requestAnimationFrame(tick); }
+  else if (state === "inspect" || (state === "holding" && inspStart)) {
+    const el = (performance.now() - inspStart) / 1000;
+    show(el <= 15 ? Math.ceil(15 - el) : (el <= 17 ? "+2" : "DNF"), "inspect");
+    raf = requestAnimationFrame(tick);
+  }
+}
+function isControl(e) { return e.target.closest && e.target.closest("button,select,a,summary,#site-nav,.site-header"); }
+function down(e) {
+  if (isControl(e)) return;
+  e.preventDefault();
+  const prev = state;
+  state = nextState(state, "down");
+  if (prev === "running" && state === "stopped") {
+    cancelAnimationFrame(raf);
+    const t = performance.now() - t0, a = solves();
+    a.push({ t: Math.round(t), pen: inspPen }); save(a);
+    show(inspPen === "dnf" ? "DNF" : fmt(t + (inspPen || 0)) + (inspPen ? "+" : ""));
+    inspPen = 0; inspStart = 0; render(); newScr(); return;
+  }
+  if (state === "inspect" && prev !== "inspect") { inspStart = performance.now(); inspPen = 0; tick(); }
+  if (state === "holding") {
+    holdTimer = setTimeout(() => {
+      state = nextState(state, "holdReady");
+      if (state === "ready") show("0.000", "ready");
+    }, 300);
+  }
+}
+function up(e) {
+  if (isControl(e)) return;
+  clearTimeout(holdTimer);
+  const prev = state;
+  state = nextState(state, "up");
+  if (state === "running") {
+    if (inspStart) {
+      const el = (performance.now() - inspStart) / 1000;
+      inspPen = el > 17 ? "dnf" : (el > 15 ? 2000 : 0);
     }
-  });
-  var code = document.getElementById('discount-code');
-  code.addEventListener('click', function () {
-    var done = function () {
-      code.textContent = 'COPIED!';
-      setTimeout(function () { code.textContent = 'CUBINGPRO'; }, 1500);
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText('CUBINGPRO').then(done, done);
-    } else { done(); }
-  });
-})();
-</script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1397403119979850" crossorigin="anonymous"></script>
-<!-- Analytics exclusion guard: visit any page with ?notrack=1 to opt
-     this browser out of Google Analytics permanently (?track=1 undoes). -->
+    t0 = performance.now(); show("0.000"); tick();
+  }
+}
+$("pad").addEventListener("pointerdown", down);
+addEventListener("pointerup", up);
+addEventListener("keydown", e => {
+  if (e.code === "Space" && !e.repeat && !/SELECT|BUTTON|INPUT/.test(document.activeElement.tagName)) {
+    e.preventDefault(); down({ target: document.body, preventDefault(){} });
+  }
+});
+addEventListener("keyup", e => {
+  if (e.code === "Space") { e.preventDefault(); up({ target: document.body }); }
+});
+sel.onchange = () => {
+  ev = sel.value; localStorage.setItem("cp-timer-ev", ev);
+  state = "idle"; inspStart = 0; show("0.000"); newScr(); render(); sel.blur();
+};
+$("newScr").onclick = () => { if (state !== "running") { state = "idle"; inspStart = 0; inspPen = 0; show("0.000"); } newScr(); };
+$("plus2").onclick = () => { const a = solves(); if (a.length && a[a.length-1].pen !== 2000) { a[a.length-1].pen = 2000; save(a); render(); } };
+$("dnf").onclick = () => { const a = solves(); if (a.length) { a[a.length-1].pen = "dnf"; save(a); render(); } };
+$("del").onclick = () => { const a = solves(); a.pop(); save(a); render(); };
+$("clear").onclick = () => { if (confirm(T.clearConfirm.replace("{ev}", EVENTS[ev].label))) { save([]); render(); } };
+const toggle = $("nav-toggle"), navEl = $("site-nav");
+toggle.addEventListener("click", () => {
+  const open = navEl.classList.toggle("open");
+  toggle.setAttribute("aria-expanded", open ? "true" : "false");
+});
+navEl.addEventListener("click", e => { if (e.target.closest("a")) navEl.classList.remove("open"); });
+newScr(); render();
+}
+
+</script><!-- Analytics exclusion guard: ?notrack=1 opts this browser out of GA (?track=1 undoes). -->
 <script>
   (function () {
     try {
@@ -285,7 +501,7 @@
       if (q.get('notrack') === '1') localStorage.setItem('cubingpro_notrack', '1');
       if (q.get('track') === '1') localStorage.removeItem('cubingpro_notrack');
       if (localStorage.getItem('cubingpro_notrack') === '1') return;
-    } catch (e) { /* storage unavailable: fall through to GA */ }
+    } catch (e) {}
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=G-CK6MWC01K0';
@@ -296,5 +512,4 @@
     gtag('config', 'G-CK6MWC01K0');
   })();
 </script>
-</body>
-</html>
+</body></html>

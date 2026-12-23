@@ -1,0 +1,1148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3BLD Progression: Old Pochmann to 3-Style - Cubing Pro</title>
+<meta name="description" content="3BLD progression roadmap: Old Pochmann, M2/OP, Orozco corners, and the pair-by-pair transition to 3-style commutators, with memo progression and community sources.">
+<meta name="keywords" content="3BLD,blindfolded,Old Pochmann,M2,Orozco,3-style,commutator,盲拧,三盲">
+<!-- Baidu site verification: replace with your code from zhanjiang.baidu.com -->
+<!-- <meta name="baidu-site-verification" content="YOUR_CODE_HERE"> -->
+<link rel="stylesheet" href="../static/css/main.css">
+
+</head>
+<body>
+<header class="site-header">
+  <button id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">&#9776;</button>
+  <a class="site-title" href="../">Cubing Pro</a>
+</header>
+<div class="layout">
+  <nav id="site-nav" aria-label="Tutorials"><ul class="nav-cats"><li><details><summary>Timer</summary><ul><li><a href="../timer">Rubik&#x27;s Cube Timer</a></li></ul></details></li><li><details><summary>进步顾问 Progression</summary><ul><li><a href="../progression">进步顾问 Progression Advisor</a></li></ul></details></li><li><details><summary>闯关教程 Quiz</summary><ul><li><a href="../quiz">闯关教程总览 (195关)</a></li><li><a href="../clock/beginner_quiz">Clock 新手闯关</a></li><li><a href="../3x3x3/beginner_quiz">三阶新手闯关</a></li><li><a href="../2x2x2/beginner_quiz">二阶新手闯关</a></li><li><a href="../3x3x3/cfop_quiz">三阶 CFOP 闯关</a></li><li><a href="../clock/7simul_quiz">Clock 7-Simul 闯关</a></li><li><a href="../fmc/quiz">FMC 闯关</a></li></ul></details></li><li><details><summary>3x3x3 Rubik&#x27;s Cube</summary><ul><li><a href="../fmc/dr.html">FMC Domino Reduction</a></li><li><a href="../fmc/recon.html">FMC Recon</a></li><li><a href="../fmc/theory.html">FMC Theory</a></li><li><a href="../3x3x3/oh_pll">OH PLL algorithms</a></li><li><a href="../3x3x3/beginner">Beginner tutorial</a></li><li><a href="../3x3x3/cfop">CFOP method</a></li><li><a href="../3x3x3/cfop_basics">CFOP basics</a></li><li><a href="../3x3x3/cross">Cross tutorial</a></li><li><a href="../3x3x3/f2l">F2L algorithms</a></li><li><a href="../3x3x3/oll">OLL algorithms</a></li><li><a href="../3x3x3/roadmap">Progression roadmap</a></li><li><a href="../3x3x3/pll">PLL algorithms</a></li><li><a href="../3x3x3/oh_cmll">OH CMLL algorithms</a></li><li><a href="../3x3x3/cll_vs_cmll">CLL vs CMLL comparison</a></li><li><a href="../3x3x3/roux">Roux Method</a></li><li><a href="../3x3x3/zb_stepping_stone">VHLS + COLL</a></li><li><a href="../fmc/dr_htr_trainer">FMC DR HTR Trainer</a></li><li><a href="../3x3x3/beginner_quiz">三阶新手闯关</a></li><li><a href="../3x3x3/cfop_quiz">三阶 CFOP 闯关</a></li><li><a href="../fmc/quiz">FMC 闯关</a></li></ul></details></li><li><details><summary>2x2x2</summary><ul><li><a href="../2x2x2/beginner">2x2 Beginner tutorial</a></li><li><a href="../2x2x2/beginner_quiz">二阶新手闯关</a></li><li><a href="../2x2x2/eg_intro">EG method</a></li><li><a href="../2x2x2/eg_alg">EG algorithms</a></li><li><a href="../2x2x2/eg_trainer">EG trainer</a></li></ul></details></li><li><details><summary>Big Cube</summary><ul><li><a href="../4x4x4/beginner">4x4 Beginner tutorial</a></li><li><a href="../big_cube/yau.html">Yau method</a></li><li><a href="../big_cube/l2c_6x6.html">6x6 Last Two Centers</a></li></ul></details></li><li><details open><summary>Blindfolded</summary><ul><li><a href="../3bld/progression.html" aria-current="page">3BLD Progression (OP to 3-Style)</a></li><li><a href="../3bld/memo.html">3x3x3 blindfolded memo</a></li><li><a href="../3bld/exec_trainer.html">3x3x3 blindfolded exec trainer</a></li><li><a href="../3bld/m2op.html">3x3x3 blindfolded with M2 and OP</a></li><li><a href="../3bld/orozco.html">3x3x3 blindfolded with Orozco</a></li><li><a href="../4bld/u2r2.html">4x4x4 blindfolded with U2 and r2</a></li><li><a href="../5bld/u2r2.html">5x5x5 blindfolded with U2 and r2</a></li><li><a href="../5bld/trainer.html">5x5x5 blindfolded trainer</a></li></ul></details></li><li><details><summary>Clock</summary><ul><li><a href="../clock/beginner_quiz">Clock 新手闯关</a></li><li><a href="../clock/7simul_quiz">Clock 7-Simul 闯关</a></li><li><a href="../clock/7simul_intro.html">Tommy&#x27;s 7 Simul</a></li><li><a href="../clock/7simul_simplified.html">7 Simul Simplified (4 Memo)</a></li><li><a href="../clock/7simul_flip_intro.html">7 Simul Flip</a></li><li><a href="../clock/7simul_flip_2letter.html">7sf 2-Letter Memo</a></li><li><a href="../clock/7simul_flip_improved.html">7sf+ and speed BLD</a></li><li><a href="../clock/7simul_flip_theory.html">Why Tommy is optimal</a></li><li><a href="../clock/7simul_flip_tool.html">7 Simul Flip Tool</a></li></ul></details></li><li><details><summary>Pyraminx</summary><ul><li><a href="../pyraminx/corner_first_intro.html">Corner First method</a></li><li><a href="../pyraminx/corner_first_alg.html">Corner First algorithms</a></li><li><a href="../pyraminx/v_first_alg.html">V-first algorithms</a></li></ul></details></li><li><details><summary>Skewb</summary><ul><li><a href="../skewb/sarah_beginner.html">Sarah&#x27;s Beginner</a></li><li><a href="../skewb/sarah_intermediate.html">Sarah&#x27;s Intermediate</a></li><li><a href="../skewb/sarah_advanced.html">Sarah&#x27;s Advanced with Trainer</a></li></ul></details></li><li><details><summary>Face-Turning Octahedron (FTO)</summary><ul><li><a href="../fto/tutorial">FTO Beginner Tutorial</a></li><li><a href="../fto/algorithms">FTO Algorithms</a></li><li><a href="../fto/notation">FTO Notation Tutorial</a></li><li><a href="../fto/bencisco.html">Bencisco Method &amp; Hardware</a></li></ul></details></li><li><details><summary>Square-1</summary><ul><li><a href="../sq1/beginner">SQ1 Beginner Tutorial</a></li><li><a href="../sq1/csp">SQ1 Cube Shape Parity (CSP)</a></li><li><a href="../sq1/csp_trainer">SQ1 CSP Trainer</a></li><li><a href="../sq1/advanced">SQ1 Advanced Tutorial</a></li><li><a href="../sq1/ep_sarah">SQ1 EP Algorithms (Sarah)</a></li><li><a href="../sq1/ep">SQ1 EP Algorithms</a></li><li><a href="../sq1/cube_shape">Cube Shape (WIP)</a></li><li><a href="../sq1/eo">EO</a></li><li><a href="../sq1/obl">OBL</a></li><li><a href="../sq1/trainer">SQ1 Trainer</a></li></ul></details></li><li><details><summary>Competition Tools</summary><ul><li><a href="../comp_visualization.html">WCA visualization</a></li></ul></details></li><li><details><summary>Misc</summary><ul><li><a href="../game/geoguesser.html">GeoGuesser Tips</a></li><li><a href="../game/flag_trainer.html">Flag Trainer</a></li><li><a href="../game/turtle_soup.html">海龟汤题库</a></li></ul></details></li></ul></nav>
+  <main class="content">
+    <div id="lang-toggle" role="group" aria-label="Language toggle" data-title-en="3BLD Progression: Old Pochmann to 3-Style - Cubing Pro" data-title-zh-cn="3BLD 进阶路线：Old Pochmann → M2/OP → Orozco → 3-Style - Cubing Pro" data-title-zh-tw="3BLD 進階路線：Old Pochmann → M2/OP → Orozco → 3-Style - Cubing Pro" data-title-ja="3BLD上達ロードマップ：Old Pochmannから3-Styleへ - Cubing Pro" data-title-de="3BLD-Progression: Von Old Pochmann zu 3-Style - Cubing Pro" data-title-fr="Progression 3BLD : d'Old Pochmann au 3-Style - Cubing Pro" data-title-it="Progressione 3BLD: da Old Pochmann al 3-Style - Cubing Pro" data-title-ko="3BLD Progression: Old Pochmann to 3-Style - Cubing Pro"><button id="btn-en" aria-pressed="false">English</button><button id="btn-zh-cn" aria-pressed="false">简体</button><button id="btn-zh-tw" aria-pressed="false">繁體</button><button id="btn-ja" aria-pressed="false">日本語</button><button id="btn-de" aria-pressed="false">Deutsch</button><button id="btn-fr" aria-pressed="false">Français</button><button id="btn-it" aria-pressed="false">Italiano</button><button id="btn-ko" aria-pressed="false">한국어</button></div><style>
+.bldprog table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.93em}
+.bldprog th,.bldprog td{border:1px solid #ddd;padding:.5em .6em;text-align:left;vertical-align:top}
+.bldprog th{background:#f7f7f7}
+.bldprog .ladder{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:1.2em 0;font-weight:600}
+.bldprog .ladder span{background:#eef6f0;border:1px solid #bcd8c4;border-radius:8px;padding:.35em .7em}
+.bldprog .ladder i{color:#666;font-style:normal}
+.bldprog .note{background:#fff8ec;border:1px solid #e8a13a;border-radius:8px;padding:.8em 1em;margin:1em 0}
+.bldprog .key{background:#eef6f0;border:1px solid #bcd8c4;border-radius:8px;padding:.8em 1em;margin:1em 0}
+.bldprog .small{color:#666;font-size:.9em}
+.bldprog .comm{display:flex;flex-wrap:wrap;gap:6px;margin:.8em 0;font-size:.92em}
+.bldprog .comm div{border:1px solid #ddd;border-radius:8px;padding:.45em .7em;text-align:center}
+.bldprog .comm b{display:block;font-size:1.05em}
+@media(max-width:560px){.bldprog table{font-size:.85em}.bldprog th,.bldprog td{padding:.4em}}
+</style><div id="content-en" class="bldprog" style="display:none;">
+<h1>3BLD Progression: Old Pochmann → M2/OP → Orozco → 3-Style</h1>
+<p>Blindfolded execution has one main thread: <b>solve one piece at a time → solve one letter pair at a time</b>. Old Pochmann and M2 are the first kind, Orozco is the bridge, 3-style is the second. This page explains what each stage costs, what it buys, when to switch, and how to use Orozco as the transition into 3-style. The algorithms themselves are not repeated here: see our <a href="../3bld/m2op.html">M2/OP tutorial</a>, <a href="../3bld/orozco.html">Orozco corners tutorial</a>, and <a href="../3bld/memo.html">letter-pair memo page</a>.</p>
+<div class="ladder"><span>OP/OP</span><i>→</i><span>M2/OP</span><i>→</i><span>M2 + Orozco corners</span><i>→</i><span>3-style corners</span><i>→</i><span>3-style edges</span><i>→</i><span>floating / LTCT…</span></div>
+<table>
+<tr><th>Stage</th><th>Buffers</th><th>To learn</th><th>Typical times*</th><th>Bottleneck</th></tr>
+<tr><td><b>Old Pochmann</b> (OP edges + OP corners)</td><td>edges UR / corners UBL</td><td>2 algorithms + setups</td><td>first successes in minutes; sub-2 is the normal milestone; sub-1 is the exception</td><td>move count explodes: ~40 moves per corner cycle</td></tr>
+<tr><td><b>M2/OP</b></td><td>edges DF / corners UBL</td><td>~10 special M2 setups</td><td>sub-2 and sub-1:30 routine; sub-1 reachable; 40s reported</td><td>corners still OP; buffers must change later</td></tr>
+<tr><td><b>M2 + Orozco corners</b></td><td>edges DF / corners UFR (helper UBR)</td><td>21 corner commutators + inverses</td><td>sub-1 clearly feasible; 40s; sub-40 reported but rare</td><td>still 2 algorithms per pair</td></tr>
+<tr><td><b>3-style corners</b> (edges still M2)</td><td>corners UFR</td><td>378 corner cycles, learned by family</td><td>~50s during transition, then into the 40s</td><td>recognition automation</td></tr>
+<tr><td><b>Full 3-style</b></td><td>edges UF / corners UFR</td><td>440 edges + 378 corners = 818</td><td>sub-40 gets easy; home of sub-30; enough for sub-20</td><td>memo speed + execution TPS</td></tr>
+<tr><td><b>Advanced extras</b>: floating buffer, LTCT/LTEF, full parity</td><td>multiple buffers</td><td>hundreds per set</td><td>only after sub-25</td><td>consistency</td></tr>
+</table>
+<p class="small">* Community-reported ranges, not guarantees. Memo speed causes huge overlap: a fast-memo OP solver can beat a slow-memo 3-style solver. Sources at the end.</p>
+
+<h2>First, the argument: should you learn M2 at all?</h2>
+<p>The community splits into two camps with the same endpoint (UF/UFR + 3-style); they disagree on whether the intermediate stops are worth it:</p>
+<ul>
+<li><b>Gradual camp</b>: OP/OP → M2/OP → M2/Orozco corners → 3-style corners → 3-style edges. Every step is immediately usable in real solves while the next set is learned in the background. This is the Jack Cai route people keep citing — and he advises starting <b>3-style corners in parallel earlier than you think</b>, so they are ready as OP execution speeds up, instead of switching after hitting the OP plateau.</li>
+<li><b>Skip camp</b>: M2 teaches a DF edge buffer and OP a UBL corner buffer, and both get thrown away later. If the goal is clearly sub-40/sub-30, go from OP fundamentals straight to UF/UFR Orozco and then 3-style, instead of relearning tracing, parity and helpers when you change buffers. Forum posters claim at least ten top solvers advise against M2.</li>
+</ul>
+<div class="key"><b>Choose by goal:</b> first successes, casual solving, sub-2 to sub-1 without a big algorithm load → M2/OP is excellent value; M2 is a cheap, large upgrade. Already sure you are pushing inside sub-40 → do not grind DF/UBL for long; M2 can be a short stop for edges, but move corners to UFR Orozco/3-style early.</div>
+
+<h2>Stage 1: Old Pochmann — learn to be blind</h2>
+<p>OP's value is not speed; it teaches every blindfolded concept at once: tracing, cycles, breaking into a new cycle, parity, setup/undo, and a letter scheme. Edges use the T-perm family, corners the Y-perm family, one piece at a time. Community consensus: once OP is comfortable, move on — do not grind OP to its limit. People report switching to M2/OP around 2:10, or "after a few OP/OP successes". A sub-1 OP/OP solve is celebrated on forums precisely because it is the exception, not the target.</p>
+<p><b>Decide these now</b> (they stay for the whole journey; changing them later hurts):</p>
+<ul>
+<li><b>Letter scheme</b>: one fixed encoding, never changed mid-way.</li>
+<li><b>Letter-pair memo</b>: memorize in pairs from the start, not letter-by-letter sentences. Build a fixed image list early — a sub-20 solver's retrospective: 4 minutes → 1 minute came from letter pairs + vivid, exaggerated images; 1 minute → 40s from audio memo (especially edges); 40 → 20 from full audio + automated execution.</li>
+<li><b>Replace bad pairs</b> instead of enduring them. Note the pairs that stall you in real solves and swap in images that interact better.</li>
+</ul>
+
+<h2>Stage 2: M2/OP — the cheapest big upgrade</h2>
+<p>M2 turns edges into "setup + M2 + undo": about 16 moves per edge cycle (OP corners are ~40 moves per cycle, which is where the ceiling comes from). Learning cost is low: tracing and corner execution carry over from OP; you only add a dozen special setups and M-slice parity handling. Forum estimates say a sub-1 OP solver saves 10–20 seconds immediately by switching edges to M2. Tutorial: our <a href="../3bld/m2op.html">M2/OP page</a>.</p>
+<p>Keep perspective, though: M2's DF buffer and OP's UBL buffer are not 3-style's UF/UFR. The right posture at this stage is <b>use it to get results while starting corner commutators in the background</b>, not polishing DF/UBL execution to perfection.</p>
+
+<h2>Stage 3: Orozco corners — training wheels for commutators</h2>
+<p>Orozco in one sentence: <b>it is 3-style with the second target fixed to a helper piece</b>. Corner buffer UFR, helper UBR (edge version: UF/BU). For a letter pair AB, 3-style does buffer→A→B in one algorithm; Orozco splits it into buffer→A→helper, then buffer→helper→B. Every Orozco algorithm is a genuine commutator, so learning it is not a detour — it is a subset of 3-style. Forum wording: "learning Orozco is never a waste of time, because it's a strict subset of 3-style".</p>
+<p>Why corners first, not edges: Orozco corners are much faster than OP corners and not much harder; Orozco edges are not significantly faster than M2 edges. So the mainstream combination is <b>M2 edges + Orozco corners</b>, skipping Orozco edges (unless you never learned M2). Parity stays simple: deliberately swap UF/UR in memo (pseudo-swap), turning parity into a Jb perm — this trick carries all the way into 3-style. Our Orozco corner tutorial is <a href="../3bld/orozco.html">here</a>.</p>
+<div class="note"><b>When to skip Orozco?</b> If you already understand the interchange/insertion structure of commutators, Orozco's helper bookkeeping is more convoluted than learning 3-style directly — the community and the Orozco tutorial itself both say so. Orozco is a bridge for people who have not built commutator intuition yet.</div>
+
+<h2>Stage 4: 3-Style — one pair per algorithm</h2>
+<p>3-style = one commutator per letter pair. 378 corner cycles + 440 edge cycles = 818 sounds terrifying, but they are not 818 unrelated algorithms: each is <code>[insertion, interchange]</code> or a setup version of one. Understand the structure and you construct them, then memorize; inverses and mirrors come free. Memorizing the table like PLLs without the structure is the community's most common regret: forget one and you cannot rebuild it, and twists/parity/floating never connect. Pure intuition forever is also wrong — eventually the speed-optimal versions must be drilled to automatic. Order: <b>understand first, drill second</b>.</p>
+<h3>What a commutator looks like</h3>
+<p>A commutator has four parts: insertion, interchange, undo insertion, undo interchange. The most basic pure corner commutator (8 moves):</p>
+<div class="comm"><div><b>R' D R</b>insertion<br>bring the target corner into the U layer</div><div><b>U</b>interchange<br>turn U to swap</div><div><b>R' D' R</b>undo insertion</div><div><b>U'</b>undo interchange</div></div>
+<p>That is <code>[R' D R, U]</code>, moving only three corners: UFR (buffer), DFL, UBR — everything else restored (verified with our simulator). Changing the insertion direction changes the family: <code>[R' D' R, U]</code> and <code>[R' D2 R, U]</code> are the adjacent-column and opposite-column versions. In Orozco you were already doing these; the second target was just always UBR.</p>
+<p>Edge example with an M-slice interchange: <code>[U R U', M']</code> moves only UF (buffer), FR, UB (simulator-verified) — exactly the Orozco edge shape. The half slice-plane <code>[M', U2]</code> moves only UF, UB, DF (simulator-verified) and is among the shortest edge cases; learn it early.</p>
+
+<h2>The core: transitioning from Orozco to 3-style</h2>
+<p>There is no "switch day". The correct approach is <b>pair-by-pair replacement</b>: memo does not change at all; for each letter pair, use the direct commutator if you know it, otherwise fall back to your two Orozco algorithms. The fraction of pairs you can do directly climbs to 100% without ever interrupting real solves or competitions.</p>
+<h3>Step 0: keep buffers and parity untouched</h3>
+<p>UF/UFR, pseudo-swap parity, and your letter scheme all stay. During the transition only one thing changes: pair execution. One piece type at a time — corners first, edges later.</p>
+<h3>Step 1: corners — eat the families Orozco already fed you</h3>
+<ol>
+<li><b>Pure commutators / A-perm family</b> (8 moves): U-layer cases and D-layer insertions are already yours from Orozco, just with a fixed second target. The new skill is recognizing the same insertion/interchange structure when both targets are arbitrary. Learn grouped by first letter; AB and BA are inverses — memorize them together.</li>
+<li><b>Orthogonals</b> (10 moves): one setup move + pure commutator + undo. Conceptually the easiest, and the universal fallback construction for unfamiliar cases. Older transition guides suggest orthogonals right after pures, skipping A9 for now.</li>
+<li><b>A9</b> (9 moves): conjugated pure commutators with cancellations. Modern algorithm sheets give many cases directly as 9-move RUD versions; no need to classify first.</li>
+<li><b>Columns / cyclic shifts / Per Specials</b>: rarer, special recognition — fill them in last. Learn one shape; mirrors/inverses/rotations generate the family. Until then, Orozco or a setup into a pure commutator covers you.</li>
+<li>In parallel, make basic <b>2-twist</b> reliable. Keep pseudo-swap parity; do not change systems now.</li>
+</ol>
+<p>Algorithm sources: <a href="https://docs.blddb.net/">BLDDB</a> is the modern main database (multiple algorithms, commutator notation, grip advice); beginners should pick the <b>Balance</b> style (mostly RUD, tolerates D2, close to traditional algorithms) rather than Nightmare (no L moves, left-hand home grip, extreme optimization). Jack Cai's sheets and BLDDB's manmade mode show what top solvers actually use. Noah Arthurs' 3-style tutorial series is the classic concept course (Part 2 is Pure Corner Commutators), but some algorithms are dated — cross-check with BLDDB.</p>
+<h3>Step 2: edges — easy to hard</h3>
+<ol>
+<li><b>Half slice-planes / slice-planes</b>: the <code>[M', U2]</code> family — short and common.</li>
+<li><b>M-interchange</b>: generalize the Orozco edge <code>[setup, M']</code> shape to arbitrary second targets.</li>
+<li><b>U/D interchange</b> (e.g. <code>[M D M', U]</code>, moving UF, UL, FR — simulator-verified), <b>E/S-slice interchange</b>, A9/B9, orthogonals, and finally the awkward targets plus basic <b>2-flip</b>.</li>
+</ol>
+<p>Why edges later: corner commutators have a uniform shape (insertion + interchange, mostly RUD), while edges mix M/E/S slices, face interchanges and slice-planes — far more heterogeneous. And M2/Orozco edges are already not slow, so the marginal gain is smaller than corners. Forum wording: corners are easier because the algs are more similar; coming from OP/M2, 3-style corners also have the bigger impact.</p>
+<h3>Drilling</h3>
+<ul>
+<li><b>Learn by group, not by table</b>: one first letter or one family at a time, AB/BA in pairs. Do them sighted first, confirming each algorithm moves only its three pieces, then go blind.</li>
+<li><b>Restricted scrambles</b>: use tools like CustomBLD to generate scrambles containing only pairs you have learned, or drill recognition by letter pair with the <a href="https://cubersden.com/training/3-style">CubersDen 3-style trainer</a> / CubeRoot trainer. Goal: see the pair, fire without thinking.</li>
+<li><b>Fallback in real solves</b>: unknown pairs get the two-step Orozco treatment; note them down and fill the gap afterwards. DNFs during transition are normal — one report at ~50s level: 15s memo, execution swinging 25–45s, many DNFs. That is a required phase.</li>
+<li><b>Time expectations</b>: community reports range from "3 weeks to learn BH corners" (an old guide, compared to learning F2L) to "4 months for full commutators", depending on practice volume and what "learned" means (constructible by intuition vs fully speed-optimal). One concrete progression: M2/Orozco ~1:15 → 3-style corners learned ~0:50 → edges learned ~0:47 → later averaging ~0:37. Note memo was improving at the same time; do not credit the method alone.</li>
+</ul>
+<h3>When to start the transition?</h3>
+<p>No universal threshold; three trigger signals: (1) you already understand commutator structure → start now; the Orozco tutorial itself says such people are better off learning 3-style directly. (2) Averaging 1:00–2:00 with stable memo → start 3-style corners, edges when corners feel comfortable (forum advice). (3) Execution structure is the bottleneck and two algorithms per Orozco pair visibly cost time → do not wait until Orozco is sub-40; that is unnecessary.</p>
+
+<h2>Stage 5: advanced extras — after sub-25</h2>
+<p>BLDDB says it plainly: "Basic 818 algorithms are enough for blinders to sub 30, even sub 20" — do not touch the extras before sub-25. Afterwards, add as needed:</p>
+<ul>
+<li><b>Floating buffer</b>: when the buffer cycle closes, use another unsolved piece as a temporary buffer and do a direct 3-cycle, saving an algorithm. Start opportunistically (spot isolated easy 3-cycles), then learn one or two (corner UBR, edge UR are most common); full floating is elite optimization. BLDDB's recommended order: corners UFR→UBR→UFL→UBL→DFR→DFL; edges UR→UF→UL→UB→DR→DL→FR→FL→BR→DF.</li>
+<li><b>LTCT / LTEF</b>: solve the parity target together with a twist/flip (LTCT is 252 cases).</li>
+<li><b>Full parity</b> (462), 3-twist, 4-flip, 2E2C, etc.: consistency optimizations, not entry requirements.</li>
+</ul>
+<p>Reference point: Graham Siggins' multi-blind world record used full floating + a separate letter-pair word list per floating buffer + all 252 LTCT — that is the endgame form, not a transition goal.</p>
+
+<h2>Memo progression (just as important as method)</h2>
+<table>
+<tr><th>Goal</th><th>Memo upgrade</th></tr>
+<tr><td>→ sub-2</td><td>Letter pairs + fixed image list, images vivid and exaggerated</td></tr>
+<tr><td>→ sub-1</td><td>One image system + one audio system: audio is fast but short-lived, so <b>memorize it last, execute it first</b>. Common split: corners images, edges audio (adjust to your execution order)</td></tr>
+<tr><td>→ sub-40 / sub-30</td><td>Audio coverage expands toward full audio; execution automated to thoughtlessness</td></tr>
+<tr><td>MBLD / big blind</td><td>Only here do memory palaces / locations pay off; for single 3BLD, locations are widely considered too slow</td></tr>
+</table>
+
+<h2>Common regrets</h2>
+<ul>
+<li>Grinding DF/UBL for months, then discovering all elite resources assume UF/UFR.</li>
+<li>Memorizing commutator tables like PLLs; forgotten means unrebuildable.</li>
+<li>Learning Orozco edges when you already know M2 edges — no speed gain; that effort belongs to 3-style edges.</li>
+<li>Waiting for the OP plateau before starting 3-style corners; the psychological dip at switch time is then maximal. Learn in parallel, early.</li>
+<li>Changing everything at once: corners, edges, buffers, parity. One piece type at a time.</li>
+<li>Three execution methods deep, memo still improvised letter by letter.</li>
+</ul>
+
+<h2>Resources and sources</h2>
+<ul>
+<li><a href="https://docs.blddb.net/">BLDDB documentation</a> — modern algorithm database; source of the 818 and sub-25 thresholds.</li>
+<li><a href="https://docs.google.com/document/d/1sPvzowlU1M6PV_CQhQnf6RthclGAMJEvf5wXNSZJQAg/mobilebasic?usp=embed_facebook">Orozco tutorial</a> — buffer choice, pseudo-swap, transition discussion.</li>
+<li><a href="https://www.speedsolving.com/threads/move-from-op-to-3-style.89159/">Speedsolving: Move from OP to 3-Style</a> — the two camps, Jack Cai route.</li>
+<li><a href="https://www.speedsolving.com/threads/3-blind-method-debate-thread.78629/page-2">Speedsolving: 3 Blind Method Debate</a> — Orozco as a subset of 3-style, stage times.</li>
+<li><a href="https://www.speedsolving.com/threads/intuitive-3-style-as-a-beginner-blind-method.77200/">Intuitive 3-Style as a Beginner Method</a> — family-based learning, Jack Cai sheets.</li>
+<li><a href="https://www.speedsolving.com/wiki/index.php?title=Beyer-Hardwick_Method&oldid=43858">BH method wiki</a> — commutator family classification.</li>
+<li><a href="https://www.speedsolving.com/threads/guide-to-transitioning-to-3-cycle-bld.36963/">Guide to Transitioning to 3-Cycle BLD</a> — pure → orthogonal order.</li>
+<li><a href="https://www.speedsolving.com/threads/3bld-memorization-training-method.48352/">3BLD memorization training</a> — memo stage retrospective.</li>
+<li>Trainers: <a href="https://cubersden.com/training/3-style">CubersDen</a>, <a href="https://cuberoot.me/alg/3bld/readme">CubeRoot</a>, CustomBLD (GitHub).</li>
+</ul>
+<p class="small">Example algorithms on this page ([R' D R, U], [R' D' R, U], [R' D2 R, U], [U R U', M'], [M', U2], [M D M', U]) are verified with our simulator as clean 3-cycles. Community time ranges are forum self-reports, not controlled statistics.</p>
+</div><div id="content-zh-cn" class="bldprog" style="display:none;"><h1>3BLD 进阶路线：Old Pochmann → M2/OP → Orozco → 3-Style</h1>
+
+<p>盲拧的执行方法只有一条主线：<b>一次解决一块 → 一次解决一对（letter pair）</b>。Old Pochmann 和 M2 是前者，Orozco 是中间站，3-style 是后者。这一页讲清楚每个阶段要付出什么、换来什么、什么时候该换，以及怎么用 Orozco 过渡到 3-style。具体公式不在这里重复：M2/OP 看<a href="../3bld/m2op.html">本站 M2/OP 教程</a>，Orozco 角块看<a href="../3bld/orozco.html">本站 Orozco 教程</a>，记忆系统看<a href="../3bld/memo.html">letter pair 记忆页</a>。</p>
+
+<div class="ladder">
+<span>OP/OP</span><i>→</i><span>M2/OP</span><i>→</i><span>M2 + Orozco 角</span><i>→</i><span>3-style 角</span><i>→</i><span>3-style 棱</span><i>→</i><span>floating / LTCT…</span>
+</div>
+
+<table>
+<tr><th>阶段</th><th>buffer</th><th>要背多少</th><th>典型成绩*</th><th>瓶颈</th></tr>
+<tr><td><b>Old Pochmann</b>（棱 OP + 角 OP）</td><td>棱 UR / 角 UBL</td><td>2 个公式 + setup</td><td>首次成功几分钟；sub-2 正常里程碑；sub-1 是例外</td><td>步数爆炸：角块每 cycle 约 40 步</td></tr>
+<tr><td><b>M2/OP</b></td><td>棱 DF / 角 UBL</td><td>M2 的 ~10 个特殊 setup</td><td>sub-2、sub-1:30 常规；sub-1 可达；40 多秒有人做到</td><td>角块还是 OP；buffer 以后要换</td></tr>
+<tr><td><b>M2 + Orozco 角</b></td><td>棱 DF / 角 UFR（helper UBR）</td><td>角 21 个 commutator + 逆</td><td>sub-1 明确可行；40 多秒；sub-40 有人但少</td><td>每 pair 仍要 2 个公式</td></tr>
+<tr><td><b>3-style 角</b>（棱仍 M2）</td><td>角 UFR</td><td>角 378 个 cycle，按家族理解</td><td>转换期约 50 秒上下，之后往 40 内走</td><td>识别自动化</td></tr>
+<tr><td><b>全 3-style</b></td><td>棱 UF / 角 UFR</td><td>棱 440 + 角 378 = 818</td><td>sub-40 变容易；sub-30 的主场；sub-20 也够用</td><td>memo 速度 + 执行 TPS</td></tr>
+<tr><td><b>进阶件</b> floating buffer、LTCT/LTEF、full parity</td><td>多 buffer</td><td>每套几百个</td><td>sub-25 以后再说</td><td>一致性</td></tr>
+</table>
+<p class="small">* 社区报告的范围，不是保证。memo 速度造成的重叠很大：memo 快的 OP 选手可以赢 memo 慢的 3-style 选手。来源见文末。</p>
+
+<h2>先说清一个分歧：M2 到底学不学？</h2>
+<p>社区分两派，终点一致（UF/UFR + 3-style），分歧在中间站值不值：</p>
+<ul>
+<li><b>渐进派</b>：OP/OP → M2/OP → M2/Orozco 角 → 3-style 角 → 3-style 棱。每一步都能立刻用在实战里，下一套在后台慢慢学。Jack Cai 被反复引用的路线就是这个，而且他建议 <b>3-style 角比你以为的更早开始并行学</b>，等 OP 执行变快时它已经就绪，而不是等 OP 平台期了再换。</li>
+<li><b>跳级派</b>：M2 教你 DF 棱 buffer、OP 教你 UBL 角 buffer，这两个以后都要扔掉。如果目标明确是 sub-40/sub-30，不如 OP 学完基本功直接上 UF/UFR 的 Orozco，再进 3-style，省得换 buffer 时 tracing、parity、helper 全部重学。论坛里有人说至少十位顶尖选手劝退 M2。</li>
+</ul>
+<div class="key"><b>怎么选，看目标：</b>想先拿到成功、偶尔玩玩、目标 sub-2 到 sub-1 不想投入大公式量 → M2/OP 非常值，M2 是便宜的大提升。已经确定要冲 sub-40 以内 → 别在 DF/UBL 上磨太久，M2 可以短暂停留（棱先用着），角块尽早切到 UFR 的 Orozco/3-style。</div>
+
+<h2>阶段 1：Old Pochmann —— 先学会「盲」</h2>
+<p>OP 的价值不在速度，在于把盲拧的全部概念一次教会：tracing、cycle、break into new cycle、parity、setup/undo、letter scheme。棱用 T-perm 系、角用 Y-perm 系，一次换一块。社区共识是 OP 熟练了就可以走，不必把 OP 磨到极限——有人在约 2:10 切 M2/OP，也有人说「OP/OP 有几次成功之后就学 M2/OP」。sub-1 的 OP/OP 在论坛是被庆祝的例外，不是常态目标。</p>
+<p><b>这个阶段就该定下来的事</b>（后面全程沿用，换掉很痛）：</p>
+<ul>
+<li><b>Letter scheme</b>：一套固定编码，别中途改。</li>
+<li><b>Letter pair 记忆</b>：从一开始就两两成对记，不要逐个字母造句。固定 image list 越早建越好——社区里 sub-20 选手的复盘是：4 分钟 → 1 分钟靠 letter pair + 鲜明夸张的图像；1 分钟 → 40 秒靠 audio memo（尤其棱）；40 → 20 靠全 audio + 执行自动化。</li>
+<li><b>坏 pair 就换图</b>，不要硬忍。把实战中卡住的 pair 记下来，换成更好互动的图像。</li>
+</ul>
+
+<h2>阶段 2：M2/OP —— 最便宜的一次大提升</h2>
+<p>M2 把棱从「一次一块」变成「setup + M2 + undo」，棱每 cycle 约 16 步（OP 角约 40 步/cycle，这就是天花板来源）。学习成本低：tracing 和角块执行全部沿用 OP，只多十来个特殊 setup 和 M-slice 的奇偶处理。论坛估计 sub-1 的 OP 选手切 M2 立刻省 10–20 秒。教程见<a href="../3bld/m2op.html">本站 M2/OP 页</a>。</p>
+<p>但要心里有数：M2 的 DF buffer 和 OP 的 UBL buffer 都不是 3-style 的 UF/UFR。这一阶段的正确姿势是<b>用它拿成绩，同时在后台开始角块的 commutator</b>，而不是把 DF/UBL 执行磨到极致。</p>
+
+<h2>阶段 3：Orozco 角 —— commutator 的训练轮</h2>
+<p>Orozco 的本质一句话：<b>它就是 3-style，只是第二个 target 被固定成 helper 块</b>。角 buffer UFR、helper UBR（棱版是 UF/BU）。记到 letter pair AB，3-style 一个公式做 buffer→A→B；Orozco 拆成两个：buffer→A→helper，再 buffer→helper→B。每个 Orozco 公式本身都是货真价实的 commutator，所以学它不是绕路，是 3-style 的子集——论坛原话：「learning Orozco is never a waste of time, because it's a strict subset of 3-style」。</p>
+<p>为什么先换角不换棱：Orozco 角比 OP 角快得多、又不难多少；Orozco 棱和 M2 棱速度没显著差别。所以主流组合是 <b>M2 棱 + Orozco 角</b>，跳过 Orozco 棱（除非你从没学 M2）。parity 也简单：memo 时故意交换 UF/UR（pseudo-swap），把 parity 变成一个 Jb perm，这个技巧全程沿用到 3-style。本站的 Orozco 角教程在<a href="../3bld/orozco.html">这里</a>。</p>
+<div class="note"><b>什么时候跳过 Orozco？</b>如果你已经懂 commutator 的 interchange/insertion 结构，Orozco 的 helper 记账反而比直接学 3-style 更绕，社区和 Orozco 教程本身都建议这种人直接上 3-style。Orozco 是给「还没建立 commutator 直觉」的人的桥。</div>
+
+<h2>阶段 4：3-Style —— 一次解决一对</h2>
+<p>3-style = 每个 letter pair 一个 commutator。角 378 个 cycle + 棱 440 个 = 818 个，听着吓人，但它们不是 818 个无关公式：每个都是 <code>[insertion, interchange]</code> 或带 setup 的版本，理解结构后是「构造出来再记住」，逆和镜像免费。纯靠背表、不懂结构，是社区最常见的后悔：忘了就重构不出来，twist/parity/floating 全接不上。反过来永远只用直觉构造也不行——最终要把速度最优版 drill 到自动。顺序是<b>先理解，后 drill</b>。</p>
+
+<h3>Commutator 长什么样</h3>
+<p>一个 commutator 是四段：插入、交换、逆插入、逆交换。角块最基础的 pure commutator（8 步）：</p>
+<div class="comm">
+<div><b>R' D R</b>insertion<br>把目标角送进 U 层</div>
+<div><b>U</b>interchange<br>U 层转一下换位</div>
+<div><b>R' D' R</b>undo insertion</div>
+<div><b>U'</b>undo interchange</div>
+</div>
+<p>即 <code>[R' D R, U]</code>，只动三个角：UFR（buffer）、DFL、UBR——其余全部还原（本站模拟器验证）。换 insertion 的方向就换了 case 家族：<code>[R' D' R, U]</code>、<code>[R' D2 R, U]</code> 分别是相邻列、对列的版本。Orozco 里你其实已经在做这些，只是第二个 target 永远是 UBR。</p>
+<p>棱的例子，M-slice interchange：<code>[U R U', M']</code> 只动 UF（buffer）、FR、UB 三条棱（模拟器验证）——这正是 Orozco 棱的形状。half slice-plane <code>[M', U2]</code> 只动 UF、UB、DF（模拟器验证），是棱里最短的一类，要早学。</p>
+
+<h2>核心：怎么用 Orozco 过渡到 3-style</h2>
+<p>没有「切换日」。正确姿势是<b>逐 pair 替换</b>：memo 方式完全不变；每个 letter pair，知道直接 commutator 就用它，不知道就用原来的两个 Orozco 公式兜底。会做的 pair 比例慢慢涨到 100%，全程不耽误实战和比赛。</p>
+
+<h3>第 0 步：保持 buffer 和 parity 不动</h3>
+<p>UF/UFR、pseudo-swap parity、letter scheme 全部沿用。过渡期只变一件事：pair 的执行。一次只换一个 piece type——先角，后棱。</p>
+
+<h3>第 1 步：角 —— 先吃 Orozco 已经喂给你的家族</h3>
+<ol>
+<li><b>Pure commutators / A-perm 类</b>（8 步）：U 层 case 和 D 层 insertion 你在 Orozco 里已经会了，只是第二个 target 固定。新技能是两个 target 都任意时认出同样的 insertion/interchange 结构。按 first letter 分组学，AB 和 BA 是互逆，一起记。</li>
+<li><b>Orthogonals</b>（10 步）：setup 一步 + pure commutator + undo。概念上最容易，是所有陌生 case 的兜底构造法。老派过渡指南建议 pure 之后先 orthogonal、A9 先跳过。</li>
+<li><b>A9</b>（9 步）：带抵消的 conjugated pure commutator。现代公式库里很多 case 直接给 9 步 RUD 版，不必先分类再学。</li>
+<li><b>Columns / cyclic shifts / Per Specials</b>：频率低、识别特殊，最后补。学一个形状，镜像/逆/旋转生成全家。补齐前用 Orozco 或 setup 到 pure 兜底。</li>
+<li>同时把基础 <b>2-twist</b> 练可靠。parity 继续用 pseudo-swap，不要这时换系统。</li>
+</ol>
+<p>公式来源：<a href="https://docs.blddb.net/">BLDDB</a> 是现代主库（多公式、commutator 记号、grip 建议）；新手选 <b>Balance</b> 风格（RUD 为主、容忍 D2、接近传统公式），别一上来就上 Nightmare（无 L、左手 home grip 的极端优化）。Jack Cai 的公式表和 BLDDB 的 manmade 模式可以看顶尖选手实际用的版本。Noah Arthurs 的 3-style 教程系列是经典概念课（Part 2 就是 Pure Corner Commutators），但个别公式较老，和 BLDDB 对照着用。</p>
+
+<h3>第 2 步：棱 —— 先易后难</h3>
+<ol>
+<li><b>Half slice-planes / slice-planes</b>：<code>[M', U2]</code> 一家，又短又常见。</li>
+<li><b>M-interchange</b>：Orozco 棱的 <code>[setup, M']</code> 形状推广到任意第二 target。</li>
+<li><b>U/D interchange</b>（如 <code>[M D M', U]</code>，动 UF、UL、FR，模拟器验证）、<b>E/S-slice interchange</b>、A9/B9、orthogonals，最后补难搞 target 和基础 <b>2-flip</b>。</li>
+</ol>
+<p>为什么棱后学：角 commutator 形状统一（insertion + interchange，RUD 为主），棱有 M/E/S slice、face interchange、slice-plane 各种形状，异质得多；而且 M2/Orozco 棱本来就不慢，边际收益小于角。论坛原话：corners easier because the algs are more similar；假设你从 OP/M2 来，3-style 角的影响也更大。</p>
+
+<h3>Drill 方法</h3>
+<ul>
+<li><b>按组学，不按表背</b>：一次一个 first letter 或一个家族，AB/BA 成对。先 sighted 做，确认每个公式只动该动的三块，再进盲拧。</li>
+<li><b>限制打乱</b>：用 CustomBLD 这类工具生成只含已学 pair 的打乱，或用 <a href="https://cubersden.com/training/3-style">CubersDen 3-style trainer</a> / CubeRoot trainer 按 letter pair 刷识别。目标是看到 pair 不想就出手。</li>
+<li><b>实战兜底</b>：不知道的 pair 用 Orozco 两步做完，赛后记下来补。DNF 在过渡期正常——有人 50 秒水平时 memo 15 秒、执行 25–45 秒飘、DNF 很多，这是必经阶段。</li>
+<li><b>时间预期</b>：社区报告从「3 周学完 BH 角」（老指南，类比学 F2L）到「4 个月全 commutator」都有，取决于练习量和「学完」的定义（能用直觉构造 vs 全速度最优）。一个具体进程：M2/Orozco 约 1:15 → 3-style 角学完约 0:50 → 棱学完约 0:47 → 后来平均约 0:37。注意 memo 同期也在进步，不能全归功于方法。</li>
+</ul>
+
+<h3>什么时候开始过渡？</h3>
+<p>没有统一阈值，三个触发信号：(1) commutator 结构已经看得懂 → 立刻开始，Orozco 教程自己都说这种人直接学 3-style 更划算；(2) 平均在 1:00–2:00 且 memo 稳定 → 开始 3-style 角，棱等角舒服了再说（论坛建议）；(3) 执行结构成了瓶颈、Orozco 每 pair 两公式明显拖时间 → 别等 Orozco 磨到 sub-40 才换，那没必要。</p>
+
+<h2>阶段 5：进阶件 —— sub-25 以后再说</h2>
+<p>BLDDB 的原话最清楚：「Basic 818 algorithms are enough for blinders to sub 30, even sub 20」——没 sub-25 就先别碰进阶件。之后按需加：</p>
+<ul>
+<li><b>Floating buffer</b>：buffer cycle 闭合时，用另一个未解块当临时 buffer 直接做 3-cycle，省一个公式。先机会主义地用（认出孤立的易做 3-cycle），再学一两个（角 UBR、棱 UR 最常用），full floating 是精英优化。BLDDB 推荐顺序：角 UFR→UBR→UFL→UBL→DFR→DFL；棱 UR→UF→UL→UB→DR→DL→FR→FL→BR→DF。</li>
+<li><b>LTCT / LTEF</b>：parity target 和 twist/flip 一起解决（LTCT 252 个）。</li>
+<li><b>Full parity</b>（462 个）、3-twist、4-flip、2E2C 等：一致性优化，不是门槛。</li>
+</ul>
+<p>参照系：Graham Siggins 的 multi-blind 世界纪录用了 full floating + 每个 floating buffer 一套独立 letter pair 词表 + 全 252 LTCT——那是终点形态，不是过渡期目标。</p>
+
+<h2>Memo 的 progression（和方法同等重要）</h2>
+<table>
+<tr><th>目标</th><th>memo 升级</th></tr>
+<tr><td>→ sub-2</td><td>letter pair + 固定 image list，图像鲜明夸张</td></tr>
+<tr><td>→ sub-1</td><td>一套图像、一套 audio：audio 快但存活短，所以<b>最后记、最先执行</b>。常见分工是角图像、棱 audio（按执行顺序调整）</td></tr>
+<tr><td>→ sub-40 / sub-30</td><td>audio 覆盖扩大直至全 audio；执行自动化到不用想</td></tr>
+<tr><td>MBLD / 大盲</td><td>才需要 memory palace / locations；单次 3BLD 用 locations 被普遍认为太慢</td></tr>
+</table>
+
+<h2>常见后悔清单</h2>
+<ul>
+<li>在 DF/UBL 上磨了几个月才发现精英资源全假设 UF/UFR。</li>
+<li>背 commutator 表像背 PLL，忘了重构不出来。</li>
+<li>已经会 M2 棱还去学 Orozco 棱——速度没收益，精力该给 3-style 棱。</li>
+<li>等 OP 平台了才开始 3-style 角，切换时成绩倒退的心理落差最大。并行早学。</li>
+<li>一次全换：角棱 buffer parity 同时动。一次一个 piece type。</li>
+<li>执行方法换了三轮，memo 还在逐字母现编句子。</li>
+</ul>
+
+<h2>资源与来源</h2>
+<ul>
+<li><a href="https://docs.blddb.net/">BLDDB 文档</a>——现代公式库，818 与 sub-25 阈值出处。</li>
+<li><a href="https://docs.google.com/document/d/1sPvzowlU1M6PV_CQhQnf6RthclGAMJEvf5wXNSZJQAg/mobilebasic?usp=embed_facebook">Orozco tutorial</a>——buffer 选择、pseudo-swap、过渡论述。</li>
+<li><a href="https://www.speedsolving.com/threads/move-from-op-to-3-style.89159/">Speedsolving: Move from OP to 3-Style</a>——两派之争、Jack Cai 路线。</li>
+<li><a href="https://www.speedsolving.com/threads/3-blind-method-debate-thread.78629/page-2">Speedsolving: 3 Blind Method Debate</a>——Orozco 是 3-style 子集、各阶段成绩。</li>
+<li><a href="https://www.speedsolving.com/threads/intuitive-3-style-as-a-beginner-blind-method.77200/">Intuitive 3-Style as a Beginner Method</a>——家族式学习、Jack Cai 公式表推荐。</li>
+<li><a href="https://www.speedsolving.com/wiki/index.php?title=Beyer-Hardwick_Method&oldid=43858">BH method wiki</a>——commutator 家族分类。</li>
+<li><a href="https://www.speedsolving.com/threads/guide-to-transitioning-to-3-cycle-bld.36963/">Guide to Transitioning to 3-Cycle BLD</a>——pure → orthogonal 顺序。</li>
+<li><a href="https://www.speedsolving.com/threads/3bld-memorization-training-method.48352/">3BLD memorization training</a>——memo 阶段复盘。</li>
+<li>Trainer：<a href="https://cubersden.com/training/3-style">CubersDen</a>、<a href="https://cuberoot.me/alg/3bld/readme">CubeRoot</a>、CustomBLD（GitHub）。</li>
+</ul>
+<p class="small">本文示例公式（[R' D R, U]、[R' D' R, U]、[R' D2 R, U]、[U R U', M']、[M', U2]、[M D M', U]）均经本站模拟器验证为干净的 3-cycle。社区成绩范围为论坛自报，非受控统计。</p></div><div id="content-zh-tw" class="bldprog" style="display:none;"><h1>3BLD 進階路線：Old Pochmann → M2/OP → Orozco → 3-Style</h1>
+
+<p>盲解的執行方法只有一條主線：<b>一次解決一塊 → 一次解決一對（letter pair）</b>。Old Pochmann 和 M2 是前者，Orozco 是中間站，3-style 是後者。這一頁講清楚每個階段要付出什麼、換來什麼、什麼時候該換，以及怎麼用 Orozco 過渡到 3-style。具體公式不在這裡重復：M2/OP 看<a href="../3bld/m2op.html">本站 M2/OP 教程</a>，Orozco 角塊看<a href="../3bld/orozco.html">本站 Orozco 教程</a>，記憶系統看<a href="../3bld/memo.html">letter pair 記憶頁</a>。</p>
+
+<div class="ladder">
+<span>OP/OP</span><i>→</i><span>M2/OP</span><i>→</i><span>M2 + Orozco 角</span><i>→</i><span>3-style 角</span><i>→</i><span>3-style 稜</span><i>→</i><span>floating / LTCT…</span>
+</div>
+
+<table>
+<tr><th>階段</th><th>buffer</th><th>要背多少</th><th>典型成績*</th><th>瓶頸</th></tr>
+<tr><td><b>Old Pochmann</b>（稜 OP + 角 OP）</td><td>稜 UR / 角 UBL</td><td>2 個公式 + setup</td><td>首次成功幾分鐘；sub-2 正常裡程碑；sub-1 是例外</td><td>步数爆炸：角塊每 cycle 約 40 步</td></tr>
+<tr><td><b>M2/OP</b></td><td>稜 DF / 角 UBL</td><td>M2 的 ~10 個特殊 setup</td><td>sub-2、sub-1:30 常規；sub-1 可達；40 多秒有人做到</td><td>角塊還是 OP；buffer 以後要換</td></tr>
+<tr><td><b>M2 + Orozco 角</b></td><td>稜 DF / 角 UFR（helper UBR）</td><td>角 21 個 commutator + 逆</td><td>sub-1 明確可行；40 多秒；sub-40 有人但少</td><td>每 pair 仍要 2 個公式</td></tr>
+<tr><td><b>3-style 角</b>（稜仍 M2）</td><td>角 UFR</td><td>角 378 個 cycle，按家族理解</td><td>轉換期約 50 秒上下，之後往 40 內走</td><td>識別自動化</td></tr>
+<tr><td><b>全 3-style</b></td><td>稜 UF / 角 UFR</td><td>稜 440 + 角 378 = 818</td><td>sub-40 變容易；sub-30 的主場；sub-20 也夠用</td><td>memo 速度 + 執行 TPS</td></tr>
+<tr><td><b>進階件</b> floating buffer、LTCT/LTEF、full parity</td><td>多 buffer</td><td>每套幾百個</td><td>sub-25 以後再說</td><td>一致性</td></tr>
+</table>
+<p class="small">* 社區報告的范圍，不是保證。memo 速度造成的重疊很大：memo 快的 OP 選手可以贏 memo 慢的 3-style 選手。來源見文末。</p>
+
+<h2>先說清一個分歧：M2 到底學不學？</h2>
+<p>社區分兩派，終點一致（UF/UFR + 3-style），分歧在中間站值不值：</p>
+<ul>
+<li><b>漸進派</b>：OP/OP → M2/OP → M2/Orozco 角 → 3-style 角 → 3-style 稜。每一步都能立刻用在實戰裡，下一套在後臺慢慢學。Jack Cai 被反復引用的路線就是這個，而且他建議 <b>3-style 角比你以為的更早開始並行學</b>，等 OP 執行變快時它已經就緒，而不是等 OP 平臺期了再換。</li>
+<li><b>跳級派</b>：M2 教你 DF 稜 buffer、OP 教你 UBL 角 buffer，這兩個以後都要扔掉。如果目標明確是 sub-40/sub-30，不如 OP 學完基本功直接上 UF/UFR 的 Orozco，再進 3-style，省得換 buffer 時 tracing、parity、helper 全部重學。論壇裡有人說至少十位頂尖選手勸退 M2。</li>
+</ul>
+<div class="key"><b>怎麼選，看目標：</b>想先拿到成功、偶爾玩玩、目標 sub-2 到 sub-1 不想投入大公式量 → M2/OP 非常值，M2 是便宜的大提升。已經確定要衝 sub-40 以內 → 別在 DF/UBL 上磨太久，M2 可以短暫停留（稜先用著），角塊盡早切到 UFR 的 Orozco/3-style。</div>
+
+<h2>階段 1：Old Pochmann —— 先學會「盲」</h2>
+<p>OP 的價值不在速度，在于把盲解的全部概念一次教會：tracing、cycle、break into new cycle、parity、setup/undo、letter scheme。稜用 T-perm 系、角用 Y-perm 系，一次換一塊。社區共識是 OP 熟練了就可以走，不必把 OP 磨到極限——有人在約 2:10 切 M2/OP，也有人說「OP/OP 有幾次成功之後就學 M2/OP」。sub-1 的 OP/OP 在論壇是被慶祝的例外，不是常態目標。</p>
+<p><b>這個階段就該定下來的事</b>（後面全程沿用，換掉很痛）：</p>
+<ul>
+<li><b>Letter scheme</b>：一套固定編碼，別中途改。</li>
+<li><b>Letter pair 記憶</b>：從一開始就兩兩成對記，不要逐個字母造句。固定 image list 越早建越好——社區裡 sub-20 選手的復盤是：4 分鐘 → 1 分鐘靠 letter pair + 鮮明誇張的圖像；1 分鐘 → 40 秒靠 audio memo（尤其稜）；40 → 20 靠全 audio + 執行自動化。</li>
+<li><b>壞 pair 就換圖</b>，不要硬忍。把實戰中卡住的 pair 記下來，換成更好互動的圖像。</li>
+</ul>
+
+<h2>階段 2：M2/OP —— 最便宜的一次大提升</h2>
+<p>M2 把稜從「一次一塊」變成「setup + M2 + undo」，稜每 cycle 約 16 步（OP 角約 40 步/cycle，這就是天花板來源）。學習成本低：tracing 和角塊執行全部沿用 OP，只多十來個特殊 setup 和 M-slice 的奇偶處理。論壇估計 sub-1 的 OP 選手切 M2 立刻省 10–20 秒。教程見<a href="../3bld/m2op.html">本站 M2/OP 頁</a>。</p>
+<p>但要心裡有数：M2 的 DF buffer 和 OP 的 UBL buffer 都不是 3-style 的 UF/UFR。這一階段的正確姿勢是<b>用它拿成績，同時在後臺開始角塊的 commutator</b>，而不是把 DF/UBL 執行磨到極致。</p>
+
+<h2>階段 3：Orozco 角 —— commutator 的訓練輪</h2>
+<p>Orozco 的本質一句話：<b>它就是 3-style，只是第二個 target 被固定成 helper 塊</b>。角 buffer UFR、helper UBR（稜版是 UF/BU）。記到 letter pair AB，3-style 一個公式做 buffer→A→B；Orozco 拆成兩個：buffer→A→helper，再 buffer→helper→B。每個 Orozco 公式本身都是貨真價實的 commutator，所以學它不是繞路，是 3-style 的子集——論壇原話：「learning Orozco is never a waste of time, because it's a strict subset of 3-style」。</p>
+<p>為什麼先換角不換稜：Orozco 角比 OP 角快得多、又不難多少；Orozco 稜和 M2 稜速度没顯著差別。所以主流組合是 <b>M2 稜 + Orozco 角</b>，跳過 Orozco 稜（除非你從没學 M2）。parity 也簡單：memo 時故意交換 UF/UR（pseudo-swap），把 parity 變成一個 Jb perm，這個技巧全程沿用到 3-style。本站的 Orozco 角教程在<a href="../3bld/orozco.html">這裡</a>。</p>
+<div class="note"><b>什麼時候跳過 Orozco？</b>如果你已經懂 commutator 的 interchange/insertion 結構，Orozco 的 helper 記賬反而比直接學 3-style 更繞，社區和 Orozco 教程本身都建議這種人直接上 3-style。Orozco 是給「還没建立 commutator 直覺」的人的橋。</div>
+
+<h2>階段 4：3-Style —— 一次解決一對</h2>
+<p>3-style = 每個 letter pair 一個 commutator。角 378 個 cycle + 稜 440 個 = 818 個，聽著嚇人，但它們不是 818 個无關公式：每個都是 <code>[insertion, interchange]</code> 或帶 setup 的版本，理解結構後是「構造出來再記住」，逆和鏡像免費。純靠背表、不懂結構，是社區最常見的後悔：忘了就重構不出來，twist/parity/floating 全接不上。反過來永遠只用直覺構造也不行——最終要把速度最優版 drill 到自動。順序是<b>先理解，後 drill</b>。</p>
+
+<h3>Commutator 長什麼樣</h3>
+<p>一個 commutator 是四段：插入、交換、逆插入、逆交換。角塊最基礎的 pure commutator（8 步）：</p>
+<div class="comm">
+<div><b>R' D R</b>insertion<br>把目標角送進 U 層</div>
+<div><b>U</b>interchange<br>U 層轉一下換位</div>
+<div><b>R' D' R</b>undo insertion</div>
+<div><b>U'</b>undo interchange</div>
+</div>
+<p>即 <code>[R' D R, U]</code>，只動三個角：UFR（buffer）、DFL、UBR——其餘全部還原（本站模擬器驗證）。換 insertion 的方向就換了 case 家族：<code>[R' D' R, U]</code>、<code>[R' D2 R, U]</code> 分別是相鄰列、對列的版本。Orozco 裡你其實已經在做這些，只是第二個 target 永遠是 UBR。</p>
+<p>稜的例子，M-slice interchange：<code>[U R U', M']</code> 只動 UF（buffer）、FR、UB 三條稜（模擬器驗證）——這正是 Orozco 稜的形狀。half slice-plane <code>[M', U2]</code> 只動 UF、UB、DF（模擬器驗證），是稜裡最短的一類，要早學。</p>
+
+<h2>核心：怎麼用 Orozco 過渡到 3-style</h2>
+<p>没有「切換日」。正確姿勢是<b>逐 pair 替換</b>：memo 方式完全不變；每個 letter pair，知道直接 commutator 就用它，不知道就用原來的兩個 Orozco 公式兜底。會做的 pair 比例慢慢漲到 100%，全程不耽誤實戰和比賽。</p>
+
+<h3>第 0 步：保持 buffer 和 parity 不動</h3>
+<p>UF/UFR、pseudo-swap parity、letter scheme 全部沿用。過渡期只變一件事：pair 的執行。一次只換一個 piece type——先角，後稜。</p>
+
+<h3>第 1 步：角 —— 先吃 Orozco 已經喂給你的家族</h3>
+<ol>
+<li><b>Pure commutators / A-perm 類</b>（8 步）：U 層 case 和 D 層 insertion 你在 Orozco 裡已經會了，只是第二個 target 固定。新技能是兩個 target 都任意時認出同樣的 insertion/interchange 結構。按 first letter 分組學，AB 和 BA 是互逆，一起記。</li>
+<li><b>Orthogonals</b>（10 步）：setup 一步 + pure commutator + undo。概念上最容易，是所有陌生 case 的兜底構造法。老派過渡指南建議 pure 之後先 orthogonal、A9 先跳過。</li>
+<li><b>A9</b>（9 步）：帶抵消的 conjugated pure commutator。現代公式庫裡很多 case 直接給 9 步 RUD 版，不必先分類再學。</li>
+<li><b>Columns / cyclic shifts / Per Specials</b>：頻率低、識別特殊，最後補。學一個形狀，鏡像/逆/旋轉生成全家。補齊前用 Orozco 或 setup 到 pure 兜底。</li>
+<li>同時把基礎 <b>2-twist</b> 練可靠。parity 繼續用 pseudo-swap，不要這時換系統。</li>
+</ol>
+<p>公式來源：<a href="https://docs.blddb.net/">BLDDB</a> 是現代主庫（多公式、commutator 記號、grip 建議）；新手選 <b>Balance</b> 風格（RUD 為主、容忍 D2、接近傳統公式），別一上來就上 Nightmare（无 L、左手 home grip 的極端優化）。Jack Cai 的公式表和 BLDDB 的 manmade 模式可以看頂尖選手實際用的版本。Noah Arthurs 的 3-style 教程系列是經典概念課（Part 2 就是 Pure Corner Commutators），但個別公式較老，和 BLDDB 對照著用。</p>
+
+<h3>第 2 步：稜 —— 先易後難</h3>
+<ol>
+<li><b>Half slice-planes / slice-planes</b>：<code>[M', U2]</code> 一家，又短又常見。</li>
+<li><b>M-interchange</b>：Orozco 稜的 <code>[setup, M']</code> 形狀推廣到任意第二 target。</li>
+<li><b>U/D interchange</b>（如 <code>[M D M', U]</code>，動 UF、UL、FR，模擬器驗證）、<b>E/S-slice interchange</b>、A9/B9、orthogonals，最後補難搞 target 和基礎 <b>2-flip</b>。</li>
+</ol>
+<p>為什麼稜後學：角 commutator 形狀統一（insertion + interchange，RUD 為主），稜有 M/E/S slice、face interchange、slice-plane 各種形狀，異質得多；而且 M2/Orozco 稜本來就不慢，邊際收益小于角。論壇原話：corners easier because the algs are more similar；假設你從 OP/M2 來，3-style 角的影響也更大。</p>
+
+<h3>Drill 方法</h3>
+<ul>
+<li><b>按組學，不按表背</b>：一次一個 first letter 或一個家族，AB/BA 成對。先 sighted 做，確認每個公式只動該動的三塊，再進盲解。</li>
+<li><b>限製打亂</b>：用 CustomBLD 這類工具生成只含已學 pair 的打亂，或用 <a href="https://cubersden.com/training/3-style">CubersDen 3-style trainer</a> / CubeRoot trainer 按 letter pair 刷識別。目標是看到 pair 不想就出手。</li>
+<li><b>實戰兜底</b>：不知道的 pair 用 Orozco 兩步做完，賽後記下來補。DNF 在過渡期正常——有人 50 秒水平時 memo 15 秒、執行 25–45 秒飄、DNF 很多，這是必經階段。</li>
+<li><b>時間預期</b>：社區報告從「3 周學完 BH 角」（老指南，類比學 F2L）到「4 個月全 commutator」都有，取決于練習量和「學完」的定義（能用直覺構造 vs 全速度最優）。一個具體進程：M2/Orozco 約 1:15 → 3-style 角學完約 0:50 → 稜學完約 0:47 → 後來平均約 0:37。注意 memo 同期也在進步，不能全歸功于方法。</li>
+</ul>
+
+<h3>什麼時候開始過渡？</h3>
+<p>没有統一閾值，三個觸發信號：(1) commutator 結構已經看得懂 → 立刻開始，Orozco 教程自己都說這種人直接學 3-style 更劃算；(2) 平均在 1:00–2:00 且 memo 穩定 → 開始 3-style 角，稜等角舒服了再說（論壇建議）；(3) 執行結構成了瓶頸、Orozco 每 pair 兩公式明顯拖時間 → 別等 Orozco 磨到 sub-40 才換，那没必要。</p>
+
+<h2>階段 5：進階件 —— sub-25 以後再說</h2>
+<p>BLDDB 的原話最清楚：「Basic 818 algorithms are enough for blinders to sub 30, even sub 20」——没 sub-25 就先別碰進階件。之後按需加：</p>
+<ul>
+<li><b>Floating buffer</b>：buffer cycle 閉合時，用另一個未解塊當臨時 buffer 直接做 3-cycle，省一個公式。先機會主義地用（認出孤立的易做 3-cycle），再學一兩個（角 UBR、稜 UR 最常用），full floating 是精英優化。BLDDB 推荐順序：角 UFR→UBR→UFL→UBL→DFR→DFL；稜 UR→UF→UL→UB→DR→DL→FR→FL→BR→DF。</li>
+<li><b>LTCT / LTEF</b>：parity target 和 twist/flip 一起解決（LTCT 252 個）。</li>
+<li><b>Full parity</b>（462 個）、3-twist、4-flip、2E2C 等：一致性優化，不是門檻。</li>
+</ul>
+<p>參照系：Graham Siggins 的 multi-blind 世界紀錄用了 full floating + 每個 floating buffer 一套獨立 letter pair 詞表 + 全 252 LTCT——那是終點形態，不是過渡期目標。</p>
+
+<h2>Memo 的 progression（和方法同等重要）</h2>
+<table>
+<tr><th>目標</th><th>memo 升級</th></tr>
+<tr><td>→ sub-2</td><td>letter pair + 固定 image list，圖像鮮明誇張</td></tr>
+<tr><td>→ sub-1</td><td>一套圖像、一套 audio：audio 快但存活短，所以<b>最後記、最先執行</b>。常見分工是角圖像、稜 audio（按執行順序調整）</td></tr>
+<tr><td>→ sub-40 / sub-30</td><td>audio 覆蓋擴大直至全 audio；執行自動化到不用想</td></tr>
+<tr><td>MBLD / 大盲</td><td>才需要 memory palace / locations；單次 3BLD 用 locations 被普遍認為太慢</td></tr>
+</table>
+
+<h2>常見後悔清單</h2>
+<ul>
+<li>在 DF/UBL 上磨了幾個月才發現精英資源全假設 UF/UFR。</li>
+<li>背 commutator 表像背 PLL，忘了重構不出來。</li>
+<li>已經會 M2 稜還去學 Orozco 稜——速度没收益，精力該給 3-style 稜。</li>
+<li>等 OP 平臺了才開始 3-style 角，切換時成績倒退的心理落差最大。並行早學。</li>
+<li>一次全換：角稜 buffer parity 同時動。一次一個 piece type。</li>
+<li>執行方法換了三輪，memo 還在逐字母現編句子。</li>
+</ul>
+
+<h2>資源與來源</h2>
+<ul>
+<li><a href="https://docs.blddb.net/">BLDDB 文檔</a>——現代公式庫，818 與 sub-25 閾值出處。</li>
+<li><a href="https://docs.google.com/document/d/1sPvzowlU1M6PV_CQhQnf6RthclGAMJEvf5wXNSZJQAg/mobilebasic?usp=embed_facebook">Orozco tutorial</a>——buffer 選擇、pseudo-swap、過渡論述。</li>
+<li><a href="https://www.speedsolving.com/threads/move-from-op-to-3-style.89159/">Speedsolving: Move from OP to 3-Style</a>——兩派之爭、Jack Cai 路線。</li>
+<li><a href="https://www.speedsolving.com/threads/3-blind-method-debate-thread.78629/page-2">Speedsolving: 3 Blind Method Debate</a>——Orozco 是 3-style 子集、各階段成績。</li>
+<li><a href="https://www.speedsolving.com/threads/intuitive-3-style-as-a-beginner-blind-method.77200/">Intuitive 3-Style as a Beginner Method</a>——家族式學習、Jack Cai 公式表推荐。</li>
+<li><a href="https://www.speedsolving.com/wiki/index.php?title=Beyer-Hardwick_Method&oldid=43858">BH method wiki</a>——commutator 家族分類。</li>
+<li><a href="https://www.speedsolving.com/threads/guide-to-transitioning-to-3-cycle-bld.36963/">Guide to Transitioning to 3-Cycle BLD</a>——pure → orthogonal 順序。</li>
+<li><a href="https://www.speedsolving.com/threads/3bld-memorization-training-method.48352/">3BLD memorization training</a>——memo 階段復盤。</li>
+<li>Trainer：<a href="https://cubersden.com/training/3-style">CubersDen</a>、<a href="https://cuberoot.me/alg/3bld/readme">CubeRoot</a>、CustomBLD（GitHub）。</li>
+</ul>
+<p class="small">本文示例公式（[R' D R, U]、[R' D' R, U]、[R' D2 R, U]、[U R U', M']、[M', U2]、[M D M', U]）均經本站模擬器驗證為乾淨的 3-cycle。社區成績范圍為論壇自報，非受控統計。</p></div><div id="content-ja" class="bldprog" style="display:none;"><h1>3BLD上達の道筋：Old Pochmann → M2/OP → Orozco → 3-Style</h1>
+<p>目隠し実行には一本の主線があります：<b>1ピースずつ解く → 1レターペアずつ解く</b>。Old PochmannとM2は前者、Orozcoは橋渡し、3-styleは後者です。このページでは各段階に何が必要で、何が得られ、いつ切り替えるべきか、そしてOrozcoを3-styleへの移行としてどう使うかを説明します。手順そのものはここでは繰り返しません：<a href="../3bld/m2op.html">M2/OPチュートリアル</a>、<a href="../3bld/orozco.html">Orozcoコーナーチュートリアル</a>、<a href="../3bld/memo.html">レターペア記憶のページ</a>をご覧ください。</p>
+<div class="ladder"><span>OP/OP</span><i>→</i><span>M2/OP</span><i>→</i><span>M2 + Orozcoコーナー</span><i>→</i><span>3-styleコーナー</span><i>→</i><span>3-styleエッジ</span><i>→</i><span>フローティング / LTCT…</span></div>
+<table>
+<tr><th>段階</th><th>バッファ</th><th>覚えるもの</th><th>典型的なタイム*</th><th>ボトルネック</th></tr>
+<tr><td><b>Old Pochmann</b>（OPエッジ + OPコーナー）</td><td>エッジ UR / コーナー UBL</td><td>手順2つ + セットアップ</td><td>最初の成功は数分で；sub-2が通常の目標；sub-1は例外</td><td>手数が爆発する：コーナー1サイクル約40手</td></tr>
+<tr><td><b>M2/OP</b></td><td>エッジ DF / コーナー UBL</td><td>M2の特殊セットアップ約10個</td><td>sub-2とsub-1:30が日常的；sub-1到達可能；40秒台の報告も</td><td>コーナーはまだOP；バッファは後で変えなければならない</td></tr>
+<tr><td><b>M2 + Orozcoコーナー</b></td><td>エッジ DF / コーナー UFR（ヘルパー UBR）</td><td>コーナーコミュテータ21個 + 逆手順</td><td>sub-1は十分可能；40秒台；sub-40の報告もあるが稀</td><td>まだ1ペアに手順2つ</td></tr>
+<tr><td><b>3-styleコーナー</b>（エッジはまだM2）</td><td>コーナー UFR</td><td>コーナー378サイクル、ファミリーごとに習得</td><td>移行中は約50秒台、その後40秒台へ</td><td>認識の自動化</td></tr>
+<tr><td><b>完全な3-style</b></td><td>エッジ UF / コーナー UFR</td><td>エッジ440 + コーナー378 = 818</td><td>sub-40が容易に；sub-30の本拠地；sub-20にも十分</td><td>記憶の速さ + 実行TPS</td></tr>
+<tr><td><b>上級オプション</b>：フローティングバッファ、LTCT/LTEF、完全なパリティ</td><td>複数のバッファ</td><td>1セットあたり数百</td><td>sub-25の後でのみ</td><td>安定性</td></tr>
+</table>
+<p class="small">* コミュニティで報告された範囲であり、保証ではありません。記憶の速さにより大きな重なりが生じます：記憶の速いOPソルバーは記憶の遅い3-styleソルバーに勝てます。出典は末尾にあります。</p>
+
+<h2>まず議論：そもそもM2を覚えるべきか？</h2>
+<p>コミュニティは同じ到達点（UF/UFR + 3-style）を持つ2つの陣営に分かれます；中間の停留所に価値があるかどうかで意見が分かれます：</p>
+<ul>
+<li><b>段階的陣営</b>：OP/OP → M2/OP → M2/Orozcoコーナー → 3-styleコーナー → 3-styleエッジ。次のセットを裏で覚えている間も、すべてのステップが実際のソルブですぐに使えます。これが人々が繰り返し引用するJack Caiのルートです — そして彼は、OPの実行が速くなったときに間に合うよう、<b>思っているより早く3-styleコーナーを並行して始める</b>よう勧めています。OPの停滞期にぶつかってから切り替えるのではありません。</li>
+<li><b>スキップ陣営</b>：M2はDFエッジバッファを、OPはUBLコーナーバッファを教えますが、どちらも後で捨てられます。目標が明らかにsub-40/sub-30なら、バッファを変えるときにトレーシング、パリティ、ヘルパーを覚え直すのではなく、OPの基礎から直接UF/UFR Orozcoへ、そして3-styleへ進みましょう。フォーラムの投稿者は、少なくとも10人のトップソルバーがM2に反対していると主張しています。</li>
+</ul>
+<div class="key"><b>目標で選ぶ：</b>最初の成功、カジュアルなソルブ、大きな手順負担なしのsub-2からsub-1 → M2/OPは非常に価値があります；M2は安くて大きなアップグレードです。すでにsub-40の内側を狙うと決めている → DF/UBLを長く磨かないでください；M2はエッジの短い停留所で構いませんが、コーナーは早めにUFR Orozco/3-styleへ移しましょう。</div>
+
+<h2>段階1：Old Pochmann — 目隠しを覚える</h2>
+<p>OPの価値は速さではありません；目隠しのあらゆる概念を一度に教えます：トレーシング、サイクル、新しいサイクルへの突入、パリティ、セットアップ/アンドゥ、そしてレタースキーム。エッジはT-perm系、コーナーはY-perm系を使い、1ピースずつ解きます。コミュニティの合意：OPに慣れたら先へ進みましょう — OPを限界まで磨かないでください。人々は2:10前後、あるいは「OP/OPで数回成功した後」にM2/OPへ切り替えたと報告しています。sub-1のOP/OPソルブがフォーラムで祝われるのは、まさにそれが目標ではなく例外だからです。</p>
+<p><b>今決めること</b>（旅の間ずっと残ります；後で変えると痛いです）：</p>
+<ul>
+<li><b>レタースキーム</b>：1つの固定した符号化、途中で決して変えない。</li>
+<li><b>レターペア記憶</b>：最初からペアで覚え、文字ごとの文にはしない。固定したイメージリストを早く作りましょう — sub-20ソルバーの回顧：4分 → 1分はレターペア + 鮮明で誇張されたイメージから；1分 → 40秒台は音声記憶（特にエッジ）から；40 → 20は完全な音声 + 自動化された実行からでした。</li>
+<li>悪いペアは我慢せず<b>置き換える</b>。実際のソルブで詰まるペアを記録し、よりよく相互作用するイメージに交換しましょう。</li>
+</ul>
+
+<h2>段階2：M2/OP — 最も安い大きなアップグレード</h2>
+<p>M2はエッジを「セットアップ + M2 + アンドゥ」に変えます：エッジ1サイクル約16手（OPコーナーは1サイクル約40手で、ここから上限が生まれます）。習得コストは低いです：トレーシングとコーナー実行はOPから引き継がれ、特殊セットアップを十数個とMスライスのパリティ処理を加えるだけです。フォーラムの見積もりでは、sub-1のOPソルバーはエッジをM2に切り替えるだけで即座に10–20秒短縮します。チュートリアル：当サイトの<a href="../3bld/m2op.html">M2/OPページ</a>。</p>
+<p>ただし視野を保ちましょう：M2のDFバッファとOPのUBLバッファは3-styleのUF/UFRではありません。この段階での正しい姿勢は、DF/UBLの実行を完璧に磨くことではなく、<b>結果を出すために使いながら、裏でコーナーコミュテータを始める</b>ことです。</p>
+
+<h2>段階3：Orozcoコーナー — コミュテータの補助輪</h2>
+<p>Orozcoを一文で言うと：<b>2番目のターゲットがヘルパーピースに固定された3-style</b>です。コーナーバッファUFR、ヘルパーUBR（エッジ版：UF/BU）。レターペアABについて、3-styleはbuffer→A→Bを1つの手順で行います；Orozcoはそれをbuffer→A→helper、次にbuffer→helper→Bに分けます。すべてのOrozco手順は本物のコミュテータなので、覚えることは回り道ではありません — 3-styleの部分集合です。フォーラムの言い方：「Orozcoを覚えることは決して時間の無駄ではない。なぜなら3-styleの真部分集合だから」。</p>
+<p>なぜエッジではなくコーナーが先か：OrozcoコーナーはOPコーナーよりはるかに速く、それほど難しくありません；OrozcoエッジはM2エッジより著しく速くはありません。したがって主流の組み合わせは<b>M2エッジ + Orozcoコーナー</b>で、Orozcoエッジはスキップします（M2を覚えたことがない場合を除く）。パリティは単純なままです：記憶の中で意図的にUF/URを入れ替え（疑似スワップ）、パリティをJb permに変えます — このトリックは3-styleまでずっと引き継がれます。当サイトのOrozcoコーナーチュートリアルは<a href="../3bld/orozco.html">こちら</a>です。</p>
+<div class="note"><b>Orozcoをスキップすべきときは？</b>コミュテータのinterchange/insertion構造をすでに理解しているなら、Orozcoのヘルパー管理は3-styleを直接覚えるより煩雑です — コミュニティもOrozcoチュートリアル自体もそう言っています。Orozcoは、まだコミュテータの直感を築いていない人のための橋です。</div>
+
+<h2>段階4：3-Style — 1手順に1ペア</h2>
+<p>3-style = レターペアごとに1つのコミュテータ。コーナー378サイクル + エッジ440サイクル = 818は恐ろしく聞こえますが、818個の無関係な手順ではありません：それぞれが<code>[insertion, interchange]</code>か、そのセットアップ版です。構造を理解すれば構築でき、それから覚えます；逆手順とミラーは無料で付いてきます。構造なしにPLLのように表を暗記することはコミュニティで最も多い後悔です：1つ忘れると再構築できず、ツイスト/パリティ/フローティングが決してつながりません。永遠に純粋な直感だけも間違いです — 最終的には速度最適版を自動になるまで練習しなければなりません。順序：<b>まず理解、次に練習</b>。</p>
+<h3>コミュテータはどんな姿か</h3>
+<p>コミュテータには4つの部分があります：insertion、interchange、insertionのアンドゥ、interchangeのアンドゥ。最も基本的な純粋コーナーコミュテータ（8手）：</p>
+<div class="comm"><div><b>R' D R</b>insertion<br>ターゲットコーナーをU層へ持ってくる</div><div><b>U</b>interchange<br>Uを回して入れ替える</div><div><b>R' D' R</b>insertionのアンドゥ</div><div><b>U'</b>interchangeのアンドゥ</div></div>
+<p>これは<code>[R' D R, U]</code>で、3つのコーナーだけを動かします：UFR（バッファ）、DFL、UBR — 他はすべて復元されます（当サイトのシミュレータで検証済み）。insertionの方向を変えるとファミリーが変わります：<code>[R' D' R, U]</code>と<code>[R' D2 R, U]</code>は隣接列版と対向列版です。Orozcoではすでにこれらを行っていました；2番目のターゲットがいつもUBRだっただけです。</p>
+<p>Mスライスinterchangeを使ったエッジの例：<code>[U R U', M']</code>はUF（バッファ）、FR、UBだけを動かします（シミュレータ検証済み） — まさにOrozcoエッジの形です。half slice-plane <code>[M', U2]</code>はUF、UB、DFだけを動かし（シミュレータ検証済み）、最も短いエッジケースの一つです；早めに覚えましょう。</p>
+
+<h2>核心：Orozcoから3-styleへの移行</h2>
+<p>「切り替えの日」はありません。正しいアプローチは<b>ペアごとの置き換え</b>です：記憶はまったく変わりません；各レターペアについて、直接のコミュテータを知っていればそれを使い、そうでなければ2つのOrozco手順に戻ります。直接できるペアの割合は、実際のソルブや大会を中断することなく100%まで上がります。</p>
+<h3>ステップ0：バッファとパリティに触れない</h3>
+<p>UF/UFR、疑似スワップパリティ、レタースキームはすべてそのままです。移行中に変わるのは1つだけ：ペアの実行です。一度に1種類のピース — まずコーナー、後でエッジ。</p>
+<h3>ステップ1：コーナー — Orozcoがすでに与えてくれたファミリーを食べる</h3>
+<ol>
+<li><b>純粋コミュテータ / A-perm系</b>（8手）：U層ケースとD層insertionは、2番目のターゲットが固定されていただけで、Orozcoからすでにあなたのものです。新しいスキルは、両方のターゲットが任意のときに同じinsertion/interchange構造を認識することです。最初の文字ごとにグループ化して覚えましょう；ABとBAは逆手順です — 一緒に覚えましょう。</li>
+<li><b>Orthogonals</b>（10手）：セットアップ1手 + 純粋コミュテータ + アンドゥ。概念的には最も簡単で、馴染みのないケースに対する万能のフォールバック構築です。古い移行ガイドは、A9を今はスキップして、純粋の直後にorthogonalsを勧めています。</li>
+<li><b>A9</b>（9手）：キャンセルを伴う共役された純粋コミュテータ。現代の手順シートは多くのケースを9手のRUD版として直接示しています；先に分類する必要はありません。</li>
+<li><b>Columns / cyclic shifts / Per Specials</b>：より稀で、特殊な認識が必要です — 最後に埋めましょう。1つの形を覚えれば、ミラー/逆手順/回転がファミリーを生成します。それまではOrozcoか、純粋コミュテータへのセットアップでカバーできます。</li>
+<li>並行して、基本的な<b>2-twist</b>を信頼できるようにしましょう。疑似スワップパリティを保ち、今システムを変えないでください。</li>
+</ol>
+<p>手順の出典：<a href="https://docs.blddb.net/">BLDDB</a>が現代の主要データベースです（複数の手順、コミュテータ記法、グリップの助言）；初心者はNightmare（L手なし、左手ホームグリップ、極端な最適化）ではなく<b>Balance</b>スタイル（主にRUD、D2を許容、伝統的な手順に近い）を選びましょう。Jack CaiのシートとBLDDBのmanmadeモードは、トップソルバーが実際に何を使っているかを示します。Noah Arthursの3-styleチュートリアルシリーズは古典的な概念コースです（Part 2はPure Corner Commutators）が、一部の手順は古くなっています — BLDDBと照合しましょう。</p>
+<h3>ステップ2：エッジ — 簡単から難しいへ</h3>
+<ol>
+<li><b>Half slice-planes / slice-planes</b>：<code>[M', U2]</code>系 — 短くて頻出です。</li>
+<li><b>M-interchange</b>：Orozcoエッジの<code>[setup, M']</code>の形を任意の2番目のターゲットへ一般化します。</li>
+<li><b>U/D interchange</b>（例：<code>[M D M', U]</code>、UF、UL、FRを動かす — シミュレータ検証済み）、<b>E/Sスライスinterchange</b>、A9/B9、orthogonals、そして最後に扱いにくいターゲットと基本的な<b>2-flip</b>。</li>
+</ol>
+<p>なぜエッジが後か：コーナーコミュテータは均一な形をしています（insertion + interchange、主にRUD）が、エッジはM/E/Sスライス、面interchange、slice-planesを混ぜます — はるかに多様です。そしてM2/Orozcoエッジはすでに遅くないので、限界利益はコーナーより小さいです。フォーラムの言い方：コーナーは手順がより似ているので簡単です；OP/M2から来ると、3-styleコーナーの影響も大きいです。</p>
+<h3>練習</h3>
+<ul>
+<li><b>表ではなくグループで覚える</b>：一度に1つの最初の文字か1つのファミリー、AB/BAをペアで。まず目を開けて行い、各手順がその3ピースだけを動かすことを確認してから、目隠しに移りましょう。</li>
+<li><b>制限付きスクランブル</b>：CustomBLDのようなツールを使って、覚えたペアだけを含むスクランブルを生成するか、<a href="https://cubersden.com/training/3-style">CubersDen 3-styleトレーナー</a> / CubeRootトレーナーでレターペアごとに認識を練習しましょう。目標：ペアを見て、考えずに発射する。</li>
+<li><b>実際のソルブでのフォールバック</b>：知らないペアは2ステップのOrozco処理を受けます；記録して後で穴を埋めましょう。移行中のDNFは普通です — 約50秒台の報告1件：記憶15秒、実行は25–45秒で揺れ、DNF多数。それは必須の段階です。</li>
+<li><b>時間の期待</b>：コミュニティの報告は「BHコーナーを覚えるのに3週間」（F2Lを覚えることと比較した古いガイド）から「完全なコミュテータに4か月」まで、練習量と「覚えた」の意味（直感で構築可能か、完全に速度最適か）によって異なります。具体的な進展1件：M2/Orozco 約1:15 → 3-styleコーナー習得 約0:50 → エッジ習得 約0:47 → 後で平均約0:37。記憶も同時に改善していたことに注意；方法だけの功績にしないでください。</li>
+</ul>
+<h3>いつ移行を始めるか？</h3>
+<p>普遍的な閾値はありません；3つのきっかけ信号があります：(1) コミュテータ構造をすでに理解している → 今始めましょう；Orozcoチュートリアル自体が、そのような人は3-styleを直接覚える方がよいと言っています。(2) 安定した記憶で平均1:00–2:00 → 3-styleコーナーを始め、コーナーが快適に感じられたらエッジへ（フォーラムの助言）。(3) 実行構造がボトルネックで、Orozcoペアあたり2手順が目に見えて時間を食う → Orozcoがsub-40になるまで待たないでください；それは不要です。</p>
+
+<h2>段階5：上級オプション — sub-25の後</h2>
+<p>BLDDBははっきり言います：「基本の818手順でブラインダーはsub 30、さらにはsub 20に十分です」 — sub-25の前にオプションに触れないでください。その後、必要に応じて加えましょう：</p>
+<ul>
+<li><b>フローティングバッファ</b>：バッファサイクルが閉じるとき、別の未解決ピースを一時的なバッファとして使い、直接3-cycleを行って手順を1つ節約します。機会的に始め（孤立した簡単な3-cycleを見つける）、次に1つか2つ覚えましょう（コーナーUBR、エッジURが最も一般的）；完全なフローティングはエリートの最適化です。BLDDBの推奨順序：コーナー UFR→UBR→UFL→UBL→DFR→DFL；エッジ UR→UF→UL→UB→DR→DL→FR→FL→BR→DF。</li>
+<li><b>LTCT / LTEF</b>：パリティターゲットをツイスト/フリップと一緒に解きます（LTCTは252ケース）。</li>
+<li><b>完全なパリティ</b>（462）、3-twist、4-flip、2E2Cなど：安定性の最適化であり、入門要件ではありません。</li>
+</ul>
+<p>参考点：Graham Sigginsのマルチブラインド世界記録は完全なフローティング + フローティングバッファごとに別のレターペア単語リスト + 全252 LTCTを使いました — それは終盤の形であり、移行の目標ではありません。</p>
+
+<h2>記憶の進展（方法と同じくらい重要）</h2>
+<table>
+<tr><th>目標</th><th>記憶のアップグレード</th></tr>
+<tr><td>→ sub-2</td><td>レターペア + 固定イメージリスト、イメージは鮮明で誇張</td></tr>
+<tr><td>→ sub-1</td><td>1つのイメージシステム + 1つの音声システム：音声は速いが短命なので、<b>最後に覚え、最初に実行する</b>。一般的な分割：コーナーはイメージ、エッジは音声（実行順序に合わせて調整）</td></tr>
+<tr><td>→ sub-40 / sub-30</td><td>音声のカバー範囲が完全な音声へ拡大；実行は考え不要まで自動化</td></tr>
+<tr><td>MBLD / ビッグブラインド</td><td>ここでのみ記憶の宮殿 / 場所が報われます；単発3BLDでは場所は広く遅すぎると考えられています</td></tr>
+</table>
+
+<h2>よくある後悔</h2>
+<ul>
+<li>DF/UBLを何か月も磨いてから、すべてのエリート向けリソースがUF/UFRを前提にしていると気づく。</li>
+<li>PLLのようにコミュテータ表を暗記する；忘れると再構築できない。</li>
+<li>M2エッジをすでに知っているのにOrozcoエッジを覚える — 速度向上なし；その努力は3-styleエッジに属します。</li>
+<li>3-styleコーナーを始める前にOPの停滞期を待つ；切り替え時の心理的な落ち込みが最大になります。並行して、早く覚えましょう。</li>
+<li>すべてを一度に変える：コーナー、エッジ、バッファ、パリティ。一度に1種類のピース。</li>
+<li>実行方法を3つ深く進んでも、記憶はまだ文字ごとに即興。</li>
+</ul>
+
+<h2>リソースと出典</h2>
+<ul>
+<li><a href="https://docs.blddb.net/">BLDDBドキュメント</a> — 現代の手順データベース；818とsub-25閾値の出典。</li>
+<li><a href="https://docs.google.com/document/d/1sPvzowlU1M6PV_CQhQnf6RthclGAMJEvf5wXNSZJQAg/mobilebasic?usp=embed_facebook">Orozcoチュートリアル</a> — バッファ選択、疑似スワップ、移行の議論。</li>
+<li><a href="https://www.speedsolving.com/threads/move-from-op-to-3-style.89159/">Speedsolving: Move from OP to 3-Style</a> — 2つの陣営、Jack Caiルート。</li>
+<li><a href="https://www.speedsolving.com/threads/3-blind-method-debate-thread.78629/page-2">Speedsolving: 3 Blind Method Debate</a> — 3-styleの部分集合としてのOrozco、段階タイム。</li>
+<li><a href="https://www.speedsolving.com/threads/intuitive-3-style-as-a-beginner-blind-method.77200/">Intuitive 3-Style as a Beginner Method</a> — ファミリーベースの学習、Jack Caiシート。</li>
+<li><a href="https://www.speedsolving.com/wiki/index.php?title=Beyer-Hardwick_Method&oldid=43858">BH method wiki</a> — コミュテータファミリー分類。</li>
+<li><a href="https://www.speedsolving.com/threads/guide-to-transitioning-to-3-cycle-bld.36963/">Guide to Transitioning to 3-Cycle BLD</a> — pure → orthogonalの順序。</li>
+<li><a href="https://www.speedsolving.com/threads/3bld-memorization-training-method.48352/">3BLD memorization training</a> — 記憶段階の回顧。</li>
+<li>トレーナー：<a href="https://cubersden.com/training/3-style">CubersDen</a>、<a href="https://cuberoot.me/alg/3bld/readme">CubeRoot</a>、CustomBLD（GitHub）。</li>
+</ul>
+<p class="small">このページの例手順（[R' D R, U]、[R' D' R, U]、[R' D2 R, U]、[U R U', M']、[M', U2]、[M D M', U]）は当サイトのシミュレータでクリーンな3-cycleとして検証されています。コミュニティのタイム範囲はフォーラムの自己報告であり、統制された統計ではありません。</p></div><div id="content-de" class="bldprog" style="display:none;"><h1>3BLD-Progression: Old Pochmann → M2/OP → Orozco → 3-Style</h1>
+<p>Die Ausführung mit verbundenen Augen hat einen Hauptfaden: <b>ein Teil nach dem anderen lösen → ein Letter Pair nach dem anderen lösen</b>. Old Pochmann und M2 sind die erste Art, Orozco ist die Brücke, 3-Style die zweite. Diese Seite erklärt, was jede Stufe kostet, was sie bringt, wann man wechseln sollte und wie man Orozco als Übergang in 3-Style nutzt. Die Algorithmen selbst werden hier nicht wiederholt: siehe unser <a href="../3bld/m2op.html">M2/OP-Tutorial</a>, <a href="../3bld/orozco.html">Orozco-Corners-Tutorial</a> und die <a href="../3bld/memo.html">Seite zum Letter-Pair-Memo</a>.</p>
+<div class="ladder"><span>OP/OP</span><i>→</i><span>M2/OP</span><i>→</i><span>M2 + Orozco Corners</span><i>→</i><span>3-Style Corners</span><i>→</i><span>3-Style Edges</span><i>→</i><span>Floating / LTCT…</span></div>
+<table>
+<tr><th>Stufe</th><th>Buffer</th><th>Zu lernen</th><th>Typische Zeiten*</th><th>Engpass</th></tr>
+<tr><td><b>Old Pochmann</b> (OP Edges + OP Corners)</td><td>Edges UR / Corners UBL</td><td>2 Algorithmen + Setups</td><td>erste Erfolge in Minuten; Sub-2 ist der normale Meilenstein; Sub-1 ist die Ausnahme</td><td>Zugzahl explodiert: ~40 Züge pro Corner-Zyklus</td></tr>
+<tr><td><b>M2/OP</b></td><td>Edges DF / Corners UBL</td><td>~10 spezielle M2-Setups</td><td>Sub-2 und Sub-1:30 Routine; Sub-1 erreichbar; 40er-Zeiten berichtet</td><td>Corners immer noch OP; Buffer müssen später wechseln</td></tr>
+<tr><td><b>M2 + Orozco Corners</b></td><td>Edges DF / Corners UFR (Helper UBR)</td><td>21 Corner-Kommutatoren + Inverse</td><td>Sub-1 klar machbar; 40er-Zeiten; Sub-40 berichtet, aber selten</td><td>immer noch 2 Algorithmen pro Pair</td></tr>
+<tr><td><b>3-Style Corners</b> (Edges noch M2)</td><td>Corners UFR</td><td>378 Corner-Zyklen, nach Familien gelernt</td><td>~50er-Zeiten während des Übergangs, dann in die 40er</td><td>Automatisierung der Erkennung</td></tr>
+<tr><td><b>Volles 3-Style</b></td><td>Edges UF / Corners UFR</td><td>440 Edges + 378 Corners = 818</td><td>Sub-40 wird leicht; Heimat der Sub-30; genug für Sub-20</td><td>Memo-Geschwindigkeit + Ausführungs-TPS</td></tr>
+<tr><td><b>Fortgeschrittene Extras</b>: Floating Buffer, LTCT/LTEF, volle Parity</td><td>mehrere Buffer</td><td>Hunderte pro Set</td><td>nur nach Sub-25</td><td>Konsistenz</td></tr>
+</table>
+<p class="small">* Von der Community berichtete Bereiche, keine Garantien. Die Memo-Geschwindigkeit verursacht große Überschneidungen: Ein OP-Solver mit schnellem Memo kann einen 3-Style-Solver mit langsamem Memo schlagen. Quellen am Ende.</p>
+
+<h2>Zuerst die Debatte: Sollte man M2 überhaupt lernen?</h2>
+<p>Die Community teilt sich in zwei Lager mit demselben Endpunkt (UF/UFR + 3-Style); sie sind sich uneinig, ob sich die Zwischenstationen lohnen:</p>
+<ul>
+<li><b>Allmähliches Lager</b>: OP/OP → M2/OP → M2/Orozco Corners → 3-Style Corners → 3-Style Edges. Jeder Schritt ist in echten Solves sofort nutzbar, während das nächste Set im Hintergrund gelernt wird. Das ist die Jack-Cai-Route, die die Leute immer wieder zitieren — und er rät, <b>3-Style Corners früher parallel zu beginnen, als man denkt</b>, damit sie bereit sind, wenn die OP-Ausführung schneller wird, statt erst nach dem OP-Plateau zu wechseln.</li>
+<li><b>Überspring-Lager</b>: M2 lehrt einen DF-Edge-Buffer und OP einen UBL-Corner-Buffer, und beide werden später weggeworfen. Wenn das Ziel klar Sub-40/Sub-30 ist, gehe von den OP-Grundlagen direkt zu UF/UFR-Orozco und dann zu 3-Style, statt Tracing, Parity und Helper beim Bufferwechsel neu zu lernen. Forenposter behaupten, mindestens zehn Top-Solver rieten von M2 ab.</li>
+</ul>
+<div class="key"><b>Wähle nach Ziel:</b> erste Erfolge, gelegentliches Lösen, Sub-2 bis Sub-1 ohne große Algorithmuslast → M2/OP ist ausgezeichnetes Preis-Leistungs-Verhältnis; M2 ist ein günstiges, großes Upgrade. Schon sicher, dass du in Sub-40 hinein drückst → grinde DF/UBL nicht lange; M2 kann für Edges ein kurzer Halt sein, aber bring Corners früh zu UFR-Orozco/3-Style.</div>
+
+<h2>Stufe 1: Old Pochmann — lernen, blind zu sein</h2>
+<p>OPs Wert ist nicht Geschwindigkeit; es lehrt jedes Blind-Konzept auf einmal: Tracing, Zyklen, in einen neuen Zyklus einbrechen, Parity, Setup/Undo und ein Buchstabenschema. Edges nutzen die T-Perm-Familie, Corners die Y-Perm-Familie, ein Teil nach dem anderen. Community-Konsens: Sobald OP bequem sitzt, weitergehen — OP nicht bis ans Limit grinden. Leute berichten, um 2:10 oder „nach ein paar OP/OP-Erfolgen“ zu M2/OP gewechselt zu sein. Ein Sub-1-OP/OP-Solve wird in Foren gerade deshalb gefeiert, weil er die Ausnahme ist, nicht das Ziel.</p>
+<p><b>Entscheide das jetzt</b> (es bleibt für die ganze Reise; es später zu ändern tut weh):</p>
+<ul>
+<li><b>Buchstabenschema</b>: eine feste Kodierung, niemals mittendrin geändert.</li>
+<li><b>Letter-Pair-Memo</b>: von Anfang an in Pairs memorieren, nicht Buchstabe für Buchstabe in Sätzen. Baue früh eine feste Bilderliste — Rückblick eines Sub-20-Solvers: 4 Minuten → 1 Minute kam von Letter Pairs + lebendigen, übertriebenen Bildern; 1 Minute → 40er-Zeiten von Audio-Memo (besonders Edges); 40 → 20 von vollem Audio + automatisierter Ausführung.</li>
+<li><b>Ersetze schlechte Pairs</b>, statt sie zu ertragen. Notiere die Pairs, die dich in echten Solves ausbremsen, und tausche Bilder ein, die besser interagieren.</li>
+</ul>
+
+<h2>Stufe 2: M2/OP — das günstigste große Upgrade</h2>
+<p>M2 verwandelt Edges in „Setup + M2 + Undo“: etwa 16 Züge pro Edge-Zyklus (OP Corners sind ~40 Züge pro Zyklus, daher kommt die Decke). Die Lernkosten sind niedrig: Tracing und Corner-Ausführung übertragen sich von OP; du fügst nur ein Dutzend spezieller Setups und M-Slice-Parity-Behandlung hinzu. Forenschätzungen sagen, ein Sub-1-OP-Solver spart durch den Wechsel der Edges zu M2 sofort 10–20 Sekunden. Tutorial: unsere <a href="../3bld/m2op.html">M2/OP-Seite</a>.</p>
+<p>Behalte aber die Perspektive: M2s DF-Buffer und OPs UBL-Buffer sind nicht 3-Styles UF/UFR. Die richtige Haltung auf dieser Stufe ist, <b>es zu nutzen, um Ergebnisse zu bekommen, während du im Hintergrund mit Corner-Kommutatoren beginnst</b>, nicht DF/UBL-Ausführung zur Perfektion zu polieren.</p>
+
+<h2>Stufe 3: Orozco Corners — Stützräder für Kommutatoren</h2>
+<p>Orozco in einem Satz: <b>Es ist 3-Style mit dem zweiten Ziel fest auf einem Helper-Teil</b>. Corner-Buffer UFR, Helper UBR (Edge-Version: UF/BU). Für ein Letter Pair AB macht 3-Style Buffer→A→B in einem Algorithmus; Orozco teilt es in Buffer→A→Helper, dann Buffer→Helper→B. Jeder Orozco-Algorithmus ist ein echter Kommutator, also ist ihn zu lernen kein Umweg — er ist eine Teilmenge von 3-Style. Forenwortlaut: „Orozco zu lernen ist nie Zeitverschwendung, weil es eine strikte Teilmenge von 3-Style ist“.</p>
+<p>Warum Corners zuerst, nicht Edges: Orozco Corners sind viel schneller als OP Corners und nicht viel schwerer; Orozco Edges sind nicht wesentlich schneller als M2 Edges. Also ist die Mainstream-Kombination <b>M2 Edges + Orozco Corners</b>, Orozco Edges werden übersprungen (außer du hast nie M2 gelernt). Parity bleibt einfach: absichtlich UF/UR im Memo tauschen (Pseudo-Swap), was Parity in einen Jb-Perm verwandelt — dieser Trick trägt bis in 3-Style. Unser Orozco-Corner-Tutorial ist <a href="../3bld/orozco.html">hier</a>.</p>
+<div class="note"><b>Wann Orozco überspringen?</b> Wenn du die Interchange/Insertion-Struktur von Kommutatoren schon verstehst, ist Orozcos Helper-Buchhaltung umständlicher, als 3-Style direkt zu lernen — die Community und das Orozco-Tutorial selbst sagen das. Orozco ist eine Brücke für Leute, die noch keine Kommutator-Intuition aufgebaut haben.</div>
+
+<h2>Stufe 4: 3-Style — ein Pair pro Algorithmus</h2>
+<p>3-Style = ein Kommutator pro Letter Pair. 378 Corner-Zyklen + 440 Edge-Zyklen = 818 klingt furchteinflößend, aber es sind keine 818 unverbundenen Algorithmen: Jeder ist <code>[insertion, interchange]</code> oder eine Setup-Version davon. Verstehe die Struktur und du konstruierst sie, dann memorierst du; Inverse und Spiegel kommen gratis dazu. Die Tabelle wie PLLs ohne die Struktur zu memorieren ist das häufigste Bedauern der Community: Vergiss einen und du kannst ihn nicht neu aufbauen, und Twists/Parity/Floating verbinden sich nie. Für immer reine Intuition ist auch falsch — irgendwann müssen die geschwindigkeitsoptimalen Versionen bis zur Automatik gedrillt werden. Reihenfolge: <b>zuerst verstehen, dann drillen</b>.</p>
+<h3>Wie ein Kommutator aussieht</h3>
+<p>Ein Kommutator hat vier Teile: Insertion, Interchange, Undo Insertion, Undo Interchange. Der grundlegendste Pure Corner Commutator (8 Züge):</p>
+<div class="comm"><div><b>R' D R</b>Insertion<br>den Ziel-Corner in die U-Ebene bringen</div><div><b>U</b>Interchange<br>U drehen zum Tauschen</div><div><b>R' D' R</b>Undo Insertion</div><div><b>U'</b>Undo Interchange</div></div>
+<p>Das ist <code>[R' D R, U]</code>, bewegt nur drei Corners: UFR (Buffer), DFL, UBR — alles andere wiederhergestellt (mit unserem Simulator verifiziert). Die Insertion-Richtung zu ändern ändert die Familie: <code>[R' D' R, U]</code> und <code>[R' D2 R, U]</code> sind die Versionen für benachbarte Spalte und gegenüberliegende Spalte. In Orozco hast du diese schon gemacht; das zweite Ziel war nur immer UBR.</p>
+<p>Edge-Beispiel mit M-Slice-Interchange: <code>[U R U', M']</code> bewegt nur UF (Buffer), FR, UB (simulatorverifiziert) — genau die Orozco-Edge-Form. Der Half Slice-Plane <code>[M', U2]</code> bewegt nur UF, UB, DF (simulatorverifiziert) und gehört zu den kürzesten Edge-Fällen; lerne ihn früh.</p>
+
+<h2>Der Kern: von Orozco zu 3-Style übergehen</h2>
+<p>Es gibt keinen „Wechseltag“. Der richtige Ansatz ist <b>Ersetzung Pair für Pair</b>: Das Memo ändert sich überhaupt nicht; für jedes Letter Pair nutzt du den direkten Kommutator, wenn du ihn kennst, sonst fällst du auf deine zwei Orozco-Algorithmen zurück. Der Anteil der Pairs, die du direkt kannst, klettert auf 100%, ohne je echte Solves oder Wettkämpfe zu unterbrechen.</p>
+<h3>Schritt 0: Buffer und Parity unberührt lassen</h3>
+<p>UF/UFR, Pseudo-Swap-Parity und dein Buchstabenschema bleiben alle. Während des Übergangs ändert sich nur eine Sache: die Pair-Ausführung. Eine Teilart nach der anderen — Corners zuerst, Edges später.</p>
+<h3>Schritt 1: Corners — die Familien essen, die Orozco dich schon gefüttert hat</h3>
+<ol>
+<li><b>Pure Commutators / A-Perm-Familie</b> (8 Züge): U-Ebenen-Fälle und D-Ebenen-Insertions gehören dir von Orozco schon, nur mit festem zweiten Ziel. Die neue Fähigkeit ist, dieselbe Insertion/Interchange-Struktur zu erkennen, wenn beide Ziele beliebig sind. Lerne gruppiert nach erstem Buchstaben; AB und BA sind Inverse — memoriere sie zusammen.</li>
+<li><b>Orthogonals</b> (10 Züge): ein Setup-Zug + Pure Commutator + Undo. Konzeptionell am einfachsten und die universelle Fallback-Konstruktion für unbekannte Fälle. Ältere Übergangs-Guides schlagen Orthogonals direkt nach Pures vor und überspringen A9 vorerst.</li>
+<li><b>A9</b> (9 Züge): konjugierte Pure Commutators mit Kürzungen. Moderne Algorithmusblätter geben viele Fälle direkt als 9-Zug-RUD-Versionen; keine Notwendigkeit, zuerst zu klassifizieren.</li>
+<li><b>Columns / Cyclic Shifts / Per Specials</b>: seltener, spezielle Erkennung — fülle sie zuletzt. Lerne eine Form; Spiegel/Inverse/Rotationen erzeugen die Familie. Bis dahin deckt dich Orozco oder ein Setup in einen Pure Commutator.</li>
+<li>Parallel dazu mache grundlegende <b>2-Twists</b> verlässlich. Behalte Pseudo-Swap-Parity; wechsle jetzt keine Systeme.</li>
+</ol>
+<p>Algorithmusquellen: <a href="https://docs.blddb.net/">BLDDB</a> ist die moderne Hauptdatenbank (mehrere Algorithmen, Kommutatornotation, Grip-Ratschläge); Anfänger sollten den <b>Balance</b>-Stil wählen (meist RUD, toleriert D2, nah an traditionellen Algorithmen) statt Nightmare (keine L-Züge, linke Hand als Home-Grip, extreme Optimierung). Jack Cais Blätter und BLDDBs Manmade-Modus zeigen, was Top-Solver tatsächlich nutzen. Noah Arthurs' 3-Style-Tutorialserie ist der klassische Konzeptkurs (Part 2 ist Pure Corner Commutators), aber einige Algorithmen sind veraltet — gleiche mit BLDDB ab.</p>
+<h3>Schritt 2: Edges — leicht zu schwer</h3>
+<ol>
+<li><b>Half Slice-Planes / Slice-Planes</b>: die <code>[M', U2]</code>-Familie — kurz und häufig.</li>
+<li><b>M-Interchange</b>: die Orozco-Edge-Form <code>[setup, M']</code> auf beliebige zweite Ziele verallgemeinern.</li>
+<li><b>U/D-Interchange</b> (z. B. <code>[M D M', U]</code>, bewegt UF, UL, FR — simulatorverifiziert), <b>E/S-Slice-Interchange</b>, A9/B9, Orthogonals und schließlich die sperrigen Ziele plus grundlegende <b>2-Flips</b>.</li>
+</ol>
+<p>Warum Edges später: Corner-Kommutatoren haben eine einheitliche Form (Insertion + Interchange, meist RUD), während Edges M/E/S-Slices, Face-Interchanges und Slice-Planes mischen — weit heterogener. Und M2/Orozco-Edges sind schon nicht langsam, also ist der Grenznutzen kleiner als bei Corners. Forenwortlaut: Corners sind leichter, weil die Algs ähnlicher sind; von OP/M2 kommend haben 3-Style Corners auch die größere Wirkung.</p>
+<h3>Drillen</h3>
+<ul>
+<li><b>Nach Gruppe lernen, nicht nach Tabelle</b>: ein erster Buchstabe oder eine Familie nach der anderen, AB/BA in Paaren. Mache sie zuerst sehend und bestätige, dass jeder Algorithmus nur seine drei Teile bewegt, dann gehe blind.</li>
+<li><b>Eingeschränkte Scrambles</b>: Nutze Tools wie CustomBLD, um Scrambles zu erzeugen, die nur Pairs enthalten, die du gelernt hast, oder drille Erkennung nach Letter Pair mit dem <a href="https://cubersden.com/training/3-style">CubersDen-3-Style-Trainer</a> / CubeRoot-Trainer. Ziel: Pair sehen, ohne Nachdenken feuern.</li>
+<li><b>Fallback in echten Solves</b>: Unbekannte Pairs bekommen die zweistufige Orozco-Behandlung; notiere sie und fülle die Lücke danach. DNFs während des Übergangs sind normal — ein Bericht auf ~50er-Niveau: 15s Memo, Ausführung schwankend 25–45s, viele DNFs. Das ist eine erforderliche Phase.</li>
+<li><b>Zeiterwartungen</b>: Community-Berichte reichen von „3 Wochen, um BH Corners zu lernen“ (ein alter Guide, verglichen mit F2L lernen) bis „4 Monate für volle Kommutatoren“, abhängig von Übungsvolumen und was „gelernt“ bedeutet (durch Intuition konstruierbar vs. voll geschwindigkeitsoptimal). Eine konkrete Progression: M2/Orozco ~1:15 → 3-Style Corners gelernt ~0:50 → Edges gelernt ~0:47 → später im Schnitt ~0:37. Beachte, dass sich das Memo gleichzeitig verbesserte; schreibe es nicht allein der Methode zu.</li>
+</ul>
+<h3>Wann den Übergang beginnen?</h3>
+<p>Keine universelle Schwelle; drei Auslösesignale: (1) Du verstehst Kommutatorstruktur schon → beginne jetzt; das Orozco-Tutorial selbst sagt, solche Leute lernen besser direkt 3-Style. (2) Im Schnitt 1:00–2:00 mit stabilem Memo → beginne 3-Style Corners, Edges, wenn sich Corners bequem anfühlen (Forenrat). (3) Die Ausführungsstruktur ist der Engpass und zwei Algorithmen pro Orozco-Pair kosten sichtbar Zeit → warte nicht, bis Orozco Sub-40 ist; das ist unnötig.</p>
+
+<h2>Stufe 5: Fortgeschrittene Extras — nach Sub-25</h2>
+<p>BLDDB sagt es klar: „Basic 818 algorithms are enough for blinders to sub 30, even sub 20“ — berühre die Extras nicht vor Sub-25. Danach füge nach Bedarf hinzu:</p>
+<ul>
+<li><b>Floating Buffer</b>: Wenn sich der Buffer-Zyklus schließt, nutze ein anderes ungelöstes Teil als temporären Buffer und mache einen direkten 3-Cycle, was einen Algorithmus spart. Beginne opportunistisch (isolierte leichte 3-Cycles entdecken), dann lerne einen oder zwei (Corner UBR, Edge UR sind am häufigsten); volles Floating ist Elite-Optimierung. BLDDBs empfohlene Reihenfolge: Corners UFR→UBR→UFL→UBL→DFR→DFL; Edges UR→UF→UL→UB→DR→DL→FR→FL→BR→DF.</li>
+<li><b>LTCT / LTEF</b>: das Parity-Ziel zusammen mit einem Twist/Flip lösen (LTCT ist 252 Fälle).</li>
+<li><b>Volle Parity</b> (462), 3-Twist, 4-Flip, 2E2C usw.: Konsistenz-Optimierungen, keine Einstiegsvoraussetzungen.</li>
+</ul>
+<p>Referenzpunkt: Graham Siggins' Multi-Blind-Weltrekord nutzte volles Floating + eine separate Letter-Pair-Wortliste pro Floating Buffer + alle 252 LTCT — das ist die Endgame-Form, kein Übergangsziel.</p>
+
+<h2>Memo-Progression (genauso wichtig wie die Methode)</h2>
+<table>
+<tr><th>Ziel</th><th>Memo-Upgrade</th></tr>
+<tr><td>→ Sub-2</td><td>Letter Pairs + feste Bilderliste, Bilder lebendig und übertrieben</td></tr>
+<tr><td>→ Sub-1</td><td>Ein Bildersystem + ein Audiosystem: Audio ist schnell, aber kurzlebig, also <b>zuletzt memorieren, zuerst ausführen</b>. Übliche Aufteilung: Corners Bilder, Edges Audio (an deine Ausführungsreihenfolge anpassen)</td></tr>
+<tr><td>→ Sub-40 / Sub-30</td><td>Audio-Abdeckung erweitert sich in Richtung volles Audio; Ausführung bis zur Gedankenlosigkeit automatisiert</td></tr>
+<tr><td>MBLD / Big Blind</td><td>Nur hier zahlen sich Gedächtnispaläste / Orte aus; für einzelnes 3BLD gelten Orte weithin als zu langsam</td></tr>
+</table>
+
+<h2>Häufige Bedauern</h2>
+<ul>
+<li>DF/UBL monatelang grinden, dann entdecken, dass alle Elite-Ressourcen UF/UFR voraussetzen.</li>
+<li>Kommutatortabellen wie PLLs memorieren; vergessen heißt nicht neu aufbaubar.</li>
+<li>Orozco Edges lernen, wenn du M2 Edges schon kennst — kein Geschwindigkeitsgewinn; diese Mühe gehört zu 3-Style Edges.</li>
+<li>Auf das OP-Plateau warten, bevor man 3-Style Corners beginnt; der psychologische Einbruch beim Wechsel ist dann maximal. Lerne parallel, früh.</li>
+<li>Alles auf einmal ändern: Corners, Edges, Buffer, Parity. Eine Teilart nach der anderen.</li>
+<li>Drei Ausführungsmethoden tief, Memo immer noch Buchstabe für Buchstabe improvisiert.</li>
+</ul>
+
+<h2>Ressourcen und Quellen</h2>
+<ul>
+<li><a href="https://docs.blddb.net/">BLDDB-Dokumentation</a> — moderne Algorithmusdatenbank; Quelle der 818- und Sub-25-Schwellen.</li>
+<li><a href="https://docs.google.com/document/d/1sPvzowlU1M6PV_CQhQnf6RthclGAMJEvf5wXNSZJQAg/mobilebasic?usp=embed_facebook">Orozco-Tutorial</a> — Bufferwahl, Pseudo-Swap, Übergangsdiskussion.</li>
+<li><a href="https://www.speedsolving.com/threads/move-from-op-to-3-style.89159/">Speedsolving: Move from OP to 3-Style</a> — die zwei Lager, Jack-Cai-Route.</li>
+<li><a href="https://www.speedsolving.com/threads/3-blind-method-debate-thread.78629/page-2">Speedsolving: 3 Blind Method Debate</a> — Orozco als Teilmenge von 3-Style, Stufenzeiten.</li>
+<li><a href="https://www.speedsolving.com/threads/intuitive-3-style-as-a-beginner-blind-method.77200/">Intuitive 3-Style as a Beginner Method</a> — familienbasiertes Lernen, Jack-Cai-Blätter.</li>
+<li><a href="https://www.speedsolving.com/wiki/index.php?title=Beyer-Hardwick_Method&oldid=43858">BH-Method-Wiki</a> — Klassifikation der Kommutatorfamilien.</li>
+<li><a href="https://www.speedsolving.com/threads/guide-to-transitioning-to-3-cycle-bld.36963/">Guide to Transitioning to 3-Cycle BLD</a> — Reihenfolge Pure → Orthogonal.</li>
+<li><a href="https://www.speedsolving.com/threads/3bld-memorization-training-method.48352/">3BLD Memorization Training</a> — Rückblick auf Memo-Stufen.</li>
+<li>Trainer: <a href="https://cubersden.com/training/3-style">CubersDen</a>, <a href="https://cuberoot.me/alg/3bld/readme">CubeRoot</a>, CustomBLD (GitHub).</li>
+</ul>
+<p class="small">Beispielalgorithmen auf dieser Seite ([R' D R, U], [R' D' R, U], [R' D2 R, U], [U R U', M'], [M', U2], [M D M', U]) sind mit unserem Simulator als saubere 3-Cycles verifiziert. Community-Zeitbereiche sind Foren-Selbstberichte, keine kontrollierten Statistiken.</p></div><div id="content-fr" class="bldprog" style="display:none;"><h1>Progression en 3BLD : Old Pochmann → M2/OP → Orozco → 3-Style</h1>
+<p>L'exécution à l'aveugle suit un fil conducteur principal : <b>résoudre une pièce à la fois → résoudre une paire de lettres à la fois</b>. Old Pochmann et M2 relèvent du premier type, Orozco est le pont, le 3-style est le second. Cette page explique ce que chaque étape coûte, ce qu'elle apporte, quand changer, et comment utiliser Orozco comme transition vers le 3-style. Les algorithmes eux-mêmes ne sont pas répétés ici : voir notre <a href="../3bld/m2op.html">tutoriel M2/OP</a>, notre <a href="../3bld/orozco.html">tutoriel Orozco coins</a> et notre <a href="../3bld/memo.html">page sur la mémorisation par paires de lettres</a>.</p>
+<div class="ladder"><span>OP/OP</span><i>→</i><span>M2/OP</span><i>→</i><span>M2 + coins Orozco</span><i>→</i><span>coins 3-style</span><i>→</i><span>arêtes 3-style</span><i>→</i><span>floating / LTCT…</span></div>
+<table>
+<tr><th>Étape</th><th>Buffers</th><th>À apprendre</th><th>Temps typiques*</th><th>Goulot d'étranglement</th></tr>
+<tr><td><b>Old Pochmann</b> (arêtes OP + coins OP)</td><td>arêtes UR / coins UBL</td><td>2 algorithmes + setups</td><td>premiers succès en quelques minutes ; sub-2 est le cap normal ; sub-1 est l'exception</td><td>le nombre de mouvements explose : ~40 mouvements par cycle de coin</td></tr>
+<tr><td><b>M2/OP</b></td><td>arêtes DF / coins UBL</td><td>~10 setups M2 spéciaux</td><td>sub-2 et sub-1:30 en routine ; sub-1 accessible ; des 40s rapportées</td><td>les coins restent en OP ; il faudra changer de buffers plus tard</td></tr>
+<tr><td><b>M2 + coins Orozco</b></td><td>arêtes DF / coins UFR (helper UBR)</td><td>21 commutateurs de coins + inverses</td><td>sub-1 clairement faisable ; des 40s ; sub-40 rapporté mais rare</td><td>toujours 2 algorithmes par paire</td></tr>
+<tr><td><b>Coins 3-style</b> (arêtes encore en M2)</td><td>coins UFR</td><td>378 cycles de coins, appris par famille</td><td>~50s pendant la transition, puis dans les 40s</td><td>automatisation de la reconnaissance</td></tr>
+<tr><td><b>3-style complet</b></td><td>arêtes UF / coins UFR</td><td>440 arêtes + 378 coins = 818</td><td>sub-40 devient facile ; territoire du sub-30 ; suffisant pour sub-20</td><td>vitesse de mémorisation + TPS d'exécution</td></tr>
+<tr><td><b>Extras avancés</b> : floating buffer, LTCT/LTEF, parité complète</td><td>plusieurs buffers</td><td>des centaines par set</td><td>seulement après sub-25</td><td>régularité</td></tr>
+</table>
+<p class="small">* Fourchettes rapportées par la communauté, pas des garanties. La vitesse de mémorisation crée d'énormes chevauchements : un solveur OP qui mémorise vite peut battre un solveur 3-style qui mémorise lentement. Sources à la fin.</p>
+
+<h2>D'abord, le débat : faut-il apprendre M2, oui ou non ?</h2>
+<p>La communauté se divise en deux camps avec le même point d'arrivée (UF/UFR + 3-style) ; ils divergent sur l'utilité des étapes intermédiaires :</p>
+<ul>
+<li><b>Camp progressif</b> : OP/OP → M2/OP → M2/coins Orozco → coins 3-style → arêtes 3-style. Chaque étape est immédiatement utilisable en vrais solves pendant que le set suivant s'apprend en arrière-plan. C'est la voie de Jack Cai que tout le monde cite — et il conseille de commencer les <b>coins 3-style en parallèle plus tôt qu'on ne le croit</b>, pour qu'ils soient prêts quand l'exécution OP s'accélère, au lieu de changer après avoir atteint le plateau OP.</li>
+<li><b>Camp « sauter les étapes »</b> : M2 enseigne un buffer d'arêtes DF et OP un buffer de coins UBL, et les deux seront abandonnés plus tard. Si l'objectif est clairement sub-40/sub-30, passez des fondamentaux OP directement à Orozco UF/UFR puis au 3-style, au lieu de réapprendre le tracing, la parité et les helpers quand vous changez de buffers. Des posteurs de forums affirment qu'au moins dix top solveurs déconseillent M2.</li>
+</ul>
+<div class="key"><b>Choisissez selon l'objectif :</b> premiers succès, résolution occasionnelle, sub-2 à sub-1 sans une grosse charge d'algorithmes → M2/OP est d'un excellent rapport ; M2 est une grande amélioration à bas prix. Déjà sûr de viser l'intérieur du sub-40 → ne poncez pas DF/UBL longtemps ; M2 peut être une courte étape pour les arêtes, mais passez les coins tôt à Orozco/3-style UFR.</div>
+
+<h2>Étape 1 : Old Pochmann — apprendre à être aveugle</h2>
+<p>La valeur d'OP n'est pas la vitesse ; il enseigne tous les concepts de l'aveugle d'un coup : tracing, cycles, ouverture d'un nouveau cycle, parité, setup/undo, et un schéma de lettres. Les arêtes utilisent la famille du T-perm, les coins celle du Y-perm, une pièce à la fois. Consensus de la communauté : une fois OP confortable, passez à la suite — ne poncez pas OP jusqu'à sa limite. Les gens rapportent un passage à M2/OP vers 2:10, ou « après quelques succès OP/OP ». Un solve OP/OP sub-1 est célébré sur les forums précisément parce que c'est l'exception, pas l'objectif.</p>
+<p><b>Décidez ceci maintenant</b> (cela reste pour tout le parcours ; le changer plus tard fait mal) :</p>
+<ul>
+<li><b>Schéma de lettres</b> : un encodage fixe, jamais changé en cours de route.</li>
+<li><b>Mémorisation par paires de lettres</b> : mémorisez par paires dès le début, pas en phrases lettre par lettre. Construisez tôt une liste d'images fixe — rétrospective d'un solveur sub-20 : 4 minutes → 1 minute grâce aux paires de lettres + des images vives et exagérées ; 1 minute → 40s grâce à la mémorisation audio (surtout les arêtes) ; 40 → 20 grâce au tout-audio + une exécution automatisée.</li>
+<li><b>Remplacez les mauvaises paires</b> au lieu de les subir. Notez les paires qui vous bloquent en vrais solves et remplacez-les par des images qui interagissent mieux.</li>
+</ul>
+
+<h2>Étape 2 : M2/OP — la plus grande amélioration au meilleur prix</h2>
+<p>M2 transforme les arêtes en « setup + M2 + undo » : environ 16 mouvements par cycle d'arête (les coins OP font ~40 mouvements par cycle, et c'est de là que vient le plafond). Le coût d'apprentissage est faible : le tracing et l'exécution des coins se transfèrent depuis OP ; vous ajoutez seulement une douzaine de setups spéciaux et la gestion de la parité de la tranche M. Les estimations des forums disent qu'un solveur OP sub-1 gagne immédiatement 10–20 secondes en passant les arêtes à M2. Tutoriel : notre <a href="../3bld/m2op.html">page M2/OP</a>.</p>
+<p>Gardez toutefois du recul : le buffer DF de M2 et le buffer UBL d'OP ne sont pas les UF/UFR du 3-style. La bonne posture à cette étape est de <b>l'utiliser pour obtenir des résultats tout en commençant les commutateurs de coins en arrière-plan</b>, pas de polir l'exécution DF/UBL jusqu'à la perfection.</p>
+
+<h2>Étape 3 : coins Orozco — les roulettes des commutateurs</h2>
+<p>Orozco en une phrase : <b>c'est du 3-style avec la deuxième cible fixée sur une pièce helper</b>. Buffer de coins UFR, helper UBR (version arêtes : UF/BU). Pour une paire de lettres AB, le 3-style fait buffer→A→B en un algorithme ; Orozco le divise en buffer→A→helper, puis buffer→helper→B. Chaque algorithme Orozco est un vrai commutateur, donc l'apprendre n'est pas un détour — c'est un sous-ensemble du 3-style. Formulation des forums : « apprendre Orozco n'est jamais une perte de temps, parce que c'est un sous-ensemble strict du 3-style ».</p>
+<p>Pourquoi les coins d'abord, pas les arêtes : les coins Orozco sont beaucoup plus rapides que les coins OP et guère plus durs ; les arêtes Orozco ne sont pas significativement plus rapides que les arêtes M2. La combinaison mainstream est donc <b>arêtes M2 + coins Orozco</b>, en sautant les arêtes Orozco (sauf si vous n'avez jamais appris M2). La parité reste simple : échangez délibérément UF/UR dans la mémorisation (pseudo-swap), ce qui transforme la parité en un Jb perm — cette astuce se conserve jusqu'au 3-style. Notre tutoriel Orozco coins est <a href="../3bld/orozco.html">ici</a>.</p>
+<div class="note"><b>Quand sauter Orozco ?</b> Si vous comprenez déjà la structure interchange/insertion des commutateurs, la comptabilité du helper d'Orozco est plus alambiquée que d'apprendre directement le 3-style — la communauté et le tutoriel Orozco lui-même le disent. Orozco est un pont pour ceux qui n'ont pas encore construit l'intuition des commutateurs.</div>
+
+<h2>Étape 4 : 3-Style — une paire par algorithme</h2>
+<p>3-style = un commutateur par paire de lettres. 378 cycles de coins + 440 cycles d'arêtes = 818, ça semble terrifiant, mais ce ne sont pas 818 algorithmes sans rapport : chacun est <code>[insertion, interchange]</code> ou une version avec setup de l'un d'eux. Comprenez la structure et vous les construisez, puis vous mémorisez ; les inverses et les miroirs viennent gratuitement. Mémoriser le tableau comme des PLL sans la structure est le regret le plus fréquent de la communauté : on en oublie un et on ne peut pas le reconstruire, et les twists/parité/floating ne se connectent jamais. L'intuition pure pour toujours est aussi une erreur — à terme, les versions optimales en vitesse doivent être drillées jusqu'à l'automatisme. Ordre : <b>comprendre d'abord, driller ensuite</b>.</p>
+<h3>À quoi ressemble un commutateur</h3>
+<p>Un commutateur a quatre parties : insertion, interchange, undo de l'insertion, undo de l'interchange. Le commutateur de coins pur le plus basique (8 mouvements) :</p>
+<div class="comm"><div><b>R' D R</b>insertion<br>amener le coin cible dans la couche U</div><div><b>U</b>interchange<br>tourner U pour échanger</div><div><b>R' D' R</b>undo insertion</div><div><b>U'</b>undo interchange</div></div>
+<p>C'est <code>[R' D R, U]</code>, qui ne déplace que trois coins : UFR (buffer), DFL, UBR — tout le reste est restauré (vérifié avec notre simulateur). Changer la direction de l'insertion change la famille : <code>[R' D' R, U]</code> et <code>[R' D2 R, U]</code> sont les versions colonne adjacente et colonne opposée. En Orozco, vous faisiez déjà ceux-là ; la deuxième cible était juste toujours UBR.</p>
+<p>Exemple d'arêtes avec un interchange en tranche M : <code>[U R U', M']</code> ne déplace que UF (buffer), FR, UB (vérifié au simulateur) — exactement la forme des arêtes Orozco. Le half slice-plane <code>[M', U2]</code> ne déplace que UF, UB, DF (vérifié au simulateur) et compte parmi les cas d'arêtes les plus courts ; apprenez-le tôt.</p>
+
+<h2>Le cœur : passer d'Orozco au 3-style</h2>
+<p>Il n'y a pas de « jour du changement ». La bonne approche est le <b>remplacement paire par paire</b> : la mémorisation ne change pas du tout ; pour chaque paire de lettres, utilisez le commutateur direct si vous le connaissez, sinon retombez sur vos deux algorithmes Orozco. La fraction de paires que vous pouvez faire directement monte à 100% sans jamais interrompre les vrais solves ni les compétitions.</p>
+<h3>Étape 0 : ne touchez ni aux buffers ni à la parité</h3>
+<p>UF/UFR, la parité en pseudo-swap et votre schéma de lettres restent. Pendant la transition, une seule chose change : l'exécution des paires. Un type de pièce à la fois — les coins d'abord, les arêtes ensuite.</p>
+<h3>Étape 1 : coins — mangez les familles qu'Orozco vous a déjà servies</h3>
+<ol>
+<li><b>Commutateurs purs / famille A-perm</b> (8 mouvements) : les cas de couche U et les insertions de couche D sont déjà à vous grâce à Orozco, juste avec une deuxième cible fixe. La nouvelle compétence est de reconnaître la même structure insertion/interchange quand les deux cibles sont arbitraires. Apprenez par groupes de première lettre ; AB et BA sont des inverses — mémorisez-les ensemble.</li>
+<li><b>Orthogonals</b> (10 mouvements) : un mouvement de setup + commutateur pur + undo. Conceptuellement les plus faciles, et la construction de secours universelle pour les cas inconnus. Les anciens guides de transition suggèrent les orthogonals juste après les purs, en sautant A9 pour l'instant.</li>
+<li><b>A9</b> (9 mouvements) : commutateurs purs conjugués avec annulations. Les feuilles d'algorithmes modernes donnent beaucoup de cas directement en versions RUD de 9 mouvements ; pas besoin de classifier d'abord.</li>
+<li><b>Columns / cyclic shifts / Per Specials</b> : plus rares, reconnaissance spéciale — complétez-les en dernier. Apprenez une forme ; miroirs/inverses/rotations génèrent la famille. En attendant, Orozco ou un setup vers un commutateur pur vous couvre.</li>
+<li>En parallèle, rendez les <b>2-twist</b> de base fiables. Gardez la parité en pseudo-swap ; ne changez pas de système maintenant.</li>
+</ol>
+<p>Sources d'algorithmes : <a href="https://docs.blddb.net/">BLDDB</a> est la base de données moderne principale (plusieurs algorithmes, notation en commutateurs, conseils de grip) ; les débutants devraient choisir le style <b>Balance</b> (surtout RUD, tolère D2, proche des algorithmes traditionnels) plutôt que Nightmare (aucun mouvement L, grip de repos main gauche, optimisation extrême). Les feuilles de Jack Cai et le mode manmade de BLDDB montrent ce que les top solveurs utilisent réellement. La série de tutoriels 3-style de Noah Arthurs est le cours de concepts classique (la partie 2 est Pure Corner Commutators), mais certains algorithmes sont datés — recoupez avec BLDDB.</p>
+<h3>Étape 2 : arêtes — du facile au dur</h3>
+<ol>
+<li><b>Half slice-planes / slice-planes</b> : la famille <code>[M', U2]</code> — courte et fréquente.</li>
+<li><b>Interchange M</b> : généralisez la forme arêtes Orozco <code>[setup, M']</code> à des deuxièmes cibles arbitraires.</li>
+<li><b>Interchange U/D</b> (par ex. <code>[M D M', U]</code>, qui déplace UF, UL, FR — vérifié au simulateur), <b>interchange en tranches E/S</b>, A9/B9, orthogonals, et enfin les cibles pénibles plus les <b>2-flip</b> de base.</li>
+</ol>
+<p>Pourquoi les arêtes plus tard : les commutateurs de coins ont une forme uniforme (insertion + interchange, surtout RUD), alors que les arêtes mélangent tranches M/E/S, interchanges de faces et slice-planes — bien plus hétérogènes. Et les arêtes M2/Orozco ne sont déjà pas lentes, donc le gain marginal est plus petit que pour les coins. Formulation des forums : les coins sont plus faciles parce que les algorithmes se ressemblent davantage ; venant d'OP/M2, les coins 3-style ont aussi le plus grand impact.</p>
+<h3>Drill</h3>
+<ul>
+<li><b>Apprenez par groupe, pas par tableau</b> : une première lettre ou une famille à la fois, AB/BA par paires. Faites-les d'abord à vue, en confirmant que chaque algorithme ne déplace que ses trois pièces, puis passez à l'aveugle.</li>
+<li><b>Mélanges restreints</b> : utilisez des outils comme CustomBLD pour générer des mélanges ne contenant que les paires que vous avez apprises, ou drillez la reconnaissance par paire de lettres avec le <a href="https://cubersden.com/training/3-style">trainer 3-style de CubersDen</a> / le trainer CubeRoot. Objectif : voir la paire, déclencher sans réfléchir.</li>
+<li><b>Secours en vrais solves</b> : les paires inconnues reçoivent le traitement Orozco en deux temps ; notez-les et comblez le trou ensuite. Les DNF pendant la transition sont normaux — un rapport au niveau ~50s : 15s de mémorisation, exécution oscillant entre 25–45s, beaucoup de DNF. C'est une phase obligatoire.</li>
+<li><b>Attentes de temps</b> : les rapports de la communauté vont de « 3 semaines pour apprendre les coins BH » (un ancien guide, comparé à l'apprentissage du F2L) à « 4 mois pour les commutateurs complets », selon le volume de pratique et ce que « appris » veut dire (constructible par intuition vs entièrement optimal en vitesse). Une progression concrète : M2/Orozco ~1:15 → coins 3-style appris ~0:50 → arêtes apprises ~0:47 → plus tard une moyenne d'environ ~0:37. Notez que la mémorisation s'améliorait en même temps ; n'attribuez pas tout à la méthode.</li>
+</ul>
+<h3>Quand commencer la transition ?</h3>
+<p>Pas de seuil universel ; trois signaux déclencheurs : (1) vous comprenez déjà la structure des commutateurs → commencez maintenant ; le tutoriel Orozco lui-même dit que ces personnes ont intérêt à apprendre directement le 3-style. (2) Moyenne de 1:00–2:00 avec une mémorisation stable → commencez les coins 3-style, les arêtes quand les coins sont confortables (conseil des forums). (3) La structure d'exécution est le goulot et deux algorithmes par paire Orozco coûtent visiblement du temps → n'attendez pas qu'Orozco soit sub-40 ; c'est inutile.</p>
+
+<h2>Étape 5 : extras avancés — après sub-25</h2>
+<p>BLDDB le dit franchement : « Les 818 algorithmes de base suffisent aux aveugles pour sub 30, même sub 20 » — ne touchez pas aux extras avant sub-25. Ensuite, ajoutez selon les besoins :</p>
+<ul>
+<li><b>Floating buffer</b> : quand le cycle du buffer se ferme, utilisez une autre pièce non résolue comme buffer temporaire et faites un 3-cycle direct, en économisant un algorithme. Commencez de façon opportuniste (repérez les 3-cycles faciles isolés), puis apprenez-en un ou deux (coin UBR, arête UR sont les plus courants) ; le floating complet est une optimisation d'élite. Ordre recommandé par BLDDB : coins UFR→UBR→UFL→UBL→DFR→DFL ; arêtes UR→UF→UL→UB→DR→DL→FR→FL→BR→DF.</li>
+<li><b>LTCT / LTEF</b> : résoudre la cible de parité avec un twist/flip (LTCT fait 252 cas).</li>
+<li><b>Parité complète</b> (462), 3-twist, 4-flip, 2E2C, etc. : des optimisations de régularité, pas des prérequis d'entrée.</li>
+</ul>
+<p>Point de référence : le record du monde de multi-blind de Graham Siggins utilisait le floating complet + une liste de mots de paires de lettres séparée par floating buffer + les 252 LTCT — c'est la forme de fin de partie, pas un objectif de transition.</p>
+
+<h2>Progression de la mémorisation (aussi importante que la méthode)</h2>
+<table>
+<tr><th>Objectif</th><th>Amélioration de la mémorisation</th></tr>
+<tr><td>→ sub-2</td><td>Paires de lettres + liste d'images fixe, images vives et exagérées</td></tr>
+<tr><td>→ sub-1</td><td>Un système d'images + un système audio : l'audio est rapide mais éphémère, donc <b>mémorisez-le en dernier, exécutez-le en premier</b>. Répartition courante : coins en images, arêtes en audio (ajustez selon votre ordre d'exécution)</td></tr>
+<tr><td>→ sub-40 / sub-30</td><td>La couverture audio s'étend vers le tout-audio ; exécution automatisée jusqu'à ne plus y penser</td></tr>
+<tr><td>MBLD / big blind</td><td>C'est seulement là que les palais de mémoire / lieux paient ; pour le 3BLD simple, les lieux sont largement considérés comme trop lents</td></tr>
+</table>
+
+<h2>Regrets fréquents</h2>
+<ul>
+<li>Poncer DF/UBL pendant des mois, puis découvrir que toutes les ressources d'élite supposent UF/UFR.</li>
+<li>Mémoriser les tableaux de commutateurs comme des PLL ; oublié = impossible à reconstruire.</li>
+<li>Apprendre les arêtes Orozco quand on connaît déjà les arêtes M2 — aucun gain de vitesse ; cet effort appartient aux arêtes 3-style.</li>
+<li>Attendre le plateau OP avant de commencer les coins 3-style ; le creux psychologique au moment du changement est alors maximal. Apprenez en parallèle, tôt.</li>
+<li>Tout changer d'un coup : coins, arêtes, buffers, parité. Un type de pièce à la fois.</li>
+<li>Trois méthodes d'exécution d'avance, mémorisation toujours improvisée lettre par lettre.</li>
+</ul>
+
+<h2>Ressources et sources</h2>
+<ul>
+<li><a href="https://docs.blddb.net/">Documentation BLDDB</a> — base d'algorithmes moderne ; source des seuils 818 et sub-25.</li>
+<li><a href="https://docs.google.com/document/d/1sPvzowlU1M6PV_CQhQnf6RthclGAMJEvf5wXNSZJQAg/mobilebasic?usp=embed_facebook">Tutoriel Orozco</a> — choix du buffer, pseudo-swap, discussion de transition.</li>
+<li><a href="https://www.speedsolving.com/threads/move-from-op-to-3-style.89159/">Speedsolving : Move from OP to 3-Style</a> — les deux camps, la voie Jack Cai.</li>
+<li><a href="https://www.speedsolving.com/threads/3-blind-method-debate-thread.78629/page-2">Speedsolving : 3 Blind Method Debate</a> — Orozco comme sous-ensemble du 3-style, temps par étape.</li>
+<li><a href="https://www.speedsolving.com/threads/intuitive-3-style-as-a-beginner-blind-method.77200/">Intuitive 3-Style as a Beginner Method</a> — apprentissage par familles, feuilles de Jack Cai.</li>
+<li><a href="https://www.speedsolving.com/wiki/index.php?title=Beyer-Hardwick_Method&oldid=43858">Wiki de la méthode BH</a> — classification des familles de commutateurs.</li>
+<li><a href="https://www.speedsolving.com/threads/guide-to-transitioning-to-3-cycle-bld.36963/">Guide to Transitioning to 3-Cycle BLD</a> — ordre purs → orthogonals.</li>
+<li><a href="https://www.speedsolving.com/threads/3bld-memorization-training-method.48352/">3BLD memorization training</a> — rétrospective des étapes de mémorisation.</li>
+<li>Trainers : <a href="https://cubersden.com/training/3-style">CubersDen</a>, <a href="https://cuberoot.me/alg/3bld/readme">CubeRoot</a>, CustomBLD (GitHub).</li>
+</ul>
+<p class="small">Les algorithmes d'exemple de cette page ([R' D R, U], [R' D' R, U], [R' D2 R, U], [U R U', M'], [M', U2], [M D M', U]) sont vérifiés avec notre simulateur comme des 3-cycles propres. Les fourchettes de temps de la communauté sont des auto-rapports de forums, pas des statistiques contrôlées.</p></div><div id="content-it" class="bldprog" style="display:none;"><h1>Progressione 3BLD: Old Pochmann → M2/OP → Orozco → 3-Style</h1>
+<p>L'esecuzione bendata ha un filo conduttore principale: <b>risolvere un pezzo alla volta → risolvere una coppia di lettere alla volta</b>. Old Pochmann e M2 sono del primo tipo, Orozco è il ponte, il 3-style è il secondo. Questa pagina spiega quanto costa ogni fase, cosa offre, quando cambiare e come usare Orozco come transizione al 3-style. Gli algoritmi in sé non sono ripetuti qui: vedi il nostro <a href="../3bld/m2op.html">tutorial M2/OP</a>, il <a href="../3bld/orozco.html">tutorial Orozco angoli</a> e la <a href="../3bld/memo.html">pagina sulla memorizzazione a coppie di lettere</a>.</p>
+<div class="ladder"><span>OP/OP</span><i>→</i><span>M2/OP</span><i>→</i><span>M2 + angoli Orozco</span><i>→</i><span>angoli 3-style</span><i>→</i><span>spigoli 3-style</span><i>→</i><span>floating / LTCT…</span></div>
+<table>
+<tr><th>Fase</th><th>Buffer</th><th>Da imparare</th><th>Tempi tipici*</th><th>Collo di bottiglia</th></tr>
+<tr><td><b>Old Pochmann</b> (spigoli OP + angoli OP)</td><td>spigoli UR / angoli UBL</td><td>2 algoritmi + setup</td><td>primi successi in pochi minuti; sub-2 è il traguardo normale; sub-1 è l'eccezione</td><td>il numero di mosse esplode: ~40 mosse per ciclo d'angolo</td></tr>
+<tr><td><b>M2/OP</b></td><td>spigoli DF / angoli UBL</td><td>~10 setup M2 speciali</td><td>sub-2 e sub-1:30 di routine; sub-1 raggiungibile; riportati tempi nei 40s</td><td>gli angoli restano OP; i buffer andranno cambiati in seguito</td></tr>
+<tr><td><b>M2 + angoli Orozco</b></td><td>spigoli DF / angoli UFR (helper UBR)</td><td>21 commutatori d'angolo + inversi</td><td>sub-1 chiaramente fattibile; 40s; sub-40 riportato ma raro</td><td>sempre 2 algoritmi per coppia</td></tr>
+<tr><td><b>Angoli 3-style</b> (spigoli ancora M2)</td><td>angoli UFR</td><td>378 cicli d'angolo, imparati per famiglia</td><td>~50s durante la transizione, poi nei 40s</td><td>automatizzazione del riconoscimento</td></tr>
+<tr><td><b>3-style completo</b></td><td>spigoli UF / angoli UFR</td><td>440 spigoli + 378 angoli = 818</td><td>sub-40 diventa facile; territorio del sub-30; basta per sub-20</td><td>velocità di memorizzazione + TPS di esecuzione</td></tr>
+<tr><td><b>Extra avanzati</b>: floating buffer, LTCT/LTEF, parità completa</td><td>buffer multipli</td><td>centinaia per set</td><td>solo dopo sub-25</td><td>costanza</td></tr>
+</table>
+<p class="small">* Intervalli riportati dalla comunità, non garanzie. La velocità di memorizzazione crea enormi sovrapposizioni: un solver OP con memo veloce può battere un solver 3-style con memo lento. Fonti alla fine.</p>
+
+<h2>Prima di tutto, il dibattito: vale la pena imparare M2?</h2>
+<p>La comunità si divide in due schieramenti con lo stesso punto di arrivo (UF/UFR + 3-style); dissentono sul fatto che le tappe intermedie valgano la pena:</p>
+<ul>
+<li><b>Schieramento graduale</b>: OP/OP → M2/OP → M2/angoli Orozco → angoli 3-style → spigoli 3-style. Ogni passo è subito utilizzabile in solve veri mentre il set successivo si impara in background. È la strada di Jack Cai che tutti continuano a citare — e lui consiglia di iniziare gli <b>angoli 3-style in parallelo prima di quanto si pensi</b>, così sono pronti man mano che l'esecuzione OP accelera, invece di cambiare dopo aver raggiunto il plateau OP.</li>
+<li><b>Schieramento "salta le tappe"</b>: M2 insegna un buffer spigoli DF e OP un buffer angoli UBL, ed entrambi vengono buttati via in seguito. Se l'obiettivo è chiaramente sub-40/sub-30, passa dai fondamentali OP direttamente a Orozco UF/UFR e poi al 3-style, invece di reimparare tracing, parità e helper quando cambi buffer. Utenti dei forum sostengono che almeno dieci top solver sconsiglino M2.</li>
+</ul>
+<div class="key"><b>Scegli in base all'obiettivo:</b> primi successi, solve occasionali, sub-2 fino a sub-1 senza un grosso carico di algoritmi → M2/OP è un ottimo affare; M2 è un grande miglioramento a basso costo. Già sicuro di voler spingere dentro il sub-40 → non macinare DF/UBL a lungo; M2 può essere una breve tappa per gli spigoli, ma sposta presto gli angoli a Orozco/3-style UFR.</div>
+
+<h2>Fase 1: Old Pochmann — imparare a essere bendati</h2>
+<p>Il valore di OP non è la velocità; insegna tutti i concetti del bendato in una volta: tracing, cicli, apertura di un nuovo ciclo, parità, setup/undo e uno schema di lettere. Gli spigoli usano la famiglia del T-perm, gli angoli quella dello Y-perm, un pezzo alla volta. Consenso della comunità: una volta che OP è comodo, vai avanti — non macinare OP fino al suo limite. La gente riporta il passaggio a M2/OP intorno a 2:10, o "dopo qualche successo OP/OP". Un solve OP/OP sub-1 viene celebrato sui forum proprio perché è l'eccezione, non l'obiettivo.</p>
+<p><b>Decidi queste cose ora</b> (restano per tutto il percorso; cambiarle dopo fa male):</p>
+<ul>
+<li><b>Schema di lettere</b>: una codifica fissa, mai cambiata a metà strada.</li>
+<li><b>Memorizzazione a coppie di lettere</b>: memorizza a coppie fin dall'inizio, non con frasi lettera per lettera. Costruisci presto una lista fissa di immagini — retrospettiva di un solver sub-20: 4 minuti → 1 minuto grazie a coppie di lettere + immagini vivide ed esagerate; 1 minuto → 40s grazie alla memo audio (soprattutto gli spigoli); 40 → 20 grazie a full audio + esecuzione automatizzata.</li>
+<li><b>Sostituisci le coppie cattive</b> invece di sopportarle. Annota le coppie che ti bloccano nei solve veri e scambiale con immagini che interagiscono meglio.</li>
+</ul>
+
+<h2>Fase 2: M2/OP — il grande miglioramento più economico</h2>
+<p>M2 trasforma gli spigoli in "setup + M2 + undo": circa 16 mosse per ciclo di spigolo (gli angoli OP sono ~40 mosse per ciclo, ed è da lì che viene il tetto). Il costo di apprendimento è basso: tracing ed esecuzione degli angoli si trasferiscono da OP; aggiungi solo una dozzina di setup speciali e la gestione della parità della fetta M. Le stime dei forum dicono che un solver OP sub-1 risparmia subito 10–20 secondi passando gli spigoli a M2. Tutorial: la nostra <a href="../3bld/m2op.html">pagina M2/OP</a>.</p>
+<p>Mantieni però la prospettiva: il buffer DF di M2 e il buffer UBL di OP non sono gli UF/UFR del 3-style. La postura giusta in questa fase è <b>usarlo per ottenere risultati mentre inizi i commutatori d'angolo in background</b>, non lucidare l'esecuzione DF/UBL fino alla perfezione.</p>
+
+<h2>Fase 3: angoli Orozco — le rotelle dei commutatori</h2>
+<p>Orozco in una frase: <b>è 3-style con il secondo target fissato su un pezzo helper</b>. Buffer angoli UFR, helper UBR (versione spigoli: UF/BU). Per una coppia di lettere AB, il 3-style fa buffer→A→B in un algoritmo; Orozco lo divide in buffer→A→helper, poi buffer→helper→B. Ogni algoritmo Orozco è un vero commutatore, quindi impararlo non è una deviazione — è un sottoinsieme del 3-style. Parole dei forum: "imparare Orozco non è mai una perdita di tempo, perché è un sottoinsieme stretto del 3-style".</p>
+<p>Perché prima gli angoli e non gli spigoli: gli angoli Orozco sono molto più veloci degli angoli OP e non molto più difficili; gli spigoli Orozco non sono significativamente più veloci degli spigoli M2. Quindi la combinazione mainstream è <b>spigoli M2 + angoli Orozco</b>, saltando gli spigoli Orozco (a meno che tu non abbia mai imparato M2). La parità resta semplice: scambia deliberatamente UF/UR nella memo (pseudo-swap), trasformando la parità in un Jb perm — questo trucco si conserva fino al 3-style. Il nostro tutorial Orozco angoli è <a href="../3bld/orozco.html">qui</a>.</p>
+<div class="note"><b>Quando saltare Orozco?</b> Se capisci già la struttura interchange/insertion dei commutatori, la contabilità dell'helper di Orozco è più contorta che imparare direttamente il 3-style — lo dicono sia la comunità sia lo stesso tutorial Orozco. Orozco è un ponte per chi non ha ancora costruito l'intuizione dei commutatori.</div>
+
+<h2>Fase 4: 3-Style — una coppia per algoritmo</h2>
+<p>3-style = un commutatore per coppia di lettere. 378 cicli d'angolo + 440 cicli di spigolo = 818 suona terrificante, ma non sono 818 algoritmi scollegati: ognuno è <code>[insertion, interchange]</code> o una versione con setup di uno di essi. Capisci la struttura e li costruisci, poi memorizzi; inversi e speculari vengono gratis. Memorizzare la tabella come le PLL senza la struttura è il rimpianto più comune della comunità: ne dimentichi uno e non puoi ricostruirlo, e twist/parità/floating non si collegano mai. Anche l'intuizione pura per sempre è sbagliata — alla fine le versioni ottimali in velocità vanno drillate fino all'automatismo. Ordine: <b>prima capire, poi drillare</b>.</p>
+<h3>Come è fatto un commutatore</h3>
+<p>Un commutatore ha quattro parti: insertion, interchange, undo dell'insertion, undo dell'interchange. Il commutatore d'angolo puro più basilare (8 mosse):</p>
+<div class="comm"><div><b>R' D R</b>insertion<br>portare l'angolo target nello strato U</div><div><b>U</b>interchange<br>girare U per scambiare</div><div><b>R' D' R</b>undo insertion</div><div><b>U'</b>undo interchange</div></div>
+<p>Questo è <code>[R' D R, U]</code>, che muove solo tre angoli: UFR (buffer), DFL, UBR — tutto il resto viene ripristinato (verificato con il nostro simulatore). Cambiare la direzione dell'insertion cambia la famiglia: <code>[R' D' R, U]</code> e <code>[R' D2 R, U]</code> sono le versioni colonna adiacente e colonna opposta. In Orozco li facevi già; il secondo target era solo sempre UBR.</p>
+<p>Esempio spigoli con interchange su fetta M: <code>[U R U', M']</code> muove solo UF (buffer), FR, UB (verificato al simulatore) — esattamente la forma degli spigoli Orozco. L'half slice-plane <code>[M', U2]</code> muove solo UF, UB, DF (verificato al simulatore) ed è tra i casi spigolo più corti; imparalo presto.</p>
+
+<h2>Il nucleo: passare da Orozco al 3-style</h2>
+<p>Non esiste un "giorno del cambio". L'approccio corretto è la <b>sostituzione coppia per coppia</b>: la memo non cambia affatto; per ogni coppia di lettere, usa il commutatore diretto se lo conosci, altrimenti ripiega sui tuoi due algoritmi Orozco. La frazione di coppie che riesci a fare direttamente sale al 100% senza mai interrompere solve veri o gare.</p>
+<h3>Passo 0: lascia intatti buffer e parità</h3>
+<p>UF/UFR, parità pseudo-swap e il tuo schema di lettere restano. Durante la transizione cambia una sola cosa: l'esecuzione delle coppie. Un tipo di pezzo alla volta — prima gli angoli, poi gli spigoli.</p>
+<h3>Passo 1: angoli — mangia le famiglie che Orozco ti ha già servito</h3>
+<ol>
+<li><b>Commutatori puri / famiglia A-perm</b> (8 mosse): i casi dello strato U e le insertion dello strato D sono già tuoi grazie a Orozco, solo con un secondo target fisso. La nuova abilità è riconoscere la stessa struttura insertion/interchange quando entrambi i target sono arbitrari. Impara raggruppando per prima lettera; AB e BA sono inversi — memorizzali insieme.</li>
+<li><b>Orthogonal</b> (10 mosse): una mossa di setup + commutatore puro + undo. Concettualmente i più facili, e la costruzione di ripiego universale per i casi sconosciuti. Le vecchie guide di transizione suggeriscono gli orthogonal subito dopo i puri, saltando per ora gli A9.</li>
+<li><b>A9</b> (9 mosse): commutatori puri coniugati con cancellazioni. I fogli di algoritmi moderni danno molti casi direttamente come versioni RUD da 9 mosse; non serve classificare prima.</li>
+<li><b>Columns / cyclic shifts / Per Specials</b>: più rari, riconoscimento speciale — completali per ultimi. Impara una forma; speculari/inversi/rotazioni generano la famiglia. Fino ad allora, Orozco o un setup verso un commutatore puro ti coprono.</li>
+<li>In parallelo, rendi affidabili i <b>2-twist</b> di base. Mantieni la parità pseudo-swap; non cambiare sistema ora.</li>
+</ol>
+<p>Fonti di algoritmi: <a href="https://docs.blddb.net/">BLDDB</a> è il moderno database principale (algoritmi multipli, notazione a commutatori, consigli sul grip); i principianti dovrebbero scegliere lo stile <b>Balance</b> (soprattutto RUD, tollera D2, vicino agli algoritmi tradizionali) piuttosto che Nightmare (niente mosse L, grip di riposo con la sinistra, ottimizzazione estrema). I fogli di Jack Cai e la modalità manmade di BLDDB mostrano cosa usano davvero i top solver. La serie di tutorial 3-style di Noah Arthurs è il classico corso concettuale (la Parte 2 è Pure Corner Commutators), ma alcuni algoritmi sono datati — incrociali con BLDDB.</p>
+<h3>Passo 2: spigoli — dal facile al difficile</h3>
+<ol>
+<li><b>Half slice-plane / slice-plane</b>: la famiglia <code>[M', U2]</code> — corta e comune.</li>
+<li><b>Interchange M</b>: generalizza la forma spigoli Orozco <code>[setup, M']</code> a secondi target arbitrari.</li>
+<li><b>Interchange U/D</b> (ad es. <code>[M D M', U]</code>, che muove UF, UL, FR — verificato al simulatore), <b>interchange fette E/S</b>, A9/B9, orthogonal, e infine i target scomodi più i <b>2-flip</b> di base.</li>
+</ol>
+<p>Perché gli spigoli dopo: i commutatori d'angolo hanno una forma uniforme (insertion + interchange, soprattutto RUD), mentre gli spigoli mescolano fette M/E/S, interchange di faccia e slice-plane — molto più eterogenei. E gli spigoli M2/Orozco non sono già lenti, quindi il guadagno marginale è minore rispetto agli angoli. Parole dei forum: gli angoli sono più facili perché gli algoritmi si somigliano di più; venendo da OP/M2, gli angoli 3-style hanno anche l'impatto maggiore.</p>
+<h3>Drill</h3>
+<ul>
+<li><b>Impara per gruppo, non per tabella</b>: una prima lettera o una famiglia alla volta, AB/BA in coppia. Falli prima a vista, confermando che ogni algoritmo muova solo i suoi tre pezzi, poi vai bendato.</li>
+<li><b>Scramble ristretti</b>: usa strumenti come CustomBLD per generare scramble contenenti solo coppie che hai imparato, o drilla il riconoscimento per coppia di lettere con il <a href="https://cubersden.com/training/3-style">trainer 3-style di CubersDen</a> / il trainer CubeRoot. Obiettivo: vedere la coppia, partire senza pensare.</li>
+<li><b>Ripiego nei solve veri</b>: le coppie sconosciute ricevono il trattamento Orozco in due tempi; annotale e colma il vuoto dopo. I DNF durante la transizione sono normali — un resoconto a livello ~50s: 15s di memo, esecuzione oscillante 25–45s, molti DNF. È una fase obbligatoria.</li>
+<li><b>Aspettative sui tempi</b>: i resoconti della comunità vanno da "3 settimane per imparare gli angoli BH" (una vecchia guida, paragonata a imparare l'F2L) a "4 mesi per i commutatori completi", a seconda del volume di pratica e di cosa significa "imparato" (costruibile per intuizione vs completamente ottimale in velocità). Una progressione concreta: M2/Orozco ~1:15 → angoli 3-style imparati ~0:50 → spigoli imparati ~0:47 → in seguito media intorno a ~0:37. Nota che la memo migliorava allo stesso tempo; non attribuire tutto al metodo.</li>
+</ul>
+<h3>Quando iniziare la transizione?</h3>
+<p>Nessuna soglia universale; tre segnali scatenanti: (1) capisci già la struttura dei commutatori → inizia ora; lo stesso tutorial Orozco dice che queste persone fanno meglio a imparare direttamente il 3-style. (2) Media 1:00–2:00 con memo stabile → inizia gli angoli 3-style, gli spigoli quando gli angoli sono comodi (consiglio dei forum). (3) La struttura di esecuzione è il collo di bottiglia e due algoritmi per coppia Orozco costano visibilmente tempo → non aspettare che Orozco sia sub-40; non è necessario.</p>
+
+<h2>Fase 5: extra avanzati — dopo sub-25</h2>
+<p>BLDDB lo dice chiaramente: "Gli 818 algoritmi di base bastano ai blinder per sub 30, persino sub 20" — non toccare gli extra prima di sub-25. Dopo, aggiungi secondo necessità:</p>
+<ul>
+<li><b>Floating buffer</b>: quando il ciclo del buffer si chiude, usa un altro pezzo irrisolto come buffer temporaneo e fai un 3-ciclo diretto, risparmiando un algoritmo. Inizia opportunisticamente (individua 3-cicli facili isolati), poi imparane uno o due (angolo UBR, spigolo UR sono i più comuni); il floating completo è ottimizzazione d'élite. Ordine consigliato da BLDDB: angoli UFR→UBR→UFL→UBL→DFR→DFL; spigoli UR→UF→UL→UB→DR→DL→FR→FL→BR→DF.</li>
+<li><b>LTCT / LTEF</b>: risolvere il target di parità insieme a un twist/flip (LTCT è 252 casi).</li>
+<li><b>Parità completa</b> (462), 3-twist, 4-flip, 2E2C, ecc.: ottimizzazioni di costanza, non requisiti d'ingresso.</li>
+</ul>
+<p>Punto di riferimento: il record mondiale multi-blind di Graham Siggins usava floating completo + una lista di parole a coppie di lettere separata per ogni floating buffer + tutti i 252 LTCT — è la forma da endgame, non un obiettivo di transizione.</p>
+
+<h2>Progressione della memo (importante quanto il metodo)</h2>
+<table>
+<tr><th>Obiettivo</th><th>Miglioramento memo</th></tr>
+<tr><td>→ sub-2</td><td>Coppie di lettere + lista fissa di immagini, immagini vivide ed esagerate</td></tr>
+<tr><td>→ sub-1</td><td>Un sistema a immagini + un sistema audio: l'audio è veloce ma di breve durata, quindi <b>memorizzalo per ultimo, eseguilo per primo</b>. Divisione comune: angoli immagini, spigoli audio (adatta al tuo ordine di esecuzione)</td></tr>
+<tr><td>→ sub-40 / sub-30</td><td>La copertura audio si espande verso il full audio; esecuzione automatizzata fino a non pensarci</td></tr>
+<tr><td>MBLD / big blind</td><td>Solo qui palazzi della memoria / luoghi rendono; per il 3BLD singolo, i luoghi sono ampiamente considerati troppo lenti</td></tr>
+</table>
+
+<h2>Rimpianti comuni</h2>
+<ul>
+<li>Macinare DF/UBL per mesi, poi scoprire che tutte le risorse d'élite assumono UF/UFR.</li>
+<li>Memorizzare le tabelle di commutatori come le PLL; dimenticato = irricostruibile.</li>
+<li>Imparare gli spigoli Orozco quando conosci già gli spigoli M2 — nessun guadagno di velocità; quello sforzo appartiene agli spigoli 3-style.</li>
+<li>Aspettare il plateau OP prima di iniziare gli angoli 3-style; il calo psicologico al momento del cambio è allora massimo. Impara in parallelo, presto.</li>
+<li>Cambiare tutto insieme: angoli, spigoli, buffer, parità. Un tipo di pezzo alla volta.</li>
+<li>Tre metodi di esecuzione avanti, memo ancora improvvisata lettera per lettera.</li>
+</ul>
+
+<h2>Risorse e fonti</h2>
+<ul>
+<li><a href="https://docs.blddb.net/">Documentazione BLDDB</a> — database moderno di algoritmi; fonte delle soglie 818 e sub-25.</li>
+<li><a href="https://docs.google.com/document/d/1sPvzowlU1M6PV_CQhQnf6RthclGAMJEvf5wXNSZJQAg/mobilebasic?usp=embed_facebook">Tutorial Orozco</a> — scelta del buffer, pseudo-swap, discussione sulla transizione.</li>
+<li><a href="https://www.speedsolving.com/threads/move-from-op-to-3-style.89159/">Speedsolving: Move from OP to 3-Style</a> — i due schieramenti, la strada Jack Cai.</li>
+<li><a href="https://www.speedsolving.com/threads/3-blind-method-debate-thread.78629/page-2">Speedsolving: 3 Blind Method Debate</a> — Orozco come sottoinsieme del 3-style, tempi per fase.</li>
+<li><a href="https://www.speedsolving.com/threads/intuitive-3-style-as-a-beginner-blind-method.77200/">Intuitive 3-Style as a Beginner Method</a> — apprendimento per famiglie, fogli di Jack Cai.</li>
+<li><a href="https://www.speedsolving.com/wiki/index.php?title=Beyer-Hardwick_Method&oldid=43858">Wiki del metodo BH</a> — classificazione delle famiglie di commutatori.</li>
+<li><a href="https://www.speedsolving.com/threads/guide-to-transitioning-to-3-cycle-bld.36963/">Guide to Transitioning to 3-Cycle BLD</a> — ordine puri → orthogonal.</li>
+<li><a href="https://www.speedsolving.com/threads/3bld-memorization-training-method.48352/">3BLD memorization training</a> — retrospettiva sulle fasi di memo.</li>
+<li>Trainer: <a href="https://cubersden.com/training/3-style">CubersDen</a>, <a href="https://cuberoot.me/alg/3bld/readme">CubeRoot</a>, CustomBLD (GitHub).</li>
+</ul>
+<p class="small">Gli algoritmi di esempio in questa pagina ([R' D R, U], [R' D' R, U], [R' D2 R, U], [U R U', M'], [M', U2], [M D M', U]) sono verificati con il nostro simulatore come 3-cicli puliti. Gli intervalli di tempo della comunità sono auto-resoconti dei forum, non statistiche controllate.</p></div><div id="content-ko" class="bldprog" style="display:none;">
+<h1>3BLD Progression: Old Pochmann → M2/OP → Orozco → 3-Style</h1>
+<p>Blindfolded execution has one main thread: <b>solve one piece at a time → solve one letter pair at a time</b>. Old Pochmann and M2 are the first kind, Orozco is the bridge, 3-style is the second. This page explains what each stage costs, what it buys, when to switch, and how to use Orozco as the transition into 3-style. The algorithms themselves are not repeated here: see our <a href="../3bld/m2op.html">M2/OP tutorial</a>, <a href="../3bld/orozco.html">Orozco corners tutorial</a>, and <a href="../3bld/memo.html">letter-pair memo page</a>.</p>
+<div class="ladder"><span>OP/OP</span><i>→</i><span>M2/OP</span><i>→</i><span>M2 + Orozco corners</span><i>→</i><span>3-style corners</span><i>→</i><span>3-style edges</span><i>→</i><span>floating / LTCT…</span></div>
+<table>
+<tr><th>Stage</th><th>Buffers</th><th>To learn</th><th>Typical times*</th><th>Bottleneck</th></tr>
+<tr><td><b>Old Pochmann</b> (OP edges + OP corners)</td><td>edges UR / corners UBL</td><td>2 algorithms + setups</td><td>first successes in minutes; sub-2 is the normal milestone; sub-1 is the exception</td><td>move count explodes: ~40 moves per corner cycle</td></tr>
+<tr><td><b>M2/OP</b></td><td>edges DF / corners UBL</td><td>~10 special M2 setups</td><td>sub-2 and sub-1:30 routine; sub-1 reachable; 40s reported</td><td>corners still OP; buffers must change later</td></tr>
+<tr><td><b>M2 + Orozco corners</b></td><td>edges DF / corners UFR (helper UBR)</td><td>21 corner commutators + inverses</td><td>sub-1 clearly feasible; 40s; sub-40 reported but rare</td><td>still 2 algorithms per pair</td></tr>
+<tr><td><b>3-style corners</b> (edges still M2)</td><td>corners UFR</td><td>378 corner cycles, learned by family</td><td>~50s during transition, then into the 40s</td><td>recognition automation</td></tr>
+<tr><td><b>Full 3-style</b></td><td>edges UF / corners UFR</td><td>440 edges + 378 corners = 818</td><td>sub-40 gets easy; home of sub-30; enough for sub-20</td><td>memo speed + execution TPS</td></tr>
+<tr><td><b>Advanced extras</b>: floating buffer, LTCT/LTEF, full parity</td><td>multiple buffers</td><td>hundreds per set</td><td>only after sub-25</td><td>consistency</td></tr>
+</table>
+<p class="small">* Community-reported ranges, not guarantees. Memo speed causes huge overlap: a fast-memo OP solver can beat a slow-memo 3-style solver. Sources at the end.</p>
+
+<h2>First, the argument: should you learn M2 at all?</h2>
+<p>The community splits into two camps with the same endpoint (UF/UFR + 3-style); they disagree on whether the intermediate stops are worth it:</p>
+<ul>
+<li><b>Gradual camp</b>: OP/OP → M2/OP → M2/Orozco corners → 3-style corners → 3-style edges. Every step is immediately usable in real solves while the next set is learned in the background. This is the Jack Cai route people keep citing — and he advises starting <b>3-style corners in parallel earlier than you think</b>, so they are ready as OP execution speeds up, instead of switching after hitting the OP plateau.</li>
+<li><b>Skip camp</b>: M2 teaches a DF edge buffer and OP a UBL corner buffer, and both get thrown away later. If the goal is clearly sub-40/sub-30, go from OP fundamentals straight to UF/UFR Orozco and then 3-style, instead of relearning tracing, parity and helpers when you change buffers. Forum posters claim at least ten top solvers advise against M2.</li>
+</ul>
+<div class="key"><b>Choose by goal:</b> first successes, casual solving, sub-2 to sub-1 without a big algorithm load → M2/OP is excellent value; M2 is a cheap, large upgrade. Already sure you are pushing inside sub-40 → do not grind DF/UBL for long; M2 can be a short stop for edges, but move corners to UFR Orozco/3-style early.</div>
+
+<h2>Stage 1: Old Pochmann — learn to be blind</h2>
+<p>OP's value is not speed; it teaches every blindfolded concept at once: tracing, cycles, breaking into a new cycle, parity, setup/undo, and a letter scheme. Edges use the T-perm family, corners the Y-perm family, one piece at a time. Community consensus: once OP is comfortable, move on — do not grind OP to its limit. People report switching to M2/OP around 2:10, or "after a few OP/OP successes". A sub-1 OP/OP solve is celebrated on forums precisely because it is the exception, not the target.</p>
+<p><b>Decide these now</b> (they stay for the whole journey; changing them later hurts):</p>
+<ul>
+<li><b>Letter scheme</b>: one fixed encoding, never changed mid-way.</li>
+<li><b>Letter-pair memo</b>: memorize in pairs from the start, not letter-by-letter sentences. Build a fixed image list early — a sub-20 solver's retrospective: 4 minutes → 1 minute came from letter pairs + vivid, exaggerated images; 1 minute → 40s from audio memo (especially edges); 40 → 20 from full audio + automated execution.</li>
+<li><b>Replace bad pairs</b> instead of enduring them. Note the pairs that stall you in real solves and swap in images that interact better.</li>
+</ul>
+
+<h2>Stage 2: M2/OP — the cheapest big upgrade</h2>
+<p>M2 turns edges into "setup + M2 + undo": about 16 moves per edge cycle (OP corners are ~40 moves per cycle, which is where the ceiling comes from). Learning cost is low: tracing and corner execution carry over from OP; you only add a dozen special setups and M-slice parity handling. Forum estimates say a sub-1 OP solver saves 10–20 seconds immediately by switching edges to M2. Tutorial: our <a href="../3bld/m2op.html">M2/OP page</a>.</p>
+<p>Keep perspective, though: M2's DF buffer and OP's UBL buffer are not 3-style's UF/UFR. The right posture at this stage is <b>use it to get results while starting corner commutators in the background</b>, not polishing DF/UBL execution to perfection.</p>
+
+<h2>Stage 3: Orozco corners — training wheels for commutators</h2>
+<p>Orozco in one sentence: <b>it is 3-style with the second target fixed to a helper piece</b>. Corner buffer UFR, helper UBR (edge version: UF/BU). For a letter pair AB, 3-style does buffer→A→B in one algorithm; Orozco splits it into buffer→A→helper, then buffer→helper→B. Every Orozco algorithm is a genuine commutator, so learning it is not a detour — it is a subset of 3-style. Forum wording: "learning Orozco is never a waste of time, because it's a strict subset of 3-style".</p>
+<p>Why corners first, not edges: Orozco corners are much faster than OP corners and not much harder; Orozco edges are not significantly faster than M2 edges. So the mainstream combination is <b>M2 edges + Orozco corners</b>, skipping Orozco edges (unless you never learned M2). Parity stays simple: deliberately swap UF/UR in memo (pseudo-swap), turning parity into a Jb perm — this trick carries all the way into 3-style. Our Orozco corner tutorial is <a href="../3bld/orozco.html">here</a>.</p>
+<div class="note"><b>When to skip Orozco?</b> If you already understand the interchange/insertion structure of commutators, Orozco's helper bookkeeping is more convoluted than learning 3-style directly — the community and the Orozco tutorial itself both say so. Orozco is a bridge for people who have not built commutator intuition yet.</div>
+
+<h2>Stage 4: 3-Style — one pair per algorithm</h2>
+<p>3-style = one commutator per letter pair. 378 corner cycles + 440 edge cycles = 818 sounds terrifying, but they are not 818 unrelated algorithms: each is <code>[insertion, interchange]</code> or a setup version of one. Understand the structure and you construct them, then memorize; inverses and mirrors come free. Memorizing the table like PLLs without the structure is the community's most common regret: forget one and you cannot rebuild it, and twists/parity/floating never connect. Pure intuition forever is also wrong — eventually the speed-optimal versions must be drilled to automatic. Order: <b>understand first, drill second</b>.</p>
+<h3>What a commutator looks like</h3>
+<p>A commutator has four parts: insertion, interchange, undo insertion, undo interchange. The most basic pure corner commutator (8 moves):</p>
+<div class="comm"><div><b>R' D R</b>insertion<br>bring the target corner into the U layer</div><div><b>U</b>interchange<br>turn U to swap</div><div><b>R' D' R</b>undo insertion</div><div><b>U'</b>undo interchange</div></div>
+<p>That is <code>[R' D R, U]</code>, moving only three corners: UFR (buffer), DFL, UBR — everything else restored (verified with our simulator). Changing the insertion direction changes the family: <code>[R' D' R, U]</code> and <code>[R' D2 R, U]</code> are the adjacent-column and opposite-column versions. In Orozco you were already doing these; the second target was just always UBR.</p>
+<p>Edge example with an M-slice interchange: <code>[U R U', M']</code> moves only UF (buffer), FR, UB (simulator-verified) — exactly the Orozco edge shape. The half slice-plane <code>[M', U2]</code> moves only UF, UB, DF (simulator-verified) and is among the shortest edge cases; learn it early.</p>
+
+<h2>The core: transitioning from Orozco to 3-style</h2>
+<p>There is no "switch day". The correct approach is <b>pair-by-pair replacement</b>: memo does not change at all; for each letter pair, use the direct commutator if you know it, otherwise fall back to your two Orozco algorithms. The fraction of pairs you can do directly climbs to 100% without ever interrupting real solves or competitions.</p>
+<h3>Step 0: keep buffers and parity untouched</h3>
+<p>UF/UFR, pseudo-swap parity, and your letter scheme all stay. During the transition only one thing changes: pair execution. One piece type at a time — corners first, edges later.</p>
+<h3>Step 1: corners — eat the families Orozco already fed you</h3>
+<ol>
+<li><b>Pure commutators / A-perm family</b> (8 moves): U-layer cases and D-layer insertions are already yours from Orozco, just with a fixed second target. The new skill is recognizing the same insertion/interchange structure when both targets are arbitrary. Learn grouped by first letter; AB and BA are inverses — memorize them together.</li>
+<li><b>Orthogonals</b> (10 moves): one setup move + pure commutator + undo. Conceptually the easiest, and the universal fallback construction for unfamiliar cases. Older transition guides suggest orthogonals right after pures, skipping A9 for now.</li>
+<li><b>A9</b> (9 moves): conjugated pure commutators with cancellations. Modern algorithm sheets give many cases directly as 9-move RUD versions; no need to classify first.</li>
+<li><b>Columns / cyclic shifts / Per Specials</b>: rarer, special recognition — fill them in last. Learn one shape; mirrors/inverses/rotations generate the family. Until then, Orozco or a setup into a pure commutator covers you.</li>
+<li>In parallel, make basic <b>2-twist</b> reliable. Keep pseudo-swap parity; do not change systems now.</li>
+</ol>
+<p>Algorithm sources: <a href="https://docs.blddb.net/">BLDDB</a> is the modern main database (multiple algorithms, commutator notation, grip advice); beginners should pick the <b>Balance</b> style (mostly RUD, tolerates D2, close to traditional algorithms) rather than Nightmare (no L moves, left-hand home grip, extreme optimization). Jack Cai's sheets and BLDDB's manmade mode show what top solvers actually use. Noah Arthurs' 3-style tutorial series is the classic concept course (Part 2 is Pure Corner Commutators), but some algorithms are dated — cross-check with BLDDB.</p>
+<h3>Step 2: edges — easy to hard</h3>
+<ol>
+<li><b>Half slice-planes / slice-planes</b>: the <code>[M', U2]</code> family — short and common.</li>
+<li><b>M-interchange</b>: generalize the Orozco edge <code>[setup, M']</code> shape to arbitrary second targets.</li>
+<li><b>U/D interchange</b> (e.g. <code>[M D M', U]</code>, moving UF, UL, FR — simulator-verified), <b>E/S-slice interchange</b>, A9/B9, orthogonals, and finally the awkward targets plus basic <b>2-flip</b>.</li>
+</ol>
+<p>Why edges later: corner commutators have a uniform shape (insertion + interchange, mostly RUD), while edges mix M/E/S slices, face interchanges and slice-planes — far more heterogeneous. And M2/Orozco edges are already not slow, so the marginal gain is smaller than corners. Forum wording: corners are easier because the algs are more similar; coming from OP/M2, 3-style corners also have the bigger impact.</p>
+<h3>Drilling</h3>
+<ul>
+<li><b>Learn by group, not by table</b>: one first letter or one family at a time, AB/BA in pairs. Do them sighted first, confirming each algorithm moves only its three pieces, then go blind.</li>
+<li><b>Restricted scrambles</b>: use tools like CustomBLD to generate scrambles containing only pairs you have learned, or drill recognition by letter pair with the <a href="https://cubersden.com/training/3-style">CubersDen 3-style trainer</a> / CubeRoot trainer. Goal: see the pair, fire without thinking.</li>
+<li><b>Fallback in real solves</b>: unknown pairs get the two-step Orozco treatment; note them down and fill the gap afterwards. DNFs during transition are normal — one report at ~50s level: 15s memo, execution swinging 25–45s, many DNFs. That is a required phase.</li>
+<li><b>Time expectations</b>: community reports range from "3 weeks to learn BH corners" (an old guide, compared to learning F2L) to "4 months for full commutators", depending on practice volume and what "learned" means (constructible by intuition vs fully speed-optimal). One concrete progression: M2/Orozco ~1:15 → 3-style corners learned ~0:50 → edges learned ~0:47 → later averaging ~0:37. Note memo was improving at the same time; do not credit the method alone.</li>
+</ul>
+<h3>When to start the transition?</h3>
+<p>No universal threshold; three trigger signals: (1) you already understand commutator structure → start now; the Orozco tutorial itself says such people are better off learning 3-style directly. (2) Averaging 1:00–2:00 with stable memo → start 3-style corners, edges when corners feel comfortable (forum advice). (3) Execution structure is the bottleneck and two algorithms per Orozco pair visibly cost time → do not wait until Orozco is sub-40; that is unnecessary.</p>
+
+<h2>Stage 5: advanced extras — after sub-25</h2>
+<p>BLDDB says it plainly: "Basic 818 algorithms are enough for blinders to sub 30, even sub 20" — do not touch the extras before sub-25. Afterwards, add as needed:</p>
+<ul>
+<li><b>Floating buffer</b>: when the buffer cycle closes, use another unsolved piece as a temporary buffer and do a direct 3-cycle, saving an algorithm. Start opportunistically (spot isolated easy 3-cycles), then learn one or two (corner UBR, edge UR are most common); full floating is elite optimization. BLDDB's recommended order: corners UFR→UBR→UFL→UBL→DFR→DFL; edges UR→UF→UL→UB→DR→DL→FR→FL→BR→DF.</li>
+<li><b>LTCT / LTEF</b>: solve the parity target together with a twist/flip (LTCT is 252 cases).</li>
+<li><b>Full parity</b> (462), 3-twist, 4-flip, 2E2C, etc.: consistency optimizations, not entry requirements.</li>
+</ul>
+<p>Reference point: Graham Siggins' multi-blind world record used full floating + a separate letter-pair word list per floating buffer + all 252 LTCT — that is the endgame form, not a transition goal.</p>
+
+<h2>Memo progression (just as important as method)</h2>
+<table>
+<tr><th>Goal</th><th>Memo upgrade</th></tr>
+<tr><td>→ sub-2</td><td>Letter pairs + fixed image list, images vivid and exaggerated</td></tr>
+<tr><td>→ sub-1</td><td>One image system + one audio system: audio is fast but short-lived, so <b>memorize it last, execute it first</b>. Common split: corners images, edges audio (adjust to your execution order)</td></tr>
+<tr><td>→ sub-40 / sub-30</td><td>Audio coverage expands toward full audio; execution automated to thoughtlessness</td></tr>
+<tr><td>MBLD / big blind</td><td>Only here do memory palaces / locations pay off; for single 3BLD, locations are widely considered too slow</td></tr>
+</table>
+
+<h2>Common regrets</h2>
+<ul>
+<li>Grinding DF/UBL for months, then discovering all elite resources assume UF/UFR.</li>
+<li>Memorizing commutator tables like PLLs; forgotten means unrebuildable.</li>
+<li>Learning Orozco edges when you already know M2 edges — no speed gain; that effort belongs to 3-style edges.</li>
+<li>Waiting for the OP plateau before starting 3-style corners; the psychological dip at switch time is then maximal. Learn in parallel, early.</li>
+<li>Changing everything at once: corners, edges, buffers, parity. One piece type at a time.</li>
+<li>Three execution methods deep, memo still improvised letter by letter.</li>
+</ul>
+
+<h2>Resources and sources</h2>
+<ul>
+<li><a href="https://docs.blddb.net/">BLDDB documentation</a> — modern algorithm database; source of the 818 and sub-25 thresholds.</li>
+<li><a href="https://docs.google.com/document/d/1sPvzowlU1M6PV_CQhQnf6RthclGAMJEvf5wXNSZJQAg/mobilebasic?usp=embed_facebook">Orozco tutorial</a> — buffer choice, pseudo-swap, transition discussion.</li>
+<li><a href="https://www.speedsolving.com/threads/move-from-op-to-3-style.89159/">Speedsolving: Move from OP to 3-Style</a> — the two camps, Jack Cai route.</li>
+<li><a href="https://www.speedsolving.com/threads/3-blind-method-debate-thread.78629/page-2">Speedsolving: 3 Blind Method Debate</a> — Orozco as a subset of 3-style, stage times.</li>
+<li><a href="https://www.speedsolving.com/threads/intuitive-3-style-as-a-beginner-blind-method.77200/">Intuitive 3-Style as a Beginner Method</a> — family-based learning, Jack Cai sheets.</li>
+<li><a href="https://www.speedsolving.com/wiki/index.php?title=Beyer-Hardwick_Method&oldid=43858">BH method wiki</a> — commutator family classification.</li>
+<li><a href="https://www.speedsolving.com/threads/guide-to-transitioning-to-3-cycle-bld.36963/">Guide to Transitioning to 3-Cycle BLD</a> — pure → orthogonal order.</li>
+<li><a href="https://www.speedsolving.com/threads/3bld-memorization-training-method.48352/">3BLD memorization training</a> — memo stage retrospective.</li>
+<li>Trainers: <a href="https://cubersden.com/training/3-style">CubersDen</a>, <a href="https://cuberoot.me/alg/3bld/readme">CubeRoot</a>, CustomBLD (GitHub).</li>
+</ul>
+<p class="small">Example algorithms on this page ([R' D R, U], [R' D' R, U], [R' D2 R, U], [U R U', M'], [M', U2], [M D M', U]) are verified with our simulator as clean 3-cycles. Community time ranges are forum self-reports, not controlled statistics.</p>
+</div>
+<script>
+(function () {
+  var KEY = 'cubingpro-lang';
+  var LANGS = ['en', 'zh-cn', 'zh-tw', 'ja', 'de', 'fr', 'it', 'ko'];
+  var HTML_LANG = {'en': 'en', 'zh-cn': 'zh-CN', 'zh-tw': 'zh-TW',
+                   'ja': 'ja', 'de': 'de', 'fr': 'fr', 'it': 'it', 'ko': 'ko'};
+  function defaultLang() {
+    try {
+      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      if (/Asia\/(Shanghai|Chongqing|Urumqi)/.test(tz)) return 'zh-cn';
+      if (/Asia\/(Taipei|Hong_Kong|Macau)/.test(tz)) return 'zh-tw';
+      if (tz === 'Asia/Seoul') return 'ko';
+      if (tz === 'Asia/Tokyo') return 'ja';
+      if (/Europe\/(Berlin|Vienna|Zurich)/.test(tz)) return 'de';
+      if (/Europe\/(Paris|Brussels|Monaco|Luxembourg)/.test(tz)) return 'fr';
+      if (/Europe\/(Rome|Vatican|San_Marino)/.test(tz)) return 'it';
+    } catch (e) {}
+    try {
+      var nav = (navigator.language || navigator.userLanguage || '').toLowerCase();
+      if (nav.indexOf('ko') === 0) return 'ko';
+      if (nav.indexOf('ja') === 0) return 'ja';
+      if (nav.indexOf('zh-tw') === 0 || nav.indexOf('zh-hk') === 0 || nav.indexOf('zh-mo') === 0) return 'zh-tw';
+      if (nav.indexOf('zh') === 0) return 'zh-cn';
+      if (nav.indexOf('de') === 0) return 'de';
+      if (nav.indexOf('fr') === 0) return 'fr';
+      if (nav.indexOf('it') === 0) return 'it';
+    } catch (e) {}
+    var off = new Date().getTimezoneOffset();
+    if (off / 60 === -8) return 'zh-cn';
+    if (off / 60 === -9) return 'ja';
+    return 'en';
+  }
+  var lang = null;
+  try { lang = localStorage.getItem(KEY); } catch (e) {}
+  if (LANGS.indexOf(lang) === -1) lang = defaultLang();
+
+  var toggle = document.getElementById('lang-toggle');
+  var btns = {};
+  LANGS.forEach(function (k) {
+    btns[k] = document.getElementById('btn-' + k);
+  });
+
+  function show(l) {
+    lang = l;
+    try { localStorage.setItem(KEY, l); } catch (e) {}
+    LANGS.forEach(function (k) {
+      var el = document.getElementById('content-' + k);
+      if (el) el.style.display = (k === l ? 'block' : 'none');
+      var b = btns[k];
+      if (b) {
+        b.classList.toggle('active', k === l);
+        b.setAttribute('aria-pressed', k === l ? 'true' : 'false');
+      }
+    });
+    document.querySelectorAll('.i18n').forEach(function (el) {
+      var t = el.getAttribute('data-' + l);
+      if (t) el.textContent = t;
+    });
+    if (toggle) {
+      var tt = toggle.getAttribute('data-title-' + l);
+      if (tt) document.title = tt;
+    }
+    document.documentElement.lang = HTML_LANG[l] || 'en';
+  }
+
+  LANGS.forEach(function (k) {
+    if (btns[k]) btns[k].addEventListener('click', function () { if (lang !== k) show(k); });
+  });
+
+  show(lang);
+})();
+</script>
+
+  </main>
+</div>
+<footer class="site-footer">
+  <span>&copy; 2025 Bowen Deng</span>
+  <span class="dot">&middot;</span>
+  <span>Cubing Pro</span>
+  <span class="dot">&middot;</span>
+  <span>&#129352; 5% off at TheCubicle &amp; SpeedCubeShop with code <button id="discount-code" title="Click to copy">CUBINGPRO</button></span>
+</footer>
+<script>
+(function () {
+  var toggle = document.getElementById('nav-toggle');
+  var nav = document.getElementById('site-nav');
+  toggle.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A' && window.innerWidth <= 900) {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+  var code = document.getElementById('discount-code');
+  code.addEventListener('click', function () {
+    var done = function () {
+      code.textContent = 'COPIED!';
+      setTimeout(function () { code.textContent = 'CUBINGPRO'; }, 1500);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText('CUBINGPRO').then(done, done);
+    } else { done(); }
+  });
+})();
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1397403119979850" crossorigin="anonymous"></script>
+<!-- Analytics exclusion guard: visit any page with ?notrack=1 to opt
+     this browser out of Google Analytics permanently (?track=1 undoes). -->
+<script>
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.get('notrack') === '1') localStorage.setItem('cubingpro_notrack', '1');
+      if (q.get('track') === '1') localStorage.removeItem('cubingpro_notrack');
+      if (localStorage.getItem('cubingpro_notrack') === '1') return;
+    } catch (e) { /* storage unavailable: fall through to GA */ }
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-CK6MWC01K0';
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', 'G-CK6MWC01K0');
+  })();
+</script>
+</body>
+</html>
