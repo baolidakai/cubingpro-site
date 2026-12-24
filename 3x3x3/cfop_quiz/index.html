@@ -53,7 +53,45 @@ details td,details th{border:1px solid #ccc;padding:6px 8px;text-align:left}
 /* no double-tap zoom / selection on rapid tapping */
 html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button,a,input,select,label,svg,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-</style></head><body><nav style="max-width:900px;margin:0 auto;padding:10px 20px 0;font-size:14px"><a href="../../">Cubing Pro</a> · <a href="../../quiz/">闯关总览</a> · <a href="../cfop/">CFOP 教程</a> · <a href="../f2l/">F2L 公式</a> · <a href="../oll/">OLL 公式</a> · <a href="../pll/">PLL 公式</a></nav><main>
+</style><!-- Analytics: GA4 + notrack opt-out (?notrack=1 excludes this browser,
+     ?track=1 undoes). cpTrack(name, params) sends custom events;
+     cpMarkTimerUser() tags this visitor as a timer user (user property
+     timer_user=true, re-asserted on every page from localStorage). -->
+<script>
+  (function () {
+    var optedOut = false;
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.get('notrack') === '1') localStorage.setItem('cubingpro_notrack', '1');
+      if (q.get('track') === '1') localStorage.removeItem('cubingpro_notrack');
+      optedOut = localStorage.getItem('cubingpro_notrack') === '1';
+    } catch (e) {}
+    window.cpTrack = function () {};
+    window.cpMarkTimerUser = function () {};
+    if (optedOut) return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-CK6MWC01K0';
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', 'G-CK6MWC01K0');
+    try {
+      if (localStorage.getItem('cubingpro_timer_user') === '1') {
+        gtag('set', 'user_properties', { timer_user: 'true' });
+      }
+    } catch (e) {}
+    window.cpTrack = function (name, params) {
+      try { gtag('event', name, params || {}); } catch (e) {}
+    };
+    window.cpMarkTimerUser = function () {
+      try { localStorage.setItem('cubingpro_timer_user', '1'); } catch (e) {}
+      try { gtag('set', 'user_properties', { timer_user: 'true' }); } catch (e) {}
+    };
+  })();
+</script>
+</head><body><nav style="max-width:900px;margin:0 auto;padding:10px 20px 0;font-size:14px"><a href="../../">Cubing Pro</a> · <a href="../../quiz/">闯关总览</a> · <a href="../cfop/">CFOP 教程</a> · <a href="../f2l/">F2L 公式</a> · <a href="../oll/">OLL 公式</a> · <a href="../pll/">PLL 公式</a></nav><main>
 <h1>三阶 CFOP 闯关</h1>
 <p class="sub">你已经会层先法了。这一页带你换成 CFOP：一关只做一件事。十字先不限步数练，再慢慢加步数预算（超了也照样过关）；公式先跟做、再半引导、最后默写。提示随时能点，不扣分。过一关，下一关才开。</p>
 <p class="note">CFOP 四步：<b>Cross</b> 底十字 → <b>F2L</b> 前两层（角块+棱块成对一起放）→ <b>OLL</b> 顶面全变黄 → <b>PLL</b> 顶层块各归其位。公式为社区通用公式（J Perm 风格的两步 OLL/PLL），每条都用模拟器验证过。</p>
@@ -675,6 +713,7 @@ function passLevel(extra){
   levelDone=true;
   if(!passed.has(cur)){
     passed.add(cur);
+    if(window.cpTrack)cpTrack('beginner_level_complete',{tutorial:'3x3_cfop_quiz',level:cur+1,level_total:LEVELS.length});
     if(cur===unlocked&&unlocked<LEVELS.length-1){
       unlocked++;
       try{localStorage.setItem('cfopQuizUnlockedV2',String(unlocked));}catch(e){}}
@@ -835,23 +874,4 @@ buildMoveButtons();
 loadLevel(unlocked);
 if(window.requestIdleCallback)requestIdleCallback(()=>buildCrossBFS());
 else setTimeout(buildCrossBFS,800);
-</script><!-- Analytics exclusion guard: ?notrack=1 opts this browser out of GA (?track=1 undoes). -->
-<script>
-  (function () {
-    try {
-      var q = new URLSearchParams(location.search);
-      if (q.get('notrack') === '1') localStorage.setItem('cubingpro_notrack', '1');
-      if (q.get('track') === '1') localStorage.removeItem('cubingpro_notrack');
-      if (localStorage.getItem('cubingpro_notrack') === '1') return;
-    } catch (e) {}
-    var s = document.createElement('script');
-    s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-CK6MWC01K0';
-    document.head.appendChild(s);
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { dataLayer.push(arguments); };
-    gtag('js', new Date());
-    gtag('config', 'G-CK6MWC01K0');
-  })();
-</script>
-</body></html>
+</script><script>(function(){try{var k='cp_tut_started_3x3_cfop_quiz';if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');window.cpTrack&&cpTrack('beginner_tutorial_start',{tutorial:'3x3_cfop_quiz'});}catch(e){}})();</script></body></html>
