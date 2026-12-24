@@ -575,16 +575,22 @@
 })();
 </script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1397403119979850" crossorigin="anonymous"></script>
-<!-- Analytics exclusion guard: visit any page with ?notrack=1 to opt
-     this browser out of Google Analytics permanently (?track=1 undoes). -->
+<!-- Copy of analytics_guard.py NOTRACK_GUARD; keep in sync. Analytics: GA4 + notrack opt-out (?notrack=1 excludes this browser,
+     ?track=1 undoes). cpTrack(name, params) sends custom events;
+     cpMarkTimerUser() tags this visitor as a timer user (user property
+     timer_user=true, re-asserted on every page from localStorage). -->
 <script>
   (function () {
+    var optedOut = false;
     try {
       var q = new URLSearchParams(location.search);
       if (q.get('notrack') === '1') localStorage.setItem('cubingpro_notrack', '1');
       if (q.get('track') === '1') localStorage.removeItem('cubingpro_notrack');
-      if (localStorage.getItem('cubingpro_notrack') === '1') return;
-    } catch (e) { /* storage unavailable: fall through to GA */ }
+      optedOut = localStorage.getItem('cubingpro_notrack') === '1';
+    } catch (e) {}
+    window.cpTrack = function () {};
+    window.cpMarkTimerUser = function () {};
+    if (optedOut) return;
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=G-CK6MWC01K0';
@@ -593,6 +599,18 @@
     window.gtag = function () { dataLayer.push(arguments); };
     gtag('js', new Date());
     gtag('config', 'G-CK6MWC01K0');
+    try {
+      if (localStorage.getItem('cubingpro_timer_user') === '1') {
+        gtag('set', 'user_properties', { timer_user: 'true' });
+      }
+    } catch (e) {}
+    window.cpTrack = function (name, params) {
+      try { gtag('event', name, params || {}); } catch (e) {}
+    };
+    window.cpMarkTimerUser = function () {
+      try { localStorage.setItem('cubingpro_timer_user', '1'); } catch (e) {}
+      try { gtag('set', 'user_properties', { timer_user: 'true' }); } catch (e) {}
+    };
   })();
 </script>
 </body>

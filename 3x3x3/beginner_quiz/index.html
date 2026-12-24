@@ -54,7 +54,45 @@ details p,details li{font-size:16px}
 /* no double-tap zoom / selection on rapid tapping */
 html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button,a,input,select,label,svg,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-</style></head><body><nav style="max-width:900px;margin:0 auto;padding:10px 20px 0;font-size:14px"><a href="../../">Cubing Pro</a> · <a href="../../quiz/">闯关总览</a> · <a href="../beginner/">三阶新手教程</a> · <a href="../cfop_quiz/">三阶 CFOP 闯关</a></nav><main>
+</style><!-- Analytics: GA4 + notrack opt-out (?notrack=1 excludes this browser,
+     ?track=1 undoes). cpTrack(name, params) sends custom events;
+     cpMarkTimerUser() tags this visitor as a timer user (user property
+     timer_user=true, re-asserted on every page from localStorage). -->
+<script>
+  (function () {
+    var optedOut = false;
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.get('notrack') === '1') localStorage.setItem('cubingpro_notrack', '1');
+      if (q.get('track') === '1') localStorage.removeItem('cubingpro_notrack');
+      optedOut = localStorage.getItem('cubingpro_notrack') === '1';
+    } catch (e) {}
+    window.cpTrack = function () {};
+    window.cpMarkTimerUser = function () {};
+    if (optedOut) return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-CK6MWC01K0';
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', 'G-CK6MWC01K0');
+    try {
+      if (localStorage.getItem('cubingpro_timer_user') === '1') {
+        gtag('set', 'user_properties', { timer_user: 'true' });
+      }
+    } catch (e) {}
+    window.cpTrack = function (name, params) {
+      try { gtag('event', name, params || {}); } catch (e) {}
+    };
+    window.cpMarkTimerUser = function () {
+      try { localStorage.setItem('cubingpro_timer_user', '1'); } catch (e) {}
+      try { gtag('set', 'user_properties', { timer_user: 'true' }); } catch (e) {}
+    };
+  })();
+</script>
+</head><body><nav style="max-width:900px;margin:0 auto;padding:10px 20px 0;font-size:14px"><a href="../../">Cubing Pro</a> · <a href="../../quiz/">闯关总览</a> · <a href="../beginner/">三阶新手教程</a> · <a href="../cfop_quiz/">三阶 CFOP 闯关</a></nav><main>
 <h1>三阶魔方新手闯关</h1>
 <p class="sub">不用先看教程。一关只做一件事：先不限步数练习，再挑战限步数；公式先照着做、再半引导、最后凭记忆做。超过步数、看提示、点错都不会失败，做对就过关。过一关，下一关才开。</p>
 <p class="note">方法：社区通用的层先法（先白十字 → 白角 → 中层 → 黄十字 → 黄角朝向 → 角块换位 → 棱块换位），结构参考 <a href="https://jperm.net/3x3">J Perm 新手教程</a>、Ruwix 等社区教程；中层左右插入公式与<a href="https://3dcubesolver.com/zh-cn/how-to-solve/3x3">中文新手教程</a>一致。全程白色朝下、黄色朝上。</p>
@@ -813,6 +851,7 @@ function checkPass(){
   const lv=LEVELS[cur];
   if(!isPassed&&levelPassed(lv,st,{moves,seqIndex})){
     isPassed=true;passed.add(cur);
+    if(window.cpTrack)cpTrack('beginner_level_complete',{tutorial:'3x3_beginner_quiz',level:cur+1,level_total:LEVELS.length});
     if(cur===unlocked&&unlocked<LEVELS.length-1)unlocked++;
     save();clearTimeout(idleTimer);
     if(lv.mode==='budget'){
@@ -962,23 +1001,4 @@ $('rotrbtn').addEventListener('click',()=>doRotate('y'));
 $('viewbtn').addEventListener('click',()=>{
   viewPitch=viewPitch==='top'?'bottom':'top';render();});
 loadLevel(cur);
-</script><!-- Analytics exclusion guard: ?notrack=1 opts this browser out of GA (?track=1 undoes). -->
-<script>
-  (function () {
-    try {
-      var q = new URLSearchParams(location.search);
-      if (q.get('notrack') === '1') localStorage.setItem('cubingpro_notrack', '1');
-      if (q.get('track') === '1') localStorage.removeItem('cubingpro_notrack');
-      if (localStorage.getItem('cubingpro_notrack') === '1') return;
-    } catch (e) {}
-    var s = document.createElement('script');
-    s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-CK6MWC01K0';
-    document.head.appendChild(s);
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { dataLayer.push(arguments); };
-    gtag('js', new Date());
-    gtag('config', 'G-CK6MWC01K0');
-  })();
-</script>
-</body></html>
+</script><script>(function(){try{var k='cp_tut_started_3x3_beginner_quiz';if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');window.cpTrack&&cpTrack('beginner_tutorial_start',{tutorial:'3x3_beginner_quiz'});}catch(e){}})();</script></body></html>
