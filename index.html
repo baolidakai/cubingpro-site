@@ -2,13 +2,13 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Cube Timer - Online Rubik's Cube Timer | Cubing Pro</title>
-<meta name="description" content="Free online cube timer for speedcubing: 3x3 and 2x2 scrambles, fixed 15-second WCA inspection, Ao5/Ao12/Ao100 averages and a scramble net diagram. 魔方计时器在线使用，含15秒观察与平均成绩统计。">
+<meta name="description" content="Free online cube timer for speedcubing: 3x3, 2x2, Square-1 and FTO scrambles, fixed 15-second WCA inspection, Ao5/Ao12/Ao100 averages and a scramble net diagram. 魔方计时器在线使用，含15秒观察与平均成绩统计。">
 <meta name="keywords" content="cube timer,rubik's cube timer,online cube timer,speedcube timer,魔方计时器,魔方计时器在线,三阶魔方计时器,二阶魔方计时器,魔方秒表">
 <link rel="canonical" href="https://cubingpro.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cubing Pro">
 <meta property="og:title" content="Cube Timer - Online Rubik's Cube Timer">
-<meta property="og:description" content="Free online cube timer: 3x3 and 2x2 scrambles, 15-second inspection, Ao5/Ao12/Ao100 averages.">
+<meta property="og:description" content="Free online cube timer: 3x3, 2x2, Square-1 and FTO scrambles, 15-second inspection, Ao5/Ao12/Ao100 averages.">
 <meta property="og:url" content="https://cubingpro.com/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Cube Timer - Online Rubik's Cube Timer">
@@ -19,7 +19,7 @@
 "operatingSystem":"Any","browserRequirements":"Requires JavaScript",
 "inLanguage":["en","zh-CN","zh-TW","ja","de","fr","it"],
 "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
-"description":"Free online Rubik's cube timer with 3x3 and 2x2 scrambles, fixed 15-second WCA inspection, and Ao5, Ao12, Ao100 and mean statistics."}
+"description":"Free online Rubik's cube timer with 3x3, 2x2, Square-1 and FTO scrambles, fixed 15-second WCA inspection, and Ao5, Ao12, Ao100 and mean statistics."}
 </script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -90,23 +90,72 @@ select{font-size:17px;font-weight:700;padding:8px 12px;border:0;border-radius:12
 @media(max-width:520px){#lang-btn{font-size:15px;padding:8px 13px 8px 9px}}
 
 .timer-top h1{font-size:20px;margin:0;font-weight:800}
+.beginner{max-width:760px;margin:0 auto;width:100%;padding:4px 16px 22px}
+.beginner h2{font-size:19px;margin:16px 0 0;text-align:center;font-weight:800}
+.beginner-cards{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+@media(min-width:560px){.beginner-cards{grid-template-columns:1fr 1fr}}
+.beginner-card{display:flex;align-items:center;gap:14px;min-height:76px;padding:16px 18px;background:#fff;border:2px solid transparent;border-radius:18px;box-shadow:0 1px 5px rgba(0,0,0,.06);color:#111;touch-action:manipulation}
+.beginner-card:hover,.beginner-card:active{border-color:#2563eb}
+.beginner-badge{flex:none;width:52px;height:52px;border-radius:14px;background:#eff6ff;color:#1d4ed8;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800}
+.beginner-txt{min-width:0}
+.beginner-txt b{display:block;font-size:17px;line-height:1.3}
+.beginner-txt span{display:block;font-size:13.5px;color:#666;line-height:1.45;margin-top:2px}
+.beginner-arrow{margin-left:auto;flex:none;font-size:24px;color:#9ca3af}
 .seo{max-width:760px;margin:0 auto;width:100%;padding:0 16px 28px;color:#555;font-size:14px;line-height:1.65}
 .seo summary{cursor:pointer;font-weight:700;color:#777;text-align:center;padding:6px}
 .seo h2{font-size:17px;color:#333;margin:14px 0 6px}
 .seo p{margin:6px 0}
-</style></head><body>
+</style><!-- Analytics: GA4 + notrack opt-out (?notrack=1 excludes this browser,
+     ?track=1 undoes). cpTrack(name, params) sends custom events;
+     cpMarkTimerUser() tags this visitor as a timer user (user property
+     timer_user=true, re-asserted on every page from localStorage). -->
+<script>
+  (function () {
+    var optedOut = false;
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.get('notrack') === '1') localStorage.setItem('cubingpro_notrack', '1');
+      if (q.get('track') === '1') localStorage.removeItem('cubingpro_notrack');
+      optedOut = localStorage.getItem('cubingpro_notrack') === '1';
+    } catch (e) {}
+    window.cpTrack = function () {};
+    window.cpMarkTimerUser = function () {};
+    if (optedOut) return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-CK6MWC01K0';
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', 'G-CK6MWC01K0');
+    try {
+      if (localStorage.getItem('cubingpro_timer_user') === '1') {
+        gtag('set', 'user_properties', { timer_user: 'true' });
+      }
+    } catch (e) {}
+    window.cpTrack = function (name, params) {
+      try { gtag('event', name, params || {}); } catch (e) {}
+    };
+    window.cpMarkTimerUser = function () {
+      try { localStorage.setItem('cubingpro_timer_user', '1'); } catch (e) {}
+      try { gtag('set', 'user_properties', { timer_user: 'true' }); } catch (e) {}
+    };
+  })();
+</script>
+</head><body>
 <header class="site-header">
   <button id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">&#9776;</button>
   <a class="site-title" href="./">Cubing Pro</a>
 <div class="lang-wrap"><button id="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language / 语言 / 言語 / Sprache / Langue / Lingua / 언어"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="11" cy="11" r="9.5" fill="#2563eb"/><g fill="none" stroke="#fff" stroke-width="1.5"><ellipse cx="11" cy="11" rx="4.4" ry="9.5"/><path d="M1.8 7.6h18.4M1.8 14.4h18.4M11 1.5v19"/></g><circle cx="19.5" cy="19.5" r="6" fill="#fff" stroke="#2563eb" stroke-width="1.6"/><text x="19.5" y="22.6" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1d4ed8">文</text></svg><span id="lang-cur">English</span><span class="chev">▾</span></button><div id="lang-menu" role="listbox" aria-label="Language"><button role="option" data-lang="en"><span class="tick">✓</span>English<span class="en">English</span></button><button role="option" data-lang="zh-cn"><span class="tick">✓</span>简体中文<span class="en">Simplified Chinese</span></button><button role="option" data-lang="zh-tw"><span class="tick">✓</span>繁體中文<span class="en">Traditional Chinese</span></button><button role="option" data-lang="ja"><span class="tick">✓</span>日本語<span class="en">Japanese</span></button><button role="option" data-lang="de"><span class="tick">✓</span>Deutsch<span class="en">German</span></button><button role="option" data-lang="fr"><span class="tick">✓</span>Français<span class="en">French</span></button><button role="option" data-lang="it"><span class="tick">✓</span>Italiano<span class="en">Italian</span></button><button role="option" data-lang="ko"><span class="tick">✓</span>한국어<span class="en">Korean</span></button></div></div>
 </header>
 <div class="layout">
-<nav id="site-nav" aria-label="Tutorials"><ul class="nav-cats"><li><details><summary>Timer</summary><ul><li><a href="timer">Rubik&#x27;s Cube Timer</a></li></ul></details></li><li><details><summary>进步顾问 Progression</summary><ul><li><a href="progression">进步顾问 Progression Advisor</a></li></ul></details></li><li><details><summary>闯关教程 Quiz</summary><ul><li><a href="quiz">闯关教程总览 (195关)</a></li><li><a href="clock/beginner_quiz">Clock 新手闯关</a></li><li><a href="3x3x3/beginner_quiz">三阶新手闯关</a></li><li><a href="2x2x2/beginner_quiz">二阶新手闯关</a></li><li><a href="3x3x3/cfop_quiz">三阶 CFOP 闯关</a></li><li><a href="clock/7simul_quiz">Clock 7-Simul 闯关</a></li><li><a href="fmc/quiz">FMC 闯关</a></li></ul></details></li><li><details><summary>3x3x3 Rubik&#x27;s Cube</summary><ul><li><a href="fmc/dr.html">FMC Domino Reduction</a></li><li><a href="fmc/recon.html">FMC Recon</a></li><li><a href="fmc/theory.html">FMC Theory</a></li><li><a href="3x3x3/oh_pll">OH PLL algorithms</a></li><li><a href="3x3x3/beginner">Beginner tutorial</a></li><li><a href="3x3x3/cfop">CFOP method</a></li><li><a href="3x3x3/cfop_basics">CFOP basics</a></li><li><a href="3x3x3/cross">Cross tutorial</a></li><li><a href="3x3x3/f2l">F2L algorithms</a></li><li><a href="3x3x3/oll">OLL algorithms</a></li><li><a href="3x3x3/roadmap">Progression roadmap</a></li><li><a href="3x3x3/pll">PLL algorithms</a></li><li><a href="3x3x3/oh_cmll">OH CMLL algorithms</a></li><li><a href="3x3x3/cll_vs_cmll">CLL vs CMLL comparison</a></li><li><a href="3x3x3/roux">Roux Method</a></li><li><a href="3x3x3/zb_stepping_stone">VHLS + COLL</a></li><li><a href="fmc/dr_htr_trainer">FMC DR HTR Trainer</a></li><li><a href="3x3x3/beginner_quiz">三阶新手闯关</a></li><li><a href="3x3x3/cfop_quiz">三阶 CFOP 闯关</a></li><li><a href="fmc/quiz">FMC 闯关</a></li></ul></details></li><li><details><summary>2x2x2</summary><ul><li><a href="2x2x2/beginner">2x2 Beginner tutorial</a></li><li><a href="2x2x2/beginner_quiz">二阶新手闯关</a></li><li><a href="2x2x2/eg_intro">EG method</a></li><li><a href="2x2x2/eg_alg">EG algorithms</a></li><li><a href="2x2x2/eg_trainer">EG trainer</a></li></ul></details></li><li><details><summary>Big Cube</summary><ul><li><a href="4x4x4/beginner">4x4 Beginner tutorial</a></li><li><a href="big_cube/yau.html">Yau method</a></li><li><a href="big_cube/l2c_6x6.html">6x6 Last Two Centers</a></li></ul></details></li><li><details><summary>Blindfolded</summary><ul><li><a href="3bld/progression.html">3BLD Progression (OP to 3-Style)</a></li><li><a href="3bld/memo.html">3x3x3 blindfolded memo</a></li><li><a href="3bld/exec_trainer.html">3x3x3 blindfolded exec trainer</a></li><li><a href="3bld/m2op.html">3x3x3 blindfolded with M2 and OP</a></li><li><a href="3bld/orozco.html">3x3x3 blindfolded with Orozco</a></li><li><a href="4bld/u2r2.html">4x4x4 blindfolded with U2 and r2</a></li><li><a href="5bld/u2r2.html">5x5x5 blindfolded with U2 and r2</a></li><li><a href="5bld/trainer.html">5x5x5 blindfolded trainer</a></li></ul></details></li><li><details><summary>Clock</summary><ul><li><a href="clock/beginner_quiz">Clock 新手闯关</a></li><li><a href="clock/7simul_quiz">Clock 7-Simul 闯关</a></li><li><a href="clock/7simul_intro.html">Tommy&#x27;s 7 Simul</a></li><li><a href="clock/7simul_simplified.html">7 Simul Simplified (4 Memo)</a></li><li><a href="clock/7simul_flip_intro.html">7 Simul Flip</a></li><li><a href="clock/7simul_flip_2letter.html">7sf 2-Letter Memo</a></li><li><a href="clock/7simul_flip_improved.html">7sf+ and speed BLD</a></li><li><a href="clock/7simul_flip_theory.html">Why Tommy is optimal</a></li><li><a href="clock/7simul_flip_tool.html">7 Simul Flip Tool</a></li></ul></details></li><li><details><summary>Pyraminx</summary><ul><li><a href="pyraminx/corner_first_intro.html">Corner First method</a></li><li><a href="pyraminx/corner_first_alg.html">Corner First algorithms</a></li><li><a href="pyraminx/v_first_alg.html">V-first algorithms</a></li></ul></details></li><li><details><summary>Skewb</summary><ul><li><a href="skewb/sarah_beginner.html">Sarah&#x27;s Beginner</a></li><li><a href="skewb/sarah_intermediate.html">Sarah&#x27;s Intermediate</a></li><li><a href="skewb/sarah_advanced.html">Sarah&#x27;s Advanced with Trainer</a></li></ul></details></li><li><details><summary>Face-Turning Octahedron (FTO)</summary><ul><li><a href="fto/tutorial">FTO Beginner Tutorial</a></li><li><a href="fto/algorithms">FTO Algorithms</a></li><li><a href="fto/notation">FTO Notation Tutorial</a></li><li><a href="fto/bencisco.html">Bencisco Method &amp; Hardware</a></li></ul></details></li><li><details><summary>Square-1</summary><ul><li><a href="sq1/beginner">SQ1 Beginner Tutorial</a></li><li><a href="sq1/csp">SQ1 Cube Shape Parity (CSP)</a></li><li><a href="sq1/csp_trainer">SQ1 CSP Trainer</a></li><li><a href="sq1/advanced">SQ1 Advanced Tutorial</a></li><li><a href="sq1/ep_sarah">SQ1 EP Algorithms (Sarah)</a></li><li><a href="sq1/ep">SQ1 EP Algorithms</a></li><li><a href="sq1/cube_shape">Cube Shape (WIP)</a></li><li><a href="sq1/eo">EO</a></li><li><a href="sq1/obl">OBL</a></li><li><a href="sq1/trainer">SQ1 Trainer</a></li></ul></details></li><li><details><summary>Competition Tools</summary><ul><li><a href="comp_visualization.html">WCA visualization</a></li></ul></details></li><li><details><summary>Misc</summary><ul><li><a href="game/geoguesser.html">GeoGuesser Tips</a></li><li><a href="game/flag_trainer.html">Flag Trainer</a></li><li><a href="game/turtle_soup.html">海龟汤题库</a></li></ul></details></li></ul></nav>
+<nav id="site-nav" aria-label="Tutorials"><ul class="nav-cats"><li><details><summary>Timer</summary><ul><li><a href="timer">Rubik&#x27;s Cube Timer</a></li></ul></details></li><li><details open><summary>新手教程 Beginner Tutorials</summary><ul><li><a href="3x3x3/beginner">Learn 3x3 学三阶</a></li><li><a href="2x2x2/beginner">Learn 2x2 学二阶 (Ortega)</a></li><li><a href="quiz">闯关教程 Quiz Tutorials</a></li><li><a href="3x3x3/2look">2-Look OLL/PLL 速查表</a></li><li><a href="3x3x3/cfop_basics">CFOP 入门</a></li><li><a href="4x4x4/beginner">Learn 4x4 学四阶</a></li></ul></details></li><li><details><summary>进步顾问 Progression</summary><ul><li><a href="progression">进步顾问 Progression Advisor</a></li></ul></details></li><li><details><summary>闯关教程 Quiz</summary><ul><li><a href="quiz">闯关教程总览 (195关)</a></li><li><a href="clock/beginner_quiz">Clock 新手闯关</a></li><li><a href="3x3x3/beginner_quiz">三阶新手闯关</a></li><li><a href="2x2x2/beginner_quiz">二阶新手闯关</a></li><li><a href="3x3x3/cfop_quiz">三阶 CFOP 闯关</a></li><li><a href="clock/7simul_quiz">Clock 7-Simul 闯关</a></li><li><a href="fmc/quiz">FMC 闯关</a></li></ul></details></li><li><details><summary>3x3x3 Rubik&#x27;s Cube</summary><ul><li><a href="fmc/dr.html">FMC Domino Reduction</a></li><li><a href="fmc/recon.html">FMC Recon</a></li><li><a href="fmc/theory.html">FMC Theory</a></li><li><a href="3x3x3/oh_pll">OH PLL algorithms</a></li><li><a href="3x3x3/beginner">Beginner tutorial</a></li><li><a href="3x3x3/cfop">CFOP method</a></li><li><a href="3x3x3/cfop_basics">CFOP basics</a></li><li><a href="3x3x3/cross">Cross tutorial</a></li><li><a href="3x3x3/f2l">F2L algorithms</a></li><li><a href="3x3x3/oll">OLL algorithms</a></li><li><a href="3x3x3/roadmap">Progression roadmap</a></li><li><a href="3x3x3/pll">PLL algorithms</a></li><li><a href="3x3x3/oh_cmll">OH CMLL algorithms</a></li><li><a href="3x3x3/cll_vs_cmll">CLL vs CMLL comparison</a></li><li><a href="3x3x3/roux">Roux Method</a></li><li><a href="3x3x3/zb_stepping_stone">VHLS + COLL</a></li><li><a href="fmc/dr_htr_trainer">FMC DR HTR Trainer</a></li><li><a href="3x3x3/beginner_quiz">三阶新手闯关</a></li><li><a href="3x3x3/cfop_quiz">三阶 CFOP 闯关</a></li><li><a href="fmc/quiz">FMC 闯关</a></li></ul></details></li><li><details><summary>2x2x2</summary><ul><li><a href="2x2x2/beginner">2x2 Beginner tutorial</a></li><li><a href="2x2x2/beginner_quiz">二阶新手闯关</a></li><li><a href="2x2x2/eg_intro">EG method</a></li><li><a href="2x2x2/eg_alg">EG algorithms</a></li><li><a href="2x2x2/eg_trainer">EG trainer</a></li></ul></details></li><li><details><summary>Big Cube</summary><ul><li><a href="4x4x4/beginner">4x4 Beginner tutorial</a></li><li><a href="big_cube/yau.html">Yau method</a></li><li><a href="big_cube/l2c_6x6.html">6x6 Last Two Centers</a></li></ul></details></li><li><details><summary>Blindfolded</summary><ul><li><a href="3bld/progression.html">3BLD Progression (OP to 3-Style)</a></li><li><a href="3bld/memo.html">3x3x3 blindfolded memo</a></li><li><a href="3bld/exec_trainer.html">3x3x3 blindfolded exec trainer</a></li><li><a href="3bld/m2op.html">3x3x3 blindfolded with M2 and OP</a></li><li><a href="3bld/orozco.html">3x3x3 blindfolded with Orozco</a></li><li><a href="4bld/u2r2.html">4x4x4 blindfolded with U2 and r2</a></li><li><a href="5bld/u2r2.html">5x5x5 blindfolded with U2 and r2</a></li><li><a href="5bld/trainer.html">5x5x5 blindfolded trainer</a></li></ul></details></li><li><details><summary>Clock</summary><ul><li><a href="clock/beginner_quiz">Clock 新手闯关</a></li><li><a href="clock/7simul_quiz">Clock 7-Simul 闯关</a></li><li><a href="clock/7simul_intro.html">Tommy&#x27;s 7 Simul</a></li><li><a href="clock/7simul_simplified.html">7 Simul Simplified (4 Memo)</a></li><li><a href="clock/7simul_flip_intro.html">7 Simul Flip</a></li><li><a href="clock/7simul_flip_2letter.html">7sf 2-Letter Memo</a></li><li><a href="clock/7simul_flip_improved.html">7sf+ and speed BLD</a></li><li><a href="clock/7simul_flip_theory.html">Why Tommy is optimal</a></li><li><a href="clock/7simul_flip_tool.html">7 Simul Flip Tool</a></li></ul></details></li><li><details><summary>Pyraminx</summary><ul><li><a href="pyraminx/corner_first_intro.html">Corner First method</a></li><li><a href="pyraminx/corner_first_alg.html">Corner First algorithms</a></li><li><a href="pyraminx/v_first_alg.html">V-first algorithms</a></li></ul></details></li><li><details><summary>Skewb</summary><ul><li><a href="skewb/sarah_beginner.html">Sarah&#x27;s Beginner</a></li><li><a href="skewb/sarah_intermediate.html">Sarah&#x27;s Intermediate</a></li><li><a href="skewb/sarah_advanced.html">Sarah&#x27;s Advanced with Trainer</a></li></ul></details></li><li><details><summary>Face-Turning Octahedron (FTO)</summary><ul><li><a href="fto/tutorial">FTO Beginner Tutorial</a></li><li><a href="fto/algorithms">FTO Algorithms</a></li><li><a href="fto/notation">FTO Notation Tutorial</a></li><li><a href="fto/bencisco.html">Bencisco Method &amp; Hardware</a></li></ul></details></li><li><details><summary>Square-1</summary><ul><li><a href="sq1/beginner">SQ1 Beginner Tutorial</a></li><li><a href="sq1/csp">SQ1 Cube Shape Parity (CSP)</a></li><li><a href="sq1/csp_trainer">SQ1 CSP Trainer</a></li><li><a href="sq1/advanced">SQ1 Advanced Tutorial</a></li><li><a href="sq1/ep_sarah">SQ1 EP Algorithms (Sarah)</a></li><li><a href="sq1/ep">SQ1 EP Algorithms</a></li><li><a href="sq1/cube_shape">Cube Shape (WIP)</a></li><li><a href="sq1/eo">EO</a></li><li><a href="sq1/obl">OBL</a></li><li><a href="sq1/trainer">SQ1 Trainer</a></li></ul></details></li><li><details><summary>Competition Tools</summary><ul><li><a href="comp_visualization.html">WCA visualization</a></li></ul></details></li><li><details><summary>Misc</summary><ul><li><a href="game/geoguesser.html">GeoGuesser Tips</a></li><li><a href="game/flag_trainer.html">Flag Trainer</a></li><li><a href="game/turtle_soup.html">海龟汤题库</a></li></ul></details></li></ul></nav>
 <main class="timer-main">
 <div class="timer-top"><h1 data-i18n="h1">Cube Timer</h1><select id="event" aria-label="Event"></select></div>
 <div id="pad">
 <div id="scramble"></div><div id="note" data-i18n="note">Random-move scramble (not random-state)</div>
-<div id="time">0.000</div><div id="hint" data-i18n="hint">Press to start the 15s inspection; hold until green, release to start; press again to stop</div>
+<div id="time">0.000</div><div id="hint" data-i18n="hint">Press to start the 15s inspection; press again and release to start (tap or hold); press to stop</div>
 </div>
 <div class="cards"><div class="card" id="net"></div>
 <div class="card"><div class="stats">
@@ -118,7 +167,8 @@ select{font-size:17px;font-weight:700;padding:8px 12px;border:0;border-radius:12
 <button id="plus2">+2</button><button id="dnf">DNF</button>
 <button id="del" data-i18n="del">Delete last</button><button id="newScr" data-i18n="newScr">New scramble</button><button id="clear" data-i18n="clear">Clear</button>
 </div>
-<details class="seo"><summary data-i18n="about">About this cube timer</summary><div data-lang-block="en"><h2>Online Rubik's Cube Timer</h2><p>This free online cube timer is built for everyday speedcubing practice. Pick 3x3 or 2x2, read the scramble, and check your setup against the cube net diagram before you start.</p><p>Every attempt follows competition flow: a fixed 15-second inspection countdown, then hold until the timer turns green and release to start. Starting after 15 seconds adds a +2 penalty and after 17 seconds is a DNF, just like a WCA event. Your session is saved in your browser with Ao5, Ao12, Ao100 and mean averages, no sign-up needed.</p></div><div data-lang-block="zh-cn" style="display:none"><h2>魔方计时器在线使用</h2><p>这是一个免费的在线魔方计时器，适合日常速拧练习。选择三阶或二阶，照着打乱公式打乱魔方，开始前可以对照展开图检查打乱是否正确。</p><p>每一把都按比赛流程走：先是固定的15秒观察倒计时，然后按住等计时器变绿，松开开始计时。超过15秒开始记+2罚时，超过17秒记DNF，和WCA比赛规则一致。成绩保存在浏览器本地，自动计算Ao5、Ao12、Ao100和平均成绩，无需注册。</p></div><div data-lang-block="zh-tw" style="display:none"><h2>魔方計時器線上使用</h2><p>這是一個免費的線上魔方計時器，適合日常速解練習。選擇三階或二階，照著打亂公式打亂魔方，開始前可以對照展開圖檢查打亂是否正確。</p><p>每一把都按比賽流程走：先是固定的15秒觀察倒數計時，然後按住等計時器變綠，放開開始計時。超過15秒開始記+2罰時，超過17秒記DNF，和WCA比賽規則一致。成績保存在瀏覽器本地，自動計算Ao5、Ao12、Ao100和平均成績，無需註冊。</p></div><div data-lang-block="ja" style="display:none"><h2>オンライン・キューブタイマー</h2><p>日常のスピードキューブ練習のための無料オンラインタイマーです。3x3か2x2を選んでスクランブル通りに回し、開始前に展開図で状態を確認できます。</p><p>毎回、大会と同じ流れです。固定15秒のインスペクションカウントダウンのあと、タイマーが緑になるまで長押しして離すと計測開始。15秒を過ぎて開始すると+2、17秒を過ぎるとDNFで、WCAのルール通りです。記録はブラウザに保存され、Ao5、Ao12、Ao100、平均が自動計算されます。登録は不要です。</p></div><div data-lang-block="de" style="display:none"><h2>Online Cube-Timer</h2><p>Dieser kostenlose Online-Cube-Timer ist für das tägliche Speedcubing-Training gemacht. Wähle 3x3 oder 2x2, führe den Scramble aus und prüfe den Zustand am Würfelnetz, bevor du startest.</p><p>Jeder Versuch läuft wie im Wettkampf: fester 15-Sekunden-Inspektions-Countdown, dann halten, bis der Timer grün wird, und loslassen zum Starten. Start nach 15 Sekunden bedeutet +2, nach 17 Sekunden DNF, genau wie bei der WCA. Deine Session wird im Browser gespeichert, mit Ao5, Ao12, Ao100 und Mittelwert, ganz ohne Anmeldung.</p></div><div data-lang-block="fr" style="display:none"><h2>Chronomètre de cube en ligne</h2><p>Ce chronomètre de cube en ligne gratuit est fait pour l'entraînement quotidien au speedcubing. Choisissez 3x3 ou 2x2, appliquez le mélange et vérifiez l'état sur le patron du cube avant de commencer.</p><p>Chaque essai suit le déroulement d'une compétition : compte à rebours d'inspection fixe de 15 secondes, puis maintenez jusqu'au vert et relâchez pour démarrer. Démarrer après 15 secondes donne un +2, après 17 secondes un DNF, comme en compétition WCA. Votre session est enregistrée dans le navigateur avec les moyennes Ao5, Ao12, Ao100 et la moyenne générale, sans inscription.</p></div><div data-lang-block="it" style="display:none"><h2>Timer per cubo online</h2><p>Questo timer per cubo online gratuito è pensato per l'allenamento quotidiano di speedcubing. Scegli 3x3 o 2x2, esegui lo scramble e controlla lo stato sulla rete del cubo prima di partire.</p><p>Ogni tentativo segue il flusso di gara: conto alla rovescia di ispezione fisso di 15 secondi, poi tieni premuto finché il timer diventa verde e rilascia per partire. Partire dopo 15 secondi vale un +2, dopo 17 secondi un DNF, come nelle gare WCA. La sessione è salvata nel browser con medie Ao5, Ao12, Ao100 e media generale, senza registrazione.</p></div></details>
+<section class="beginner" aria-label="Beginner tutorials"><h2 data-i18n="beg_h">New to cubing? Start here</h2><div class="beginner-cards"><a class="beginner-card" href="3x3x3/beginner" onclick="if(window.cpTrack)cpTrack('beginner_tutorial_start',{tutorial:'3x3_beginner',source:'timer_home'})"><span class="beginner-badge" aria-hidden="true">3×3</span><span class="beginner-txt"><b data-i18n="beg_333_t">Learn the 3x3</b><span data-i18n="beg_333_d">Solve your first cube, step by step.</span></span><span class="beginner-arrow" aria-hidden="true">›</span></a><a class="beginner-card" href="2x2x2/beginner" onclick="if(window.cpTrack)cpTrack('beginner_tutorial_start',{tutorial:'2x2_beginner',source:'timer_home'})"><span class="beginner-badge" aria-hidden="true">2×2</span><span class="beginner-txt"><b data-i18n="beg_222_t">Learn the 2x2</b><span data-i18n="beg_222_d">The easiest cube to start with.</span></span><span class="beginner-arrow" aria-hidden="true">›</span></a><a class="beginner-card" href="quiz" onclick="if(window.cpTrack)cpTrack('beginner_tutorial_start',{tutorial:'quiz',source:'timer_home'})"><span class="beginner-badge" aria-hidden="true">▶</span><span class="beginner-txt"><b data-i18n="beg_quiz_t">Quiz tutorials</b><span data-i18n="beg_quiz_d">Learn by doing, one level at a time.</span></span><span class="beginner-arrow" aria-hidden="true">›</span></a><a class="beginner-card" href="3x3x3/2look" onclick="if(window.cpTrack)cpTrack('beginner_tutorial_start',{tutorial:'2look_cheatsheet',source:'timer_home'})"><span class="beginner-badge" aria-hidden="true">≡</span><span class="beginner-txt"><b data-i18n="beg_2look_t">2-Look OLL & PLL cheat sheet</b><span data-i18n="beg_2look_d">The essential last-layer algorithms on one page.</span></span><span class="beginner-arrow" aria-hidden="true">›</span></a></div></section>
+<details class="seo"><summary data-i18n="about">About this cube timer</summary><div data-lang-block="en"><h2>Online Rubik's Cube Timer</h2><p>This free online cube timer is built for everyday speedcubing practice. Pick 3x3, 2x2, Square-1 or FTO, read the scramble, and check your setup against the cube net diagram before you start.</p><p>Every attempt follows competition flow: a fixed 15-second inspection countdown, then press again and release to start, tap or hold. Starting after 15 seconds adds a +2 penalty and after 17 seconds is a DNF, just like a WCA event. Your session is saved in your browser with Ao5, Ao12, Ao100 and mean averages, no sign-up needed.</p></div><div data-lang-block="zh-cn" style="display:none"><h2>魔方计时器在线使用</h2><p>这是一个免费的在线魔方计时器，适合日常速拧练习。选择三阶、二阶或Square-1，照着打乱公式打乱魔方，开始前可以对照展开图检查打乱是否正确。</p><p>每一把都按比赛流程走：先是固定的15秒观察倒计时，然后再按一下松开就开始计时，点按或按住都行。超过15秒开始记+2罚时，超过17秒记DNF，和WCA比赛规则一致。成绩保存在浏览器本地，自动计算Ao5、Ao12、Ao100和平均成绩，无需注册。</p></div><div data-lang-block="zh-tw" style="display:none"><h2>魔方計時器線上使用</h2><p>這是一個免費的線上魔方計時器，適合日常速解練習。選擇三階、二階或Square-1，照著打亂公式打亂魔方，開始前可以對照展開圖檢查打亂是否正確。</p><p>每一把都按比賽流程走：先是固定的15秒觀察倒數計時，然後再按一下放開就開始計時，點按或按住都行。超過15秒開始記+2罰時，超過17秒記DNF，和WCA比賽規則一致。成績保存在瀏覽器本地，自動計算Ao5、Ao12、Ao100和平均成績，無需註冊。</p></div><div data-lang-block="ja" style="display:none"><h2>オンライン・キューブタイマー</h2><p>日常のスピードキューブ練習のための無料オンラインタイマーです。3x3、2x2、Square-1から選んでスクランブル通りに回し、開始前に展開図で状態を確認できます。</p><p>毎回、大会と同じ流れです。固定15秒のインスペクションカウントダウンのあと、もう一度押して離すと計測開始（タップでも長押しでも可）。15秒を過ぎて開始すると+2、17秒を過ぎるとDNFで、WCAのルール通りです。記録はブラウザに保存され、Ao5、Ao12、Ao100、平均が自動計算されます。登録は不要です。</p></div><div data-lang-block="de" style="display:none"><h2>Online Cube-Timer</h2><p>Dieser kostenlose Online-Cube-Timer ist für das tägliche Speedcubing-Training gemacht. Wähle 3x3, 2x2 oder Square-1, führe den Scramble aus und prüfe den Zustand am Würfelnetz, bevor du startest.</p><p>Jeder Versuch läuft wie im Wettkampf: fester 15-Sekunden-Inspektions-Countdown, dann erneut drücken und loslassen zum Starten, Tippen oder Halten. Start nach 15 Sekunden bedeutet +2, nach 17 Sekunden DNF, genau wie bei der WCA. Deine Session wird im Browser gespeichert, mit Ao5, Ao12, Ao100 und Mittelwert, ganz ohne Anmeldung.</p></div><div data-lang-block="fr" style="display:none"><h2>Chronomètre de cube en ligne</h2><p>Ce chronomètre de cube en ligne gratuit est fait pour l'entraînement quotidien au speedcubing. Choisissez 3x3, 2x2 ou Square-1, appliquez le mélange et vérifiez l'état sur le patron du cube avant de commencer.</p><p>Chaque essai suit le déroulement d'une compétition : compte à rebours d'inspection fixe de 15 secondes, puis appuyez à nouveau et relâchez pour démarrer, toucher ou maintenir. Démarrer après 15 secondes donne un +2, après 17 secondes un DNF, comme en compétition WCA. Votre session est enregistrée dans le navigateur avec les moyennes Ao5, Ao12, Ao100 et la moyenne générale, sans inscription.</p></div><div data-lang-block="it" style="display:none"><h2>Timer per cubo online</h2><p>Questo timer per cubo online gratuito è pensato per l'allenamento quotidiano di speedcubing. Scegli 3x3, 2x2 o Square-1, esegui lo scramble e controlla lo stato sulla rete del cubo prima di partire.</p><p>Ogni tentativo segue il flusso di gara: conto alla rovescia di ispezione fisso di 15 secondi, poi premi di nuovo e rilascia per partire, tocco o pressione lunga. Partire dopo 15 secondi vale un +2, dopo 17 secondi un DNF, come nelle gare WCA. La sessione è salvata nel browser con medie Ao5, Ao12, Ao100 e media generale, senza registrazione.</p></div></details>
 </main>
 </div>
 
@@ -133,6 +183,7 @@ const LANG_NAMES = {en:"English","zh-cn":"简体中文","zh-tw":"繁體中文",j
 const HTML_LANG = {en:"en","zh-cn":"zh-CN","zh-tw":"zh-TW",ja:"ja",de:"de",fr:"fr",it:"it",ko:"ko"};
 const STR = {
  en:{note:"Random-move scramble (not random-state)",
+  beg_h:"New to cubing? Start here",beg_333_t:"Learn the 3x3",beg_333_d:"Solve your first cube, step by step.",beg_222_t:"Learn the 2x2",beg_222_d:"The easiest cube to start with.",beg_quiz_t:"Quiz tutorials",beg_quiz_d:"Learn by doing, one level at a time.",beg_2look_t:"2-Look OLL & PLL cheat sheet",beg_2look_d:"The essential last-layer algorithms on one page.",
   h1:"Cube Timer",about:"About this cube timer",
   hint:"Hold screen or space, release when green to start; press again to stop",del:"Delete last",newScr:"New scramble",clear:"Clear",
   clearConfirm:"Clear all {ev} solves in this session?",
@@ -141,48 +192,54 @@ const STR = {
   nav_222_beginner:"2x2 Beginner Quiz",nav_cfop:"3x3 CFOP Quiz",nav_7simul:"Clock 7-Simul Quiz",
   nav_fmc:"FMC Quiz",nav_turtle:"Turtle Soup Puzzles"},
  "zh-cn":{note:"随机步数打乱（非随机状态）",
+  beg_h:"新手从这里开始",beg_333_t:"学三阶",beg_333_d:"一步一步，第一次还原三阶魔方。",beg_222_t:"学二阶",beg_222_d:"最好上手的一款魔方。",beg_quiz_t:"闯关教程",beg_quiz_d:"一关一关练，边做边学。",beg_2look_t:"2-look OLL/PLL 速查",beg_2look_d:"最后一层必备公式，一页查完。",
   h1:"魔方计时器",about:"关于这个魔方计时器",
-  hint:"按一下开始15秒观察；按住变绿后松开开始计时；再按一下停",del:"删上一把",newScr:"新打乱",clear:"清空",
+  hint:"按一下开始15秒观察；再按一下松开就开始计时（点按或按住都行）；按一下停",del:"删上一把",newScr:"新打乱",clear:"清空",
   clearConfirm:"清空 {ev} 本次记录？",
   nav_progression:"进步顾问",nav_quiz:"闯关教程",nav_quiz_hub:"闯关教程总览（195关）",
   nav_clock_beginner:"Clock 新手闯关",nav_333_beginner:"三阶新手闯关",
   nav_222_beginner:"二阶新手闯关",nav_cfop:"三阶 CFOP 闯关",nav_7simul:"Clock 7-Simul 闯关",
   nav_fmc:"FMC 闯关",nav_turtle:"海龟汤题库"},
  "zh-tw":{note:"隨機步數打亂（非隨機狀態）",
+  beg_h:"新手從這裡開始",beg_333_t:"學三階",beg_333_d:"一步一步，第一次還原三階魔方。",beg_222_t:"學二階",beg_222_d:"最好上手的一款魔方。",beg_quiz_t:"闖關教程",beg_quiz_d:"一關一關練，邊做邊學。",beg_2look_t:"2-look OLL/PLL 速查",beg_2look_d:"最後一層必備公式，一頁查完。",
   h1:"魔方計時器",about:"關於這個魔方計時器",
-  hint:"按一下開始15秒觀察；按住變綠後放開開始計時；再按一下停止",del:"刪除上一把",newScr:"新打亂",clear:"清空",
+  hint:"按一下開始15秒觀察；再按一下放開就開始計時（點按或按住都行）；按一下停止",del:"刪除上一把",newScr:"新打亂",clear:"清空",
   clearConfirm:"清空 {ev} 本次紀錄？",
   nav_progression:"進步顧問",nav_quiz:"闖關教程",nav_quiz_hub:"闖關教程總覽（195關）",
   nav_clock_beginner:"Clock 新手闖關",nav_333_beginner:"三階新手闖關",
   nav_222_beginner:"二階新手闖關",nav_cfop:"三階 CFOP 闖關",nav_7simul:"Clock 7-Simul 闖關",
   nav_fmc:"FMC 闖關",nav_turtle:"海龜湯題庫"},
  ja:{note:"ランダムムーブ・スクランブル（ランダムステートではありません）",
+  beg_h:"New to cubing? Start here",beg_333_t:"Learn the 3x3",beg_333_d:"Solve your first cube, step by step.",beg_222_t:"Learn the 2x2",beg_222_d:"The easiest cube to start with.",beg_quiz_t:"Quiz tutorials",beg_quiz_d:"Learn by doing, one level at a time.",beg_2look_t:"2-Look OLL & PLL cheat sheet",beg_2look_d:"The essential last-layer algorithms on one page.",
   h1:"キューブタイマー",about:"このキューブタイマーについて",
-  hint:"押して15秒インスペクション開始。緑になるまで長押しして離すと計測開始、もう一度押して停止",del:"直前を削除",newScr:"新しいスクランブル",clear:"クリア",
+  hint:"押して15秒インスペクション開始。もう一度押して離すと計測開始（タップでも長押しでも可）、押して停止",del:"直前を削除",newScr:"新しいスクランブル",clear:"クリア",
   clearConfirm:"{ev} の記録をすべて消去しますか？",
   nav_progression:"上達アドバイザー",nav_quiz:"クイズチュートリアル",nav_quiz_hub:"クイズ一覧（195レベル）",
   nav_clock_beginner:"クロック入門クイズ",nav_333_beginner:"3x3入門クイズ",
   nav_222_beginner:"2x2入門クイズ",nav_cfop:"3x3 CFOPクイズ",nav_7simul:"クロック 7-Simulクイズ",
   nav_fmc:"FMCクイズ",nav_turtle:"ウミガメのスープ"},
  de:{note:"Zufalls-Zug-Scramble (kein zufälliger Zustand)",
+  beg_h:"New to cubing? Start here",beg_333_t:"Learn the 3x3",beg_333_d:"Solve your first cube, step by step.",beg_222_t:"Learn the 2x2",beg_222_d:"The easiest cube to start with.",beg_quiz_t:"Quiz tutorials",beg_quiz_d:"Learn by doing, one level at a time.",beg_2look_t:"2-Look OLL & PLL cheat sheet",beg_2look_d:"The essential last-layer algorithms on one page.",
   h1:"Cube-Timer",about:"Über diesen Cube-Timer",
-  hint:"Drücken für 15s Inspektion; halten bis Grün, loslassen zum Starten; erneut drücken zum Stoppen",del:"Letzte löschen",newScr:"Neuer Scramble",clear:"Leeren",
+  hint:"Drücken für 15s Inspektion; erneut drücken und loslassen zum Starten (Tippen oder Halten); drücken zum Stoppen",del:"Letzte löschen",newScr:"Neuer Scramble",clear:"Leeren",
   clearConfirm:"Alle {ev}-Zeiten dieser Session löschen?",
   nav_progression:"Fortschritts-Berater",nav_quiz:"Quiz-Tutorials",nav_quiz_hub:"Quiz-Übersicht (195 Level)",
   nav_clock_beginner:"Clock Anfänger-Quiz",nav_333_beginner:"3x3 Anfänger-Quiz",
   nav_222_beginner:"2x2 Anfänger-Quiz",nav_cfop:"3x3 CFOP-Quiz",nav_7simul:"Clock 7-Simul-Quiz",
   nav_fmc:"FMC-Quiz",nav_turtle:"Turtle-Soup-Rätsel"},
  fr:{note:"Mélange en coups aléatoires (pas un état aléatoire)",
+  beg_h:"New to cubing? Start here",beg_333_t:"Learn the 3x3",beg_333_d:"Solve your first cube, step by step.",beg_222_t:"Learn the 2x2",beg_222_d:"The easiest cube to start with.",beg_quiz_t:"Quiz tutorials",beg_quiz_d:"Learn by doing, one level at a time.",beg_2look_t:"2-Look OLL & PLL cheat sheet",beg_2look_d:"The essential last-layer algorithms on one page.",
   h1:"Chronomètre de cube",about:"À propos de ce chronomètre",
-  hint:"Appuyez pour l'inspection de 15s ; maintenez jusqu'au vert, relâchez pour démarrer ; appuyez pour arrêter",del:"Supprimer le dernier",newScr:"Nouveau mélange",clear:"Effacer",
+  hint:"Appuyez pour l'inspection de 15s ; appuyez à nouveau et relâchez pour démarrer (toucher ou maintenir) ; appuyez pour arrêter",del:"Supprimer le dernier",newScr:"Nouveau mélange",clear:"Effacer",
   clearConfirm:"Effacer tous les temps {ev} de cette session ?",
   nav_progression:"Conseiller de progression",nav_quiz:"Tutoriels quiz",nav_quiz_hub:"Tous les quiz (195 niveaux)",
   nav_clock_beginner:"Quiz Clock débutant",nav_333_beginner:"Quiz 3x3 débutant",
   nav_222_beginner:"Quiz 2x2 débutant",nav_cfop:"Quiz 3x3 CFOP",nav_7simul:"Quiz Clock 7-Simul",
   nav_fmc:"Quiz FMC",nav_turtle:"Énigmes Turtle Soup"},
  it:{note:"Scramble a mosse casuali (non uno stato casuale)",
+  beg_h:"New to cubing? Start here",beg_333_t:"Learn the 3x3",beg_333_d:"Solve your first cube, step by step.",beg_222_t:"Learn the 2x2",beg_222_d:"The easiest cube to start with.",beg_quiz_t:"Quiz tutorials",beg_quiz_d:"Learn by doing, one level at a time.",beg_2look_t:"2-Look OLL & PLL cheat sheet",beg_2look_d:"The essential last-layer algorithms on one page.",
   h1:"Timer per cubo",about:"Informazioni su questo timer",
-  hint:"Premi per l'ispezione di 15s; tieni premuto fino al verde, rilascia per partire; premi di nuovo per fermare",del:"Elimina ultimo",newScr:"Nuovo scramble",clear:"Cancella",
+  hint:"Premi per l'ispezione di 15s; premi di nuovo e rilascia per partire (tocco o pressione lunga); premi per fermare",del:"Elimina ultimo",newScr:"Nuovo scramble",clear:"Cancella",
   clearConfirm:"Cancellare tutti i tempi {ev} di questa sessione?",
   nav_progression:"Consulente di progressione",nav_quiz:"Tutorial quiz",nav_quiz_hub:"Tutti i quiz (195 livelli)",
   nav_clock_beginner:"Quiz Clock principianti",nav_333_beginner:"Quiz 3x3 principianti",
@@ -272,10 +329,61 @@ if (typeof module !== "undefined") module.exports = { STR, LANG_NAMES, applyLang
    random-state — labelled as such on the page (user decision 2026-12-22). */
 const EVENTS = {
   "333": { label: "3x3", n: 3, len: 21 },
-  "222": { label: "2x2", n: 2, len: 11 }
+  "222": { label: "2x2", n: 2, len: 11 },
+  "sq1": { label: "Square-1", n: 0, len: 0 },
+  "fto": { label: "FTO", n: 0, len: 30 }
 };
 function rnd(a) { return a[Math.floor(Math.random() * a.length)]; }
+function sq1Scramble() {
+  // 24-slot model ported from cubingpro-build/sq1_sim.py (jaap FullPosition):
+  // solved slots U 0..11, D 12..23; corners occupy 2 slots, edges 1.
+  // Random (x,y) turns, slice only when twistable, so every scramble is
+  // executable from solved. Random-move, not random-state.
+  let pos = [0,0,8,1,1,9,2,2,10,3,3,11, 12,4,4,13,5,5,14,6,6,15,7,7];
+  const rot = (a, lo, k) => { k = ((k % 12) + 12) % 12;
+    const seg = a.slice(lo, lo + 12);
+    for (let i = 0; i < 12; i++) a[lo + i] = seg[(i - k + 12) % 12]; };
+  const twistable = a => a[0] !== a[11] && a[5] !== a[6] && a[12] !== a[23] && a[17] !== a[18];
+  const out = [];
+  for (let slice = 0; slice < 12; slice++) {
+    let x, y, trial;
+    do {
+      x = Math.floor(Math.random() * 12) - 5;  // -5..6
+      y = Math.floor(Math.random() * 12) - 5;
+      trial = pos.slice(); rot(trial, 0, x); rot(trial, 12, y);
+    } while ((x === 0 && y === 0) || !twistable(trial));
+    pos = trial;
+    for (let i = 6; i < 12; i++) { const c = pos[i]; pos[i] = pos[i + 6]; pos[i + 6] = c; }
+    out.push("(" + x + "," + y + ") /");
+  }
+  let x, y;
+  do { x = Math.floor(Math.random() * 12) - 5; y = Math.floor(Math.random() * 12) - 5; }
+  while (x === 0 && y === 0);
+  out.push("(" + x + "," + y + ")");
+  return out.join(" ");
+}
+function ftoScramble() {
+  // FTO random-MOVE scramble (not random-state), EIF face names.
+  // 8 faces, 120-degree turns: prime only, no "2" (two turns = prime).
+  // 30 moves, matching the usual random-state scramble length.
+  // No same face twice in a row; no three moves on one axis in a row
+  // (opposite pairs U-D, F-B, L-Br, R-Bl commute and would cancel).
+  const faces = ["U", "F", "R", "L", "B", "Bl", "Br", "D"];
+  const axis = { U:0, D:0, F:1, B:1, L:2, Br:2, R:3, Bl:3 };
+  const out = [];
+  let lastFace = "", lastAxis = -1, prevAxis = -1;
+  while (out.length < EVENTS.fto.len) {
+    const f = rnd(faces);
+    if (f === lastFace) continue;
+    if (axis[f] === lastAxis && axis[f] === prevAxis) continue;
+    out.push(f + rnd(["", "'"]));
+    prevAxis = lastAxis; lastAxis = axis[f]; lastFace = f;
+  }
+  return out.join(" ");
+}
 function scramble(ev) {
+  if (ev === "sq1") return sq1Scramble();
+  if (ev === "fto") return ftoScramble();
   const e = EVENTS[ev], faces = "UDLRFB",
         axis = { U:0, D:0, L:1, R:1, F:2, B:2 }, out = [];
   let lastAxis = -1, lastFace = "";
@@ -373,7 +481,7 @@ function fmt(ms) {
 }
 /* timer state machine: idle|inspect|holding|ready|running|stopped */
 /* Fixed 15s inspection, no config: press -> inspect countdown,
-   press again and hold -> ready, release -> running, press -> stopped. */
+   press again and release (tap or hold) -> running, press -> stopped. */
 function nextState(state, action) {
   if (action === "down") {
     if (state === "running") return "stopped";
@@ -383,14 +491,15 @@ function nextState(state, action) {
   }
   if (action === "holdReady") return state === "holding" ? "ready" : state;
   if (action === "up") {
-    if (state === "ready") return "running";
-    if (state === "holding") return "inspect";
+    // Beginner-friendly: releasing always starts once armed, tap or hold.
+    // Green (ready) is just an indicator, not a requirement.
+    if (state === "ready" || state === "holding") return "running";
     return state;
   }
   return state;
 }
 if (typeof module !== "undefined")
-  module.exports = { EVENTS, scramble, solvedStickers, applyMove, netSVG,
+  module.exports = { EVENTS, scramble, sq1Scramble, ftoScramble, solvedStickers, applyMove, netSVG,
                      ao, mean, fmt, nextState, FACEDEF };
 
 
@@ -408,10 +517,13 @@ for (const k in EVENTS) {
 sel.value = ev;
 function solves() { try { return JSON.parse(localStorage.getItem("cp-timer-" + ev) || "[]"); } catch(e) { return []; } }
 function save(a) { localStorage.setItem("cp-timer-" + ev, JSON.stringify(a.slice(-500))); }
+function solveBucket(ms){return ms<10000?"sub10":ms<20000?"10-20":ms<30000?"20-30":ms<60000?"30-60":"60+"}
 function newScr() {
   scr = scramble(ev);
+  if(window.cpTrack)cpTrack("scramble_generated",{puzzle:ev});
   $("scramble").textContent = scr;
-  $("net").innerHTML = netSVG(EVENTS[ev].n, scr);
+  $("net").innerHTML = EVENTS[ev].n ? netSVG(EVENTS[ev].n, scr)
+    : '<div style="padding:28px 8px;text-align:center;color:#888;font-weight:700">Square-1</div>';
 }
 function render() {
   const a = solves();
@@ -434,6 +546,7 @@ function tick() {
 function isControl(e) { return e.target.closest && e.target.closest("button,select,a,summary,#site-nav,.site-header"); }
 function down(e) {
   if (isControl(e)) return;
+  if (state === "running" && performance.now() - t0 < 300) return;
   e.preventDefault();
   const prev = state;
   state = nextState(state, "down");
@@ -441,10 +554,13 @@ function down(e) {
     cancelAnimationFrame(raf);
     const t = performance.now() - t0, a = solves();
     a.push({ t: Math.round(t), pen: inspPen }); save(a);
+    if(window.cpMarkTimerUser)cpMarkTimerUser();
+    if(window.cpTrack)cpTrack("timer_solve_complete",{puzzle:ev,solve_time_bucket:solveBucket(t),penalty:inspPen==="dnf"?"dnf":(inspPen?"+2":"none"),solve_count:a.length});
     show(inspPen === "dnf" ? "DNF" : fmt(t + (inspPen || 0)) + (inspPen ? "+" : ""));
     inspPen = 0; inspStart = 0; render(); newScr(); return;
   }
-  if (state === "inspect" && prev !== "inspect") { inspStart = performance.now(); inspPen = 0; tick(); }
+  if (state === "inspect" && prev !== "inspect") { inspStart = performance.now(); inspPen = 0; tick();
+    if(window.cpTrack)cpTrack("timer_inspection_start",{puzzle:ev}); }
   if (state === "holding") {
     holdTimer = setTimeout(() => {
       state = nextState(state, "holdReady");
@@ -463,6 +579,7 @@ function up(e) {
       inspPen = el > 17 ? "dnf" : (el > 15 ? 2000 : 0);
     }
     t0 = performance.now(); show("0.000"); tick();
+    if(window.cpTrack)cpTrack("timer_start",{puzzle:ev});
   }
 }
 $("pad").addEventListener("pointerdown", down);
@@ -493,23 +610,4 @@ navEl.addEventListener("click", e => { if (e.target.closest("a")) navEl.classLis
 newScr(); render();
 }
 
-</script><!-- Analytics exclusion guard: ?notrack=1 opts this browser out of GA (?track=1 undoes). -->
-<script>
-  (function () {
-    try {
-      var q = new URLSearchParams(location.search);
-      if (q.get('notrack') === '1') localStorage.setItem('cubingpro_notrack', '1');
-      if (q.get('track') === '1') localStorage.removeItem('cubingpro_notrack');
-      if (localStorage.getItem('cubingpro_notrack') === '1') return;
-    } catch (e) {}
-    var s = document.createElement('script');
-    s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-CK6MWC01K0';
-    document.head.appendChild(s);
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { dataLayer.push(arguments); };
-    gtag('js', new Date());
-    gtag('config', 'G-CK6MWC01K0');
-  })();
-</script>
-</body></html>
+</script></body></html>
