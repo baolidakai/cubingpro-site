@@ -42,7 +42,45 @@ details code{background:#f2f2f2;padding:1px 6px;border-radius:5px;font-size:15px
 /* no double-tap zoom / selection on rapid tapping */
 html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button,a,input,select,label,svg,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-</style></head><body><nav style="max-width:900px;margin:0 auto;padding:10px 20px 0;font-size:14px"><a href="../../">Cubing Pro</a> · <a href="../../quiz/">闯关总览</a> · <a href="../beginner/">二阶新手教程</a></nav><main>
+</style><!-- Analytics: GA4 + notrack opt-out (?notrack=1 excludes this browser,
+     ?track=1 undoes). cpTrack(name, params) sends custom events;
+     cpMarkTimerUser() tags this visitor as a timer user (user property
+     timer_user=true, re-asserted on every page from localStorage). -->
+<script>
+  (function () {
+    var optedOut = false;
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.get('notrack') === '1') localStorage.setItem('cubingpro_notrack', '1');
+      if (q.get('track') === '1') localStorage.removeItem('cubingpro_notrack');
+      optedOut = localStorage.getItem('cubingpro_notrack') === '1';
+    } catch (e) {}
+    window.cpTrack = function () {};
+    window.cpMarkTimerUser = function () {};
+    if (optedOut) return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-CK6MWC01K0';
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', 'G-CK6MWC01K0');
+    try {
+      if (localStorage.getItem('cubingpro_timer_user') === '1') {
+        gtag('set', 'user_properties', { timer_user: 'true' });
+      }
+    } catch (e) {}
+    window.cpTrack = function (name, params) {
+      try { gtag('event', name, params || {}); } catch (e) {}
+    };
+    window.cpMarkTimerUser = function () {
+      try { localStorage.setItem('cubingpro_timer_user', '1'); } catch (e) {}
+      try { gtag('set', 'user_properties', { timer_user: 'true' }); } catch (e) {}
+    };
+  })();
+</script>
+</head><body><nav style="max-width:900px;margin:0 auto;padding:10px 20px 0;font-size:14px"><a href="../../">Cubing Pro</a> · <a href="../../quiz/">闯关总览</a> · <a href="../beginner/">二阶新手教程</a></nav><main>
 <h1>二阶魔方新手闯关</h1>
 <p class="sub">不用先看教程。一关只做一件事，跟着提示点就行。过一关，下一关才开。看提示不扣分，步数超了也过关，卡住一会儿会自动给你提示。</p>
 <p class="note">用 <b>Ortega 方法</b>，二阶最常用的入门方法：① 先拼好一面（只管颜色朝向，不管顺序）→ ② 把对面拼成全黄 → ③ 最后交换位置。比一层一层拼要记的东西少很多。我们固定先拼白面，熟练后再学任意颜色开头。</p>
@@ -621,6 +659,7 @@ function afterAction(){
     clearTimeout(idleTimer);
     if(!passed.has(cur)){
       passed.add(cur);
+    if(window.cpTrack)cpTrack('beginner_level_complete',{tutorial:'2x2_beginner_quiz',level:cur+1,level_total:LEVELS.length});
       if(cur===unlocked&&unlocked<LEVELS.length-1)unlocked++;
       try{localStorage.setItem("cube2BeginnerV2Unlocked",String(unlocked));
           localStorage.setItem("cube2BeginnerV2Passed",JSON.stringify([...passed]));}catch(e){}
@@ -678,23 +717,4 @@ $("flipbtn").addEventListener("click",()=>doAction({type:'flip'}));
 $("resetbtn").addEventListener("click",()=>loadLevel(cur));
 $("nextbtn").addEventListener("click",()=>loadLevel(cur+1));
 loadLevel(unlocked);
-</script><!-- Analytics exclusion guard: ?notrack=1 opts this browser out of GA (?track=1 undoes). -->
-<script>
-  (function () {
-    try {
-      var q = new URLSearchParams(location.search);
-      if (q.get('notrack') === '1') localStorage.setItem('cubingpro_notrack', '1');
-      if (q.get('track') === '1') localStorage.removeItem('cubingpro_notrack');
-      if (localStorage.getItem('cubingpro_notrack') === '1') return;
-    } catch (e) {}
-    var s = document.createElement('script');
-    s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-CK6MWC01K0';
-    document.head.appendChild(s);
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { dataLayer.push(arguments); };
-    gtag('js', new Date());
-    gtag('config', 'G-CK6MWC01K0');
-  })();
-</script>
-</body></html>
+</script><script>(function(){try{var k='cp_tut_started_2x2_beginner_quiz';if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');window.cpTrack&&cpTrack('beginner_tutorial_start',{tutorial:'2x2_beginner_quiz'});}catch(e){}})();</script></body></html>
