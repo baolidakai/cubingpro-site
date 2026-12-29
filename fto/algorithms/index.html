@@ -108,7 +108,7 @@ width:min(620px,94vw);bottom:3dvh;border-radius:10px}}
 .meta .mono{font-size:13.5px;color:var(--text2)}
 .playerwrap{position:sticky;top:0;background:var(--bg);z-index:2;padding:12px 0 6px}
 .playertile{border:1px solid var(--border);border-radius:6px;overflow:hidden;background:var(--tile)}
-.playertile canvas{width:100%;aspect-ratio:1/.92;display:block;touch-action:none;cursor:grab}
+.playertile canvas{width:100%;aspect-ratio:1/.92;display:block;touch-action:manipulation}
 .pcontrols{display:flex;align-items:center;gap:12px;justify-content:center;margin:14px 0 4px}
 .pbtn{border:1px solid var(--border);background:var(--bg);color:var(--text);width:42px;height:42px;border-radius:999px;
 cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
@@ -210,7 +210,7 @@ max-width:90vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   })();
 </script>
 </head>
-<body><nav style="max-width:900px;margin:0 auto;padding:10px 20px 0;font-size:14px"><a href="../../">Cubing Pro</a> · <a href="../tutorial/">FTO Tutorial</a> · <a href="../notation/">FTO Notation</a></nav>
+<body><nav style="max-width:900px;margin:0 auto;padding:10px 20px 0;font-size:14px"><a href="../../">Cubing Pro</a> · <a href="../tutorial/">FTO Tutorial</a> · <a href="../notation/">FTO Notation</a> · <a href="../1l3t-x-trainer/">1L3T X Trainer</a></nav>
 <header><div class="hrow">
   <div class="logo">Cubing<span>Pro</span> · FTO</div>
   <div class="spacer"></div>
@@ -220,6 +220,7 @@ max-width:90vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 <main>
   <h1 id="title">TCP</h1>
   <div class="sub" id="subtitle"></div>
+  <p class="source">展开式预览（未上线）：黄 F 朝前、绿 U 在上，Bl / Br / D 三个隐藏面翻盖贴近主体摊在左 / 右 / 下（下翻盖可被挡一部分），B 面隐藏（B 面贴纸要等转动离开 B 面才出现）；卡图与点 ▶ 动画同一渲染。默认 TCP 页确认样式，可切换 tab 看全部 485 卡。</p>
   <p class="recog" id="recog"></p>
   <p class="source">内容对照 <a href="https://cuberoot.me/alg/fto/notation">cuberoot</a> 与 <a href="https://www.lowcubes.com/fto">LowCubes / Raul Low</a>；公式第一条为推荐，其余为 alternative。</p>
   <nav class="groups" aria-label="FTO algorithm groups">
@@ -391,7 +392,7 @@ const FTOCore = (() => {
     const nU=n[e.U], nF=n[e.F], nL=n[e.L], nR=n[e.R];
     let toward = view==='corner'
       ? norm(add(add(nU,nF),add(nL,nR)))
-      : norm(add(add(nF,scale(nU,0.38)),scale(nR,0.22)));
+      : norm(add(nF,scale(nU,0.26)));  // unfolded flap camera
     let up=norm(sub(nU,scale(toward,dot(nU,toward))));
     let right=cross(up,toward);
     return {right,up,toward};
@@ -803,56 +804,95 @@ const FTOCore = (() => {
     }
     return {drawn:stickers.length,visibleDiff,diffTotal};
   }
-  // Player: perspective 3D, same realistic sticker rendering.
-  // opts:{cam,maskHomeFace,dark,anim:{pieces,axis,angle}}
+  // Unfolded flap view (2026-12-29 reference style): ONE renderer
+  // for card preview, inline play and the sheet player, so preview
+  // and animation can never diverge. Camera toward=norm(nF+0.26nU),
+  // up=norm(nU-toward*dot(nU,toward)), right=cross(up,toward):
+  // F yellow front point-down, U green on top, L/R thin slivers.
+  // Hidden faces Bl/Br/D are exploded along their face normals
+  // (side explode=0.38, D explode=0.26, tucked close to the
+  // body) and drawn behind the body by depth: Bl apex
+  // inner-top with outer base vertical on the left, Br mirrored,
+  // D base on top with apex down. B (opposite F) stays hidden as
+  // in the reference: 63 of 72 stickers show.
+  // Animation continuity: a sticker's explode offset and B-fade
+  // are smooth functions of its current normal, never a hard face
+  // switch. alignW(dot) is 0 at main-face alignment (dot=1/3 with
+  // a flap normal) and 1 on the flap face itself, smoothstep in
+  // between; offset = explode * sum_f alignW(dot(nrm,n_f)) * n_f.
+  // Alpha = 1-alignW(dot(nrm,nB)): full on main/flap faces
+  // (dot<=1/3), fading to 0 as the sticker rotates onto B.
+  // Fixed unit bounds (not per-frame bbox) so the puzzle does not
+  // breathe/rescale during animation. opts.cam is ignored: the
+  // unfolded diagram has one fixed camera.
   function draw(ctx,data,R,W,H,opts={}){
-    const cam=opts.cam||cameraFor(data,'edge');
+    const e=data.eifFace;
+    const nF=data.normals[e.F], nU=data.normals[e.U];
+    const toward=norm(add(nF,scale(nU,0.26)));
+    const up=norm(sub(nU,scale(toward,dot(nU,toward))));
+    const cam={right:cross(up,toward),up,toward};
     const L=lightDir(cam);
     const anim=opts.anim;
     const animM=anim?rotMatrix(anim.axis,anim.angle):null;
     const animSet=anim?new Set(anim.pieces):null;
     const maskRGB=opts.dark?MASK_RGB_DARK:MASK_RGB;
-    const focal=5.2;
-    const scalePx=Math.min(W,H)*0.27;
-    const cx=W/2, cy=H/2;
-    softShadow(ctx,cx,cy+scalePx*1.55,scalePx*1.25,scalePx*0.20,opts.dark);
+    const explodeSide=opts.explode!=null?opts.explode:0.38;
+    const explodeD=opts.explodeD!=null?opts.explodeD:0.26;
+    const flapNormals=[[e.Bl,explodeSide],[e.Br,explodeSide],
+                       [e.D,explodeD]].map(([f,a])=>[data.normals[f],a]);
+    const nB=data.normals[e.B];
+    const alignW=d=>{
+      const t=Math.max(0,Math.min(1,(d-1/3)/(2/3)));
+      return t*t*(3-2*t);
+    };
     const polys=[];
     data.cells.forEach((cell,i)=>{
       let M=R[i];
       if(animSet&&animSet.has(i)) M=matMul(animM,M);
       for(const fac of cell.facets){
-        const pts3=fac.pts.map(p=>matVec(M,p));
-        const cen=scale(pts3.reduce(add,[0,0,0]),1/pts3.length);
-        const depth=dot(cen,cam.toward);
         const nrm=norm(matVec(M,data.normals[fac.face]));
-        const pts=pts3.map(p=>{
-          const d=dot(p,cam.toward), persp=focal/(focal-d);
-          return [cx+dot(p,cam.right)*scalePx*persp,
-                  cy-dot(p,cam.up)*scalePx*persp];
-        });
-        polys.push({pts,depth,face:fac.face,facing:dot(nrm,cam.toward),
-                    bright:faceBrightness(nrm,L)});
+        const alpha=1-alignW(dot(nrm,nB));
+        if(alpha<=0.003) continue;
+        let off=[0,0,0], flapW=0;
+        for(const [fn,amt] of flapNormals){
+          const w=alignW(dot(nrm,fn));
+          if(w>flapW) flapW=w;
+          if(w>0) off=add(off,scale(fn,amt*w));
+        }
+        const pts3=fac.pts.map(p=>add(matVec(M,p),off));
+        const cen=scale(pts3.reduce(add,[0,0,0]),1/pts3.length);
+        const pts=pts3.map(q=>[dot(q,cam.right),-dot(q,cam.up)]);
+        // Flap faces face away from the light; lift brightness
+        // smoothly with flapW so exploded stickers read at full
+        // colour (reference flaps are vivid, not shaded).
+        const bright=Math.max(faceBrightness(nrm,L),0.74+0.30*flapW);
+        polys.push({pts,depth:dot(cen,toward),face:fac.face,alpha,bright});
       }
     });
+    // Fixed bounds (unit coords, y down): static tucked extent
+    // is x +-1.54, y -1.80..1.82; bounds add headroom for the
+    // mid-animation swing of a Bl/Br/D layer turn so no sticker
+    // clips at the tile edge (measured over all sets' first
+    // algorithms with the tucked explode amounts).
+    const BX=1.90, BY0=-2.02, BY1=2.08;
+    const sc=Math.min(W/(2*BX),H/(BY1-BY0));
+    const ox=W/2, oy=(H-(BY1-BY0)*sc)/2-BY0*sc;
+    const T=q=>[ox+q[0]*sc,oy+q[1]*sc];
     polys.sort((a,b)=>a.depth-b.depth);
     ctx.lineJoin='round'; ctx.lineCap='round';
-    const unit=scalePx*0.42;
+    const unit=sc*0.42;
     for(const p of polys){
-      if(opts.xray&&p.facing<=0.05) continue;
       const masked=opts.maskHomeFace!=null&&p.face===opts.maskHomeFace;
-      drawSticker(ctx,p.pts,masked?maskRGB:FACE_RGB[p.face],
+      ctx.globalAlpha=p.alpha;
+      drawSticker(ctx,p.pts.map(T),masked?maskRGB:FACE_RGB[p.face],
                   p.bright,unit,opts.dark);
     }
-    if(opts.xray) for(const p of polys){
-      if(p.facing>0.05) continue;
-      ctx.globalAlpha=0.16;
-      drawSticker(ctx,p.pts,FACE_RGB[p.face],p.bright,unit,opts.dark);
-      ctx.globalAlpha=1;
-    }
+    ctx.globalAlpha=1;
+    return {drawn:polys.length};
   }
   return {dot,cross,norm,add,sub,scale,rotMatrix,matVec,matMul,
     MACRO_SPELLING,splitToken,isRotationToken,expandMacros,
-    makeSim,cameraFor,orbitCamera,draw,drawTopDown,topDownPolys,canonicalRotation,rotationGroup,netLayout,stickerNetPolys,geom,FACE_COLORS,FACE_RGB,ENGINE_NAME};
+    makeSim,cameraFor,orbitCamera,draw,drawUnfolded:draw,drawTopDown,topDownPolys,canonicalRotation,rotationGroup,netLayout,stickerNetPolys,geom,FACE_COLORS,FACE_RGB,ENGINE_NAME};
 })();
 if(typeof module!=='undefined'&&module.exports) module.exports=FTOCore;
 </script>
@@ -895,7 +935,7 @@ const RECOG={
 };
 const store={get(k,d){try{const v=localStorage.getItem('fto-proto-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
  set(k,v){try{localStorage.setItem('fto-proto-'+k,JSON.stringify(v))}catch(e){}}};
-let curSet=store.get('set','tcp');
+let curSet='tcp'; // unfolded preview: always open on TCP
 let dark=store.get('dark',matchMedia('(prefers-color-scheme: dark)').matches);
 let learned=new Set(store.get('learned',[]));
 let query='';
@@ -1110,7 +1150,7 @@ function render(){
     cards.forEach(card=>drawCard(card.querySelector('canvas'),card._case,curSet));
   }
   $('footNote').innerHTML=
-   '导览结构参考 cuberoot.me/alg/fto；数据：LowCubes / Raul Low 公式集（L3T 经 CubeRoot），EIF 记号按 cuberoot 表示（sheet CIF 黄 U 顶、player EIF 黄 F 前为同一公式的两种表示；PF S F、TCP U\' R U R\'），本站模拟器逐条验证。卡图与动画同一视角（黄面朝前、绿面朝上）；点卡右上角 ▶ 就在卡上播放公式，setup 直接写在公式下面；点卡身看 alternative。' +
+   '导览结构参考 cuberoot.me/alg/fto；数据：LowCubes / Raul Low 公式集（L3T 经 CubeRoot），EIF 记号按 cuberoot 表示（sheet CIF 黄 U 顶、player EIF 黄 F 前为同一公式的两种表示；PF S F、TCP U\' R U R\'），本站模拟器逐条验证。卡图与动画同一展开式渲染（黄 F 朝前、绿 U 在上，Bl/Br/D 翻盖摊左/右/下，B 面隐藏）；点卡右上角 ▶ 就在卡上播放公式，setup 直接写在公式下面；点卡身看 alternative。' +
    'L2C Insert / LBT 学习顺序 / 1L3T 代码标签来自 cuberoot.me 公开 API 编纂（源：FTO后二中心公式.pdf；FTO-LBT-2026-beta4.pdf / FTO-COLBT.pdf），公式 CIF 显示、动画 EIF 同一公式两种表示。' + '98 条标为 <span class="unv">Unverified</span> 的公式不要学。';
 }
 
@@ -1306,14 +1346,8 @@ function makePlayer(c,alg,dispTokens,setupTokens,set,startAtAlg,simSetupTokens,s
     $('setupSeg').querySelectorAll('button').forEach(x=>
       x.classList.toggle('on',(x.dataset.setupslow==='1')===setupSlow));
     ui(); });
-  let drag=null;
-  canvas.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);});
-  canvas.addEventListener('pointermove',e=>{
-    if(!drag)return;
-    cam=FTOCore.orbitCamera(cam,e.clientX-drag[0],e.clientY-drag[1]);
-    drag=[e.clientX,e.clientY]; draw();});
-  canvas.addEventListener('pointerup',()=>drag=null);
-  canvas.addEventListener('dblclick',()=>{cam=FTOCore.cameraFor(DATA,'edge');draw();});
+  // Unfolded view has one fixed camera (preview == animation);
+  // no orbit drag in the sheet player.
   draw(); ui();
   // Default: auto-play slow-mo setup, then the algorithm at slider speed.
   if(allTokens.length) setTimeout(()=>{ if(!disposed) play(); },300);
