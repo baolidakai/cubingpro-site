@@ -187,6 +187,16 @@ select{font-size:17px;font-weight:700;padding:8px 12px;border:0;border-radius:12
 .cspq-confetti{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:cspq-fall 2.6s ease-in forwards;pointer-events:none}
 @keyframes cspq-fall{to{transform:translateY(560px) rotate(720deg);opacity:.15}}
 body.csp-mode .timer-top h1{color:#1d4ed8}
+
+#list{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.solve-chip{display:inline-flex;align-items:center;gap:2px;background:#fff;border-radius:999px;padding:2px 4px 2px 12px;box-shadow:0 1px 4px rgba(0,0,0,.08);font-size:15px;color:#111;min-height:44px}
+.solve-chip button{width:44px;height:44px;border:0;border-radius:50%;background:transparent;font-size:20px;line-height:1;color:#dc2626;cursor:pointer;touch-action:manipulation}
+.solve-chip button:active{background:#fee2e2}
+#undoToast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(80px);background:#111827;color:#fff;border-radius:999px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:14px;font-size:15px;z-index:200;transition:transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+#undoToast.show{transform:translateX(-50%)}
+#undoToast button{min-height:44px;padding:8px 18px;border:0;border-radius:999px;background:#2563eb;color:#fff;font-weight:700;font-size:15px;cursor:pointer;touch-action:manipulation}
+#clear.armed{background:#dc2626!important;color:#fff!important}
+.bar button{min-height:48px;touch-action:manipulation}
 </style>
 <!-- Analytics: GA4 + notrack opt-out (?notrack=1 excludes this browser,
      ?track=1 undoes). cpTrack(name, params) sends custom events;
@@ -324,6 +334,8 @@ body.csp-mode .timer-top h1{color:#1d4ed8}
 <div><span>AO100</span><b id="ao100">–</b></div><div><span>MEAN</span><b id="mean">–</b></div>
 </div></div></div>
 <div id="list"></div>
+<div id="undoToast" role="status"><span id="undoMsg"></span><button id="undoBtn">Undo</button></div>
+
 <div class="bar">
 <button id="plus2">+2</button><button id="dnf">DNF</button>
 <button id="del" data-i18n="del">Delete last</button><button id="newScr" data-i18n="newScr">New scramble</button><button id="clear" data-i18n="clear">Clear</button>
@@ -674,6 +686,11 @@ let ev = "333"; try { ev = localStorage.getItem("cp-timer-ev") || "333"; } catch
 if (new URLSearchParams(location.search).get("csp")) ev = "sq1csp";
 if (!EVENTS[ev] && ev !== "sq1csp") ev = "333";
 let state = "idle", scr = "", t0 = 0, raf = 0, holdTimer = 0, inspStart = 0, inspPen = 0;
+/* Anti-mistouch: a press must be held at least MIN_PRESS_MS before
+   releasing starts the timer; a shorter tap is ignored (back to
+   inspection). Presses right after stopping are debounced too. */
+const MIN_PRESS_MS = 120;
+let downAt = 0, lastStopAt = 0, activePointer = null;
 const sel = $("event");
 for (const k in EVENTS) {
   const o = document.createElement("option");
@@ -699,9 +716,9 @@ function applyMode() {
 function solves() { try { return JSON.parse(localStorage.getItem("cp-timer-" + ev) || "[]"); } catch(e) { return []; } }
 function save(a) { try { localStorage.setItem("cp-timer-" + ev, JSON.stringify(a.slice(-500))); } catch(e) {} }
 function solveBucket(ms){return ms<10000?"sub10":ms<20000?"10-20":ms<30000?"20-30":ms<60000?"30-60":"60+"}
-/* cubing.js random-state scrambles: lazy dynamic import (worker+WASM
+/* random-state scrambles: lazy dynamic import (worker+WASM
    load on first use, not in the page bundle), one scramble prefetched
-   per event while solving. FTO is an unofficial event in cubing.js;
+   per event while solving. FTO included;
    its notation is CIF with BL/BR (LowCubes spelling). If the CDN or
    WASM fails, fall back to the old random-move generator and say so. */
 const CUBING_EVENT = { "333": "333", "222": "222", "sq1": "sq1", "fto": "fto" };
@@ -722,8 +739,7 @@ function genRandomState(e) {
 function prefetchScr(e) { if (!scrQueue[e]) scrQueue[e] = genRandomState(e); }
 function noteFor(e, randomState) {
   if (!randomState) return "Random-move scramble (random-state unavailable)";
-  return e === "fto" ? "Random-state scramble (unofficial) \u00b7 cubing.js"
-                     : "Random-state scramble \u00b7 cubing.js";
+  return "Random-state scramble";
 }
 let scrToken = 0;
 async function newScr() {
@@ -747,14 +763,29 @@ async function newScr() {
     : '<div style="padding:28px 8px;text-align:center;color:#888;font-weight:700">' + EVENTS[e].label + '</div>';
   prefetchScr(e);  // generate the next one in the background
 }
+
+let undoState=null, undoTimer=null, clearArmTimer=null;
+function showUndo(msg, restore){
+  undoState=restore; $("undoMsg").textContent=msg;
+  $("undoToast").classList.add("show");
+  clearTimeout(undoTimer);
+  undoTimer=setTimeout(()=>{$("undoToast").classList.remove("show");undoState=null;},6000);
+}
+function deleteSolveAt(idx){
+  const a=solves(); if(idx<0||idx>=a.length) return;
+  const removed=a.splice(idx,1)[0]; save(a); render();
+  showUndo("Deleted "+(removed.pen==="dnf"?"DNF":fmt(eff(removed))), ()=>{const b=solves(); b.splice(Math.min(idx,b.length),0,removed); save(b); render();});
+}
 function render() {
   const a = solves();
   $("ao5").textContent = fmt(ao(a,5));
   $("ao12").textContent = fmt(ao(a,12));
   $("ao100").textContent = fmt(ao(a,100));
   $("mean").textContent = fmt(mean(a));
-  $("list").textContent = a.slice(-12).map(e =>
-    e.pen === "dnf" ? "DNF" : fmt(eff(e)) + (e.pen ? "+" : "")).join("  ");
+  const start=Math.max(0,a.length-12);
+  $("list").innerHTML = a.slice(-12).map((e,i) =>
+    `<span class="solve-chip">${e.pen === "dnf" ? "DNF" : fmt(eff(e)) + (e.pen ? "+" : "")}<button aria-label="Delete this solve" data-del="${start+i}">×</button></span>`).join("");
+  $("list").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>deleteSolveAt(+b.dataset.del));
 }
 function show(txt, cls) { const t = $("time"); t.textContent = txt; t.className = cls || ""; }
 function tick() {
@@ -768,8 +799,15 @@ function tick() {
 function isControl(e) { return e.target.closest && e.target.closest("button,select,a,summary,#site-nav,.site-header"); }
 function down(e) {
   if (isControl(e)) return;
-  if (state === "running" && performance.now() - t0 < 300) return;
+  if (e.pointerId !== undefined) {
+    if (activePointer !== null) return;  // ignore extra fingers
+    activePointer = e.pointerId;
+  }
+  const now = performance.now();
+  if (state === "running" && now - t0 < 300) return;
+  if ((state === "idle" || state === "stopped") && now - lastStopAt < 300) return;
   e.preventDefault();
+  downAt = now;
   const prev = state;
   state = nextState(state, "down");
   if (prev === "running" && state === "stopped") {
@@ -779,7 +817,7 @@ function down(e) {
     if(window.cpMarkTimerUser)cpMarkTimerUser();
     if(window.cpTrack)cpTrack("timer_solve_complete",{puzzle:ev,solve_time_bucket:solveBucket(t),penalty:inspPen==="dnf"?"dnf":(inspPen?"+2":"none"),solve_count:a.length});
     show(inspPen === "dnf" ? "DNF" : fmt(t + (inspPen || 0)) + (inspPen ? "+" : ""));
-    inspPen = 0; inspStart = 0; render(); newScr(); return;
+    inspPen = 0; inspStart = 0; lastStopAt = performance.now(); render(); newScr(); return;
   }
   if (state === "inspect" && prev !== "inspect") { inspStart = performance.now(); inspPen = 0; tick();
     if(window.cpTrack)cpTrack("timer_inspection_start",{puzzle:ev}); }
@@ -791,8 +829,18 @@ function down(e) {
   }
 }
 function up(e) {
-  if (isControl(e)) return;
+  if (e.pointerId !== undefined && activePointer !== null && e.pointerId !== activePointer) return;
+  activePointer = null;
+  if (isControl(e)) {
+    clearTimeout(holdTimer);
+    if (state === "holding" || state === "ready") { state = "inspect"; tick(); }
+    return;
+  }
   clearTimeout(holdTimer);
+  if ((state === "holding" || state === "ready") &&
+      performance.now() - downAt < MIN_PRESS_MS) {
+    state = "inspect"; tick(); return;  // tap too short: do not start
+  }
   const prev = state;
   state = nextState(state, "up");
   if (state === "running") {
@@ -806,8 +854,13 @@ function up(e) {
 }
 $("pad").addEventListener("pointerdown", down);
 addEventListener("pointerup", up);
+addEventListener("pointercancel", e => {
+  if (e.pointerId !== undefined && activePointer !== null && e.pointerId !== activePointer) return;
+  activePointer = null; clearTimeout(holdTimer);
+  if (state === "holding" || state === "ready") { state = "inspect"; tick(); }
+});
 addEventListener("keydown", e => {
-  if (!isCsp() && e.code === "Space" && !e.repeat && !/SELECT|BUTTON|INPUT/.test(document.activeElement.tagName)) {
+  if (!isCsp() && e.code === "Space" && !e.repeat && !/SELECT|INPUT|TEXTAREA/.test(document.activeElement.tagName)) {
     e.preventDefault(); down({ target: document.body, preventDefault(){} });
   }
 });
@@ -826,8 +879,24 @@ sel.onchange = () => {
 $("newScr").onclick = () => { if (state !== "running") { state = "idle"; inspStart = 0; inspPen = 0; show("0.000"); } newScr(); };
 $("plus2").onclick = () => { const a = solves(); if (a.length && a[a.length-1].pen !== 2000) { a[a.length-1].pen = 2000; save(a); render(); } };
 $("dnf").onclick = () => { const a = solves(); if (a.length) { a[a.length-1].pen = "dnf"; save(a); render(); } };
-$("del").onclick = () => { const a = solves(); a.pop(); save(a); render(); };
-$("clear").onclick = () => { if (confirm(T.clearConfirm.replace("{ev}", EVENTS[ev].label))) { save([]); render(); } };
+$("del").onclick = () => deleteSolveAt(solves().length-1);
+$("clear").onclick = () => {
+  const btn=$("clear"), a=solves(); if(!a.length) return;
+  if(!btn.classList.contains("armed")){
+    btn.classList.add("armed"); btn.textContent="Tap again to clear "+a.length;
+    clearTimeout(clearArmTimer);
+    clearArmTimer=setTimeout(()=>{btn.classList.remove("armed");btn.textContent=T.clear;},3000);
+    return;
+  }
+  clearTimeout(clearArmTimer); btn.classList.remove("armed"); btn.textContent=T.clear;
+  const backup=a.slice(); save([]); render();
+  showUndo("Cleared "+backup.length+" solves", ()=>{save(backup); render();});
+};
+$("undoBtn").onclick=()=>{ if(undoState){const r=undoState;undoState=null;$("undoToast").classList.remove("show");r();} };
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("button");
+  if (b) b.blur();
+});
 const toggle = $("nav-toggle"), navEl = $("site-nav");
 if (toggle && navEl) toggle.addEventListener("click", () => {
   const open = navEl.classList.toggle("open");
