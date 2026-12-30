@@ -2,8 +2,8 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Cube Timer - Online Rubik's Cube Timer | Cubing Pro</title>
-<meta name="description" content="Free online cube timer for speedcubing: 3x3, 2x2, Square-1 and FTO scrambles, fixed 15-second WCA inspection, Ao5/Ao12/Ao100 averages and a scramble net diagram. 魔方计时器在线使用，含15秒观察与平均成绩统计。">
-<meta name="keywords" content="cube timer,rubik's cube timer,online cube timer,speedcube timer,魔方计时器,魔方计时器在线,三阶魔方计时器,二阶魔方计时器,魔方秒表">
+<meta name="description" content="Free online cube timer for speedcubing: 3x3, 2x2, Square-1 and FTO scrambles, fixed 15-second WCA inspection, Ao5/Ao12/Ao100 averages and a scramble net diagram.">
+<meta name="keywords" content="cube timer,rubik's cube timer,online cube timer,speedcube timer">
 <link rel="canonical" href="https://cubingpro.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cubing Pro">
@@ -15,7 +15,7 @@
 <meta name="twitter:description" content="Free online cube timer for 3x3 and 2x2 speedcubing, with 15-second inspection and averages.">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Cubing Pro Cube Timer",
-"alternateName":"魔方计时器","url":"https://cubingpro.com/","applicationCategory":"UtilitiesApplication",
+"url":"https://cubingpro.com/","applicationCategory":"UtilitiesApplication",
 "operatingSystem":"Any","browserRequirements":"Requires JavaScript",
 "inLanguage":["en","zh-CN","zh-TW","ja","de","fr","it"],
 "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
@@ -105,7 +105,90 @@ select{font-size:17px;font-weight:700;padding:8px 12px;border:0;border-radius:12
 .seo summary{cursor:pointer;font-weight:700;color:#777;text-align:center;padding:6px}
 .seo h2{font-size:17px;color:#333;margin:14px 0 6px}
 .seo p{margin:6px 0}
-</style><!-- Analytics: GA4 + notrack opt-out (?notrack=1 excludes this browser,
+/* ===== SQ-1 CSP quiz panel (Duolingo style, cspq- namespaced) ===== */
+#csp-panel{max-width:640px;margin:0 auto;width:100%;padding:14px 16px 130px;touch-action:manipulation;color:#3c3c3c}
+#csp-panel button{touch-action:manipulation;font-family:inherit}
+.cspq-hero{background:linear-gradient(135deg,#1d4ed8,#1cb0f6);color:#fff;border-radius:20px;padding:20px 18px 16px;margin-bottom:14px}
+.cspq-hero-badge{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.12em;background:rgba(255,255,255,.22);border-radius:999px;padding:4px 10px}
+#csp-panel .cspq-hero h1{font-size:44px;font-weight:900;margin:8px 0 2px;letter-spacing:-.5px;color:#fff;line-height:1.05}
+.cspq-hero-sub{font-size:17px;font-weight:700;opacity:.95}
+.cspq-intro{font-size:15.5px;line-height:1.65;color:#374151;margin:0 0 6px}
+.cspq-h2{font-size:16px;font-weight:800;margin:22px 0 10px}
+.cspq-presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.cspq-preset{border:2px solid #b8e7fd;background:#ddf4ff;color:#1899d6;border-radius:999px;padding:9px 14px;font-size:15px;font-weight:700;cursor:pointer}
+.cspq-chips{display:flex;gap:8px;flex-wrap:wrap}
+.cspq-chip-fam{border:2px solid #e5e5e5;background:#fff;border-radius:999px;padding:9px 14px;font-size:15px;font-weight:700;cursor:pointer;color:#3c3c3c}
+.cspq-chip-fam small{color:#999;font-weight:600;margin-left:4px}
+.cspq-chip-fam.on{border-color:#1cb0f6;background:#ddf4ff;color:#1899d6;box-shadow:0 2px 0 #84d8ff}
+.cspq-chip-fam.on small{color:#1899d6}
+.cspq-selcount{color:#777;font-size:14px;margin-top:10px}
+.cspq-seg{display:flex;border:2px solid #e5e5e5;border-radius:14px;overflow:hidden;background:#fff}
+.cspq-seg button{flex:1;border:0;background:#fff;padding:11px 4px;font-size:15px;font-weight:700;color:#777;cursor:pointer}
+.cspq-seg button.on{background:#ddf4ff;color:#1899d6}
+.cspq-bigbtn{display:block;width:100%;border:0;border-radius:16px;background:#58cc02;color:#fff;font-size:17px;font-weight:800;letter-spacing:.06em;padding:16px;cursor:pointer;box-shadow:0 4px 0 #46a302;margin-top:26px}
+.cspq-bigbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #46a302}
+.cspq-bigbtn:disabled{background:#e5e5e5;color:#afafaf;box-shadow:0 4px 0 #d6d6d6;cursor:default}
+.cspq-ghostbtn{display:block;width:100%;border:2px solid #e5e5e5;border-radius:16px;background:#fff;color:#1cb0f6;font-size:16px;font-weight:800;padding:14px;cursor:pointer;margin-top:12px}
+.cspq-lifetime{color:#777;font-size:14px;margin-top:16px;text-align:center}
+/* quiz */
+.cspq-topbar{display:flex;align-items:center;gap:12px;margin:4px 0 14px}
+.cspq-quit{border:0;background:none;font-size:22px;color:#afafaf;cursor:pointer;padding:2px 4px}
+.cspq-progress{flex:1;height:16px;background:#e5e5e5;border-radius:999px;overflow:hidden}
+.cspq-progress i{display:block;height:100%;width:0;background:#58cc02;border-radius:999px;transition:width .35s}
+.cspq-progress i::after{content:"";display:block;height:5px;margin:3px 8px 0;background:rgba(255,255,255,.35);border-radius:999px}
+.cspq-stat{font-weight:800;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cspq-stat .cspq-flame{color:#ff9600}
+.cspq-prompt{font-size:21px;font-weight:800;line-height:1.35;margin:0 0 4px}
+.cspq-shape-tag{color:#1899d6;font-weight:800}
+.cspq-scramble{font-family:ui-monospace,Menlo,monospace;font-size:14.5px;color:#555;line-height:1.6;word-spacing:.1em;margin:6px 0 2px}
+.cspq-align{color:#888;font-size:13.5px;margin:0 0 4px}
+.cspq-diagram svg{width:100%;height:auto;display:block}
+.cspq-legend{color:#888;font-size:13px;text-align:center;margin:2px 0 14px}
+.cspq-answers{display:flex;gap:12px}
+.cspq-answer{flex:1;border:2px solid #e5e5e5;border-bottom-width:5px;background:#fff;border-radius:16px;padding:20px 8px;font-size:26px;font-weight:900;cursor:pointer;color:#3c3c3c}
+.cspq-answer small{display:block;font-size:14px;font-weight:700;color:#999;margin-top:2px}
+.cspq-answer:active{transform:translateY(2px)}
+.cspq-answer:disabled{cursor:default;opacity:.55}
+.cspq-answer.cspq-right{border-color:#58cc02;background:#d7ffb8;color:#58a700;opacity:1}
+.cspq-answer.cspq-wrong{border-color:#ff4b4b;background:#ffdfe0;color:#ea2b2b;opacity:1}
+.cspq-reveal{border:2px solid #e5e5e5;border-radius:16px;padding:16px;margin-top:18px;background:#fff;line-height:1.7;font-size:15px}
+.cspq-reveal-title{font-size:18px;font-weight:900;margin-bottom:8px}
+.cspq-flip-badge{background:#fff3cd;color:#92400e;border-radius:999px;padding:2px 9px;font-size:12.5px;font-weight:800;vertical-align:2px}
+.cspq-stage{margin:10px 0}
+.cspq-stage-name{font-weight:800;color:#1899d6}
+.cspq-chip{display:inline-block;width:26px;height:22px;border:2px solid #111827;border-radius:5px;vertical-align:-5px;margin:0 2px}
+.cspq-total-line{margin-top:12px;font-weight:700}
+.cspq-alg{font-family:ui-monospace,Menlo,monospace;font-size:17px;font-weight:800;background:#f7f7f7;border-radius:10px;padding:10px 12px;margin-top:6px;word-spacing:.12em}
+.cspq-alg-label{font-weight:800;margin-top:14px}
+.cspq-alg-note{color:#777;font-size:13.5px;margin-top:4px}
+/* feedback bar */
+.cspq-feedback{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none}
+.cspq-feedback.show{display:block}
+.cspq-feedback .cspq-inner{max-width:640px;margin:0 auto;padding:16px 18px calc(16px + env(safe-area-inset-bottom));display:flex;gap:14px;align-items:center}
+.cspq-feedback.good{background:#d7ffb8}.cspq-feedback.bad{background:#ffdfe0}
+.cspq-feedback .cspq-icon{width:46px;height:46px;flex:none;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900}
+.cspq-feedback.good .cspq-icon{color:#46a302}.cspq-feedback.bad .cspq-icon{color:#ff4b4b}
+.cspq-feedback .cspq-msg{flex:1;font-size:15.5px;line-height:1.5;min-width:0}
+.cspq-feedback .cspq-msg b{font-size:19px}
+.cspq-feedback.good .cspq-msg b{color:#58a700}.cspq-feedback.bad .cspq-msg b{color:#ea2b2b}
+.cspq-feedback .cspq-detail-btn{border:0;background:none;color:#1899d6;font-weight:800;font-size:14.5px;cursor:pointer;padding:2px 0}
+.cspq-feedback .cspq-next{flex:none;border:0;border-radius:14px;padding:14px 26px;font-size:16px;font-weight:800;letter-spacing:.05em;color:#fff;cursor:pointer}
+.cspq-feedback.good .cspq-next{background:#58cc02;box-shadow:0 4px 0 #46a302}
+.cspq-feedback.bad .cspq-next{background:#ff4b4b;box-shadow:0 4px 0 #d33131}
+/* victory */
+.cspq-victory{text-align:center;padding-top:18px;position:relative;overflow:hidden}
+.cspq-trophy{font-size:84px;line-height:1.15}
+.cspq-victory h2{font-size:28px;font-weight:900;margin:6px 0 4px}
+.cspq-victory .cspq-vsub{color:#777;margin:0 0 20px}
+.cspq-vstats{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:440px;margin:0 auto}
+.cspq-vstat{border:2px solid #e5e5e5;border-radius:16px;padding:14px 8px;background:#fff}
+.cspq-vstat .cspq-vnum{font-size:28px;font-weight:900}
+.cspq-vstat .cspq-vlab{color:#999;font-size:13px;font-weight:700;margin-top:2px}
+.cspq-confetti{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:cspq-fall 2.6s ease-in forwards;pointer-events:none}
+@keyframes cspq-fall{to{transform:translateY(560px) rotate(720deg);opacity:.15}}
+body.csp-mode .timer-top h1{color:#1d4ed8}
+</style>
+<!-- Analytics: GA4 + notrack opt-out (?notrack=1 excludes this browser,
      ?track=1 undoes). cpTrack(name, params) sends custom events;
      cpMarkTimerUser() tags this visitor as a timer user (user property
      timer_user=true, re-asserted on every page from localStorage). -->
@@ -145,16 +228,94 @@ select{font-size:17px;font-weight:700;padding:8px 12px;border:0;border-radius:12
 </script>
 </head><body>
 <header class="site-header">
-  <button id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">&#9776;</button>
-  <a class="site-title" href="./">Cubing Pro</a>
-<div class="lang-wrap"><button id="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language / 语言 / 言語 / Sprache / Langue / Lingua / 언어"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="11" cy="11" r="9.5" fill="#2563eb"/><g fill="none" stroke="#fff" stroke-width="1.5"><ellipse cx="11" cy="11" rx="4.4" ry="9.5"/><path d="M1.8 7.6h18.4M1.8 14.4h18.4M11 1.5v19"/></g><circle cx="19.5" cy="19.5" r="6" fill="#fff" stroke="#2563eb" stroke-width="1.6"/><text x="19.5" y="22.6" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1d4ed8">文</text></svg><span id="lang-cur">English</span><span class="chev">▾</span></button><div id="lang-menu" role="listbox" aria-label="Language"><button role="option" data-lang="en"><span class="tick">✓</span>English<span class="en">English</span></button><button role="option" data-lang="zh-cn"><span class="tick">✓</span>简体中文<span class="en">Simplified Chinese</span></button><button role="option" data-lang="zh-tw"><span class="tick">✓</span>繁體中文<span class="en">Traditional Chinese</span></button><button role="option" data-lang="ja"><span class="tick">✓</span>日本語<span class="en">Japanese</span></button><button role="option" data-lang="de"><span class="tick">✓</span>Deutsch<span class="en">German</span></button><button role="option" data-lang="fr"><span class="tick">✓</span>Français<span class="en">French</span></button><button role="option" data-lang="it"><span class="tick">✓</span>Italiano<span class="en">Italian</span></button><button role="option" data-lang="ko"><span class="tick">✓</span>한국어<span class="en">Korean</span></button></div></div>
+  <a class="site-title" href="/">Cubing Pro</a>
 </header>
 <div class="layout">
-<nav id="site-nav" aria-label="Tutorials"><ul class="nav-cats"><li><details><summary>Timer</summary><ul><li><a href="timer">Rubik&#x27;s Cube Timer</a></li></ul></details></li><li><details open><summary>新手教程 Beginner Tutorials</summary><ul><li><a href="3x3x3/beginner">Learn 3x3 学三阶</a></li><li><a href="2x2x2/beginner">Learn 2x2 学二阶 (Ortega)</a></li><li><a href="quiz">闯关教程 Quiz Tutorials</a></li><li><a href="3x3x3/2look">2-Look OLL/PLL 速查表</a></li><li><a href="3x3x3/cfop_basics">CFOP 入门</a></li><li><a href="4x4x4/beginner">Learn 4x4 学四阶</a></li></ul></details></li><li><details><summary>进步顾问 Progression</summary><ul><li><a href="progression">进步顾问 Progression Advisor</a></li></ul></details></li><li><details><summary>闯关教程 Quiz</summary><ul><li><a href="quiz">闯关教程总览 (195关)</a></li><li><a href="clock/beginner_quiz">Clock 新手闯关</a></li><li><a href="3x3x3/beginner_quiz">三阶新手闯关</a></li><li><a href="2x2x2/beginner_quiz">二阶新手闯关</a></li><li><a href="3x3x3/cfop_quiz">三阶 CFOP 闯关</a></li><li><a href="clock/7simul_quiz">Clock 7-Simul 闯关</a></li><li><a href="fmc/quiz">FMC 闯关</a></li></ul></details></li><li><details><summary>3x3x3 Rubik&#x27;s Cube</summary><ul><li><a href="fmc/dr.html">FMC Domino Reduction</a></li><li><a href="fmc/recon.html">FMC Recon</a></li><li><a href="fmc/theory.html">FMC Theory</a></li><li><a href="3x3x3/oh_pll">OH PLL algorithms</a></li><li><a href="3x3x3/beginner">Beginner tutorial</a></li><li><a href="3x3x3/cfop">CFOP method</a></li><li><a href="3x3x3/cfop_basics">CFOP basics</a></li><li><a href="3x3x3/cross">Cross tutorial</a></li><li><a href="3x3x3/f2l">F2L algorithms</a></li><li><a href="3x3x3/oll">OLL algorithms</a></li><li><a href="3x3x3/roadmap">Progression roadmap</a></li><li><a href="3x3x3/pll">PLL algorithms</a></li><li><a href="3x3x3/oh_cmll">OH CMLL algorithms</a></li><li><a href="3x3x3/cll_vs_cmll">CLL vs CMLL comparison</a></li><li><a href="3x3x3/roux">Roux Method</a></li><li><a href="3x3x3/zb_stepping_stone">VHLS + COLL</a></li><li><a href="fmc/dr_htr_trainer">FMC DR HTR Trainer</a></li><li><a href="3x3x3/beginner_quiz">三阶新手闯关</a></li><li><a href="3x3x3/cfop_quiz">三阶 CFOP 闯关</a></li><li><a href="fmc/quiz">FMC 闯关</a></li></ul></details></li><li><details><summary>2x2x2</summary><ul><li><a href="2x2x2/beginner">2x2 Beginner tutorial</a></li><li><a href="2x2x2/beginner_quiz">二阶新手闯关</a></li><li><a href="2x2x2/eg_intro">EG method</a></li><li><a href="2x2x2/eg_alg">EG algorithms</a></li><li><a href="2x2x2/eg_trainer">EG trainer</a></li></ul></details></li><li><details><summary>Big Cube</summary><ul><li><a href="4x4x4/beginner">4x4 Beginner tutorial</a></li><li><a href="big_cube/yau.html">Yau method</a></li><li><a href="big_cube/l2c_6x6.html">6x6 Last Two Centers</a></li></ul></details></li><li><details><summary>Blindfolded</summary><ul><li><a href="3bld/progression.html">3BLD Progression (OP to 3-Style)</a></li><li><a href="3bld/memo.html">3x3x3 blindfolded memo</a></li><li><a href="3bld/exec_trainer.html">3x3x3 blindfolded exec trainer</a></li><li><a href="3bld/m2op.html">3x3x3 blindfolded with M2 and OP</a></li><li><a href="3bld/orozco.html">3x3x3 blindfolded with Orozco</a></li><li><a href="4bld/u2r2.html">4x4x4 blindfolded with U2 and r2</a></li><li><a href="5bld/u2r2.html">5x5x5 blindfolded with U2 and r2</a></li><li><a href="5bld/trainer.html">5x5x5 blindfolded trainer</a></li></ul></details></li><li><details><summary>Clock</summary><ul><li><a href="clock/beginner_quiz">Clock 新手闯关</a></li><li><a href="clock/7simul_quiz">Clock 7-Simul 闯关</a></li><li><a href="clock/7simul_intro.html">Tommy&#x27;s 7 Simul</a></li><li><a href="clock/7simul_simplified.html">7 Simul Simplified (4 Memo)</a></li><li><a href="clock/7simul_flip_intro.html">7 Simul Flip</a></li><li><a href="clock/7simul_flip_2letter.html">7sf 2-Letter Memo</a></li><li><a href="clock/7simul_flip_improved.html">7sf+ and speed BLD</a></li><li><a href="clock/7simul_flip_theory.html">Why Tommy is optimal</a></li><li><a href="clock/7simul_flip_tool.html">7 Simul Flip Tool</a></li></ul></details></li><li><details><summary>Pyraminx</summary><ul><li><a href="pyraminx/corner_first_intro.html">Corner First method</a></li><li><a href="pyraminx/corner_first_alg.html">Corner First algorithms</a></li><li><a href="pyraminx/v_first_alg.html">V-first algorithms</a></li></ul></details></li><li><details><summary>Skewb</summary><ul><li><a href="skewb/sarah_beginner.html">Sarah&#x27;s Beginner</a></li><li><a href="skewb/sarah_intermediate.html">Sarah&#x27;s Intermediate</a></li><li><a href="skewb/sarah_advanced.html">Sarah&#x27;s Advanced with Trainer</a></li></ul></details></li><li><details><summary>Face-Turning Octahedron (FTO)</summary><ul><li><a href="fto/tutorial">FTO Beginner Tutorial</a></li><li><a href="fto/algorithms">FTO Algorithms</a></li><li><a href="fto/notation">FTO Notation Tutorial</a></li><li><a href="fto/bencisco.html">Bencisco Method &amp; Hardware</a></li></ul></details></li><li><details><summary>Square-1</summary><ul><li><a href="sq1/beginner">SQ1 Beginner Tutorial</a></li><li><a href="sq1/csp">SQ1 Cube Shape Parity (CSP)</a></li><li><a href="sq1/csp_trainer">SQ1 CSP Trainer</a></li><li><a href="sq1/advanced">SQ1 Advanced Tutorial</a></li><li><a href="sq1/ep_sarah">SQ1 EP Algorithms (Sarah)</a></li><li><a href="sq1/ep">SQ1 EP Algorithms</a></li><li><a href="sq1/cube_shape">Cube Shape (WIP)</a></li><li><a href="sq1/eo">EO</a></li><li><a href="sq1/obl">OBL</a></li><li><a href="sq1/trainer">SQ1 Trainer</a></li></ul></details></li><li><details><summary>Competition Tools</summary><ul><li><a href="comp_visualization.html">WCA visualization</a></li></ul></details></li><li><details><summary>Misc</summary><ul><li><a href="game/geoguesser.html">GeoGuesser Tips</a></li><li><a href="game/flag_trainer.html">Flag Trainer</a></li><li><a href="game/turtle_soup.html">海龟汤题库</a></li></ul></details></li></ul></nav>
+
 <main class="timer-main">
 <div class="timer-top"><h1 data-i18n="h1">Cube Timer</h1><select id="event" aria-label="Event"></select></div>
+<section id="csp-panel" style="display:none" aria-label="SQ-1 CSP trainer"><div class="cspq-hero"><div class="cspq-hero-badge">SQ-1 CSP TRAINER</div>
+<h1>SQ-1 CSP</h1>
+<div class="cspq-hero-sub">Cube Shape Parity</div></div>
+
+<div id="cspq-start">
+  <p class="cspq-intro">This is not a timer: count the<b>six counts</b> and decide whether the parity is <b>Even</b> or <b>Odd</b>. Missed shapes come back at the end of the round with a new scramble.</p>
+  <p class="cspq-intro">How to read the diagram: top layer viewed from above, bottom layer viewed from below. Yellow/white is the face colour,<b>the thick band on the outer edge is the side sticker</b> (two bands on a corner, one on an edge). The red line is the front slice.</p>
+
+  <div class="cspq-h2">Shape families to practice</div>
+  <div class="cspq-presets">
+    <button class="cspq-preset" id="cspq-preset-learned">Learned: Square + Kite + Star</button>
+    <button class="cspq-preset" id="cspq-preset-all">All 92 pairs</button>
+    <button class="cspq-preset" id="cspq-preset-none">Clear</button>
+  </div>
+  <div class="cspq-chips" id="cspq-families"></div>
+  <div class="cspq-selcount" id="cspq-selcount"></div>
+
+  <div class="cspq-h2">Parity</div>
+  <div class="cspq-seg" id="cspq-parity-seg">
+    <button data-v="Even">Even only</button><button data-v="Odd">Odd only</button><button data-v="Random" class="on">Random</button>
+  </div>
+
+  <div class="cspq-h2">Questions per round</div>
+  <div class="cspq-seg" id="cspq-len-seg">
+    <button data-v="6" class="on">6</button><button data-v="12">12</button><button data-v="24">24</button>
+  </div>
+
+  <div class="cspq-h2">Hints</div>
+  <div class="cspq-seg" id="cspq-hint-seg">
+    <button data-v="name" class="on">Diagram + shape name</button><button data-v="noname">Diagram only</button>
+  </div>
+  <div class="cspq-seg" id="cspq-num-seg" style="margin-top:10px">
+    <button data-v="off" class="on">No count labels</button><button data-v="on">Label corners 1–8 / edges 1–8</button>
+  </div>
+
+  <button class="cspq-bigbtn" id="cspq-start-btn">Start round</button>
+  <div class="cspq-lifetime" id="cspq-lifetime"></div>
+</div>
+
+<div id="cspq-quiz" style="display:none">
+  <div class="cspq-topbar">
+    <button class="cspq-quit" id="cspq-quit" aria-label="Quit round">✕</button>
+    <div class="cspq-progress"><i id="cspq-progress-fill"></i></div>
+    <div class="cspq-stat"><span class="cspq-flame">🔥</span> <span id="cspq-streak">0</span></div>
+    <div class="cspq-stat" id="cspq-clock">0.0s</div>
+  </div>
+  <p class="cspq-prompt">Count the six counts: <span class="cspq-shape-tag" id="cspq-shape-tag"></span> — Even or Odd?</p>
+  <div class="cspq-scramble" id="cspq-scramble"></div>
+  <p class="cspq-align" id="cspq-align"></p>
+  <div class="cspq-diagram" id="cspq-diagram"></div>
+  <div class="cspq-legend">Yellow/white = face colour · outer band = side colour · large point = corner · small piece = edge</div>
+  <div class="cspq-answers">
+    <button class="cspq-answer" id="cspq-ans-even">Even</button>
+    <button class="cspq-answer" id="cspq-ans-odd">Odd</button>
+  </div>
+  <div class="cspq-reveal" id="cspq-reveal" style="display:none"></div>
+</div>
+
+<div id="cspq-victory" class="cspq-victory" style="display:none">
+  <div class="cspq-trophy">🏆</div>
+  <h2>Round complete!</h2>
+  <p class="cspq-vsub" id="cspq-vsub"></p>
+  <div class="cspq-vstats">
+    <div class="cspq-vstat"><div class="cspq-vnum" id="cspq-v-xp">0</div><div class="cspq-vlab">XP</div></div>
+    <div class="cspq-vstat"><div class="cspq-vnum" id="cspq-v-acc">0%</div><div class="cspq-vlab">Accuracy</div></div>
+    <div class="cspq-vstat"><div class="cspq-vnum" id="cspq-v-avg">0s</div><div class="cspq-vlab">Average time</div></div>
+    <div class="cspq-vstat"><div class="cspq-vnum" id="cspq-v-streak">0</div><div class="cspq-vlab">Best streak</div></div>
+  </div>
+  <button class="cspq-bigbtn" id="cspq-again">Play again</button>
+  <button class="cspq-ghostbtn" id="cspq-change">Change families / settings</button>
+</div>
+
+<div class="cspq-feedback" id="cspq-feedback">
+  <div class="cspq-inner">
+    <div class="cspq-icon" id="cspq-fb-icon">✓</div>
+    <div class="cspq-msg" id="cspq-fb-msg"></div>
+    <button class="cspq-next" id="cspq-next">Continue</button>
+  </div>
+</div>
+</section>
 <div id="pad">
-<div id="scramble"></div><div id="note" data-i18n="note">Random-move scramble (not random-state)</div>
+<div id="scramble">Loading scramble\u2026</div><div id="note" data-i18n="note">Random-state scramble</div>
 <div id="time">0.000</div><div id="hint" data-i18n="hint">Press to start the 15s inspection; press again and release to start (tap or hold); press to stop</div>
 </div>
 <div class="cards"><div class="card" id="net"></div>
@@ -167,8 +328,10 @@ select{font-size:17px;font-weight:700;padding:8px 12px;border:0;border-radius:12
 <button id="plus2">+2</button><button id="dnf">DNF</button>
 <button id="del" data-i18n="del">Delete last</button><button id="newScr" data-i18n="newScr">New scramble</button><button id="clear" data-i18n="clear">Clear</button>
 </div>
-<section class="beginner" aria-label="Beginner tutorials"><h2 data-i18n="beg_h">New to cubing? Start here</h2><div class="beginner-cards"><a class="beginner-card" href="3x3x3/beginner" onclick="if(window.cpTrack)cpTrack('beginner_tutorial_start',{tutorial:'3x3_beginner',source:'timer_home'})"><span class="beginner-badge" aria-hidden="true">3×3</span><span class="beginner-txt"><b data-i18n="beg_333_t">Learn the 3x3</b><span data-i18n="beg_333_d">Solve your first cube, step by step.</span></span><span class="beginner-arrow" aria-hidden="true">›</span></a><a class="beginner-card" href="2x2x2/beginner" onclick="if(window.cpTrack)cpTrack('beginner_tutorial_start',{tutorial:'2x2_beginner',source:'timer_home'})"><span class="beginner-badge" aria-hidden="true">2×2</span><span class="beginner-txt"><b data-i18n="beg_222_t">Learn the 2x2</b><span data-i18n="beg_222_d">The easiest cube to start with.</span></span><span class="beginner-arrow" aria-hidden="true">›</span></a><a class="beginner-card" href="quiz" onclick="if(window.cpTrack)cpTrack('beginner_tutorial_start',{tutorial:'quiz',source:'timer_home'})"><span class="beginner-badge" aria-hidden="true">▶</span><span class="beginner-txt"><b data-i18n="beg_quiz_t">Quiz tutorials</b><span data-i18n="beg_quiz_d">Learn by doing, one level at a time.</span></span><span class="beginner-arrow" aria-hidden="true">›</span></a><a class="beginner-card" href="3x3x3/2look" onclick="if(window.cpTrack)cpTrack('beginner_tutorial_start',{tutorial:'2look_cheatsheet',source:'timer_home'})"><span class="beginner-badge" aria-hidden="true">≡</span><span class="beginner-txt"><b data-i18n="beg_2look_t">2-Look OLL & PLL cheat sheet</b><span data-i18n="beg_2look_d">The essential last-layer algorithms on one page.</span></span><span class="beginner-arrow" aria-hidden="true">›</span></a></div></section>
-<details class="seo"><summary data-i18n="about">About this cube timer</summary><div data-lang-block="en"><h2>Online Rubik's Cube Timer</h2><p>This free online cube timer is built for everyday speedcubing practice. Pick 3x3, 2x2, Square-1 or FTO, read the scramble, and check your setup against the cube net diagram before you start.</p><p>Every attempt follows competition flow: a fixed 15-second inspection countdown, then press again and release to start, tap or hold. Starting after 15 seconds adds a +2 penalty and after 17 seconds is a DNF, just like a WCA event. Your session is saved in your browser with Ao5, Ao12, Ao100 and mean averages, no sign-up needed.</p></div><div data-lang-block="zh-cn" style="display:none"><h2>魔方计时器在线使用</h2><p>这是一个免费的在线魔方计时器，适合日常速拧练习。选择三阶、二阶或Square-1，照着打乱公式打乱魔方，开始前可以对照展开图检查打乱是否正确。</p><p>每一把都按比赛流程走：先是固定的15秒观察倒计时，然后再按一下松开就开始计时，点按或按住都行。超过15秒开始记+2罚时，超过17秒记DNF，和WCA比赛规则一致。成绩保存在浏览器本地，自动计算Ao5、Ao12、Ao100和平均成绩，无需注册。</p></div><div data-lang-block="zh-tw" style="display:none"><h2>魔方計時器線上使用</h2><p>這是一個免費的線上魔方計時器，適合日常速解練習。選擇三階、二階或Square-1，照著打亂公式打亂魔方，開始前可以對照展開圖檢查打亂是否正確。</p><p>每一把都按比賽流程走：先是固定的15秒觀察倒數計時，然後再按一下放開就開始計時，點按或按住都行。超過15秒開始記+2罰時，超過17秒記DNF，和WCA比賽規則一致。成績保存在瀏覽器本地，自動計算Ao5、Ao12、Ao100和平均成績，無需註冊。</p></div><div data-lang-block="ja" style="display:none"><h2>オンライン・キューブタイマー</h2><p>日常のスピードキューブ練習のための無料オンラインタイマーです。3x3、2x2、Square-1から選んでスクランブル通りに回し、開始前に展開図で状態を確認できます。</p><p>毎回、大会と同じ流れです。固定15秒のインスペクションカウントダウンのあと、もう一度押して離すと計測開始（タップでも長押しでも可）。15秒を過ぎて開始すると+2、17秒を過ぎるとDNFで、WCAのルール通りです。記録はブラウザに保存され、Ao5、Ao12、Ao100、平均が自動計算されます。登録は不要です。</p></div><div data-lang-block="de" style="display:none"><h2>Online Cube-Timer</h2><p>Dieser kostenlose Online-Cube-Timer ist für das tägliche Speedcubing-Training gemacht. Wähle 3x3, 2x2 oder Square-1, führe den Scramble aus und prüfe den Zustand am Würfelnetz, bevor du startest.</p><p>Jeder Versuch läuft wie im Wettkampf: fester 15-Sekunden-Inspektions-Countdown, dann erneut drücken und loslassen zum Starten, Tippen oder Halten. Start nach 15 Sekunden bedeutet +2, nach 17 Sekunden DNF, genau wie bei der WCA. Deine Session wird im Browser gespeichert, mit Ao5, Ao12, Ao100 und Mittelwert, ganz ohne Anmeldung.</p></div><div data-lang-block="fr" style="display:none"><h2>Chronomètre de cube en ligne</h2><p>Ce chronomètre de cube en ligne gratuit est fait pour l'entraînement quotidien au speedcubing. Choisissez 3x3, 2x2 ou Square-1, appliquez le mélange et vérifiez l'état sur le patron du cube avant de commencer.</p><p>Chaque essai suit le déroulement d'une compétition : compte à rebours d'inspection fixe de 15 secondes, puis appuyez à nouveau et relâchez pour démarrer, toucher ou maintenir. Démarrer après 15 secondes donne un +2, après 17 secondes un DNF, comme en compétition WCA. Votre session est enregistrée dans le navigateur avec les moyennes Ao5, Ao12, Ao100 et la moyenne générale, sans inscription.</p></div><div data-lang-block="it" style="display:none"><h2>Timer per cubo online</h2><p>Questo timer per cubo online gratuito è pensato per l'allenamento quotidiano di speedcubing. Scegli 3x3, 2x2 o Square-1, esegui lo scramble e controlla lo stato sulla rete del cubo prima di partire.</p><p>Ogni tentativo segue il flusso di gara: conto alla rovescia di ispezione fisso di 15 secondi, poi premi di nuovo e rilascia per partire, tocco o pressione lunga. Partire dopo 15 secondi vale un +2, dopo 17 secondi un DNF, come nelle gare WCA. La sessione è salvata nel browser con medie Ao5, Ao12, Ao100 e media generale, senza registrazione.</p></div></details>
+
+
+<section class="beginner" aria-label="Beginner tutorials"><h2 data-i18n="beg_h">New to cubing? Start here</h2><div class="beginner-cards"><a class="beginner-card" href="/3x3x3/beginner" onclick="if(window.cpTrack)cpTrack('beginner_tutorial_start',{tutorial:'3x3_beginner',source:'timer_home'})"><span class="beginner-badge" aria-hidden="true">3×3</span><span class="beginner-txt"><b data-i18n="beg_333_t">Learn the 3x3</b><span data-i18n="beg_333_d">Solve your first cube, step by step.</span></span><span class="beginner-arrow" aria-hidden="true">›</span></a><a class="beginner-card" href="/2x2x2/beginner" onclick="if(window.cpTrack)cpTrack('beginner_tutorial_start',{tutorial:'2x2_beginner',source:'timer_home'})"><span class="beginner-badge" aria-hidden="true">2×2</span><span class="beginner-txt"><b data-i18n="beg_222_t">Learn the 2x2</b><span data-i18n="beg_222_d">The easiest cube to start with.</span></span><span class="beginner-arrow" aria-hidden="true">›</span></a><a class="beginner-card" href="/quiz" onclick="if(window.cpTrack)cpTrack('beginner_tutorial_start',{tutorial:'quiz',source:'timer_home'})"><span class="beginner-badge" aria-hidden="true">▶</span><span class="beginner-txt"><b data-i18n="beg_quiz_t">Quiz tutorials</b><span data-i18n="beg_quiz_d">Learn by doing, one level at a time.</span></span><span class="beginner-arrow" aria-hidden="true">›</span></a><a class="beginner-card" href="/3x3x3/2look" onclick="if(window.cpTrack)cpTrack('beginner_tutorial_start',{tutorial:'2look_cheatsheet',source:'timer_home'})"><span class="beginner-badge" aria-hidden="true">≡</span><span class="beginner-txt"><b data-i18n="beg_2look_t">2-Look OLL & PLL cheat sheet</b><span data-i18n="beg_2look_d">The essential last-layer algorithms on one page.</span></span><span class="beginner-arrow" aria-hidden="true">›</span></a></div></section>
+<details class="seo"><summary data-i18n="about">About this cube timer</summary><div data-lang-block="en"><h2>Online Rubik's Cube Timer</h2><p>This free online cube timer is built for everyday speedcubing practice. Pick 3x3, 2x2, Square-1 or FTO, read the scramble, and check your setup against the cube net diagram before you start.</p><p>Every attempt follows competition flow: a fixed 15-second inspection countdown, then press again and release to start, tap or hold. Starting after 15 seconds adds a +2 penalty and after 17 seconds is a DNF, just like a WCA event. Your session is saved in your browser with Ao5, Ao12, Ao100 and mean averages, no sign-up needed.</p></div></details>
 </main>
 </div>
 
@@ -182,7 +345,7 @@ const LANG_NAMES = {en:"English","zh-cn":"简体中文","zh-tw":"繁體中文",j
   de:"Deutsch",fr:"Français",it:"Italiano",ko:"한국어"};
 const HTML_LANG = {en:"en","zh-cn":"zh-CN","zh-tw":"zh-TW",ja:"ja",de:"de",fr:"fr",it:"it",ko:"ko"};
 const STR = {
- en:{note:"Random-move scramble (not random-state)",
+ en:{note:"Random-state scramble",
   beg_h:"New to cubing? Start here",beg_333_t:"Learn the 3x3",beg_333_d:"Solve your first cube, step by step.",beg_222_t:"Learn the 2x2",beg_222_d:"The easiest cube to start with.",beg_quiz_t:"Quiz tutorials",beg_quiz_d:"Learn by doing, one level at a time.",beg_2look_t:"2-Look OLL & PLL cheat sheet",beg_2look_d:"The essential last-layer algorithms on one page.",
   h1:"Cube Timer",about:"About this cube timer",
   hint:"Hold screen or space, release when green to start; press again to stop",del:"Delete last",newScr:"New scramble",clear:"Clear",
@@ -191,11 +354,11 @@ const STR = {
   nav_clock_beginner:"Clock Beginner Quiz",nav_333_beginner:"3x3 Beginner Quiz",
   nav_222_beginner:"2x2 Beginner Quiz",nav_cfop:"3x3 CFOP Quiz",nav_7simul:"Clock 7-Simul Quiz",
   nav_fmc:"FMC Quiz",nav_turtle:"Turtle Soup Puzzles"},
- "zh-cn":{note:"随机步数打乱（非随机状态）",
+ "zh-cn":{note:"Random步数打乱（非Random状态）",
   beg_h:"新手从这里开始",beg_333_t:"学三阶",beg_333_d:"一步一步，第一次还原三阶魔方。",beg_222_t:"学二阶",beg_222_d:"最好上手的一款魔方。",beg_quiz_t:"闯关教程",beg_quiz_d:"一关一关练，边做边学。",beg_2look_t:"2-look OLL/PLL 速查",beg_2look_d:"最后一层必备公式，一页查完。",
   h1:"魔方计时器",about:"关于这个魔方计时器",
-  hint:"按一下开始15秒观察；再按一下松开就开始计时（点按或按住都行）；按一下停",del:"删上一把",newScr:"新打乱",clear:"清空",
-  clearConfirm:"清空 {ev} 本次记录？",
+  hint:"按一下开始15秒观察；再按一下松开就开始计时（点按或按住都行）；按一下停",del:"删上一把",newScr:"新打乱",clear:"Clear",
+  clearConfirm:"Clear {ev} 本次记录？",
   nav_progression:"进步顾问",nav_quiz:"闯关教程",nav_quiz_hub:"闯关教程总览（195关）",
   nav_clock_beginner:"Clock 新手闯关",nav_333_beginner:"三阶新手闯关",
   nav_222_beginner:"二阶新手闯关",nav_cfop:"三阶 CFOP 闯关",nav_7simul:"Clock 7-Simul 闯关",
@@ -203,8 +366,8 @@ const STR = {
  "zh-tw":{note:"隨機步數打亂（非隨機狀態）",
   beg_h:"新手從這裡開始",beg_333_t:"學三階",beg_333_d:"一步一步，第一次還原三階魔方。",beg_222_t:"學二階",beg_222_d:"最好上手的一款魔方。",beg_quiz_t:"闖關教程",beg_quiz_d:"一關一關練，邊做邊學。",beg_2look_t:"2-look OLL/PLL 速查",beg_2look_d:"最後一層必備公式，一頁查完。",
   h1:"魔方計時器",about:"關於這個魔方計時器",
-  hint:"按一下開始15秒觀察；再按一下放開就開始計時（點按或按住都行）；按一下停止",del:"刪除上一把",newScr:"新打亂",clear:"清空",
-  clearConfirm:"清空 {ev} 本次紀錄？",
+  hint:"按一下開始15秒觀察；再按一下放開就開始計時（點按或按住都行）；按一下停止",del:"刪除上一把",newScr:"新打亂",clear:"Clear",
+  clearConfirm:"Clear {ev} 本次紀錄？",
   nav_progression:"進步顧問",nav_quiz:"闖關教程",nav_quiz_hub:"闖關教程總覽（195關）",
   nav_clock_beginner:"Clock 新手闖關",nav_333_beginner:"三階新手闖關",
   nav_222_beginner:"二階新手闖關",nav_cfop:"三階 CFOP 闖關",nav_7simul:"Clock 7-Simul 闖關",
@@ -253,7 +416,7 @@ function applyLang(l) {
   curLang = l; T = STR[l] || STR.en;
   try { localStorage.setItem(LANG_KEY, l); } catch (e) {}
   document.documentElement.lang = HTML_LANG[l];
-  document.getElementById("lang-cur").textContent = LANG_NAMES[l];
+  var lc=document.getElementById("lang-cur"); if(lc) lc.textContent = LANG_NAMES[l];
   document.querySelectorAll("[data-i18n]").forEach(el => {
     const v = T[el.getAttribute("data-i18n")];
     if (v) el.textContent = v;
@@ -297,8 +460,9 @@ function defaultLang() {
 (function initLang() {
   let saved = null;
   try { saved = localStorage.getItem(LANG_KEY); } catch (e) {}
-  applyLang(LANG_NAMES[saved] ? saved : defaultLang());
+  applyLang("en");
   const btn = document.getElementById("lang-btn"), menu = document.getElementById("lang-menu");
+  if (!btn || !menu) return;
   btn.addEventListener("click", e => {
     e.stopPropagation();
     const open = menu.classList.toggle("open");
@@ -506,24 +670,82 @@ if (typeof module !== "undefined")
 /* ---------- UI ---------- */
 if (typeof document !== "undefined") {
 const $ = id => document.getElementById(id);
-let ev = localStorage.getItem("cp-timer-ev") || "333";
-if (!EVENTS[ev]) ev = "333";
+let ev = "333"; try { ev = localStorage.getItem("cp-timer-ev") || "333"; } catch(e) {}
+if (new URLSearchParams(location.search).get("csp")) ev = "sq1csp";
+if (!EVENTS[ev] && ev !== "sq1csp") ev = "333";
 let state = "idle", scr = "", t0 = 0, raf = 0, holdTimer = 0, inspStart = 0, inspPen = 0;
 const sel = $("event");
 for (const k in EVENTS) {
   const o = document.createElement("option");
   o.value = k; o.textContent = EVENTS[k].label; sel.appendChild(o);
 }
+{ const o = document.createElement("option");
+  o.value = "sq1csp"; o.textContent = "SQ-1 CSP"; sel.appendChild(o); }
 sel.value = ev;
+const isCsp = () => ev === "sq1csp";
+function applyMode() {
+  const csp = isCsp();
+  document.body.classList.toggle("csp-mode", csp);
+  $("csp-panel").style.display = csp ? "" : "none";
+  $("pad").style.display = csp ? "none" : "";
+  (document.querySelector(".cards")||{style:{}}).style.display = csp ? "none" : "";
+  $("list").style.display = csp ? "none" : "";
+  (document.querySelector(".bar")||{style:{}}).style.display = csp ? "none" : "";
+  (document.querySelector(".beginner")||{style:{}}).style.display = csp ? "none" : "";
+  (document.querySelector(".seo")||{style:{}}).style.display = csp ? "none" : "";
+  if (csp) { if (window.__cspPanel) window.__cspPanel.activate(); }
+  else if (window.__cspPanel) window.__cspPanel.deactivate();
+}
 function solves() { try { return JSON.parse(localStorage.getItem("cp-timer-" + ev) || "[]"); } catch(e) { return []; } }
-function save(a) { localStorage.setItem("cp-timer-" + ev, JSON.stringify(a.slice(-500))); }
+function save(a) { try { localStorage.setItem("cp-timer-" + ev, JSON.stringify(a.slice(-500))); } catch(e) {} }
 function solveBucket(ms){return ms<10000?"sub10":ms<20000?"10-20":ms<30000?"20-30":ms<60000?"30-60":"60+"}
-function newScr() {
-  scr = scramble(ev);
-  if(window.cpTrack)cpTrack("scramble_generated",{puzzle:ev});
+/* cubing.js random-state scrambles: lazy dynamic import (worker+WASM
+   load on first use, not in the page bundle), one scramble prefetched
+   per event while solving. FTO is an unofficial event in cubing.js;
+   its notation is CIF with BL/BR (LowCubes spelling). If the CDN or
+   WASM fails, fall back to the old random-move generator and say so. */
+const CUBING_EVENT = { "333": "333", "222": "222", "sq1": "sq1", "fto": "fto" };
+let cubingMod = null, cubingFailed = false;
+const scrQueue = {};   // ev -> Promise<string|null> (prefetched next)
+function loadCubing() {
+  if (!cubingMod) cubingMod = import("https://cdn.cubing.net/v0/js/cubing/scramble")
+    .catch(e => { cubingFailed = true; throw e; });
+  return cubingMod;
+}
+function genRandomState(e) {
+  const timeout = new Promise(r => setTimeout(() => r(null), 4000));
+  return Promise.race([loadCubing()
+    .then(m => m.randomScrambleForEvent(CUBING_EVENT[e]))
+    .then(a => a.toString())
+    .catch(() => null), timeout]);
+}
+function prefetchScr(e) { if (!scrQueue[e]) scrQueue[e] = genRandomState(e); }
+function noteFor(e, randomState) {
+  if (!randomState) return "Random-move scramble (random-state unavailable)";
+  return e === "fto" ? "Random-state scramble (unofficial) \u00b7 cubing.js"
+                     : "Random-state scramble \u00b7 cubing.js";
+}
+let scrToken = 0;
+async function newScr() {
+  const e = ev, token = ++scrToken;
+  // show a fallback scramble immediately; random-state replaces it async
+  scr = scramble(e);
   $("scramble").textContent = scr;
-  $("net").innerHTML = EVENTS[ev].n ? netSVG(EVENTS[ev].n, scr)
-    : '<div style="padding:28px 8px;text-align:center;color:#888;font-weight:700">Square-1</div>';
+  $("note").textContent = "Random-move scramble (loading random-state\u2026)";
+  $("net").innerHTML = EVENTS[e].n ? netSVG(EVENTS[e].n, scr)
+    : '<div style="padding:28px 8px;text-align:center;color:#888;font-weight:700">' + EVENTS[e].label + '</div>';
+  prefetchScr(e);
+  let next = await scrQueue[e];
+  delete scrQueue[e];
+  if (token !== scrToken || e !== ev) return;  // event switched meanwhile
+  const randomState = !!next;
+  scr = next || scramble(e);  // fallback: random-move, labelled in note
+  if (window.cpTrack) cpTrack("scramble_generated", { puzzle: e, random_state: randomState });
+  $("scramble").textContent = scr;
+  $("note").textContent = noteFor(e, randomState);
+  $("net").innerHTML = EVENTS[e].n ? netSVG(EVENTS[e].n, scr)
+    : '<div style="padding:28px 8px;text-align:center;color:#888;font-weight:700">' + EVENTS[e].label + '</div>';
+  prefetchScr(e);  // generate the next one in the background
 }
 function render() {
   const a = solves();
@@ -585,16 +807,21 @@ function up(e) {
 $("pad").addEventListener("pointerdown", down);
 addEventListener("pointerup", up);
 addEventListener("keydown", e => {
-  if (e.code === "Space" && !e.repeat && !/SELECT|BUTTON|INPUT/.test(document.activeElement.tagName)) {
+  if (!isCsp() && e.code === "Space" && !e.repeat && !/SELECT|BUTTON|INPUT/.test(document.activeElement.tagName)) {
     e.preventDefault(); down({ target: document.body, preventDefault(){} });
   }
 });
 addEventListener("keyup", e => {
-  if (e.code === "Space") { e.preventDefault(); up({ target: document.body }); }
+  if (!isCsp() && e.code === "Space") { e.preventDefault(); up({ target: document.body }); }
 });
 sel.onchange = () => {
-  ev = sel.value; localStorage.setItem("cp-timer-ev", ev);
-  state = "idle"; inspStart = 0; show("0.000"); newScr(); render(); sel.blur();
+  if (sel.value.indexOf("trainer:") === 0) { sel.blur(); return; }
+  ev = sel.value; try { localStorage.setItem("cp-timer-ev", ev); } catch(e) {}
+  cancelAnimationFrame(raf); clearTimeout(holdTimer);
+  state = "idle"; inspStart = 0; inspPen = 0; show("0.000");
+  applyMode();
+  if (!isCsp()) { newScr(); render(); }
+  sel.blur();
 };
 $("newScr").onclick = () => { if (state !== "running") { state = "idle"; inspStart = 0; inspPen = 0; show("0.000"); } newScr(); };
 $("plus2").onclick = () => { const a = solves(); if (a.length && a[a.length-1].pen !== 2000) { a[a.length-1].pen = 2000; save(a); render(); } };
@@ -602,12 +829,856 @@ $("dnf").onclick = () => { const a = solves(); if (a.length) { a[a.length-1].pen
 $("del").onclick = () => { const a = solves(); a.pop(); save(a); render(); };
 $("clear").onclick = () => { if (confirm(T.clearConfirm.replace("{ev}", EVENTS[ev].label))) { save([]); render(); } };
 const toggle = $("nav-toggle"), navEl = $("site-nav");
-toggle.addEventListener("click", () => {
+if (toggle && navEl) toggle.addEventListener("click", () => {
   const open = navEl.classList.toggle("open");
   toggle.setAttribute("aria-expanded", open ? "true" : "false");
 });
-navEl.addEventListener("click", e => { if (e.target.closest("a")) navEl.classList.remove("open"); });
-newScr(); render();
+if (navEl) navEl.addEventListener("click", e => { if (e.target.closest("a")) navEl.classList.remove("open"); });
+applyMode();
+if (!isCsp()) { newScr(); render(); }
 }
 
-</script></body></html>
+</script><script>
+var CSP_PAIR_DATA = [{"name": "Kite / Kite", "diagram": "CcECcEECcECcECcECcCcECcE", "diagramF": "ECcECcCcECcECcECcEECcECc", "Even": "0,6 /", "Odd": "-3,3 / -2,-1 / 2,-2 / -2,2 / -1,-2 / -3,-3 /"}, {"name": "Left Fist / Right Fist", "diagram": "CcECcECcEECcECcECcCcEECc", "diagramF": "CcEECcCcECcECcEECcECcECc", "Even": "0,3 / 0,3 /", "Odd": "-2,-4 / 2,-2 / -2,2 / -4,1 / 3,0 /"}, {"name": "Barrel / Barrel", "diagram": "CcEECcCcEECcCcEECcCcEECc", "diagramF": "CcEECcCcEECcCcEECcCcEECc", "Even": "-3,0 / -3,-3 /", "Odd": "-2,2 / 2,-2 / -2,2 / -1,-2 / -3,-3 /"}, {"name": "Scallop / Kite", "diagram": "EECcCcCcCcEEECcECcCcECcE", "diagramF": "ECcECcCcECcEEECcCcCcCcEE", "Even": "/ -1,-2 / -3,0 /", "Odd": "2,0 / 2,-2 / 2,0 / -2,-1 / -3,0 / -1,1"}, {"name": "Scallop / Scallop", "diagram": "EECcCcCcCcEEEECcCcCcCcEE", "diagramF": "EECcCcCcCcEEEECcCcCcCcEE", "Even": "/ -1,-2 / -3,-3 /", "Odd": "2,-2 / -2,2 / -1,-2 / -3,-3 /"}, {"name": "Shield / Shield", "diagram": "EECcCcCcEECcEECcCcCcEECc", "diagramF": "CcEECcCcCcEECcEECcCcCcEE", "Even": "4,-2 / -4,2 / -1,0 / -3,-3 /", "Odd": "/ -1,0 / -3,-3 /"}, {"name": "Left Pawn / Right Pawn", "diagram": "ECcECcCcCcEEEECcCcCcECcE", "diagramF": "ECcECcCcCcEEEECcCcCcECcE", "Even": "/ -4,1 / 3,0 /", "Odd": "2,-2 / -2,2 / -4,1 / 3,0 /"}, {"name": "Kite / Barrel", "diagram": "CcECcEECcECcCcEECcCcEECc", "diagramF": "CcEECcCcEECcCcECcEECcECc", "Even": "/ 0,3 / 0,3 /", "Odd": "/ 4,2 / -2,2 / -2,2 / 4,-1 / 0,-3 / -1,1"}, {"name": "Shield / Square", "diagram": "EECcCcCcEECcCcECcECcECcE", "diagramF": "ECcECcECcECcCcEECcCcCcEE", "Even": "0,1 / -1,0 / -3,0 /", "Odd": "0,1 / 0,-4 / -2,2 / -2,2 / 4,-1 / 0,-3 / -1,1"}, {"name": "Muffin / Muffin", "diagram": "CcCcEEECcCcEECcCcECcCcEE", "diagramF": "EECcCcECcCcEECcCcEEECcCc", "Even": "6,0 / 1,0 / 2,-2 / -2,2 / -1,-2 / -3,-3 /", "Odd": "6,0 / 0,-2 / -3,-3 /"}, {"name": "Muffin / Square", "diagram": "CcCcEEECcCcECcECcECcECcE", "diagramF": "ECcECcECcECcECcCcEEECcCc", "Even": "1,1 / 5,0 / -2,2 / 2,-2 / 4,-1 / -3,0 / -1,1", "Odd": "/ -2,0 / -3,0 / -1,1"}, {"name": "Left 4-2 / Paired Edges", "diagram": "EEEECcEECcCcEECcCcCcCcCc", "diagramF": "CcCcCcCcCcEECcCcEECcEEEE", "Even": "0,-2 / -2,0 / -1,-2 / -3,-3 /", "Odd": "-2,-4 / 2,-2 / 0,-1 / 3,3 /"}, {"name": "Right 4-2 / Paired Edges", "diagram": "CcEEEECcCcEEEECcCcCcCcCc", "diagramF": "CcCcCcCcCcEEEECcCcEEEECc", "Even": "2,-4 / -2,2 / 0,1 / 3,3 /", "Odd": "0,6 / 2,0 / -2,-1 / 3,3 /"}, {"name": "4-1-1 / Paired Edges", "diagram": "ECcEEEECcECcCcCcCcCcCcEE", "diagramF": "EECcCcCcCcCcCcECcEEEECcE", "Even": "2,2 / 0,4 / 4,-1 / -3,0 / -1,1", "Odd": "/ -4,0 / -1,4 / -3,0 /"}, {"name": "6 / Paired Edges", "diagram": "CcEEEEEECcCcEECcCcCcCcCc", "diagramF": "CcCcCcCcCcEECcCcEEEEEECc", "Even": "2,0 / 0,4 / -2,-1 / 3,3 /", "Odd": "0,-2 / -4,0 / -1,-2 / -3,-3 /"}, {"name": "Left 5-1 / Paired Edges", "diagram": "CcEEEEECcECcEECcCcCcCcCc", "diagramF": "CcCcCcCcCcEECcECcEEEEECc", "Even": "3,2 / 3,-2 / 2,1 / 0,3 /", "Odd": "3,2 / 3,0 / 2,-2 / 0,2 / -2,-1 / 0,-3 / -1,1"}, {"name": "Right 5-1 / Paired Edges", "diagram": "CcECcEEEEECcEECcCcCcCcCc", "diagramF": "CcCcCcCcCcEECcEEEEECcECc", "Even": "3,2 / -3,0 / -2,2 / 0,-2 / 2,1 / 0,3 /", "Odd": "3,2 / -3,2 / -2,-1 / 0,-3 / -1,1"}, {"name": "4-1-1 / Perpendicular Edges", "diagram": "ECcEEEECcECcECcECcCcCcCc", "diagramF": "CcCcCcCcECcECcECcEEEECcE", "Even": "3,2 / 0,-2 / 2,1 / 0,3 /", "Odd": "5,0 / 0,2 / -2,-1 / 0,-3 / -1,1"}, {"name": "Left 5-1 / Perpendicular Edges", "diagram": "CcEEEEECcECcECcECcCcCcCc", "diagramF": "CcCcCcCcECcECcECcEEEEECc", "Even": "0,2 / -2,-4 / -2,0 / -1,-2 / -3,0 /", "Odd": "0,-4 / -4,0 / -1,-2 / -3,0 /"}, {"name": "Right 5-1 / Perpendicular Edges", "diagram": "CcECcEEEEECcECcECcCcCcCc", "diagramF": "CcCcCcCcECcECcEEEEECcECc", "Even": "/ 0,4 / -2,-1 / 0,-3 / -1,1", "Odd": "6,0 / 2,4 / 2,0 / -2,-1 / -3,0 / -1,1"}, {"name": "3-3 / Perpendicular Edges", "diagram": "EECcCcEEECcEECcECcCcCcCc", "diagramF": "CcCcCcCcECcEECcEEECcCcEE", "Even": "0,2 / 0,-2 / -1,4 / -3,0 /", "Odd": "-2,0 / 0,2 / 4,-1 / 0,-3 / -1,1"}, {"name": "3-1-2 / Perpendicular Edges", "diagram": "CcEECcEEECcEECcECcCcCcCc", "diagramF": "CcCcCcCcECcEECcEEECcEECc", "Even": "4,0 / 0,2 / 0,-1 / 0,-3 / -1,1", "Odd": "-2,2 / 0,-4 / -2,0 / 0,1 / 3,0 /"}, {"name": "3-2-1 / Perpendicular Edges", "diagram": "EEECcEECcECcECcECcCcCcCc", "diagramF": "CcCcCcCcECcECcECcEECcEEE", "Even": "-1,0 / 0,4 / 2,0 / 0,-1 / -3,0 / -1,1", "Odd": "-1,-4 / -2,0 / 0,1 / 3,0 /"}, {"name": "Scallop / Barrel", "diagram": "CcCcEEEECcCcCcEECcCcEECc", "diagramF": "CcEECcCcEECcCcCcEEEECcCc", "Even": "/ 4,0 / -1,0 / -3,-3 /", "Odd": "4,2 / -4,0 / 2,0 / -1,-2 / -3,-3 /"}, {"name": "Right Pawn / Left Fist", "diagram": "EECcCcCcECcECcEECcCcECcE", "diagramF": "ECcECcCcEECcECcECcCcCcEE", "Even": "/ 0,1 / -1,0 / -3,0 /", "Odd": "-2,-2 / 4,0 / -4,0 / 4,-1 / -3,0 / -1,1"}, {"name": "Left Pawn / Right Fist", "diagram": "ECcECcCcCcEEECcECcCcEECc", "diagramF": "CcEECcCcECcEEECcCcCcECcE", "Even": "/ -1,0 / 1,0 / 0,3 / -1,1", "Odd": "2,2 / 0,-4 / 4,0 / 4,-1 / 0,-3 / -1,1"}, {"name": "Shield / Muffin", "diagram": "EECcCcCcEECcECcCcECcCcEE", "diagramF": "EECcCcECcCcECcEECcCcCcEE", "Even": "0,6 / 0,-3 / -1,-2 / -3,0 /", "Odd": "-2,1 / 4,0 / 2,0 / 0,-3 / -1,-2 / -3,0 /"}, {"name": "Left 4-2 / Parallel Edges", "diagram": "EEEECcEECcCcECcCcECcCcCc", "diagramF": "CcCcCcECcCcECcCcEECcEEEE", "Even": "/ 0,-4 / -2,3 / -1,-2 / -3,0 /", "Odd": "-4,0 / 3,2 / -2,-1 / 0,-3 / -1,1"}, {"name": "Right 4-2 / Parallel Edges", "diagram": "CcEEEECcCcEEECcCcECcCcCc", "diagramF": "CcCcCcECcCcEEECcCcEEEECc", "Even": "4,0 / -3,-2 / 2,1 / 0,3 /", "Odd": "/ 0,4 / 2,-3 / -2,-1 / -3,0 / -1,1"}, {"name": "3-2-1 / Parallel Edges", "diagram": "EEECcEECcECcECcCcECcCcCc", "diagramF": "CcCcCcECcCcECcECcEECcEEE", "Even": "6,0 / 0,-2 / -1,0 / 3,1 / 0,3 /", "Odd": "3,0 / -1,4 / 2,0 / -2,-1 / 3,3 /"}, {"name": "2-2-2 / Paired Edges", "diagram": "EECcEECcEECcEECcCcCcCcCc", "diagramF": "CcCcCcCcCcEECcEECcEECcEE", "Even": "-2,0 / 0,2 / 0,-1 / 3,3 /", "Odd": "0,-2 / -2,0 / 0,1 / 3,3 /"}, {"name": "8 / Star", "diagram": "CcEEEEEEEECcCcCcCcCcCcCc", "diagramF": "CcCcCcCcCcCcCcEEEEEEEECc", "Even": "/ 2,4 / -2,-1 / 3,3 /", "Odd": "0,2 / 2,4 / -2,-1 / 3,3 /"}, {"name": "6-2 / Star", "diagram": "ECcEEEEEECcECcCcCcCcCcCc", "diagramF": "CcCcCcCcCcCcECcEEEEEECcE", "Even": "/ 2,4 / 4,-1 / -3,0 / -1,1", "Odd": "0,2 / 2,4 / 4,-1 / -3,0 / -1,1"}, {"name": "4-4 / Star", "diagram": "EECcEEEECcEECcCcCcCcCcCc", "diagramF": "CcCcCcCcCcCcEECcEEEECcEE", "Even": "/ -2,-2 / 0,1 / 3,3 /", "Odd": "0,2 / -2,-2 / 0,1 / 3,3 /"}, {"name": "3-3 / Paired Edges", "diagram": "EECcCcEEECcEEECcCcCcCcCc", "diagramF": "CcCcCcCcCcEEECcEEECcCcEE", "Even": "-1,0 / 0,-2 / 3,0 / 2,1 / 0,3 /", "Odd": "-1,4 / 0,2 / -3,0 / -2,-1 / 0,-3 / -1,1"}, {"name": "3-1-2 / Paired Edges", "diagram": "CcEECcEEECcEEECcCcCcCcCc", "diagramF": "CcCcCcCcCcEEECcEEECcEECc", "Even": "0,-2 / 0,-5 / 3,-2 / -2,-1 / 0,-3 / -1,1", "Odd": "-3,2 / 2,0 / 0,-2 / 0,1 / 0,3 /"}, {"name": "3-2-1 / Paired Edges", "diagram": "EEECcEECcECcEECcCcCcCcCc", "diagramF": "CcCcCcCcCcEECcECcEECcEEE", "Even": "0,2 / -2,0 / 0,2 / 0,-1 / 0,-3 / -1,1", "Odd": "3,0 / 5,0 / -3,2 / -2,-1 / 0,-3 / -1,1"}, {"name": "Scallop / Shield", "diagram": "EECcCcCcCcEEEECcCcCcEECc", "diagramF": "CcEECcCcCcEEEECcCcCcCcEE", "Even": "2,0 / 0,2 / -2,0 / -1,-2 / -3,-3 /", "Odd": "4,-4 / 0,-2 / 2,0 / -2,-1 / 3,3 /"}, {"name": "Scallop / Left Fist", "diagram": "EECcCcCcCcEECcEECcCcECcE", "diagramF": "ECcECcCcEECcEECcCcCcCcEE", "Even": "-2,-2 / 2,-3 / -2,3 / -2,-1 / -3,0 / -1,1", "Odd": "-4,0 / 0,3 / 2,-3 / -1,-2 / -3,0 /"}, {"name": "Scallop / Right Fist", "diagram": "EECcCcCcCcEEECcECcCcEECc", "diagramF": "CcEECcCcECcEEECcCcCcCcEE", "Even": "2,2 / 3,-2 / 2,-3 / -2,-1 / -3,0 / -1,1", "Odd": "4,0 / -3,0 / -2,3 / -1,-2 / -3,0 /"}, {"name": "Shield / Left Fist", "diagram": "EECcCcCcEECcCcEECcCcECcE", "diagramF": "ECcECcCcEECcCcEECcCcCcEE", "Even": "-2,3 / -2,-1 / 2,0 / -1,4 / -3,0 /", "Odd": "-2,3 / 0,1 / -2,0 / 4,-1 / 0,-3 / -1,1"}, {"name": "Shield / Right Fist", "diagram": "EECcCcCcEECcECcECcCcEECc", "diagramF": "CcEECcCcECcECcEECcCcCcEE", "Even": "-2,3 / 0,-1 / 2,0 / -1,4 / -3,0 /", "Odd": "-2,3 / 2,1 / -2,0 / 4,-1 / 0,-3 / -1,1"}, {"name": "Left 4-2 / Perpendicular Edges", "diagram": "EEEECcEECcCcECcECcCcCcCc", "diagramF": "CcCcCcCcECcECcCcEECcEEEE", "Even": "2,0 / 3,0 / 3,-2 / 2,1 / 0,3 /", "Odd": "0,2 / -3,2 / -3,2 / -2,-1 / 0,-3 / -1,1"}, {"name": "Right 4-2 / Perpendicular Edges", "diagram": "CcEEEECcCcEEECcECcCcCcCc", "diagramF": "CcCcCcCcECcEEECcCcEEEECc", "Even": "/ 3,-2 / 3,-2 / 2,1 / 0,3 /", "Odd": "-2,2 / -3,0 / -3,2 / -2,-1 / 0,-3 / -1,1"}, {"name": "6 / Perpendicular Edges", "diagram": "CcEEEEEECcCcECcECcCcCcCc", "diagramF": "CcCcCcCcECcECcCcEEEEEECc", "Even": "/ 3,2 / 3,-2 / 2,1 / 0,3 /", "Odd": "2,-4 / -2,-3 / -3,2 / 2,1 / 0,3 /"}, {"name": "Scallop / Right Pawn", "diagram": "EECcCcCcCcEEEECcCcCcECcE", "diagramF": "ECcECcCcCcEEEECcCcCcCcEE", "Even": "0,4 / -1,-2 / -3,2 / -2,-1 / 0,-3 / -1,1", "Odd": "-4,0 / 2,3 / 2,-3 / -1,-2 / -3,0 /"}, {"name": "Scallop / Left Pawn", "diagram": "EECcCcCcCcEEECcECcCcCcEE", "diagramF": "EECcCcCcECcEEECcCcCcCcEE", "Even": "0,-4 / 2,1 / 3,-2 / -2,-1 / 0,-3 / -1,1", "Odd": "4,0 / -3,-2 / -2,3 / -1,-2 / -3,0 /"}, {"name": "Scallop / Muffin", "diagram": "EECcCcCcCcEEECcCcECcCcEE", "diagramF": "EECcCcECcCcEEECcCcCcCcEE", "Even": "2,0 / 0,-2 / -2,3 / -1,-2 / -3,0 /", "Odd": "-2,1 / 2,0 / 2,-3 / -1,-2 / -3,0 /"}, {"name": "Left Pawn / Shield", "diagram": "ECcECcCcCcEEEECcCcCcEECc", "diagramF": "CcEECcCcCcEEEECcCcCcECcE", "Even": "2,-2 / 0,-2 / 1,0 / -2,3 / -1,-2 / -3,0 /", "Odd": "2,-4 / 1,0 / -2,3 / -1,-2 / -3,0 /"}, {"name": "Right Pawn / Shield", "diagram": "EECcCcCcECcEEECcCcCcEECc", "diagramF": "CcEECcCcCcEEECcECcCcCcEE", "Even": "4,0 / -1,0 / 2,-3 / -2,-1 / -3,0 / -1,1", "Odd": "4,-2 / 0,2 / -1,0 / 2,-3 / -2,-1 / -3,0 / -1,1"}, {"name": "Right Pawn / Right Fist", "diagram": "EECcCcCcECcEECcECcCcEECc", "diagramF": "CcEECcCcECcEECcECcCcCcEE", "Even": "-2,2 / 0,2 / -2,0 / 4,-1 / 0,-3 / -1,1", "Odd": "-2,2 / -2,0 / 2,0 / -1,4 / -3,0 /"}, {"name": "Left Pawn / Left Fist", "diagram": "ECcECcCcCcEECcEECcCcECcE", "diagramF": "ECcECcCcEECcEECcCcCcECcE", "Even": "2,-2 / -2,0 / 2,0 / 4,-1 / -3,0 / -1,1", "Odd": "2,-2 / 0,2 / -2,0 / -4,1 / 3,0 /"}, {"name": "Shield / Kite", "diagram": "EECcCcCcEECcECcECcCcECcE", "diagramF": "ECcECcCcECcECcEECcCcCcEE", "Even": "-2,0 / 2,0 / -2,0 / 1,0 / 3,0 / -1,1", "Odd": "4,0 / 0,-2 / 2,0 / 0,-1 / -3,0 / -1,1"}, {"name": "Shield / Barrel", "diagram": "EECcCcCcEECcCcEECcCcEECc", "diagramF": "CcEECcCcEECcCcEECcCcCcEE", "Even": "-2,2 / 0,2 / -2,0 / -2,-1 / 3,3 /", "Odd": "-2,-2 / 0,-2 / 2,0 / -1,-2 / -3,-3 /"}, {"name": "4-1-1 / Parallel Edges", "diagram": "ECcEEEECcECcECcCcECcCcCc", "diagramF": "CcCcCcECcCcECcECcEEEECcE", "Even": "-1,0 / 3,-2 / 0,4 / -2,-1 / 0,-3 / -1,1", "Odd": "-3,0 / -3,2 / 0,-4 / 2,1 / 0,3 /"}, {"name": "Right Pawn / Muffin", "diagram": "EECcCcCcECcEECcCcECcCcEE", "diagramF": "EECcCcECcCcEECcECcCcCcEE", "Even": "-2,1 / 2,1 / -2,2 / 1,0 / -3,-3 /", "Odd": "-2,1 / 0,-1 / 2,0 / -1,-2 / -3,-3 /"}, {"name": "Left Pawn / Muffin", "diagram": "ECcECcCcCcEEECcCcECcCcEE", "diagramF": "EECcCcECcCcEEECcCcCcECcE", "Even": "2,0 / 1,0 / -2,0 / -1,-2 / -3,-3 /", "Odd": "2,0 / -1,-2 / 2,-2 / 0,-1 / 3,3 /"}, {"name": "Right Pawn / Kite", "diagram": "EECcCcCcECcEECcECcCcECcE", "diagramF": "ECcECcCcECcEECcECcCcCcEE", "Even": "4,0 / -1,-2 / 2,0 / -2,-1 / -3,0 / -1,1", "Odd": "-2,0 / 0,1 / 2,0 / -1,0 / -3,0 /"}, {"name": "Left Pawn / Kite", "diagram": "ECcECcCcCcEEECcECcCcECcE", "diagramF": "ECcECcCcECcEEECcCcCcECcE", "Even": "-4,0 / 2,1 / -2,0 / -2,-1 / -3,0 / -1,1", "Odd": "2,0 / -1,0 / -2,0 / 0,1 / 3,0 /"}, {"name": "Right Pawn / Barrel", "diagram": "EECcCcCcECcECcEECcCcEECc", "diagramF": "CcEECcCcEECcECcECcCcCcEE", "Even": "0,2 / 2,0 / 3,-2 / 2,-3 / -2,-1 / -3,0 / -1,1", "Odd": "-2,-2 / 2,-1 / 2,-3 / -1,-2 / -3,0 /"}, {"name": "Left Pawn / Barrel", "diagram": "ECcECcCcCcEECcEECcCcEECc", "diagramF": "CcEECcCcEECcEECcCcCcECcE", "Even": "0,-2 / 0,-2 / -3,2 / 3,-2 / 2,1 / 0,3 /", "Odd": "2,2 / 1,-2 / -2,3 / -1,-2 / -3,0 /"}, {"name": "6 / Parallel Edges", "diagram": "CcEEEEEECcCcECcCcECcCcCc", "diagramF": "CcCcCcECcCcECcCcEEEEEECc", "Even": "-4,0 / 0,4 / -2,3 / -1,-2 / -3,0 /", "Odd": "/ 0,-4 / 2,-3 / -2,-1 / -3,0 / -1,1"}, {"name": "Left 5-1 / Parallel Edges", "diagram": "CcEEEEECcECcECcCcECcCcCc", "diagramF": "CcCcCcECcCcECcECcEEEEECc", "Even": "/ 3,0 / 0,4 / -2,-1 / 0,-3 / -1,1", "Odd": "-4,0 / -1,4 / 2,-2 / 0,-1 / 3,3 /"}, {"name": "Right 5-1 / Parallel Edges", "diagram": "CcECcEEEEECcECcCcECcCcCc", "diagramF": "CcCcCcECcCcECcEEEEECcECc", "Even": "-2,0 / 1,-4 / -2,2 / 0,1 / 3,3 /", "Odd": "6,0 / -3,0 / 0,-4 / 2,1 / 0,3 /"}, {"name": "3-3 / Parallel Edges", "diagram": "EECcCcEEECcEECcCcECcCcCc", "diagramF": "CcCcCcECcCcEECcEEECcCcEE", "Even": "-2,0 / 1,0 / -1,0 / 0,2 / -2,-1 / 3,3 /", "Odd": "/ -1,0 / 1,0 / 0,-2 / -1,-2 / -3,-3 /"}, {"name": "3-1-2 / Parallel Edges", "diagram": "CcEECcEEECcEECcCcECcCcCc", "diagramF": "CcCcCcECcCcEECcEEECcEECc", "Even": "6,0 / 1,-4 / -2,0 / -1,-2 / -3,-3 /", "Odd": "3,0 / 0,2 / 1,0 / -3,-1 / 0,-3 / -1,1"}, {"name": "Scallop / Square", "diagram": "EECcCcCcCcEECcECcECcECcE", "diagramF": "ECcECcECcECcEECcCcCcCcEE", "Even": "-2,0 / -2,0 / 2,0 / -1,-2 / -3,0 /", "Odd": "2,1 / 0,2 / -2,0 / -1,-2 / -3,0 /"}, {"name": "Right Pawn / Right Pawn", "diagram": "EECcCcCcECcEEECcCcCcECcE", "diagramF": "ECcECcCcCcEEECcECcCcCcEE", "Even": "-2,-2 / 0,1 / 2,2 / -1,0 / -3,-3 /", "Odd": "-2,-2 / 0,-1 / 2,2 / -1,-2 / -3,-3 /"}, {"name": "Left Pawn / Left Pawn", "diagram": "ECcECcCcCcEEECcECcCcCcEE", "diagramF": "EECcCcCcECcEEECcCcCcECcE", "Even": "2,2 / -1,0 / -2,-2 / 0,1 / 3,3 /", "Odd": "2,2 / 1,0 / -2,-2 / -1,-2 / -3,-3 /"}, {"name": "Right Pawn / Square", "diagram": "EECcCcCcECcECcECcECcECcE", "diagramF": "ECcECcECcECcECcECcCcCcEE", "Even": "-2,1 / 2,-3 / -2,0 / -2,-1 / -3,0 / -1,1", "Odd": "-2,1 / 0,-1 / 2,0 / -1,-2 / -3,0 /"}, {"name": "Left Pawn / Square", "diagram": "ECcECcCcCcEECcECcECcECcE", "diagramF": "ECcECcECcECcEECcCcCcECcE", "Even": "2,0 / 1,0 / -2,0 / -1,-2 / -3,0 /", "Odd": "2,0 / 3,-2 / 2,0 / -2,-1 / -3,0 / -1,1"}, {"name": "Muffin / Right Fist", "diagram": "CcCcEEECcCcEECcECcCcEECc", "diagramF": "CcEECcCcECcEECcCcEEECcCc", "Even": "1,0 / 0,4 / 1,2 / 0,-2 / -1,4 / -3,0 /", "Odd": "1,0 / 0,4 / -1,0 / 0,2 / 4,-1 / 0,-3 / -1,1"}, {"name": "Muffin / Left Fist", "diagram": "CcCcEEECcCcECcEECcCcECcE", "diagramF": "ECcECcCcEECcECcCcEEECcCc", "Even": "/ -4,0 / 1,0 / -2,0 / -4,1 / 3,0 /", "Odd": "/ -4,0 / -1,-2 / 2,0 / 4,-1 / -3,0 / -1,1"}, {"name": "Kite / Right Fist", "diagram": "CcECcEECcECcECcECcCcEECc", "diagramF": "CcEECcCcECcECcECcEECcECc", "Even": "0,2 / 0,2 / 3,-2 / 0,2 / -2,-1 / 0,-3 / -1,1", "Odd": "0,2 / 0,2 / 1,0 / 0,-2 / 2,1 / 0,3 /"}, {"name": "Kite / Left Fist", "diagram": "CcECcEECcECcCcEECcCcECcE", "diagramF": "ECcECcCcEECcCcECcEECcECc", "Even": "0,-2 / -2,0 / -3,2 / -2,0 / -1,-2 / -3,0 /", "Odd": "0,-2 / -2,0 / -1,0 / 2,0 / -2,-1 / -3,0 / -1,1"}, {"name": "Barrel / Right Fist", "diagram": "CcEECcCcEECcECcECcCcEECc", "diagramF": "CcEECcCcECcECcEECcCcEECc", "Even": "2,-3 / 0,2 / -2,-1 / -2,2 / -1,0 / -3,-3 /", "Odd": "2,-3 / 0,2 / 0,1 / 0,-2 / -2,-1 / 3,3 /"}, {"name": "Barrel / Left Fist", "diagram": "CcEECcCcEECcCcEECcCcECcE", "diagramF": "ECcECcCcEECcCcEECcCcEECc", "Even": "-2,-3 / 0,-2 / 2,1 / 2,-2 / 1,0 / -3,-3 /", "Odd": "-2,-3 / 0,-2 / 0,-1 / 0,2 / -1,-2 / -3,-3 /"}, {"name": "Right Fist / Right Fist", "diagram": "CcEECcECcECcECcECcCcEECc", "diagramF": "CcEECcCcECcECcECcECcEECc", "Even": "0,-4 / -4,0 / 2,0 / -2,0 / 1,0 / 3,0 / -1,1", "Odd": "2,6 / 2,0 / -2,0 / 2,0 / -1,0 / -3,0 /"}, {"name": "Left Fist / Left Fist", "diagram": "CcECcECcEECcCcEECcCcECcE", "diagramF": "ECcECcCcEECcCcEECcECcECc", "Even": "6,-2 / 4,0 / -2,0 / 2,0 / -1,0 / -3,0 /", "Odd": "4,0 / -2,0 / 2,0 / -2,0 / 1,0 / 3,0 / -1,1"}, {"name": "Muffin / Kite", "diagram": "CcCcEEECcCcEECcECcCcECcE", "diagramF": "ECcECcCcECcEECcCcEEECcCc", "Even": "0,3 / 2,1 / 0,-2 / 2,0 / -1,-2 / -3,-3 /", "Odd": "0,3 / 2,-1 / 0,2 / -2,0 / -2,-1 / 3,3 /"}, {"name": "Muffin / Barrel", "diagram": "CcCcEEECcCcECcEECcCcEECc", "diagramF": "CcEECcCcEECcECcCcEEECcCc", "Even": "0,-2 / 2,-1 / -2,0 / -2,3 / -2,-1 / -3,0 / -1,1", "Odd": "0,-2 / -2,0 / 0,2 / 2,-3 / -2,-1 / -3,0 / -1,1"}, {"name": "Left Fist / Square", "diagram": "CcECcECcEECcCcECcECcECcE", "diagramF": "ECcECcECcECcCcEECcECcECc", "Even": "-2,0 / 0,-2 / 0,1 / 0,2 / -1,0 / 0,-3 /", "Odd": "-2,0 / 0,4 / -1,-2 / 0,2 / -2,-1 / 0,-3 / -1,1"}, {"name": "Right Fist / Square", "diagram": "CcEECcECcECcCcECcECcECcE", "diagramF": "ECcECcECcECcCcECcECcEECc", "Even": "2,1 / -4,0 / 1,2 / -2,0 / -1,-2 / -3,0 /", "Odd": "2,1 / 2,0 / 0,-1 / -2,0 / 1,0 / 3,0 / -1,1"}, {"name": "7-1 / Star", "diagram": "ECcEEEEEEECcCcCcCcCcCcCc", "diagramF": "CcCcCcCcCcCcCcEEEEEEECcE", "Even": "/ 0,-2 / -1,-2 / 2,-3 / -2,-1 / -3,0 / -1,1", "Odd": "0,2 / 0,-2 / -1,-2 / 2,-3 / -2,-1 / -3,0 / -1,1"}, {"name": "5-3 / Star", "diagram": "ECcEEEEECcEECcCcCcCcCcCc", "diagramF": "CcCcCcCcCcCcEECcEEEEECcE", "Even": "-4,2 / 2,-2 / -3,-2 / -2,3 / -1,-2 / -3,0 /", "Odd": "1,2 / 4,0 / 1,0 / 3,-2 / 2,1 / 0,3 /"}, {"name": "2-2-2 / Perpendicular Edges", "diagram": "EECcEECcEECcECcECcCcCcCc", "diagramF": "CcCcCcCcECcECcEECcEECcEE", "Even": "0,2 / 1,0 / -2,0 / 0,2 / 0,-1 / 0,-3 / -1,1", "Odd": "/ -1,0 / 2,0 / 0,-2 / 0,1 / 0,3 /"}, {"name": "2-2-2 / Parallel Edges", "diagram": "EECcEECcEECcECcCcECcCcCc", "diagramF": "CcCcCcECcCcECcEECcEECcEE", "Even": "-2,0 / -3,0 / 0,-2 / 0,2 / 0,-1 / 0,-3 / -1,1", "Odd": "-2,0 / 3,0 / 0,2 / 0,-2 / 0,1 / 0,3 /"}, {"name": "Kite / Square", "diagram": "CcECcEECcECcCcECcECcECcE", "diagramF": "ECcECcECcECcCcECcEECcECc", "Even": "3,1 / -1,0 / 2,0 / -2,0 / 2,0 / -1,0 / -3,0 /", "Odd": "3,0 / 1,0 / -2,0 / 2,0 / -2,0 / 1,0 / 3,0 / -1,1"}, {"name": "Barrel / Square", "diagram": "CcEECcCcEECcCcECcECcECcE", "diagramF": "ECcECcECcECcCcEECcCcEECc", "Even": "0,1 / 2,0 / 2,0 / -2,0 / 2,0 / -1,0 / -3,0 /", "Odd": "/ -2,0 / -2,0 / 2,0 / -2,0 / 1,0 / 3,0 / -1,1"}, {"name": "Square / Square", "diagram": "CcECcECcECcEECcECcECcECc", "diagramF": "CcECcECcECcEECcECcECcECc", "Even": null, "Odd": "/ 3,3 / 1,2 / 2,-2 / -2,2 / -1,-2 / -3,-3 /"}, {"name": "Right Fist / Left Fist", "diagram": "cEECcECcECcCECcEECcCcECc", "diagramF": "CcECcCcEECcEcCcECcECcEEC", "Even": "-3,-3 / -2,2 / 2,-2 / 4,-1 / -3,0 / 5,-5", "Odd": "-5,2 / 0,-3 / 5,-5"}, {"name": "Right Pawn / Left Pawn", "diagram": "ECcCcCcECcEEEECcECcCcCcE", "diagramF": "ECcCcCcECcEEEECcECcCcCcE", "Even": "-5,5 / 4,-1 / -3,0 / 5,-5", "Odd": "5,-5 / 2,-2 / 4,-1 / -3,0 / 5,-5"}];
+var CSP_FAMILIES = [{"label": "Square family", "names": ["Barrel / Square", "Kite / Square", "Left Fist / Square", "Left Pawn / Square", "Muffin / Square", "Right Fist / Square", "Right Pawn / Square", "Scallop / Square", "Shield / Square", "Square / Square"]}, {"label": "Star family (6-star)", "names": ["4-4 / Star", "5-3 / Star", "6-2 / Star", "7-1 / Star", "8 / Star"]}, {"label": "Paired Edges", "names": ["2-2-2 / Paired Edges", "3-1-2 / Paired Edges", "3-2-1 / Paired Edges", "3-3 / Paired Edges", "4-1-1 / Paired Edges", "6 / Paired Edges", "Left 4-2 / Paired Edges", "Left 5-1 / Paired Edges", "Right 4-2 / Paired Edges", "Right 5-1 / Paired Edges"]}, {"label": "Perpendicular Edges", "names": ["2-2-2 / Perpendicular Edges", "3-1-2 / Perpendicular Edges", "3-2-1 / Perpendicular Edges", "3-3 / Perpendicular Edges", "4-1-1 / Perpendicular Edges", "6 / Perpendicular Edges", "Left 4-2 / Perpendicular Edges", "Left 5-1 / Perpendicular Edges", "Right 4-2 / Perpendicular Edges", "Right 5-1 / Perpendicular Edges"]}, {"label": "Parallel Edges", "names": ["2-2-2 / Parallel Edges", "3-1-2 / Parallel Edges", "3-2-1 / Parallel Edges", "3-3 / Parallel Edges", "4-1-1 / Parallel Edges", "6 / Parallel Edges", "Left 4-2 / Parallel Edges", "Left 5-1 / Parallel Edges", "Right 4-2 / Parallel Edges", "Right 5-1 / Parallel Edges"]}, {"label": "Scallop family", "names": ["Scallop / Barrel", "Scallop / Kite", "Scallop / Left Fist", "Scallop / Left Pawn", "Scallop / Muffin", "Scallop / Right Fist", "Scallop / Right Pawn", "Scallop / Scallop", "Scallop / Shield"]}, {"label": "Shield family", "names": ["Shield / Barrel", "Shield / Kite", "Shield / Left Fist", "Shield / Muffin", "Shield / Right Fist", "Shield / Shield"]}, {"label": "Pawn family", "names": ["Left Pawn / Barrel", "Left Pawn / Kite", "Left Pawn / Left Fist", "Left Pawn / Left Pawn", "Left Pawn / Muffin", "Left Pawn / Right Fist", "Left Pawn / Right Pawn", "Left Pawn / Shield", "Right Pawn / Barrel", "Right Pawn / Kite", "Right Pawn / Left Fist", "Right Pawn / Left Pawn", "Right Pawn / Muffin", "Right Pawn / Right Fist", "Right Pawn / Right Pawn", "Right Pawn / Shield"]}, {"label": "Fist family", "names": ["Left Fist / Left Fist", "Left Fist / Right Fist", "Right Fist / Left Fist", "Right Fist / Right Fist"]}, {"label": "Kite family", "names": ["Kite / Barrel", "Kite / Kite", "Kite / Left Fist", "Kite / Right Fist"]}, {"label": "Barrel family", "names": ["Barrel / Barrel", "Barrel / Left Fist", "Barrel / Right Fist"]}, {"label": "Muffin family", "names": ["Muffin / Barrel", "Muffin / Kite", "Muffin / Left Fist", "Muffin / Muffin", "Muffin / Right Fist"]}];
+
+/*CORE-BEGIN*/
+/* Square-1 CSP core logic, ported faithfully from the verified Python:
+   cubingpro-main/hello/sq1/jaap.py (FullPosition), sq1_sim.py (parse/apply),
+   sq1_cale_verify.py (seq16/count_parts/pattern/flip/can_twist/is_cube),
+   sq1_csp_exercises_gen.py (gen_scramble/align/six_counts/alg handling).
+   Internal piece letters are counting keys only; never shown in the UI. */
+'use strict';
+var SOLVED_POS = [0,0,8,1,1,9,2,2,10,3,3,11,12,4,4,13,5,5,14,6,6,15,7,7];
+
+function FullPosition() { this.pos = SOLVED_POS.slice(); this.middle = 1; }
+FullPosition.prototype.doTop = function (m) {
+  m = ((m % 12) + 12) % 12;
+  while (m-- > 0) { var c = this.pos[11]; for (var i = 11; i > 0; i--) this.pos[i] = this.pos[i-1]; this.pos[0] = c; }
+};
+FullPosition.prototype.doBot = function (m) {
+  m = ((m % 12) + 12) % 12;
+  while (m-- > 0) { var c = this.pos[23]; for (var i = 23; i > 12; i--) this.pos[i] = this.pos[i-1]; this.pos[12] = c; }
+};
+FullPosition.prototype.isTwistable = function () {
+  var p = this.pos;
+  return p[0] !== p[11] && p[5] !== p[6] && p[12] !== p[23] && p[17] !== p[18];
+};
+FullPosition.prototype.doTwist = function () {
+  if (!this.isTwistable()) return false;
+  for (var i = 6; i < 12; i++) { var c = this.pos[i]; this.pos[i] = this.pos[i+6]; this.pos[i+6] = c; }
+  this.middle = -this.middle;
+  return true;
+};
+FullPosition.prototype.getShape = function () {
+  var s = 0;
+  for (var i = 0; i < 24; i++) if (this.pos[i] >= 8) s |= (1 << (23 - i));
+  return s;
+};
+FullPosition.prototype.getParityOdd = function () {
+  var p = false, i = 0;
+  while (i < 24) {
+    var j = i;
+    while (j < 24) {
+      if (this.pos[j] < this.pos[i]) p = !p;
+      if (this.pos[j] < 8) j++;
+      j++;
+    }
+    if (this.pos[i] < 8) i++;
+    i++;
+  }
+  return p;
+};
+var SOLVED_SHAPE = new FullPosition().getShape();
+function isCube(p) { return p.getShape() === SOLVED_SHAPE; }
+function clone(p) { var q = new FullPosition(); q.pos = p.pos.slice(); q.middle = p.middle; return q; }
+function flipState(p) {
+  var q = new FullPosition();
+  q.pos = p.pos.slice().reverse();
+  q.middle = 2 - p.middle;
+  return q;
+}
+function canTwist(pos) {
+  return pos[5] !== pos[6] && pos[11] !== pos[0] && pos[17] !== pos[18] && pos[23] !== pos[12];
+}
+
+/* --- notation parser (a,b) / format, as in sq1_sim.parse --- */
+function parseAlg(alg) {
+  var ops = [], re = /\/|\([^)]*\)|[^\s/()]+/g, m;
+  var s = alg.replace(/\*/g, '');
+  while ((m = re.exec(s)) !== null) {
+    var tok = m[0];
+    if (tok === '/') ops.push({ slice: true });
+    else {
+      var inner = tok.replace(/[()]/g, '');
+      if (inner.indexOf(',') >= 0) {
+        var ab = inner.split(',');
+        ops.push({ a: parseInt(ab[0], 10), b: parseInt(ab[1], 10) });
+      } else throw new Error('unparseable token ' + tok);
+    }
+  }
+  return ops.filter(function (o) { return o.slice || o.a !== 0 || o.b !== 0; });
+}
+function applyOps(p, ops) {
+  for (var i = 0; i < ops.length; i++) {
+    var op = ops[i];
+    if (op.slice) { if (!p.doTwist()) return false; }
+    else { if (op.a) p.doTop(op.a); if (op.b) p.doBot(op.b); }
+  }
+  return true;
+}
+
+/* --- counting (sq1_cale_verify + sq1_csp_exercises_gen) --- */
+var CLET = 'ABCDUVWZ', ELET = 'ABCDUVWZ';
+var YELLOW = { A:1, B:1, C:1, D:1 }, WHITE = { U:1, V:1, W:1, Z:1 };
+var OPP = { A:'C', C:'A', B:'D', D:'B', U:'W', W:'U', V:'Z', Z:'V' };
+var GOOD = { AB:1, BA:1, CD:1, DC:1, UV:1, VU:1, WZ:1, ZW:1 };
+var PP = {};
+[['A','C'],['B','A'],['D','A'],['C','B'],['D','B'],['D','C'],
+ ['U','W'],['V','U'],['Z','U'],['W','V'],['Z','V'],['Z','W']].forEach(function (pr) {
+  PP[pr[0] + pr[1]] = 1;
+});
+function pp(x, y) { return PP[x + y] ? 1 : 0; }
+function qp(q) { return (pp(q[0], q[1]) + pp(q[2], q[3])) % 2; }
+function quad(q) {
+  var nw = q.filter(function (c) { return YELLOW[c]; }).length; /* Python WHITE=ABCD here */
+  if (nw === 0 || nw === 4) return [qp(q), false];
+  if (nw === 2) {
+    var pat = q.map(function (c) { return YELLOW[c] ? 'W' : 'Y'; }).join('');
+    if (pat === 'WWYY' || pat === 'YYWW') return [qp(q), false];
+    if (pat === 'WYYW' || pat === 'YWWY') return [(pp(q[1], q[2]) + pp(q[0], q[3])) % 2, false];
+    return [(pp(q[0], q[2]) + pp(q[1], q[3]) + 1) % 2, false];
+  }
+  return [null, true];
+}
+function cale(L) {
+  var q1 = L.slice(0, 4), q2 = L.slice(4);
+  var r1 = quad(q1), r2 = quad(q2);
+  if (r1[1] || r2[1]) {
+    function fix(q) {
+      var ws = q.filter(function (c) { return YELLOW[c]; });
+      if (ws.length === 3) {
+        var m = 'ABCD'.split('').filter(function (c) { return ws.indexOf(c) < 0; })[0];
+        return q.map(function (c) { return WHITE[c] ? m : c; });
+      }
+      var ys = q.filter(function (c) { return WHITE[c]; });
+      var m2 = 'UVWZ'.split('').filter(function (c) { return ys.indexOf(c) < 0; })[0];
+      return q.map(function (c) { return YELLOW[c] ? m2 : c; });
+    }
+    return (qp(fix(q1)) + qp(fix(q2)) + 1) % 2;
+  }
+  return (r1[0] + r2[0]) % 2;
+}
+function seq16(pos) {
+  var seen = {}, out = [];
+  for (var s = 0; s < 24; s++) {
+    var pc = pos[s];
+    if (!seen[pc]) { seen[pc] = 1; out.push(pc); }
+  }
+  return out;
+}
+function layerK(pieces) {
+  var e = 0, tot = 0;
+  pieces.forEach(function (pc) { if (pc >= 8) e++; else tot += e; });
+  return tot % 2;
+}
+function countParts(p) {
+  var s16 = seq16(p.pos), seen = {}, uPieces = [], s, pc;
+  for (s = 0; s < 12; s++) {
+    pc = p.pos[s];
+    if (!seen[pc]) { seen[pc] = 1; uPieces.push(pc); }
+  }
+  var dPieces = s16.slice(uPieces.length);
+  var corners = s16.filter(function (x) { return x < 8; }).map(function (x) { return CLET[x]; });
+  var edges = s16.filter(function (x) { return x >= 8; }).map(function (x) { return ELET[x - 8]; });
+  var K = (layerK(uPieces) + layerK(dPieces)) % 2;
+  var total = (cale(corners) + cale(edges) + K) % 2;
+  return { corners: corners, edges: edges, K: K, total: total };
+}
+function countParity(p) { return countParts(p).total; }
+function pattern(pos) {
+  var out = '';
+  for (var s = 0; s < 24; s++) {
+    var pc = pos[s];
+    if (pc >= 8) out += 'E';
+    else {
+      var prev = (s % 12 !== 0) ? pos[s - 1] : pos[s + 11];
+      out += (prev !== pc) ? 'C' : 'c';
+    }
+  }
+  return out;
+}
+function scanDetail(seq, color) {
+  var sub = seq.filter(function (c) { return color[c]; }).slice(0, 3);
+  var pair = null;
+  for (var i = 0; i < 3; i++) for (var j = i + 1; j < 3; j++)
+    if (OPP[sub[i]] === sub[j]) pair = [i, j];
+  var drop = { '0,1': 1, '0,2': 0, '1,2': 2 }[pair.join(',')];
+  var rem = sub.filter(function (_, k) { return k !== drop; });
+  return { sub: sub, pair: pair, cross: sub[drop], rem: rem,
+           score: GOOD[rem.join('')] ? 1 : 0 };
+}
+function colorDetail(seq) {
+  var yi = [];
+  seq.forEach(function (c, i) { if (YELLOW[c]) yi.push(i); });
+  var ys = yi.map(function (i) { return seq[i]; });
+  var g1 = seq.slice(yi[0] + 1, yi[1]).filter(function (c) { return WHITE[c]; });
+  var g2 = seq.slice(yi[2] + 1, yi[3]).filter(function (c) { return WHITE[c]; });
+  return { yellows: ys, gap1: g1, gap2: g2, score: (g1.length + g2.length) % 2 };
+}
+function sixCounts(corners, edges) {
+  return {
+    ye: scanDetail(edges, YELLOW), we: scanDetail(edges, WHITE), ce: colorDetail(edges),
+    yc: scanDetail(corners, YELLOW), wc: scanDetail(corners, WHITE), cc: colorDetail(corners)
+  };
+}
+
+/* --- pair table (embedded verified data) --- */
+var PAIRS = {};       /* name -> {diagram, diagramF, Even, Odd} */
+var DIAGRAMS = {};    /* pattern -> [{name, mirrored}] */
+CSP_PAIR_DATA.forEach(function (d) {
+  PAIRS[d.name] = d;
+  (DIAGRAMS[d.diagram] = DIAGRAMS[d.diagram] || []).push({ name: d.name, mirrored: false });
+  (DIAGRAMS[d.diagramF] = DIAGRAMS[d.diagramF] || []).push({ name: d.name, mirrored: true });
+});
+
+/* --- scramble generation (gen_scramble port) --- */
+function randint(rng, lo, hi) { return lo + Math.floor(rng() * (hi - lo + 1)); }
+function normTurn(x) { return ((x + 5) % 12 + 12) % 12 - 5; }
+function genScramble(rng, slices) {
+  slices = slices || 14;
+  var p = new FullPosition(), ops = [], done = 0, guard = 0, pa = 0, pb = 0;
+  while (done < slices && guard < 2000) {
+    guard++;
+    var a = randint(rng, -6, 6), b = randint(rng, -6, 6);
+    if (a) p.doTop(a);
+    if (b) p.doBot(b);
+    pa += a; pb += b;
+    var na = normTurn(pa), nb = normTurn(pb);
+    if (canTwist(p.pos) && (na !== 0 || nb !== 0)) {
+      ops.push([na, nb]); p.doTwist(); done++; pa = 0; pb = 0;
+    }
+  }
+  return { state: p, ops: ops };
+}
+function scrambleStr(ops) {
+  return ops.map(function (o) { return '(' + normTurn(o[0]) + ', ' + normTurn(o[1]) + ') /'; }).join(' ');
+}
+function align(p) {
+  /* Same search order and result as rotating the state through all
+     (a, b) in sq1_csp_exercises_gen.align, but the boundary-aware
+     pattern of a rotated layer is exactly the rotated pattern string
+     (prev-slot relation is cyclic within a layer), so test strings
+     first and build the aligned state once. */
+  var pat = pattern(p.pos), top = pat.slice(0, 12), bot = pat.slice(12);
+  function rotRight(s, k) { return k === 0 ? s : s.slice(12 - k) + s.slice(0, 12 - k); }
+  for (var a = 0; a < 12; a++) {
+    var rt = rotRight(top, a);
+    for (var b = 0; b < 12; b++) {
+      var hit = DIAGRAMS[rt + rotRight(bot, b)];
+      if (hit) {
+        var q = clone(p);
+        if (a) q.doTop(a);
+        if (b) q.doBot(b);
+        return { state: q, a: a, b: b, name: hit[0].name, mirrored: hit[0].mirrored };
+      }
+    }
+  }
+  return null;
+}
+
+/* Generate one trainer case by rejection sampling.
+   opts: {selected: {name:true}, parity: 'Even'|'Odd'|'Random', fixedName: name|null,
+          rng, maxAttempts}
+   Returns case object or null if attempts exhausted. */
+function generateCase(opts) {
+  var rng = opts.rng || Math.random;
+  var maxAttempts = opts.maxAttempts || 20000;
+  for (var attempt = 1; attempt <= maxAttempts; attempt++) {
+    var g = genScramble(rng, 14);
+    var al = align(g.state);
+    if (!al) continue;
+    if (opts.fixedName && al.name !== opts.fixedName) continue;
+    if (!opts.fixedName && opts.selected && !opts.selected[al.name]) continue;
+    /* Counting state: if the shape matched the flipped diagram, the page
+       procedure is to flip the puzzle over, then count and execute the
+       row algorithm. */
+    var counting = al.mirrored ? flipState(al.state) : al.state;
+    var parts = countParts(counting);
+    var parity = parts.total ? 'Odd' : 'Even';
+    if (opts.parity && opts.parity !== 'Random' && parity !== opts.parity) continue;
+    var alg = PAIRS[al.name][parity]; /* may be null: Square/Square Even */
+    if (alg) {
+      var r = clone(counting);
+      if (!applyOps(r, parseAlg(alg)) || !isCube(r) || r.getParityOdd()) continue;
+    }
+    var six = sixCounts(parts.corners, parts.edges);
+    return {
+      scramble: scrambleStr(g.ops),
+      alignA: normTurn(al.a), alignB: normTurn(al.b),
+      name: al.name, mirrored: al.mirrored,
+      parity: parity, total: parts.total, K: parts.K,
+      corners: parts.corners, edges: parts.edges, six: six,
+      alg: alg, pos: counting.pos.slice(), middle: counting.middle,
+      attempts: attempt
+    };
+  }
+  return null;
+}
+
+/* ===== SQ-1 CSP quiz UI (Duolingo style) =====
+   Core above (CSP_PAIR_DATA / simulator / six-count counting /
+   generateCase) is lifted verbatim from sq1/csp_trainer. */
+(function () {
+  'use strict';
+  var SIDES = {
+    c: { A:'go', B:'ob', C:'br', D:'rg', U:'gr', V:'rb', W:'bo', Z:'og' },
+    e: { A:'o', B:'b', C:'r', D:'g', U:'g', V:'r', W:'b', Z:'o' }
+  };
+  /* standard 3x3 scheme: white/yellow, green/blue, orange/red */
+  var SIDE_HEX = { g:'#009b48', b:'#0051ba', o:'#ff5800', r:'#c41e3a' };
+  var SIDE_ZH = { g:'green', o:'orange', b:'blue', r:'red' };
+  var FACE_Y = '#ffd500', FACE_W = '#ffffff', INK = '#111827';
+  var FAMILIES = CSP_FAMILIES;
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* --- settings --- */
+  var famOn = FAMILIES.map(function (f) {
+    return /^(Square|Kite|Star)/.test(f.label); /* his learned set, 2026-12-28 */
+  });
+  var parityChoice = 'Random', roundLen = 6, showName = true, showNum = false;
+
+  function selectedNames() {
+    var sel = {};
+    FAMILIES.forEach(function (f, i) {
+      if (famOn[i]) f.names.forEach(function (n) { sel[n] = true; });
+    });
+    return sel;
+  }
+  function selCount() { return Object.keys(selectedNames()).length; }
+
+  /* --- lifetime stats (own key, separate from standalone trainer) --- */
+  var life = { rounds: 0, attempts: 0, correct: 0, bestStreak: 0, totalTime: 0 };
+  try {
+    var saved = JSON.parse(localStorage.getItem('csp-quiz-stats') || 'null');
+    if (saved && typeof saved.attempts === 'number') life = saved;
+  } catch (e) { /* in-memory only */ }
+  function saveLife() {
+    try { localStorage.setItem('csp-quiz-stats', JSON.stringify(life)); } catch (e) {}
+  }
+  function renderLife() {
+    $('cspq-lifetime').textContent = life.attempts
+      ? 'Lifetime: ' + life.rounds + ' rounds · ' + life.attempts + ' questions · accuracy ' +
+        Math.round(100 * life.correct / life.attempts) + '% · Best streak ' + life.bestStreak
+      : '';
+  }
+
+  /* --- diagram: real SQ1 layers, side colours as thick outer bands ---
+     Slot->angle mapping identical to the old trainer (top sign -1 viewed
+     from above, bottom sign +1 viewed from below, slot 0 at the front
+     cut, bottom of the drawing). Corner band order [a0 side, a1 side]
+     verified piece-by-piece against the 2026-12-29 redesign drawing. */
+  function layerPieces(pos, layer) {
+    var base = layer * 12, pieces = [], seen = {};
+    for (var s = 0; s < 12; s++) {
+      var pc = pos[base + s];
+      if (seen[pc]) continue;
+      seen[pc] = 1;
+      pieces.push({ pc: pc, start: s, width: pc < 8 ? 2 : 1 });
+    }
+    return pieces;
+  }
+  var clipSeq = 0;
+  function layerSvg(pos, layer, cx, cy, r, sign, labels) {
+    function pt(a, rr) {
+      return [cx + sign * rr * Math.sin(a), cy + rr * Math.cos(a)];
+    }
+    function P(p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }
+    var out = '';
+    layerPieces(pos, layer).forEach(function (piece) {
+      var a0 = piece.start * Math.PI / 6;
+      var a1 = (piece.start + piece.width) * Math.PI / 6;
+      var am = (a0 + a1) / 2;
+      var isCorner = piece.pc < 8;
+      var letter = 'ABCDUVWZ'[piece.pc % 8];
+      var sides = SIDES[isCorner ? 'c' : 'e'][letter].split('');
+      var fill = (piece.pc % 8) < 4 ? FACE_Y : FACE_W;
+      var inner0 = pt(a0, r * 0.13), inner1 = pt(a1, r * 0.13);
+      var outer = [], bands = [];
+      if (isCorner) {
+        var o0 = pt(a0, r * 0.94), apex = pt(am, r * 1.16), o1 = pt(a1, r * 0.94);
+        outer = [o0, apex, o1];
+        bands = [
+          { pts: [o0, apex], color: SIDE_HEX[sides[0]] },
+          { pts: [apex, o1], color: SIDE_HEX[sides[1]] }
+        ];
+      } else {
+        for (var i = 0; i <= 6; i++) outer.push(pt(a0 + (a1 - a0) * i / 6, r * 0.94));
+        bands = [{ pts: outer, color: SIDE_HEX[sides[0]] }];
+      }
+      var poly = [inner0].concat(outer, [inner1]).map(P).join(' ');
+      var clipId = 'cspq-clip-' + (++clipSeq);
+      out += '<clipPath id="' + clipId + '"><polygon points="' + poly + '"/></clipPath>';
+      out += '<polygon points="' + poly + '" fill="' + fill + '"/>';
+      bands.forEach(function (b) {
+        out += '<polyline points="' + b.pts.map(P).join(' ') + '" fill="none" stroke="' +
+          b.color + '" stroke-width="' + (r * 0.17).toFixed(1) +
+          '" stroke-linejoin="round" clip-path="url(#' + clipId + ')"/>';
+      });
+      out += '<polygon points="' + poly + '" fill="none" stroke="' + INK +
+        '" stroke-width="3.5" stroke-linejoin="round"/>';
+      if (labels && labels[piece.pc]) {
+        var lp = pt(am, r * 0.52);
+        out += '<circle cx="' + lp[0].toFixed(1) + '" cy="' + lp[1].toFixed(1) +
+          '" r="17" fill="' + INK + '" stroke="#fff" stroke-width="2.5"/>' +
+          '<text x="' + lp[0].toFixed(1) + '" y="' + (lp[1] + 6).toFixed(1) +
+          '" font-size="15" font-weight="800" fill="#fff" text-anchor="middle">' +
+          labels[piece.pc] + '</text>';
+      }
+    });
+    out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r * 0.13).toFixed(1) +
+      '" fill="' + INK + '"/>';
+    /* front cut line */
+    out += '<line x1="' + cx + '" y1="' + (cy + r * 1.24) + '" x2="' + cx + '" y2="' +
+      (cy + r * 1.38) + '" stroke="#c41e3a" stroke-width="5" stroke-linecap="round"/>' +
+      '<text x="' + cx + '" y="' + (cy + r * 1.55) + '" font-size="16" font-weight="800" ' +
+      'fill="#c41e3a" text-anchor="middle">Front · slice</text>';
+    return out;
+  }
+  function diagramSvg(pos, numbered) {
+    var labels = null;
+    if (numbered) {
+      labels = {};
+      var ci = 0, ei = 0;
+      seq16(pos).forEach(function (pc) {
+        labels[pc] = pc < 8 ? 'C' + (++ci) : 'E' + (++ei);
+      });
+    }
+    return '<svg viewBox="0 0 760 480" role="img" aria-label="Square-1 top and bottom layer diagram">' +
+      layerSvg(pos, 0, 190, 200, 148, -1, labels) +
+      layerSvg(pos, 1, 570, 200, 148, 1, labels) +
+      '<text x="190" y="468" font-size="19" font-weight="700" text-anchor="middle">Top layer (from above)</text>' +
+      '<text x="570" y="468" font-size="19" font-weight="700" text-anchor="middle">Bottom layer (from below)</text>' +
+      '</svg>';
+  }
+
+  /* --- reveal (six counts), chips drawn as face+side-band tiles --- */
+  function isYellow(letter) { return 'ABCD'.indexOf(letter) >= 0; }
+  function chip(letter, kind) {
+    var sides = SIDES[kind][letter].split('');
+    var face = isYellow(letter) ? FACE_Y : FACE_W;
+    var band = sides.length === 2
+      ? 'linear-gradient(90deg,' + SIDE_HEX[sides[0]] + ' 50%,' + SIDE_HEX[sides[1]] + ' 50%)'
+      : SIDE_HEX[sides[0]];
+    var name = (isYellow(letter) ? 'yellow' : 'white') +
+      sides.map(function (c) { return SIDE_ZH[c]; }).join('');
+    return '<span class="cspq-chip" title="' + name + '" style="background:' +
+      band + ' bottom/100% 42% no-repeat,' + face + '"></span>';
+  }
+  function chips(seq, kind) {
+    return seq.map(function (c) { return chip(c, kind); }).join('');
+  }
+  function permWalk(seq, kind, detail, colorWord) {
+    var row = kind === 'e' ? 'edge row' : 'corner row';
+    var same = detail.score === 1;
+    return row + ': ' + chips(seq, kind) + '<br>First 3 ' + colorWord + ': ' +
+      chips(detail.sub, kind) + '. Opposite pair ' + chip(detail.sub[detail.pair[0]], kind) + '–' +
+      chip(detail.sub[detail.pair[1]], kind) + ' at positions ' + (detail.pair[0] + 1) + ' and ' +
+      (detail.pair[1] + 1) + ' → cross out ' + chip(detail.cross, kind) + '. Left: ' +
+      chips(detail.rem, kind) + ', ' + (same ? 'same group' : 'different groups') +
+      ' → <b>' + detail.score + '</b>';
+  }
+  function colorWalk(seq, kind, detail) {
+    var row = kind === 'e' ? 'edge row' : 'corner row';
+    var ys = detail.yellows, s = detail.gap1.length + detail.gap2.length;
+    return row + ': ' + chips(seq, kind) + '<br>Yellow in order: ' + chips(ys, kind) + '. ' +
+      chip(ys[0], kind) + ' and ' + chip(ys[1], kind) + ': ' + detail.gap1.length + ' white between, ' +
+      (detail.gap1.length ? '(' + chips(detail.gap1, kind) + ')' : '') + '; ' +
+      chip(ys[2], kind) + ' and ' + chip(ys[3], kind) + ': ' + detail.gap2.length + ' white between, ' +
+      (detail.gap2.length ? '(' + chips(detail.gap2, kind) + ')' : '') +
+      '. Total ' + s + ' (middle gap not counted), ' + (s % 2 ? 'odd' : 'even') +
+      ' → <b>' + detail.score + '</b>';
+  }
+  function sixSummary(c) {
+    var six = c.six;
+    var es = six.ye.score + six.we.score + six.ce.score;
+    var cs = six.yc.score + six.wc.score + six.cc.score;
+    return { es: es, cs: cs, sum: es + cs, total: es + cs + c.K };
+  }
+  function revealHtml(c) {
+    var six = c.six, s = sixSummary(c);
+    var stages = [
+      ['Yellow edge permutation', permWalk(c.edges, 'e', six.ye, 'yellow')],
+      ['Edge colour parity', colorWalk(c.edges, 'e', six.ce)],
+      ['White edge permutation', permWalk(c.edges, 'e', six.we, 'white')],
+      ['Yellow corner permutation', permWalk(c.corners, 'c', six.yc, 'yellow')],
+      ['Corner colour parity', colorWalk(c.corners, 'c', six.cc)],
+      ['White corner permutation', permWalk(c.corners, 'c', six.wc, 'white')]
+    ];
+    var html = '<div class="cspq-reveal-title">' + c.name +
+      (c.K ? ' <span class="cspq-flip-badge">flip +1</span>' : '') + '</div>';
+    stages.forEach(function (st) {
+      html += '<div class="cspq-stage"><span class="cspq-stage-name">' + st[0] +
+        '</span><br>' + st[1] + '</div>';
+    });
+    html += '<div class="cspq-total-line">Edge row ' + s.es + ' + corner row ' + s.cs + ' = ' + s.sum +
+      (c.K ? ', flip marker +1' : ', no flip marker') + '. Total ' + s.total + ', ' +
+      (s.total % 2 ? 'odd' : 'even') + ' → <b>' + c.parity + '</b></div>';
+    if (c.alg) {
+      html += '<div class="cspq-alg-label">' + c.parity + ' algorithm</div>' +
+        '<div class="cspq-alg">' + c.alg + '</div>' +
+        '<div class="cspq-alg-note">Ends in cube shape with parity fixed.</div>';
+    } else {
+      html += '<div class="cspq-alg-note">Already cube shape and Even — no algorithm needed.</div>';
+    }
+    return html;
+  }
+
+  /* --- round state --- */
+  var queue = [];        /* specs: {name, parity} retries; null = fresh random */
+  var done = 0, totalQ = 0, streak = 0, bestStreak = 0;
+  var xp = 0, rightCount = 0, answeredCount = 0, timeSum = 0;
+  var current = null, answered = false;
+  var timerStart = 0, timerInt = null, elapsed = 0, panelActive = false;
+
+  function stopClock() { if (timerInt) { clearInterval(timerInt); timerInt = null; } }
+  function startClock() {
+    stopClock();
+    timerStart = performance.now() - elapsed * 1000;
+    timerInt = setInterval(function () {
+      elapsed = (performance.now() - timerStart) / 1000;
+      $('cspq-clock').textContent = elapsed.toFixed(1) + 's';
+    }, 50);
+  }
+  function show(screen) {
+    ['start', 'quiz', 'victory'].forEach(function (s) {
+      $('cspq-' + s).style.display = s === screen ? '' : 'none';
+    });
+    if (screen !== 'quiz') hideFeedback();
+  }
+  function hideFeedback() { $('cspq-feedback').className = 'cspq-feedback'; }
+  function renderProgress() {
+    $('cspq-progress-fill').style.width =
+      (totalQ ? Math.round(100 * done / totalQ) : 0) + '%';
+    $('cspq-streak').textContent = streak;
+  }
+
+  function nextQuestion() {
+    if (done >= totalQ) { finishRound(); return; }
+    var spec = queue.length ? queue.shift() : null;
+    var c = generateCase(spec
+      ? { fixedName: spec.name, parity: spec.parity, maxAttempts: 60000 }
+      : { selected: selectedNames(), parity: parityChoice, maxAttempts: 60000 });
+    if (!c && spec) { /* retry generation failed: fall back to any selected */
+      c = generateCase({ selected: selectedNames(), parity: parityChoice, maxAttempts: 60000 });
+    }
+    if (!c) {
+      show('start');
+      $('cspq-selcount').textContent = 'No match in 60000 tries — the selected families are too narrow. Widen the selection.';
+      return;
+    }
+    current = c; answered = false; elapsed = 0;
+    $('cspq-shape-tag').textContent = showName ? c.name : 'This shape';
+    $('cspq-scramble').textContent = c.scramble;
+    var alignText = 'Align: turn (' + c.alignA + ', ' + c.alignB + ')';
+    if (c.mirrored) alignText += ', shape is upside down — flip it over';
+    alignText += '. The red line is the front slice.';
+    $('cspq-align').textContent = alignText;
+    $('cspq-diagram').innerHTML = diagramSvg(c.pos, showNum);
+    $('cspq-reveal').style.display = 'none';
+    $('cspq-reveal').innerHTML = '';
+    ['even', 'odd'].forEach(function (k) {
+      var b = $('cspq-ans-' + k);
+      b.disabled = false;
+      b.className = 'cspq-answer';
+    });
+    hideFeedback();
+    renderProgress();
+    $('cspq-clock').textContent = '0.0s';
+    if (panelActive) startClock();
+  }
+
+  function answer(parity) {
+    if (!current || answered) return;
+    answered = true;
+    stopClock();
+    elapsed = timerStart ? (performance.now() - timerStart) / 1000 : elapsed;
+    $('cspq-clock').textContent = elapsed.toFixed(1) + 's';
+    var right = parity === current.parity;
+    answeredCount++;
+    timeSum += elapsed;
+    life.attempts++;
+    life.totalTime += elapsed;
+    var gained = 0;
+    if (right) {
+      rightCount++;
+      streak++;
+      if (streak > bestStreak) bestStreak = streak;
+      if (streak > life.bestStreak) life.bestStreak = streak;
+      gained = 10 + Math.max(0, 10 - Math.floor(elapsed / 3));
+      xp += gained;
+      life.correct++;
+    } else {
+      streak = 0;
+      queue.push({ name: current.name, parity: current.parity });
+      totalQ++; /* wrong shape returns at the end of the round */
+    }
+    saveLife();
+    done++;
+    renderProgress();
+    var rightBtn = $('cspq-ans-' + (current.parity === 'Even' ? 'even' : 'odd'));
+    var wrongBtn = $('cspq-ans-' + (current.parity === 'Even' ? 'odd' : 'even'));
+    rightBtn.className = 'cspq-answer cspq-right';
+    if (!right) wrongBtn.className = 'cspq-answer cspq-wrong';
+    rightBtn.disabled = true; wrongBtn.disabled = true;
+
+    var s = sixSummary(current);
+    var counts = 'Edge row ' + s.es + ' + corner row ' + s.cs +
+      (current.K ? ' + flip 1' : '') + ' = ' + s.total + ' → ' + current.parity;
+    $('cspq-fb-icon').textContent = right ? '✓' : '✕';
+    $('cspq-fb-msg').innerHTML =
+      '<b>' + (right ? 'Correct! ' : 'It is ' + current.parity + '. ') + '</b> ' +
+      current.name + ' · ' + counts + ' · ' + elapsed.toFixed(1) + 's' +
+      (right ? ' · +' + gained + ' XP' + (streak >= 3 ? ' · 🔥 ' + streak + ' streak' : '')
+             : ' · this shape returns at the end of the round') +
+      '<br><button class="cspq-detail-btn" id="cspq-detail-btn">Show the six counts</button>';
+    $('cspq-feedback').className = 'cspq-feedback show ' + (right ? 'good' : 'bad');
+    $('cspq-detail-btn').addEventListener('click', function () {
+      var r = $('cspq-reveal');
+      if (r.style.display === 'none') {
+        r.innerHTML = revealHtml(current);
+        r.style.display = '';
+        if (r.scrollIntoView) r.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else {
+        r.style.display = 'none';
+      }
+    });
+    $('cspq-next').textContent = done >= totalQ ? 'See results' : 'Continue';
+  }
+
+  function finishRound() {
+    stopClock();
+    life.rounds++;
+    saveLife();
+    renderLife();
+    var acc = answeredCount ? Math.round(100 * rightCount / answeredCount) : 0;
+    var avg = answeredCount ? timeSum / answeredCount : 0;
+    $('cspq-vsub').textContent = 'SQ-1 CSP · ' + answeredCount + ' questions (incl. retries)';
+    $('cspq-v-xp').textContent = xp;
+    $('cspq-v-acc').textContent = acc + '%';
+    $('cspq-v-avg').textContent = avg.toFixed(1) + 's';
+    $('cspq-v-streak').textContent = bestStreak;
+    show('victory');
+    var host = $('cspq-victory');
+    host.querySelectorAll('.cspq-confetti').forEach(function (n) { n.remove(); });
+    var colors = ['#58cc02', '#1cb0f6', '#ffd500', '#ff9600', '#ff4b4b'];
+    for (var i = 0; i < 42; i++) {
+      var p = document.createElement('span');
+      p.className = 'cspq-confetti';
+      p.style.left = (Math.random() * 100) + '%';
+      p.style.background = colors[i % colors.length];
+      p.style.animationDelay = (Math.random() * 0.7) + 's';
+      host.appendChild(p);
+    }
+  }
+
+  function startRound() {
+    if (selCount() === 0) return;
+    queue = []; done = 0; totalQ = roundLen;
+    streak = 0; bestStreak = 0; xp = 0;
+    rightCount = 0; answeredCount = 0; timeSum = 0;
+    show('quiz');
+    nextQuestion();
+  }
+
+  /* --- start-screen wiring --- */
+  function buildFamilies() {
+    var host = $('cspq-families');
+    FAMILIES.forEach(function (fam, i) {
+      var b = document.createElement('button');
+      b.className = 'cspq-chip-fam' + (famOn[i] ? ' on' : '');
+      b.innerHTML = fam.label + '<small>' + fam.names.length + '</small>';
+      b.addEventListener('click', function () {
+        famOn[i] = !famOn[i];
+        b.className = 'cspq-chip-fam' + (famOn[i] ? ' on' : '');
+        updateSel();
+      });
+      host.appendChild(b);
+    });
+    updateSel();
+  }
+  function refreshFamilyChips() {
+    Array.prototype.forEach.call($('cspq-families').children, function (b, i) {
+      b.className = 'cspq-chip-fam' + (famOn[i] ? ' on' : '');
+    });
+    updateSel();
+  }
+  function updateSel() {
+    var n = selCount();
+    $('cspq-selcount').textContent = 'Selected ' + n + ' / ' + Object.keys(PAIRS).length + ' shape pairs';
+    $('cspq-start-btn').disabled = n === 0;
+  }
+  function wireSeg(id, fn) {
+    Array.prototype.forEach.call($(id).children, function (b) {
+      b.addEventListener('click', function () {
+        Array.prototype.forEach.call($(id).children, function (x) {
+          x.classList.remove('on');
+        });
+        b.classList.add('on');
+        fn(b.getAttribute('data-v'));
+      });
+    });
+  }
+
+  var inited = false;
+  function init() {
+    if (inited) return;
+    inited = true;
+    buildFamilies();
+    renderLife();
+    $('cspq-preset-learned').addEventListener('click', function () {
+      famOn = FAMILIES.map(function (f) { return /^(Square|Kite|Star)/.test(f.label); });
+      refreshFamilyChips();
+    });
+    $('cspq-preset-all').addEventListener('click', function () {
+      famOn = FAMILIES.map(function () { return true; });
+      refreshFamilyChips();
+    });
+    $('cspq-preset-none').addEventListener('click', function () {
+      famOn = FAMILIES.map(function () { return false; });
+      refreshFamilyChips();
+    });
+    wireSeg('cspq-parity-seg', function (v) { parityChoice = v; });
+    wireSeg('cspq-len-seg', function (v) { roundLen = parseInt(v, 10); });
+    wireSeg('cspq-hint-seg', function (v) { showName = v === 'name'; });
+    wireSeg('cspq-num-seg', function (v) { showNum = v === 'on'; });
+    $('cspq-start-btn').addEventListener('click', startRound);
+    $('cspq-ans-even').addEventListener('click', function () { answer('Even'); });
+    $('cspq-ans-odd').addEventListener('click', function () { answer('Odd'); });
+    $('cspq-next').addEventListener('click', nextQuestion);
+    $('cspq-quit').addEventListener('click', function () {
+      stopClock(); current = null; show('start');
+    });
+    $('cspq-again').addEventListener('click', startRound);
+    $('cspq-change').addEventListener('click', function () { show('start'); });
+    document.addEventListener('keydown', function (e) {
+      if (!panelActive || $('cspq-quiz').style.display === 'none') return;
+      if (!answered && (e.key === 'e' || e.key === 'E')) answer('Even');
+      else if (!answered && (e.key === 'o' || e.key === 'O')) answer('Odd');
+      else if (answered && e.key === 'Enter') nextQuestion();
+    });
+  }
+
+  window.__cspPanel = {
+    activate: function () {
+      panelActive = true;
+      init();
+      if (current && !answered && $('cspq-quiz').style.display !== 'none') startClock();
+    },
+    deactivate: function () {
+      panelActive = false;
+      if (timerInt && timerStart) elapsed = (performance.now() - timerStart) / 1000;
+      stopClock();
+      hideFeedback();
+    }
+  };
+})();
+
+if (document.body.classList.contains("csp-mode") && window.__cspPanel) window.__cspPanel.activate();
+</script>
+<style>
+#cp-menu-btn{position:fixed;top:10px;left:10px;z-index:60;width:44px;height:44px;border-radius:10px;border:1px solid #ccc;background:#fff;font-size:20px;cursor:pointer}
+#cp-drawer{position:fixed;top:0;left:0;bottom:0;width:min(320px,86vw);background:#fff;z-index:61;box-shadow:2px 0 18px rgba(0,0,0,.25);transform:translateX(-105%);transition:transform .22s;overflow:auto;padding:18px}
+#cp-drawer.open{transform:none}
+#cp-drawer h2{font-size:15px;margin:18px 0 6px;color:#555;text-transform:uppercase;letter-spacing:.06em}
+#cp-drawer a{display:block;padding:9px 6px;color:#111;text-decoration:none;border-radius:8px;font-weight:600}
+#cp-drawer a:hover{background:#eef4ff}
+#cp-drawer .sub{font-weight:400;color:#666;font-size:13px}
+#cp-scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:60;display:none}
+#trainer-panel{display:none;max-width:980px;margin:10px auto;padding:0 10px}
+#trainer-panel iframe{width:100%;height:78vh;border:1px solid #ddd;border-radius:12px;background:#fff}
+#trainer-panel .bar2{display:flex;justify-content:space-between;align-items:center;padding:8px 2px;font-weight:700}
+</style>
+<button id="cp-menu-btn" aria-label="Menu" aria-expanded="false">&#9776;</button>
+<div id="cp-scrim"></div>
+<nav id="cp-drawer" aria-label="Site menu">
+  <div style="font-size:20px;font-weight:800">Cubing Pro</div>
+  <h2>Learn</h2>
+  <a href="/3x3x3/beginner">Learn 3x3 <span class="sub">beginner tutorial</span></a>
+  <a href="/2x2x2/beginner">Learn 2x2 <span class="sub">Ortega</span></a>
+  <a href="/4x4x4/beginner">Learn 4x4</a>
+  <a href="/3x3x3/2look">2-Look OLL/PLL</a>
+  <a href="/quiz">Quiz Tutorials</a>
+  <h2>Algorithms</h2>
+  <a href="/fto/algorithms">FTO Algorithms <span class="sub">PF / TCP / 1L3T</span></a>
+  <a href="/fto/notation">FTO Notation</a>
+  <a href="/sq1/csp">Square-1 CSP</a>
+  <h2>Trainers</h2>
+  <a href="#" data-trainer="sq1csp">SQ-1 CSP Trainer</a>
+  <a href="#" data-trainer="fto1l3t">FTO 1L3T X Trainer</a>
+  <h2>Timer</h2>
+  <a href="#" data-trainer="">Cube Timer</a>
+</nav>
+<section id="trainer-panel" aria-label="Trainer">
+  <div class="bar2"><span id="trainer-title"></span><a id="trainer-open" href="#" target="_blank" rel="noopener">Open full page</a></div>
+  <iframe id="trainer-frame" title="Trainer"></iframe>
+</section>
+<script>
+(function(){
+  var TRAINERS = {
+    fto1l3t:{label:"FTO 1L3T X Trainer", url:"/fto/1l3t-x-trainer/"}
+  };
+  var sel=document.getElementById("event");
+  // group existing options: Timer events / Trainers (csTimer-style)
+  var timerGroup=document.createElement("optgroup"); timerGroup.label="Timer";
+  var trainerGroup=document.createElement("optgroup"); trainerGroup.label="Trainers";
+  var curVal=sel.value;
+  var opts=[].slice.call(sel.options);
+  opts.forEach(function(o){ (o.value==="sq1csp"?trainerGroup:timerGroup).appendChild(o); });
+  Object.keys(TRAINERS).forEach(function(k){
+    var o=document.createElement("option"); o.value="trainer:"+k;
+    o.textContent=TRAINERS[k].label; trainerGroup.appendChild(o);
+  });
+  sel.appendChild(timerGroup); sel.appendChild(trainerGroup);
+  sel.value=curVal;  // moving options into optgroups resets selection
+  var panel=document.getElementById("trainer-panel"),
+      frame=document.getElementById("trainer-frame"),
+      pad=document.getElementById("pad");
+  function showTrainer(k){
+    if(!k){ panel.style.display="none"; frame.removeAttribute("src"); return; }
+    var t=TRAINERS[k];
+    document.getElementById("trainer-title").textContent=t.label;
+    document.getElementById("trainer-open").href=t.url;
+    if(frame.getAttribute("src")!==t.url) frame.src=t.url;  // lazy load
+    panel.style.display="block";
+  }
+  sel.addEventListener("change",function(){
+    var v=sel.value;
+    if(v.indexOf("trainer:")===0){
+      showTrainer(v.slice(8));
+      if(pad) pad.style.display="none";
+    } else {
+      showTrainer("");
+      if(pad && v!=="sq1csp") pad.style.display="";
+    }
+  });
+  var btn=document.getElementById("cp-menu-btn"), drawer=document.getElementById("cp-drawer"),
+      scrim=document.getElementById("cp-scrim");
+  function setOpen(open){
+    drawer.classList.toggle("open",open);
+    scrim.style.display=open?"block":"none";
+    btn.setAttribute("aria-expanded",open?"true":"false");
+  }
+  btn.addEventListener("click",function(){ setOpen(!drawer.classList.contains("open")); });
+  scrim.addEventListener("click",function(){ setOpen(false); });
+  drawer.addEventListener("click",function(e){
+    var a=e.target.closest("[data-trainer]"); if(!a) return;
+    e.preventDefault(); setOpen(false);
+    var k=a.getAttribute("data-trainer");
+    sel.value = k==="" ? "333" : (k==="sq1csp" ? "sq1csp" : "trainer:"+k);
+    sel.dispatchEvent(new Event("change"));
+  });
+})();
+</script>
+</body></html>
