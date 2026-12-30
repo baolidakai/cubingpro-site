@@ -70,7 +70,7 @@ code{background:#f2f2f2;padding:1px 5px;border-radius:4px}
     };
   })();
 </script>
-</head><body><nav style="max-width:900px;margin:0 auto;padding:10px 20px 0;font-size:14px"><a href="../../">Cubing Pro</a> · <a href="../../quiz/">闯关总览</a> · <a href="../dr_htr_trainer/">FMC DR HTR Trainer</a></nav><main>
+</head><body><nav style="max-width:900px;margin:0 auto;padding:10px 20px 0;font-size:14px"><a href="../../">Cubing Pro</a> · · <a href="../dr_htr_trainer/">FMC DR HTR Trainer</a></nav><main>
 <h1>FMC 闯关</h1>
 <p class="sub">FMC = Fewest Moves Challenge：一个打乱、一个小时，写下你能找到的最短解法。这里用 DR 路线闯关：EO → RZP → DR → HTR → 收尾。一关只做一件事，过关自动进下一关。</p>
 <p class="note">配色：白上、黄下、绿前。展开图：中间一行是左、前、右、后，上面是顶，下面是底。红圈 = 坏棱，橙圈 = 坏角（定义见各关）。每关打乱和最优步数都用 nissy 求解器验证过；提示来自求解器的最优解。</p>
@@ -253,4 +253,5 @@ st=applyMove(st,inv);draw();};
 $('resetbtn').onclick=()=>loadLevel(cur);
 $('nextbtn').onclick=()=>{clearTimeout(autoTimer);loadLevel(cur+1);};
 loadLevel(Math.min(unlocked,L.length-1));
-</script></body></html>
+</script><script src="/static/js/global-lang.js" defer></script>
+</body></html>
