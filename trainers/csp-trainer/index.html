@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SQ-1 CSP Trainer · Cubing Pro</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+ color:#222;background:#eef1f6;touch-action:manipulation}
+button{font-family:inherit;touch-action:manipulation;cursor:pointer}
+header{display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+ background:#fff;border-bottom:1px solid #ddd;padding:10px 14px}
+header h1{font-size:19px;margin:0 auto 0 0}
+.tgl,.linkbtn{border:2px solid #ddd;background:#fff;border-radius:999px;
+ padding:8px 13px;font-size:14px;font-weight:700;color:#333;text-decoration:none}
+.tgl.on{border-color:#1cb0f6;background:#ddf4ff;color:#1899d6}
+#scramblebar{background:#fff;border-bottom:1px solid #ddd;text-align:center;
+ padding:14px 16px 10px}
+#scramble{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(19px,3.4vw,27px);
+ font-weight:700;line-height:1.5;word-break:break-word}
+#align{color:#666;font-size:14px;margin-top:4px}
+main{display:flex;gap:14px;max-width:1180px;margin:0 auto;padding:14px;align-items:flex-start}
+#panel{width:300px;flex:0 0 300px;background:#fff;border:1px solid #ddd;
+ border-radius:14px;padding:14px}
+#panel h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#888;margin:14px 0 8px}
+#panel h2:first-child{margin-top:0}
+.presets{display:flex;gap:6px;flex-wrap:wrap}
+.preset{border:2px solid #b8e7fd;background:#ddf4ff;color:#1899d6;border-radius:999px;
+ padding:7px 11px;font-size:13.5px;font-weight:700}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:2px solid #e5e5e5;background:#fff;border-radius:999px;padding:7px 11px;
+ font-size:14px;font-weight:700}
+.chip small{color:#999;margin-left:4px}
+.chip.on{border-color:#1cb0f6;background:#ddf4ff;color:#1899d6}
+#selcount{color:#777;font-size:13.5px;margin-top:8px}
+.seg{display:flex;border:2px solid #e5e5e5;border-radius:12px;overflow:hidden}
+.seg button{flex:1;border:0;background:#fff;padding:10px 4px;font-weight:700;color:#777}
+.seg button.on{background:#ddf4ff;color:#1899d6}
+#stage{flex:1;min-width:0}
+#pad{background:#fff;border:1px solid #ddd;border-radius:14px;text-align:center;
+ padding:26px 16px 18px;user-select:none;-webkit-user-select:none;touch-action:none}
+#clock{font-size:clamp(72px,15vw,150px);font-weight:800;line-height:1;
+ font-variant-numeric:tabular-nums}
+#clock.ready{color:#58cc02}
+#padhint{color:#999;font-size:14px;margin-top:10px}
+body.noclock #pad{display:none}
+.stats{display:flex;gap:18px;justify-content:center;margin-top:14px;color:#555;font-size:15px}
+.stats b{color:#222}
+#list{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.tchip{background:#fff;border:1px solid #ddd;border-radius:999px;padding:5px 6px 5px 11px;
+ font-variant-numeric:tabular-nums;font-weight:600}
+.tchip button{border:0;background:none;color:#c00;font-size:16px;padding:0 5px}
+.row{display:flex;gap:8px;margin-top:14px}
+.row button{flex:1;border-radius:12px;padding:14px;font-size:16px;font-weight:800}
+#newscr{border:0;background:#58cc02;color:#fff;box-shadow:0 4px 0 #46a302}
+#newscr:disabled{background:#ddd;box-shadow:none;color:#999}
+#reveal{border:2px solid #ddd;background:#fff;color:#1899d6}
+#clear{flex:0 0 110px;border:2px solid #ddd;background:#fff;color:#c00}
+#diagram{background:#fff;border:1px solid #ddd;border-radius:14px;margin-top:14px;padding:8px}
+#diagram svg{width:100%;height:auto;display:block}
+#answer{background:#fff;border:1px solid #ddd;border-radius:14px;padding:16px;margin-top:14px;line-height:1.6}
+#answer .rt{font-size:20px;font-weight:900}
+#answer .alg{font-family:ui-monospace,Menlo,monospace;font-size:18px;font-weight:800;
+ background:#f7f7f7;border-radius:10px;padding:10px 12px;margin-top:8px;line-height:1.6}
+.counts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.counts span{border:2px solid #e5e5e5;border-radius:10px;padding:5px 9px;font-size:13.5px;font-weight:700}
+.note{color:#777;font-size:13.5px;margin-top:6px}
+#paneltoggle{display:none}
+@media(max-width:820px){
+ main{flex-direction:column;padding:10px}
+ #stage{width:100%;order:1}
+ #panel{width:100%;flex:none;order:2;display:none}
+ body.panelopen #panel{display:block}
+ #paneltoggle{display:inline-block}
+}
+</style></head><body>
+<header>
+ <button class="tgl" id="paneltoggle">Cases</button>
+ <h1>SQ-1 CSP Trainer</h1><a class="linkbtn" href="/trainers/">← Trainers</a><a class="linkbtn" href="/">Timer</a>
+ <button class="tgl" id="expose" aria-pressed="false">Expose CSP count</button>
+ <button class="tgl" id="showclock" aria-pressed="true">Show clock</button>
+ <a class="linkbtn" target="_blank" rel="noopener"
+  href="https://docs.google.com/spreadsheets/d/1SvFjP5UiiJYJ4Wls341NmP_PKEd2skFyMXHm6Qsk2go/edit?usp=drivesdk">CSP spreadsheet ↗</a>
+</header>
+<div id="scramblebar"><div id="scramble">Generating…</div><div id="align"></div></div>
+<main>
+ <aside id="panel" aria-label="Case selection">
+  <h2>Select cases</h2>
+  <div class="presets">
+   <button class="preset" id="preset-starter">Starter: Square + Kite + Star</button>
+   <button class="preset" id="preset-all">All 92 pairs</button>
+   <button class="preset" id="preset-none">Clear</button>
+  </div>
+  <h2>Shape families</h2>
+  <div class="chips" id="families"></div>
+  <div id="selcount"></div>
+  <h2>Parity</h2>
+  <div class="seg" id="parity">
+   <button data-v="Random" class="on">Random</button>
+   <button data-v="Even">Even</button>
+   <button data-v="Odd">Odd</button>
+  </div>
+ </aside>
+ <section id="stage">
+  <div id="pad"><div id="clock">0.000</div>
+   <div id="padhint">Hold, release to start · press anywhere to stop</div>
+   <div class="stats"><span>ao5 <b id="ao5">—</b></span>
+    <span>best <b id="best">—</b></span><span>solves <b id="count">0</b></span></div>
+   <div id="list"></div>
+  </div>
+  <div class="row"><button id="newscr">New scramble</button>
+   <button id="reveal">Reveal alg</button><button id="clear">Clear</button></div>
+  <div id="answer" hidden></div>
+  <div id="diagram"></div>
+ </section>
+</main>
+<script>
+
+
+var CSP_PAIR_DATA = [{"name": "Kite / Kite", "diagram": "CcECcEECcECcECcECcCcECcE", "diagramF": "ECcECcCcECcECcECcEECcECc", "Even": "0,6 /", "Odd": "-3,3 / -2,-1 / 2,-2 / -2,2 / -1,-2 / -3,-3 /"}, {"name": "Left Fist / Right Fist", "diagram": "CcECcECcEECcECcECcCcEECc", "diagramF": "CcEECcCcECcECcEECcECcECc", "Even": "0,3 / 0,3 /", "Odd": "-2,-4 / 2,-2 / -2,2 / -4,1 / 3,0 /"}, {"name": "Barrel / Barrel", "diagram": "CcEECcCcEECcCcEECcCcEECc", "diagramF": "CcEECcCcEECcCcEECcCcEECc", "Even": "-3,0 / -3,-3 /", "Odd": "-2,2 / 2,-2 / -2,2 / -1,-2 / -3,-3 /"}, {"name": "Scallop / Kite", "diagram": "EECcCcCcCcEEECcECcCcECcE", "diagramF": "ECcECcCcECcEEECcCcCcCcEE", "Even": "/ -1,-2 / -3,0 /", "Odd": "2,0 / 2,-2 / 2,0 / -2,-1 / -3,0 / -1,1"}, {"name": "Scallop / Scallop", "diagram": "EECcCcCcCcEEEECcCcCcCcEE", "diagramF": "EECcCcCcCcEEEECcCcCcCcEE", "Even": "/ -1,-2 / -3,-3 /", "Odd": "2,-2 / -2,2 / -1,-2 / -3,-3 /"}, {"name": "Shield / Shield", "diagram": "EECcCcCcEECcEECcCcCcEECc", "diagramF": "CcEECcCcCcEECcEECcCcCcEE", "Even": "4,-2 / -4,2 / -1,0 / -3,-3 /", "Odd": "/ -1,0 / -3,-3 /"}, {"name": "Left Pawn / Right Pawn", "diagram": "ECcECcCcCcEEEECcCcCcECcE", "diagramF": "ECcECcCcCcEEEECcCcCcECcE", "Even": "/ -4,1 / 3,0 /", "Odd": "2,-2 / -2,2 / -4,1 / 3,0 /"}, {"name": "Kite / Barrel", "diagram": "CcECcEECcECcCcEECcCcEECc", "diagramF": "CcEECcCcEECcCcECcEECcECc", "Even": "/ 0,3 / 0,3 /", "Odd": "/ 4,2 / -2,2 / -2,2 / 4,-1 / 0,-3 / -1,1"}, {"name": "Shield / Square", "diagram": "EECcCcCcEECcCcECcECcECcE", "diagramF": "ECcECcECcECcCcEECcCcCcEE", "Even": "0,1 / -1,0 / -3,0 /", "Odd": "0,1 / 0,-4 / -2,2 / -2,2 / 4,-1 / 0,-3 / -1,1"}, {"name": "Muffin / Muffin", "diagram": "CcCcEEECcCcEECcCcECcCcEE", "diagramF": "EECcCcECcCcEECcCcEEECcCc", "Even": "6,0 / 1,0 / 2,-2 / -2,2 / -1,-2 / -3,-3 /", "Odd": "6,0 / 0,-2 / -3,-3 /"}, {"name": "Muffin / Square", "diagram": "CcCcEEECcCcECcECcECcECcE", "diagramF": "ECcECcECcECcECcCcEEECcCc", "Even": "1,1 / 5,0 / -2,2 / 2,-2 / 4,-1 / -3,0 / -1,1", "Odd": "/ -2,0 / -3,0 / -1,1"}, {"name": "Left 4-2 / Paired Edges", "diagram": "EEEECcEECcCcEECcCcCcCcCc", "diagramF": "CcCcCcCcCcEECcCcEECcEEEE", "Even": "0,-2 / -2,0 / -1,-2 / -3,-3 /", "Odd": "-2,-4 / 2,-2 / 0,-1 / 3,3 /"}, {"name": "Right 4-2 / Paired Edges", "diagram": "CcEEEECcCcEEEECcCcCcCcCc", "diagramF": "CcCcCcCcCcEEEECcCcEEEECc", "Even": "2,-4 / -2,2 / 0,1 / 3,3 /", "Odd": "0,6 / 2,0 / -2,-1 / 3,3 /"}, {"name": "4-1-1 / Paired Edges", "diagram": "ECcEEEECcECcCcCcCcCcCcEE", "diagramF": "EECcCcCcCcCcCcECcEEEECcE", "Even": "2,2 / 0,4 / 4,-1 / -3,0 / -1,1", "Odd": "/ -4,0 / -1,4 / -3,0 /"}, {"name": "6 / Paired Edges", "diagram": "CcEEEEEECcCcEECcCcCcCcCc", "diagramF": "CcCcCcCcCcEECcCcEEEEEECc", "Even": "2,0 / 0,4 / -2,-1 / 3,3 /", "Odd": "0,-2 / -4,0 / -1,-2 / -3,-3 /"}, {"name": "Left 5-1 / Paired Edges", "diagram": "CcEEEEECcECcEECcCcCcCcCc", "diagramF": "CcCcCcCcCcEECcECcEEEEECc", "Even": "3,2 / 3,-2 / 2,1 / 0,3 /", "Odd": "3,2 / 3,0 / 2,-2 / 0,2 / -2,-1 / 0,-3 / -1,1"}, {"name": "Right 5-1 / Paired Edges", "diagram": "CcECcEEEEECcEECcCcCcCcCc", "diagramF": "CcCcCcCcCcEECcEEEEECcECc", "Even": "3,2 / -3,0 / -2,2 / 0,-2 / 2,1 / 0,3 /", "Odd": "3,2 / -3,2 / -2,-1 / 0,-3 / -1,1"}, {"name": "4-1-1 / Perpendicular Edges", "diagram": "ECcEEEECcECcECcECcCcCcCc", "diagramF": "CcCcCcCcECcECcECcEEEECcE", "Even": "3,2 / 0,-2 / 2,1 / 0,3 /", "Odd": "5,0 / 0,2 / -2,-1 / 0,-3 / -1,1"}, {"name": "Left 5-1 / Perpendicular Edges", "diagram": "CcEEEEECcECcECcECcCcCcCc", "diagramF": "CcCcCcCcECcECcECcEEEEECc", "Even": "0,2 / -2,-4 / -2,0 / -1,-2 / -3,0 /", "Odd": "0,-4 / -4,0 / -1,-2 / -3,0 /"}, {"name": "Right 5-1 / Perpendicular Edges", "diagram": "CcECcEEEEECcECcECcCcCcCc", "diagramF": "CcCcCcCcECcECcEEEEECcECc", "Even": "/ 0,4 / -2,-1 / 0,-3 / -1,1", "Odd": "6,0 / 2,4 / 2,0 / -2,-1 / -3,0 / -1,1"}, {"name": "3-3 / Perpendicular Edges", "diagram": "EECcCcEEECcEECcECcCcCcCc", "diagramF": "CcCcCcCcECcEECcEEECcCcEE", "Even": "0,2 / 0,-2 / -1,4 / -3,0 /", "Odd": "-2,0 / 0,2 / 4,-1 / 0,-3 / -1,1"}, {"name": "3-1-2 / Perpendicular Edges", "diagram": "CcEECcEEECcEECcECcCcCcCc", "diagramF": "CcCcCcCcECcEECcEEECcEECc", "Even": "4,0 / 0,2 / 0,-1 / 0,-3 / -1,1", "Odd": "-2,2 / 0,-4 / -2,0 / 0,1 / 3,0 /"}, {"name": "3-2-1 / Perpendicular Edges", "diagram": "EEECcEECcECcECcECcCcCcCc", "diagramF": "CcCcCcCcECcECcECcEECcEEE", "Even": "-1,0 / 0,4 / 2,0 / 0,-1 / -3,0 / -1,1", "Odd": "-1,-4 / -2,0 / 0,1 / 3,0 /"}, {"name": "Scallop / Barrel", "diagram": "CcCcEEEECcCcCcEECcCcEECc", "diagramF": "CcEECcCcEECcCcCcEEEECcCc", "Even": "/ 4,0 / -1,0 / -3,-3 /", "Odd": "4,2 / -4,0 / 2,0 / -1,-2 / -3,-3 /"}, {"name": "Right Pawn / Left Fist", "diagram": "EECcCcCcECcECcEECcCcECcE", "diagramF": "ECcECcCcEECcECcECcCcCcEE", "Even": "/ 0,1 / -1,0 / -3,0 /", "Odd": "-2,-2 / 4,0 / -4,0 / 4,-1 / -3,0 / -1,1"}, {"name": "Left Pawn / Right Fist", "diagram": "ECcECcCcCcEEECcECcCcEECc", "diagramF": "CcEECcCcECcEEECcCcCcECcE", "Even": "/ -1,0 / 1,0 / 0,3 / -1,1", "Odd": "2,2 / 0,-4 / 4,0 / 4,-1 / 0,-3 / -1,1"}, {"name": "Shield / Muffin", "diagram": "EECcCcCcEECcECcCcECcCcEE", "diagramF": "EECcCcECcCcECcEECcCcCcEE", "Even": "0,6 / 0,-3 / -1,-2 / -3,0 /", "Odd": "-2,1 / 4,0 / 2,0 / 0,-3 / -1,-2 / -3,0 /"}, {"name": "Left 4-2 / Parallel Edges", "diagram": "EEEECcEECcCcECcCcECcCcCc", "diagramF": "CcCcCcECcCcECcCcEECcEEEE", "Even": "/ 0,-4 / -2,3 / -1,-2 / -3,0 /", "Odd": "-4,0 / 3,2 / -2,-1 / 0,-3 / -1,1"}, {"name": "Right 4-2 / Parallel Edges", "diagram": "CcEEEECcCcEEECcCcECcCcCc", "diagramF": "CcCcCcECcCcEEECcCcEEEECc", "Even": "4,0 / -3,-2 / 2,1 / 0,3 /", "Odd": "/ 0,4 / 2,-3 / -2,-1 / -3,0 / -1,1"}, {"name": "3-2-1 / Parallel Edges", "diagram": "EEECcEECcECcECcCcECcCcCc", "diagramF": "CcCcCcECcCcECcECcEECcEEE", "Even": "6,0 / 0,-2 / -1,0 / 3,1 / 0,3 /", "Odd": "3,0 / -1,4 / 2,0 / -2,-1 / 3,3 /"}, {"name": "2-2-2 / Paired Edges", "diagram": "EECcEECcEECcEECcCcCcCcCc", "diagramF": "CcCcCcCcCcEECcEECcEECcEE", "Even": "-2,0 / 0,2 / 0,-1 / 3,3 /", "Odd": "0,-2 / -2,0 / 0,1 / 3,3 /"}, {"name": "8 / Star", "diagram": "CcEEEEEEEECcCcCcCcCcCcCc", "diagramF": "CcCcCcCcCcCcCcEEEEEEEECc", "Even": "/ 2,4 / -2,-1 / 3,3 /", "Odd": "0,2 / 2,4 / -2,-1 / 3,3 /"}, {"name": "6-2 / Star", "diagram": "ECcEEEEEECcECcCcCcCcCcCc", "diagramF": "CcCcCcCcCcCcECcEEEEEECcE", "Even": "/ 2,4 / 4,-1 / -3,0 / -1,1", "Odd": "0,2 / 2,4 / 4,-1 / -3,0 / -1,1"}, {"name": "4-4 / Star", "diagram": "EECcEEEECcEECcCcCcCcCcCc", "diagramF": "CcCcCcCcCcCcEECcEEEECcEE", "Even": "/ -2,-2 / 0,1 / 3,3 /", "Odd": "0,2 / -2,-2 / 0,1 / 3,3 /"}, {"name": "3-3 / Paired Edges", "diagram": "EECcCcEEECcEEECcCcCcCcCc", "diagramF": "CcCcCcCcCcEEECcEEECcCcEE", "Even": "-1,0 / 0,-2 / 3,0 / 2,1 / 0,3 /", "Odd": "-1,4 / 0,2 / -3,0 / -2,-1 / 0,-3 / -1,1"}, {"name": "3-1-2 / Paired Edges", "diagram": "CcEECcEEECcEEECcCcCcCcCc", "diagramF": "CcCcCcCcCcEEECcEEECcEECc", "Even": "0,-2 / 0,-5 / 3,-2 / -2,-1 / 0,-3 / -1,1", "Odd": "-3,2 / 2,0 / 0,-2 / 0,1 / 0,3 /"}, {"name": "3-2-1 / Paired Edges", "diagram": "EEECcEECcECcEECcCcCcCcCc", "diagramF": "CcCcCcCcCcEECcECcEECcEEE", "Even": "0,2 / -2,0 / 0,2 / 0,-1 / 0,-3 / -1,1", "Odd": "3,0 / 5,0 / -3,2 / -2,-1 / 0,-3 / -1,1"}, {"name": "Scallop / Shield", "diagram": "EECcCcCcCcEEEECcCcCcEECc", "diagramF": "CcEECcCcCcEEEECcCcCcCcEE", "Even": "2,0 / 0,2 / -2,0 / -1,-2 / -3,-3 /", "Odd": "4,-4 / 0,-2 / 2,0 / -2,-1 / 3,3 /"}, {"name": "Scallop / Left Fist", "diagram": "EECcCcCcCcEECcEECcCcECcE", "diagramF": "ECcECcCcEECcEECcCcCcCcEE", "Even": "-2,-2 / 2,-3 / -2,3 / -2,-1 / -3,0 / -1,1", "Odd": "-4,0 / 0,3 / 2,-3 / -1,-2 / -3,0 /"}, {"name": "Scallop / Right Fist", "diagram": "EECcCcCcCcEEECcECcCcEECc", "diagramF": "CcEECcCcECcEEECcCcCcCcEE", "Even": "2,2 / 3,-2 / 2,-3 / -2,-1 / -3,0 / -1,1", "Odd": "4,0 / -3,0 / -2,3 / -1,-2 / -3,0 /"}, {"name": "Shield / Left Fist", "diagram": "EECcCcCcEECcCcEECcCcECcE", "diagramF": "ECcECcCcEECcCcEECcCcCcEE", "Even": "-2,3 / -2,-1 / 2,0 / -1,4 / -3,0 /", "Odd": "-2,3 / 0,1 / -2,0 / 4,-1 / 0,-3 / -1,1"}, {"name": "Shield / Right Fist", "diagram": "EECcCcCcEECcECcECcCcEECc", "diagramF": "CcEECcCcECcECcEECcCcCcEE", "Even": "-2,3 / 0,-1 / 2,0 / -1,4 / -3,0 /", "Odd": "-2,3 / 2,1 / -2,0 / 4,-1 / 0,-3 / -1,1"}, {"name": "Left 4-2 / Perpendicular Edges", "diagram": "EEEECcEECcCcECcECcCcCcCc", "diagramF": "CcCcCcCcECcECcCcEECcEEEE", "Even": "2,0 / 3,0 / 3,-2 / 2,1 / 0,3 /", "Odd": "0,2 / -3,2 / -3,2 / -2,-1 / 0,-3 / -1,1"}, {"name": "Right 4-2 / Perpendicular Edges", "diagram": "CcEEEECcCcEEECcECcCcCcCc", "diagramF": "CcCcCcCcECcEEECcCcEEEECc", "Even": "/ 3,-2 / 3,-2 / 2,1 / 0,3 /", "Odd": "-2,2 / -3,0 / -3,2 / -2,-1 / 0,-3 / -1,1"}, {"name": "6 / Perpendicular Edges", "diagram": "CcEEEEEECcCcECcECcCcCcCc", "diagramF": "CcCcCcCcECcECcCcEEEEEECc", "Even": "/ 3,2 / 3,-2 / 2,1 / 0,3 /", "Odd": "2,-4 / -2,-3 / -3,2 / 2,1 / 0,3 /"}, {"name": "Scallop / Right Pawn", "diagram": "EECcCcCcCcEEEECcCcCcECcE", "diagramF": "ECcECcCcCcEEEECcCcCcCcEE", "Even": "0,4 / -1,-2 / -3,2 / -2,-1 / 0,-3 / -1,1", "Odd": "-4,0 / 2,3 / 2,-3 / -1,-2 / -3,0 /"}, {"name": "Scallop / Left Pawn", "diagram": "EECcCcCcCcEEECcECcCcCcEE", "diagramF": "EECcCcCcECcEEECcCcCcCcEE", "Even": "0,-4 / 2,1 / 3,-2 / -2,-1 / 0,-3 / -1,1", "Odd": "4,0 / -3,-2 / -2,3 / -1,-2 / -3,0 /"}, {"name": "Scallop / Muffin", "diagram": "EECcCcCcCcEEECcCcECcCcEE", "diagramF": "EECcCcECcCcEEECcCcCcCcEE", "Even": "2,0 / 0,-2 / -2,3 / -1,-2 / -3,0 /", "Odd": "-2,1 / 2,0 / 2,-3 / -1,-2 / -3,0 /"}, {"name": "Left Pawn / Shield", "diagram": "ECcECcCcCcEEEECcCcCcEECc", "diagramF": "CcEECcCcCcEEEECcCcCcECcE", "Even": "2,-2 / 0,-2 / 1,0 / -2,3 / -1,-2 / -3,0 /", "Odd": "2,-4 / 1,0 / -2,3 / -1,-2 / -3,0 /"}, {"name": "Right Pawn / Shield", "diagram": "EECcCcCcECcEEECcCcCcEECc", "diagramF": "CcEECcCcCcEEECcECcCcCcEE", "Even": "4,0 / -1,0 / 2,-3 / -2,-1 / -3,0 / -1,1", "Odd": "4,-2 / 0,2 / -1,0 / 2,-3 / -2,-1 / -3,0 / -1,1"}, {"name": "Right Pawn / Right Fist", "diagram": "EECcCcCcECcEECcECcCcEECc", "diagramF": "CcEECcCcECcEECcECcCcCcEE", "Even": "-2,2 / 0,2 / -2,0 / 4,-1 / 0,-3 / -1,1", "Odd": "-2,2 / -2,0 / 2,0 / -1,4 / -3,0 /"}, {"name": "Left Pawn / Left Fist", "diagram": "ECcECcCcCcEECcEECcCcECcE", "diagramF": "ECcECcCcEECcEECcCcCcECcE", "Even": "2,-2 / -2,0 / 2,0 / 4,-1 / -3,0 / -1,1", "Odd": "2,-2 / 0,2 / -2,0 / -4,1 / 3,0 /"}, {"name": "Shield / Kite", "diagram": "EECcCcCcEECcECcECcCcECcE", "diagramF": "ECcECcCcECcECcEECcCcCcEE", "Even": "-2,0 / 2,0 / -2,0 / 1,0 / 3,0 / -1,1", "Odd": "4,0 / 0,-2 / 2,0 / 0,-1 / -3,0 / -1,1"}, {"name": "Shield / Barrel", "diagram": "EECcCcCcEECcCcEECcCcEECc", "diagramF": "CcEECcCcEECcCcEECcCcCcEE", "Even": "-2,2 / 0,2 / -2,0 / -2,-1 / 3,3 /", "Odd": "-2,-2 / 0,-2 / 2,0 / -1,-2 / -3,-3 /"}, {"name": "4-1-1 / Parallel Edges", "diagram": "ECcEEEECcECcECcCcECcCcCc", "diagramF": "CcCcCcECcCcECcECcEEEECcE", "Even": "-1,0 / 3,-2 / 0,4 / -2,-1 / 0,-3 / -1,1", "Odd": "-3,0 / -3,2 / 0,-4 / 2,1 / 0,3 /"}, {"name": "Right Pawn / Muffin", "diagram": "EECcCcCcECcEECcCcECcCcEE", "diagramF": "EECcCcECcCcEECcECcCcCcEE", "Even": "-2,1 / 2,1 / -2,2 / 1,0 / -3,-3 /", "Odd": "-2,1 / 0,-1 / 2,0 / -1,-2 / -3,-3 /"}, {"name": "Left Pawn / Muffin", "diagram": "ECcECcCcCcEEECcCcECcCcEE", "diagramF": "EECcCcECcCcEEECcCcCcECcE", "Even": "2,0 / 1,0 / -2,0 / -1,-2 / -3,-3 /", "Odd": "2,0 / -1,-2 / 2,-2 / 0,-1 / 3,3 /"}, {"name": "Right Pawn / Kite", "diagram": "EECcCcCcECcEECcECcCcECcE", "diagramF": "ECcECcCcECcEECcECcCcCcEE", "Even": "4,0 / -1,-2 / 2,0 / -2,-1 / -3,0 / -1,1", "Odd": "-2,0 / 0,1 / 2,0 / -1,0 / -3,0 /"}, {"name": "Left Pawn / Kite", "diagram": "ECcECcCcCcEEECcECcCcECcE", "diagramF": "ECcECcCcECcEEECcCcCcECcE", "Even": "-4,0 / 2,1 / -2,0 / -2,-1 / -3,0 / -1,1", "Odd": "2,0 / -1,0 / -2,0 / 0,1 / 3,0 /"}, {"name": "Right Pawn / Barrel", "diagram": "EECcCcCcECcECcEECcCcEECc", "diagramF": "CcEECcCcEECcECcECcCcCcEE", "Even": "0,2 / 2,0 / 3,-2 / 2,-3 / -2,-1 / -3,0 / -1,1", "Odd": "-2,-2 / 2,-1 / 2,-3 / -1,-2 / -3,0 /"}, {"name": "Left Pawn / Barrel", "diagram": "ECcECcCcCcEECcEECcCcEECc", "diagramF": "CcEECcCcEECcEECcCcCcECcE", "Even": "0,-2 / 0,-2 / -3,2 / 3,-2 / 2,1 / 0,3 /", "Odd": "2,2 / 1,-2 / -2,3 / -1,-2 / -3,0 /"}, {"name": "6 / Parallel Edges", "diagram": "CcEEEEEECcCcECcCcECcCcCc", "diagramF": "CcCcCcECcCcECcCcEEEEEECc", "Even": "-4,0 / 0,4 / -2,3 / -1,-2 / -3,0 /", "Odd": "/ 0,-4 / 2,-3 / -2,-1 / -3,0 / -1,1"}, {"name": "Left 5-1 / Parallel Edges", "diagram": "CcEEEEECcECcECcCcECcCcCc", "diagramF": "CcCcCcECcCcECcECcEEEEECc", "Even": "/ 3,0 / 0,4 / -2,-1 / 0,-3 / -1,1", "Odd": "-4,0 / -1,4 / 2,-2 / 0,-1 / 3,3 /"}, {"name": "Right 5-1 / Parallel Edges", "diagram": "CcECcEEEEECcECcCcECcCcCc", "diagramF": "CcCcCcECcCcECcEEEEECcECc", "Even": "-2,0 / 1,-4 / -2,2 / 0,1 / 3,3 /", "Odd": "6,0 / -3,0 / 0,-4 / 2,1 / 0,3 /"}, {"name": "3-3 / Parallel Edges", "diagram": "EECcCcEEECcEECcCcECcCcCc", "diagramF": "CcCcCcECcCcEECcEEECcCcEE", "Even": "-2,0 / 1,0 / -1,0 / 0,2 / -2,-1 / 3,3 /", "Odd": "/ -1,0 / 1,0 / 0,-2 / -1,-2 / -3,-3 /"}, {"name": "3-1-2 / Parallel Edges", "diagram": "CcEECcEEECcEECcCcECcCcCc", "diagramF": "CcCcCcECcCcEECcEEECcEECc", "Even": "6,0 / 1,-4 / -2,0 / -1,-2 / -3,-3 /", "Odd": "3,0 / 0,2 / 1,0 / -3,-1 / 0,-3 / -1,1"}, {"name": "Scallop / Square", "diagram": "EECcCcCcCcEECcECcECcECcE", "diagramF": "ECcECcECcECcEECcCcCcCcEE", "Even": "-2,0 / -2,0 / 2,0 / -1,-2 / -3,0 /", "Odd": "2,1 / 0,2 / -2,0 / -1,-2 / -3,0 /"}, {"name": "Right Pawn / Right Pawn", "diagram": "EECcCcCcECcEEECcCcCcECcE", "diagramF": "ECcECcCcCcEEECcECcCcCcEE", "Even": "-2,-2 / 0,1 / 2,2 / -1,0 / -3,-3 /", "Odd": "-2,-2 / 0,-1 / 2,2 / -1,-2 / -3,-3 /"}, {"name": "Left Pawn / Left Pawn", "diagram": "ECcECcCcCcEEECcECcCcCcEE", "diagramF": "EECcCcCcECcEEECcCcCcECcE", "Even": "2,2 / -1,0 / -2,-2 / 0,1 / 3,3 /", "Odd": "2,2 / 1,0 / -2,-2 / -1,-2 / -3,-3 /"}, {"name": "Right Pawn / Square", "diagram": "EECcCcCcECcECcECcECcECcE", "diagramF": "ECcECcECcECcECcECcCcCcEE", "Even": "-2,1 / 2,-3 / -2,0 / -2,-1 / -3,0 / -1,1", "Odd": "-2,1 / 0,-1 / 2,0 / -1,-2 / -3,0 /"}, {"name": "Left Pawn / Square", "diagram": "ECcECcCcCcEECcECcECcECcE", "diagramF": "ECcECcECcECcEECcCcCcECcE", "Even": "2,0 / 1,0 / -2,0 / -1,-2 / -3,0 /", "Odd": "2,0 / 3,-2 / 2,0 / -2,-1 / -3,0 / -1,1"}, {"name": "Muffin / Right Fist", "diagram": "CcCcEEECcCcEECcECcCcEECc", "diagramF": "CcEECcCcECcEECcCcEEECcCc", "Even": "1,0 / 0,4 / 1,2 / 0,-2 / -1,4 / -3,0 /", "Odd": "1,0 / 0,4 / -1,0 / 0,2 / 4,-1 / 0,-3 / -1,1"}, {"name": "Muffin / Left Fist", "diagram": "CcCcEEECcCcECcEECcCcECcE", "diagramF": "ECcECcCcEECcECcCcEEECcCc", "Even": "/ -4,0 / 1,0 / -2,0 / -4,1 / 3,0 /", "Odd": "/ -4,0 / -1,-2 / 2,0 / 4,-1 / -3,0 / -1,1"}, {"name": "Kite / Right Fist", "diagram": "CcECcEECcECcECcECcCcEECc", "diagramF": "CcEECcCcECcECcECcEECcECc", "Even": "0,2 / 0,2 / 3,-2 / 0,2 / -2,-1 / 0,-3 / -1,1", "Odd": "0,2 / 0,2 / 1,0 / 0,-2 / 2,1 / 0,3 /"}, {"name": "Kite / Left Fist", "diagram": "CcECcEECcECcCcEECcCcECcE", "diagramF": "ECcECcCcEECcCcECcEECcECc", "Even": "0,-2 / -2,0 / -3,2 / -2,0 / -1,-2 / -3,0 /", "Odd": "0,-2 / -2,0 / -1,0 / 2,0 / -2,-1 / -3,0 / -1,1"}, {"name": "Barrel / Right Fist", "diagram": "CcEECcCcEECcECcECcCcEECc", "diagramF": "CcEECcCcECcECcEECcCcEECc", "Even": "2,-3 / 0,2 / -2,-1 / -2,2 / -1,0 / -3,-3 /", "Odd": "2,-3 / 0,2 / 0,1 / 0,-2 / -2,-1 / 3,3 /"}, {"name": "Barrel / Left Fist", "diagram": "CcEECcCcEECcCcEECcCcECcE", "diagramF": "ECcECcCcEECcCcEECcCcEECc", "Even": "-2,-3 / 0,-2 / 2,1 / 2,-2 / 1,0 / -3,-3 /", "Odd": "-2,-3 / 0,-2 / 0,-1 / 0,2 / -1,-2 / -3,-3 /"}, {"name": "Right Fist / Right Fist", "diagram": "CcEECcECcECcECcECcCcEECc", "diagramF": "CcEECcCcECcECcECcECcEECc", "Even": "0,-4 / -4,0 / 2,0 / -2,0 / 1,0 / 3,0 / -1,1", "Odd": "2,6 / 2,0 / -2,0 / 2,0 / -1,0 / -3,0 /"}, {"name": "Left Fist / Left Fist", "diagram": "CcECcECcEECcCcEECcCcECcE", "diagramF": "ECcECcCcEECcCcEECcECcECc", "Even": "6,-2 / 4,0 / -2,0 / 2,0 / -1,0 / -3,0 /", "Odd": "4,0 / -2,0 / 2,0 / -2,0 / 1,0 / 3,0 / -1,1"}, {"name": "Muffin / Kite", "diagram": "CcCcEEECcCcEECcECcCcECcE", "diagramF": "ECcECcCcECcEECcCcEEECcCc", "Even": "0,3 / 2,1 / 0,-2 / 2,0 / -1,-2 / -3,-3 /", "Odd": "0,3 / 2,-1 / 0,2 / -2,0 / -2,-1 / 3,3 /"}, {"name": "Muffin / Barrel", "diagram": "CcCcEEECcCcECcEECcCcEECc", "diagramF": "CcEECcCcEECcECcCcEEECcCc", "Even": "0,-2 / 2,-1 / -2,0 / -2,3 / -2,-1 / -3,0 / -1,1", "Odd": "0,-2 / -2,0 / 0,2 / 2,-3 / -2,-1 / -3,0 / -1,1"}, {"name": "Left Fist / Square", "diagram": "CcECcECcEECcCcECcECcECcE", "diagramF": "ECcECcECcECcCcEECcECcECc", "Even": "-2,0 / 0,-2 / 0,1 / 0,2 / -1,0 / 0,-3 /", "Odd": "-2,0 / 0,4 / -1,-2 / 0,2 / -2,-1 / 0,-3 / -1,1"}, {"name": "Right Fist / Square", "diagram": "CcEECcECcECcCcECcECcECcE", "diagramF": "ECcECcECcECcCcECcECcEECc", "Even": "2,1 / -4,0 / 1,2 / -2,0 / -1,-2 / -3,0 /", "Odd": "2,1 / 2,0 / 0,-1 / -2,0 / 1,0 / 3,0 / -1,1"}, {"name": "7-1 / Star", "diagram": "ECcEEEEEEECcCcCcCcCcCcCc", "diagramF": "CcCcCcCcCcCcCcEEEEEEECcE", "Even": "/ 0,-2 / -1,-2 / 2,-3 / -2,-1 / -3,0 / -1,1", "Odd": "0,2 / 0,-2 / -1,-2 / 2,-3 / -2,-1 / -3,0 / -1,1"}, {"name": "5-3 / Star", "diagram": "ECcEEEEECcEECcCcCcCcCcCc", "diagramF": "CcCcCcCcCcCcEECcEEEEECcE", "Even": "-4,2 / 2,-2 / -3,-2 / -2,3 / -1,-2 / -3,0 /", "Odd": "1,2 / 4,0 / 1,0 / 3,-2 / 2,1 / 0,3 /"}, {"name": "2-2-2 / Perpendicular Edges", "diagram": "EECcEECcEECcECcECcCcCcCc", "diagramF": "CcCcCcCcECcECcEECcEECcEE", "Even": "0,2 / 1,0 / -2,0 / 0,2 / 0,-1 / 0,-3 / -1,1", "Odd": "/ -1,0 / 2,0 / 0,-2 / 0,1 / 0,3 /"}, {"name": "2-2-2 / Parallel Edges", "diagram": "EECcEECcEECcECcCcECcCcCc", "diagramF": "CcCcCcECcCcECcEECcEECcEE", "Even": "-2,0 / -3,0 / 0,-2 / 0,2 / 0,-1 / 0,-3 / -1,1", "Odd": "-2,0 / 3,0 / 0,2 / 0,-2 / 0,1 / 0,3 /"}, {"name": "Kite / Square", "diagram": "CcECcEECcECcCcECcECcECcE", "diagramF": "ECcECcECcECcCcECcEECcECc", "Even": "3,1 / -1,0 / 2,0 / -2,0 / 2,0 / -1,0 / -3,0 /", "Odd": "3,0 / 1,0 / -2,0 / 2,0 / -2,0 / 1,0 / 3,0 / -1,1"}, {"name": "Barrel / Square", "diagram": "CcEECcCcEECcCcECcECcECcE", "diagramF": "ECcECcECcECcCcEECcCcEECc", "Even": "0,1 / 2,0 / 2,0 / -2,0 / 2,0 / -1,0 / -3,0 /", "Odd": "/ -2,0 / -2,0 / 2,0 / -2,0 / 1,0 / 3,0 / -1,1"}, {"name": "Square / Square", "diagram": "CcECcECcECcEECcECcECcECc", "diagramF": "CcECcECcECcEECcECcECcECc", "Even": null, "Odd": "/ 3,3 / 1,2 / 2,-2 / -2,2 / -1,-2 / -3,-3 /"}, {"name": "Right Fist / Left Fist", "diagram": "cEECcECcECcCECcEECcCcECc", "diagramF": "CcECcCcEECcEcCcECcECcEEC", "Even": "-3,-3 / -2,2 / 2,-2 / 4,-1 / -3,0 / 5,-5", "Odd": "-5,2 / 0,-3 / 5,-5"}, {"name": "Right Pawn / Left Pawn", "diagram": "ECcCcCcECcEEEECcECcCcCcE", "diagramF": "ECcCcCcECcEEEECcECcCcCcE", "Even": "-5,5 / 4,-1 / -3,0 / 5,-5", "Odd": "5,-5 / 2,-2 / 4,-1 / -3,0 / 5,-5"}];
+var CSP_FAMILIES = [{"label": "Square family", "names": ["Barrel / Square", "Kite / Square", "Left Fist / Square", "Left Pawn / Square", "Muffin / Square", "Right Fist / Square", "Right Pawn / Square", "Scallop / Square", "Shield / Square", "Square / Square"]}, {"label": "Star family (6-star)", "names": ["4-4 / Star", "5-3 / Star", "6-2 / Star", "7-1 / Star", "8 / Star"]}, {"label": "Paired Edges", "names": ["2-2-2 / Paired Edges", "3-1-2 / Paired Edges", "3-2-1 / Paired Edges", "3-3 / Paired Edges", "4-1-1 / Paired Edges", "6 / Paired Edges", "Left 4-2 / Paired Edges", "Left 5-1 / Paired Edges", "Right 4-2 / Paired Edges", "Right 5-1 / Paired Edges"]}, {"label": "Perpendicular Edges", "names": ["2-2-2 / Perpendicular Edges", "3-1-2 / Perpendicular Edges", "3-2-1 / Perpendicular Edges", "3-3 / Perpendicular Edges", "4-1-1 / Perpendicular Edges", "6 / Perpendicular Edges", "Left 4-2 / Perpendicular Edges", "Left 5-1 / Perpendicular Edges", "Right 4-2 / Perpendicular Edges", "Right 5-1 / Perpendicular Edges"]}, {"label": "Parallel Edges", "names": ["2-2-2 / Parallel Edges", "3-1-2 / Parallel Edges", "3-2-1 / Parallel Edges", "3-3 / Parallel Edges", "4-1-1 / Parallel Edges", "6 / Parallel Edges", "Left 4-2 / Parallel Edges", "Left 5-1 / Parallel Edges", "Right 4-2 / Parallel Edges", "Right 5-1 / Parallel Edges"]}, {"label": "Scallop family", "names": ["Scallop / Barrel", "Scallop / Kite", "Scallop / Left Fist", "Scallop / Left Pawn", "Scallop / Muffin", "Scallop / Right Fist", "Scallop / Right Pawn", "Scallop / Scallop", "Scallop / Shield"]}, {"label": "Shield family", "names": ["Shield / Barrel", "Shield / Kite", "Shield / Left Fist", "Shield / Muffin", "Shield / Right Fist", "Shield / Shield"]}, {"label": "Pawn family", "names": ["Left Pawn / Barrel", "Left Pawn / Kite", "Left Pawn / Left Fist", "Left Pawn / Left Pawn", "Left Pawn / Muffin", "Left Pawn / Right Fist", "Left Pawn / Right Pawn", "Left Pawn / Shield", "Right Pawn / Barrel", "Right Pawn / Kite", "Right Pawn / Left Fist", "Right Pawn / Left Pawn", "Right Pawn / Muffin", "Right Pawn / Right Fist", "Right Pawn / Right Pawn", "Right Pawn / Shield"]}, {"label": "Fist family", "names": ["Left Fist / Left Fist", "Left Fist / Right Fist", "Right Fist / Left Fist", "Right Fist / Right Fist"]}, {"label": "Kite family", "names": ["Kite / Barrel", "Kite / Kite", "Kite / Left Fist", "Kite / Right Fist"]}, {"label": "Barrel family", "names": ["Barrel / Barrel", "Barrel / Left Fist", "Barrel / Right Fist"]}, {"label": "Muffin family", "names": ["Muffin / Barrel", "Muffin / Kite", "Muffin / Left Fist", "Muffin / Muffin", "Muffin / Right Fist"]}];
+
+/*CORE-BEGIN*/
+/* Square-1 CSP core logic, ported faithfully from the verified Python:
+   cubingpro-main/hello/sq1/jaap.py (FullPosition), sq1_sim.py (parse/apply),
+   sq1_cale_verify.py (seq16/count_parts/pattern/flip/can_twist/is_cube),
+   sq1_csp_exercises_gen.py (gen_scramble/align/six_counts/alg handling).
+   Internal piece letters are counting keys only; never shown in the UI. */
+'use strict';
+var SOLVED_POS = [0,0,8,1,1,9,2,2,10,3,3,11,12,4,4,13,5,5,14,6,6,15,7,7];
+
+function FullPosition() { this.pos = SOLVED_POS.slice(); this.middle = 1; }
+FullPosition.prototype.doTop = function (m) {
+  m = ((m % 12) + 12) % 12;
+  while (m-- > 0) { var c = this.pos[11]; for (var i = 11; i > 0; i--) this.pos[i] = this.pos[i-1]; this.pos[0] = c; }
+};
+FullPosition.prototype.doBot = function (m) {
+  m = ((m % 12) + 12) % 12;
+  while (m-- > 0) { var c = this.pos[23]; for (var i = 23; i > 12; i--) this.pos[i] = this.pos[i-1]; this.pos[12] = c; }
+};
+FullPosition.prototype.isTwistable = function () {
+  var p = this.pos;
+  return p[0] !== p[11] && p[5] !== p[6] && p[12] !== p[23] && p[17] !== p[18];
+};
+FullPosition.prototype.doTwist = function () {
+  if (!this.isTwistable()) return false;
+  for (var i = 6; i < 12; i++) { var c = this.pos[i]; this.pos[i] = this.pos[i+6]; this.pos[i+6] = c; }
+  this.middle = -this.middle;
+  return true;
+};
+FullPosition.prototype.getShape = function () {
+  var s = 0;
+  for (var i = 0; i < 24; i++) if (this.pos[i] >= 8) s |= (1 << (23 - i));
+  return s;
+};
+FullPosition.prototype.getParityOdd = function () {
+  var p = false, i = 0;
+  while (i < 24) {
+    var j = i;
+    while (j < 24) {
+      if (this.pos[j] < this.pos[i]) p = !p;
+      if (this.pos[j] < 8) j++;
+      j++;
+    }
+    if (this.pos[i] < 8) i++;
+    i++;
+  }
+  return p;
+};
+var SOLVED_SHAPE = new FullPosition().getShape();
+function isCube(p) { return p.getShape() === SOLVED_SHAPE; }
+function clone(p) { var q = new FullPosition(); q.pos = p.pos.slice(); q.middle = p.middle; return q; }
+function flipState(p) {
+  var q = new FullPosition();
+  q.pos = p.pos.slice().reverse();
+  q.middle = 2 - p.middle;
+  return q;
+}
+function canTwist(pos) {
+  return pos[5] !== pos[6] && pos[11] !== pos[0] && pos[17] !== pos[18] && pos[23] !== pos[12];
+}
+
+/* --- notation parser (a,b) / format, as in sq1_sim.parse --- */
+function parseAlg(alg) {
+  var ops = [], re = /\/|\([^)]*\)|[^\s/()]+/g, m;
+  var s = alg.replace(/\*/g, '');
+  while ((m = re.exec(s)) !== null) {
+    var tok = m[0];
+    if (tok === '/') ops.push({ slice: true });
+    else {
+      var inner = tok.replace(/[()]/g, '');
+      if (inner.indexOf(',') >= 0) {
+        var ab = inner.split(',');
+        ops.push({ a: parseInt(ab[0], 10), b: parseInt(ab[1], 10) });
+      } else throw new Error('unparseable token ' + tok);
+    }
+  }
+  return ops.filter(function (o) { return o.slice || o.a !== 0 || o.b !== 0; });
+}
+function applyOps(p, ops) {
+  for (var i = 0; i < ops.length; i++) {
+    var op = ops[i];
+    if (op.slice) { if (!p.doTwist()) return false; }
+    else { if (op.a) p.doTop(op.a); if (op.b) p.doBot(op.b); }
+  }
+  return true;
+}
+
+/* --- counting (sq1_cale_verify + sq1_csp_exercises_gen) --- */
+var CLET = 'ABCDUVWZ', ELET = 'ABCDUVWZ';
+var YELLOW = { A:1, B:1, C:1, D:1 }, WHITE = { U:1, V:1, W:1, Z:1 };
+var OPP = { A:'C', C:'A', B:'D', D:'B', U:'W', W:'U', V:'Z', Z:'V' };
+var GOOD = { AB:1, BA:1, CD:1, DC:1, UV:1, VU:1, WZ:1, ZW:1 };
+var PP = {};
+[['A','C'],['B','A'],['D','A'],['C','B'],['D','B'],['D','C'],
+ ['U','W'],['V','U'],['Z','U'],['W','V'],['Z','V'],['Z','W']].forEach(function (pr) {
+  PP[pr[0] + pr[1]] = 1;
+});
+function pp(x, y) { return PP[x + y] ? 1 : 0; }
+function qp(q) { return (pp(q[0], q[1]) + pp(q[2], q[3])) % 2; }
+function quad(q) {
+  var nw = q.filter(function (c) { return YELLOW[c]; }).length; /* Python WHITE=ABCD here */
+  if (nw === 0 || nw === 4) return [qp(q), false];
+  if (nw === 2) {
+    var pat = q.map(function (c) { return YELLOW[c] ? 'W' : 'Y'; }).join('');
+    if (pat === 'WWYY' || pat === 'YYWW') return [qp(q), false];
+    if (pat === 'WYYW' || pat === 'YWWY') return [(pp(q[1], q[2]) + pp(q[0], q[3])) % 2, false];
+    return [(pp(q[0], q[2]) + pp(q[1], q[3]) + 1) % 2, false];
+  }
+  return [null, true];
+}
+function cale(L) {
+  var q1 = L.slice(0, 4), q2 = L.slice(4);
+  var r1 = quad(q1), r2 = quad(q2);
+  if (r1[1] || r2[1]) {
+    function fix(q) {
+      var ws = q.filter(function (c) { return YELLOW[c]; });
+      if (ws.length === 3) {
+        var m = 'ABCD'.split('').filter(function (c) { return ws.indexOf(c) < 0; })[0];
+        return q.map(function (c) { return WHITE[c] ? m : c; });
+      }
+      var ys = q.filter(function (c) { return WHITE[c]; });
+      var m2 = 'UVWZ'.split('').filter(function (c) { return ys.indexOf(c) < 0; })[0];
+      return q.map(function (c) { return YELLOW[c] ? m2 : c; });
+    }
+    return (qp(fix(q1)) + qp(fix(q2)) + 1) % 2;
+  }
+  return (r1[0] + r2[0]) % 2;
+}
+function seq16(pos) {
+  var seen = {}, out = [];
+  for (var s = 0; s < 24; s++) {
+    var pc = pos[s];
+    if (!seen[pc]) { seen[pc] = 1; out.push(pc); }
+  }
+  return out;
+}
+function layerK(pieces) {
+  var e = 0, tot = 0;
+  pieces.forEach(function (pc) { if (pc >= 8) e++; else tot += e; });
+  return tot % 2;
+}
+function countParts(p) {
+  var s16 = seq16(p.pos), seen = {}, uPieces = [], s, pc;
+  for (s = 0; s < 12; s++) {
+    pc = p.pos[s];
+    if (!seen[pc]) { seen[pc] = 1; uPieces.push(pc); }
+  }
+  var dPieces = s16.slice(uPieces.length);
+  var corners = s16.filter(function (x) { return x < 8; }).map(function (x) { return CLET[x]; });
+  var edges = s16.filter(function (x) { return x >= 8; }).map(function (x) { return ELET[x - 8]; });
+  var K = (layerK(uPieces) + layerK(dPieces)) % 2;
+  var total = (cale(corners) + cale(edges) + K) % 2;
+  return { corners: corners, edges: edges, K: K, total: total };
+}
+function countParity(p) { return countParts(p).total; }
+function pattern(pos) {
+  var out = '';
+  for (var s = 0; s < 24; s++) {
+    var pc = pos[s];
+    if (pc >= 8) out += 'E';
+    else {
+      var prev = (s % 12 !== 0) ? pos[s - 1] : pos[s + 11];
+      out += (prev !== pc) ? 'C' : 'c';
+    }
+  }
+  return out;
+}
+function scanDetail(seq, color) {
+  var sub = seq.filter(function (c) { return color[c]; }).slice(0, 3);
+  var pair = null;
+  for (var i = 0; i < 3; i++) for (var j = i + 1; j < 3; j++)
+    if (OPP[sub[i]] === sub[j]) pair = [i, j];
+  var drop = { '0,1': 1, '0,2': 0, '1,2': 2 }[pair.join(',')];
+  var rem = sub.filter(function (_, k) { return k !== drop; });
+  return { sub: sub, pair: pair, cross: sub[drop], rem: rem,
+           score: GOOD[rem.join('')] ? 1 : 0 };
+}
+function colorDetail(seq) {
+  var yi = [];
+  seq.forEach(function (c, i) { if (YELLOW[c]) yi.push(i); });
+  var ys = yi.map(function (i) { return seq[i]; });
+  var g1 = seq.slice(yi[0] + 1, yi[1]).filter(function (c) { return WHITE[c]; });
+  var g2 = seq.slice(yi[2] + 1, yi[3]).filter(function (c) { return WHITE[c]; });
+  return { yellows: ys, gap1: g1, gap2: g2, score: (g1.length + g2.length) % 2 };
+}
+function sixCounts(corners, edges) {
+  return {
+    ye: scanDetail(edges, YELLOW), we: scanDetail(edges, WHITE), ce: colorDetail(edges),
+    yc: scanDetail(corners, YELLOW), wc: scanDetail(corners, WHITE), cc: colorDetail(corners)
+  };
+}
+
+/* --- pair table (embedded verified data) --- */
+var PAIRS = {};       /* name -> {diagram, diagramF, Even, Odd} */
+var DIAGRAMS = {};    /* pattern -> [{name, mirrored}] */
+CSP_PAIR_DATA.forEach(function (d) {
+  PAIRS[d.name] = d;
+  (DIAGRAMS[d.diagram] = DIAGRAMS[d.diagram] || []).push({ name: d.name, mirrored: false });
+  (DIAGRAMS[d.diagramF] = DIAGRAMS[d.diagramF] || []).push({ name: d.name, mirrored: true });
+});
+
+/* --- scramble generation (gen_scramble port) --- */
+function randint(rng, lo, hi) { return lo + Math.floor(rng() * (hi - lo + 1)); }
+function normTurn(x) { return ((x + 5) % 12 + 12) % 12 - 5; }
+function genScramble(rng, slices) {
+  slices = slices || 14;
+  var p = new FullPosition(), ops = [], done = 0, guard = 0, pa = 0, pb = 0;
+  while (done < slices && guard < 2000) {
+    guard++;
+    var a = randint(rng, -6, 6), b = randint(rng, -6, 6);
+    if (a) p.doTop(a);
+    if (b) p.doBot(b);
+    pa += a; pb += b;
+    var na = normTurn(pa), nb = normTurn(pb);
+    if (canTwist(p.pos) && (na !== 0 || nb !== 0)) {
+      ops.push([na, nb]); p.doTwist(); done++; pa = 0; pb = 0;
+    }
+  }
+  return { state: p, ops: ops };
+}
+function scrambleStr(ops) {
+  return ops.map(function (o) { return '(' + normTurn(o[0]) + ', ' + normTurn(o[1]) + ') /'; }).join(' ');
+}
+function align(p) {
+  /* Same search order and result as rotating the state through all
+     (a, b) in sq1_csp_exercises_gen.align, but the boundary-aware
+     pattern of a rotated layer is exactly the rotated pattern string
+     (prev-slot relation is cyclic within a layer), so test strings
+     first and build the aligned state once. */
+  var pat = pattern(p.pos), top = pat.slice(0, 12), bot = pat.slice(12);
+  function rotRight(s, k) { return k === 0 ? s : s.slice(12 - k) + s.slice(0, 12 - k); }
+  for (var a = 0; a < 12; a++) {
+    var rt = rotRight(top, a);
+    for (var b = 0; b < 12; b++) {
+      var hit = DIAGRAMS[rt + rotRight(bot, b)];
+      if (hit) {
+        var q = clone(p);
+        if (a) q.doTop(a);
+        if (b) q.doBot(b);
+        return { state: q, a: a, b: b, name: hit[0].name, mirrored: hit[0].mirrored };
+      }
+    }
+  }
+  return null;
+}
+
+/* Generate one trainer case by rejection sampling.
+   opts: {selected: {name:true}, parity: 'Even'|'Odd'|'Random', fixedName: name|null,
+          rng, maxAttempts}
+   Returns case object or null if attempts exhausted. */
+function generateCase(opts) {
+  var rng = opts.rng || Math.random;
+  var maxAttempts = opts.maxAttempts || 20000;
+  for (var attempt = 1; attempt <= maxAttempts; attempt++) {
+    var g = genScramble(rng, 14);
+    var al = align(g.state);
+    if (!al) continue;
+    if (opts.fixedName && al.name !== opts.fixedName) continue;
+    if (!opts.fixedName && opts.selected && !opts.selected[al.name]) continue;
+    /* Counting state: if the shape matched the flipped diagram, the page
+       procedure is to flip the puzzle over, then count and execute the
+       row algorithm. */
+    var counting = al.mirrored ? flipState(al.state) : al.state;
+    var parts = countParts(counting);
+    var parity = parts.total ? 'Odd' : 'Even';
+    if (opts.parity && opts.parity !== 'Random' && parity !== opts.parity) continue;
+    var alg = PAIRS[al.name][parity]; /* may be null: Square/Square Even */
+    if (alg) {
+      var r = clone(counting);
+      if (!applyOps(r, parseAlg(alg)) || !isCube(r) || r.getParityOdd()) continue;
+    }
+    var six = sixCounts(parts.corners, parts.edges);
+    return {
+      scramble: scrambleStr(g.ops),
+      alignA: normTurn(al.a), alignB: normTurn(al.b),
+      name: al.name, mirrored: al.mirrored,
+      parity: parity, total: parts.total, K: parts.K,
+      corners: parts.corners, edges: parts.edges, six: six,
+      alg: alg, pos: counting.pos.slice(), middle: counting.middle,
+      attempts: attempt
+    };
+  }
+  return null;
+}
+
+
+
+</script>
+<script>
+/* SQ-1 CSP random-state scramble generation.
+   Method: sample a uniform random piece assignment on the target
+   shape with the target parity (swap two edges if parity is wrong),
+   solve that state with a specialized two-phase Square-1 solver
+   (CSP alg to cube shape, then cube-shape meet-in-the-middle search
+   with corner/edge pruning tables), and use the inverse solution
+   as the scramble. Verified before returning: the scramble applied
+   to solved reaches exactly the sampled state, alignment reaches
+   the counting state, and the CSP alg lands in cube shape with
+   even parity. Falls back to null (caller uses the old generator)
+   if the solver exceeds its node budget on several samples.
+   Requires the CSP core globals: FullPosition, clone, pattern,
+   seq16, countParts, sixCounts, parseAlg, applyOps, isCube, PAIRS. */
+(function () {
+  'use strict';
+
+  function isCubeClass(p) {
+    var pat = pattern(p.pos);
+    function rots(s) { var o = []; for (var i = 0; i < 12; i++) o.push(s.slice(i) + s.slice(0, i)); return o; }
+    var R = rots('CcECcECcECcE');
+    return R.indexOf(pat.slice(0, 12)) >= 0 && R.indexOf(pat.slice(12)) >= 0;
+  }
+  function phaseOf(pat12) {
+    return pat12.indexOf('CcE') === 0 ? 0 : pat12.indexOf('ECc') === 0 ? 1 : 2;
+  }
+  var SLOT_MAP = [
+    [0,0,1,2,2,3,4,4,5,6,6,7],
+    [0,1,1,2,3,3,4,5,5,6,7,7],
+    [0,1,2,2,3,4,4,5,6,6,7,0]
+  ];
+  function seqToPos(seq, pt, pb) {
+    var p = new FullPosition();
+    p.pos = SLOT_MAP[pt].map(function (i) { return seq[i]; })
+      .concat(SLOT_MAP[pb].map(function (i) { return seq[8 + i]; }));
+    return p;
+  }
+  function stateOf(p) {
+    var pat = pattern(p.pos);
+    return { seq: seq16(p.pos), pt: phaseOf(pat.slice(0, 12)),
+             pb: phaseOf(pat.slice(12)), mid: p.middle };
+  }
+
+  /* Cube-shape-preserving moves per alignment phase pair, derived
+     from the slot model (32 moves each). */
+  var MOVES = {};
+  function buildMoves() {
+    for (var pt = 0; pt < 2; pt++) for (var pb = 0; pb < 2; pb++) {
+      function layer(startC, cs, es) {
+        var o = [];
+        for (var i = 0; i < 4; i++) {
+          if (startC) o.push(cs[i], es[i]); else o.push(es[i], cs[i]);
+        }
+        return o;
+      }
+      var seq = layer(pt === 0, [0,1,2,3], [8,9,10,11])
+        .concat(layer(pb === 0, [4,5,6,7], [12,13,14,15]));
+      var base = seqToPos(seq, pt, pb), ms = [];
+      for (var a = 0; a < 12; a++) for (var b = 0; b < 12; b++) {
+        var q = clone(base); q.doTop(a); q.doBot(b);
+        if (!q.isTwistable()) continue;
+        q.doTwist();
+        if (!isCubeClass(q)) continue;
+        var ns = stateOf(q);
+        ms.push({ a: a, b: b, pt: ns.pt, pb: ns.pb,
+                  perm: ns.seq.map(function (v) { return seq.indexOf(v); }) });
+      }
+      MOVES[pt + ',' + pb] = ms;
+    }
+  }
+  function applyMove(st, m) {
+    var seq = new Array(16);
+    for (var i = 0; i < 16; i++) seq[i] = st.seq[m.perm[i]];
+    return { seq: seq, pt: m.pt, pb: m.pb, mid: -st.mid };
+  }
+  function minRotPack(seq, off, n, base, step) {
+    var best = Infinity;
+    for (var r = 0; r < n; r += step) {
+      var x = 0;
+      for (var i = 0; i < n; i++) x = x * base + seq[off + ((i + r) % n)];
+      if (x < best) best = x;
+    }
+    return best;
+  }
+  function canonKey(st) {
+    return minRotPack(st.seq, 0, 8, 16, 2) + ',' +
+           minRotPack(st.seq, 8, 8, 16, 2) + ',' +
+           st.pt + st.pb + ',' + st.mid;
+  }
+  function partKey(st, isCorner) {
+    function layer(off) {
+      var arr = [0, 0, 0, 0], k = 0;
+      for (var i = 0; i < 8; i++) {
+        var v = st.seq[off + i];
+        if (isCorner ? v < 8 : v >= 8) arr[k++] = isCorner ? v : v - 8;
+      }
+      return minRotPack(arr, 0, 4, 8, 1);
+    }
+    return ((layer(0) * 4096 + layer(8)) * 4 +
+            st.pt * 2 + st.pb) * 2 + (st.mid > 0 ? 1 : 0);
+  }
+
+  var solvedAbs = null, goalKey = null, cTab = null, eTab = null, meet = null;
+  var initDone = false, initMs = 0;
+
+  function buildTable(isCorner) {
+    var dist = new Map();
+    dist.set(partKey(solvedAbs, isCorner), 0);
+    var frontier = [solvedAbs];
+    while (frontier.length) {
+      var next = [];
+      for (var fi = 0; fi < frontier.length; fi++) {
+        var st = frontier[fi], d = dist.get(partKey(st, isCorner));
+        var ms = MOVES[st.pt + ',' + st.pb];
+        for (var mi = 0; mi < ms.length; mi++) {
+          var ns = applyMove(st, ms[mi]), k = partKey(ns, isCorner);
+          if (!dist.has(k)) { dist.set(k, d + 1); next.push(ns); }
+        }
+      }
+      frontier = next;
+    }
+    return dist;
+  }
+  function init() {
+    if (initDone) return;
+    var t0 = Date.now();
+    buildMoves();
+    solvedAbs = stateOf(new FullPosition());
+    goalKey = canonKey(solvedAbs);
+    cTab = buildTable(true);
+    eTab = buildTable(false);
+    /* Meet-in-the-middle table: cube-shape states within 4 twists
+       of solved (canonical under top/bottom 90-degree rotations). */
+    meet = new Map();
+    meet.set(goalKey, { st: solvedAbs, path: [] });
+    var frontier = [solvedAbs];
+    for (var d = 1; d <= 4; d++) {
+      var next = [];
+      for (var fi = 0; fi < frontier.length; fi++) {
+        var st = frontier[fi], path = meet.get(canonKey(st)).path;
+        var ms = MOVES[st.pt + ',' + st.pb];
+        for (var mi = 0; mi < ms.length; mi++) {
+          var ns = applyMove(st, ms[mi]), k = canonKey(ns);
+          if (!meet.has(k)) {
+            meet.set(k, { st: ns, path: path.concat([ms[mi]]) });
+            next.push(ns);
+          }
+        }
+      }
+      frontier = next;
+    }
+    initDone = true;
+    initMs = Date.now() - t0;
+  }
+  function heuristic(st) {
+    var c = cTab.get(partKey(st, true)), e = eTab.get(partKey(st, false));
+    return Math.max(c === undefined ? 99 : c, e === undefined ? 99 : e);
+  }
+  function solvePhase2(st0, dfsDepth, nodeCap) {
+    var nodes = 0, found = null, seen = new Map();
+    function dfs(st, g, path) {
+      if (found || nodes > nodeCap) return;
+      nodes++;
+      var k = canonKey(st);
+      if (meet.has(k)) { found = { dfsPath: path.slice(), meetKey: k }; return; }
+      if (g >= dfsDepth) return;
+      if (heuristic(st) > dfsDepth - g + 4) return;
+      if (seen.has(k) && seen.get(k) <= g) return;
+      seen.set(k, g);
+      var cand = [], dedup = new Set();
+      var ms = MOVES[st.pt + ',' + st.pb];
+      for (var i = 0; i < ms.length; i++) {
+        var ns = applyMove(st, ms[i]), nk = canonKey(ns);
+        if (dedup.has(nk)) continue;
+        dedup.add(nk);
+        cand.push([heuristic(ns), ms[i], ns]);
+      }
+      cand.sort(function (x, y) { return x[0] - y[0]; });
+      for (var j = 0; j < cand.length; j++) {
+        path.push(cand[j][1]);
+        dfs(cand[j][2], g + 1, path);
+        path.pop();
+        if (found || nodes > nodeCap) return;
+      }
+    }
+    dfs(st0, 0, []);
+    if (!found) return { dfsPath: null, nodes: nodes };
+    var entry = meet.get(found.meetKey);
+    return { dfsPath: found.dfsPath, meetPath: entry.path,
+             meetState: entry.st, nodes: nodes };
+  }
+
+  /* ---- ops helpers ---- */
+  function opsFromMoves(moves) {
+    var ops = [];
+    moves.forEach(function (m) { ops.push({ rot: [m.a, m.b] }); ops.push({ slice: true }); });
+    return ops;
+  }
+  function applyOpsState(p, ops) {
+    var q = clone(p);
+    for (var i = 0; i < ops.length; i++) {
+      if (ops[i].slice) { if (!q.doTwist()) return null; }
+      else { q.doTop(ops[i].rot[0]); q.doBot(ops[i].rot[1]); }
+    }
+    return q;
+  }
+  function invertOps(ops) {
+    return ops.slice().reverse().map(function (op) {
+      return op.slice ? { slice: true } : { rot: [-op.rot[0], -op.rot[1]] };
+    });
+  }
+  function normTurn(x) { return ((x + 5) % 12 + 12) % 12 - 5; }
+  function formatOps(ops) {
+    var out = [], a = 0, b = 0, has = false;
+    ops.forEach(function (op) {
+      if (op.slice) {
+        out.push('(' + normTurn(a) + ', ' + normTurn(b) + ') /');
+        a = 0; b = 0; has = false;
+      } else { a += op.rot[0]; b += op.rot[1]; has = true; }
+    });
+    if (has && (normTurn(a) !== 0 || normTurn(b) !== 0))
+      out.push('(' + normTurn(a) + ', ' + normTurn(b) + ')');
+    return out.join(' ');
+  }
+  function algToOps(alg) {
+    return parseAlg(alg).map(function (op) {
+      return op.slice ? { slice: true } : { rot: [op.a, op.b] };
+    });
+  }
+
+  /* Solve a counting state: CSP alg to cube shape, rotate bottom
+     into cube-preserving alignment, then phase-2 search. Returns
+     solution ops or null. */
+  function solveCounting(counting, alg) {
+    var ops = alg ? algToOps(alg) : [];
+    var leaf = applyOpsState(counting, ops);
+    if (!leaf || !isCubeClass(leaf)) return null;
+    var rotB = null;
+    for (var rb = 0; rb < 12; rb++) {
+      var r = clone(leaf); r.doBot(rb);
+      var s = stateOf(r);
+      if (s.pt === s.pb) { rotB = rb; leaf = r; break; }
+    }
+    if (rotB === null) return null;
+    ops.push({ rot: [0, rotB] });
+    var st = stateOf(leaf);
+    var res = solvePhase2(st, 4, 160000);
+    if (!res.dfsPath) res = solvePhase2(st, 5, 600000);
+    if (!res.dfsPath) return null;
+    ops = ops.concat(opsFromMoves(res.dfsPath));
+    var cur = applyOpsState(counting, ops);
+    if (!cur) return null;
+    var meetPos = seqToPos(res.meetState.seq, res.meetState.pt, res.meetState.pb);
+    meetPos.middle = res.meetState.mid;
+    var foundRot = null;
+    for (var x = 0; x < 12 && !foundRot; x += 3)
+      for (var y = 0; y < 12; y += 3) {
+        var rr = clone(cur); rr.doTop(x); rr.doBot(y);
+        if (rr.pos.join() === meetPos.pos.join() && rr.middle === meetPos.middle)
+          foundRot = [x, y];
+      }
+    if (!foundRot) return null;
+    ops.push({ rot: foundRot });
+    ops = ops.concat(invertOps(opsFromMoves(res.meetPath)));
+    cur = applyOpsState(counting, ops);
+    if (!cur) return null;
+    var solved = new FullPosition(), finalRot = null;
+    for (var fx = 0; fx < 12 && !finalRot; fx++)
+      for (var fy = 0; fy < 12; fy++) {
+        var fr = clone(cur); fr.doTop(fx); fr.doBot(fy);
+        if (fr.pos.join() === solved.pos.join() && fr.middle === 1)
+          finalRot = [fx, fy];
+      }
+    if (!finalRot) return null;
+    ops.push({ rot: finalRot });
+    cur = applyOpsState(counting, ops);
+    if (!cur || cur.pos.join() !== solved.pos.join() || cur.middle !== 1)
+      return null;
+    return ops;
+  }
+
+  function shuffle(a, rng) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(rng() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function construct(diagram, parityWanted, rng) {
+    var corners = shuffle([0,1,2,3,4,5,6,7], rng);
+    var edges = shuffle([8,9,10,11,12,13,14,15], rng);
+    var pos = new Array(24), ci = 0, ei = 0, cornerAt = {};
+    for (var s = 0; s < 24; s++)
+      if (diagram[s] === 'C') cornerAt[s] = corners[ci++];
+    for (var layer = 0; layer < 2; layer++) {
+      var last = null;
+      for (var i = 11; i >= 0; i--) {
+        var sl = layer * 12 + i;
+        if (diagram[sl] === 'C') { last = cornerAt[sl]; break; }
+      }
+      for (var j = 0; j < 12; j++) {
+        var s2 = layer * 12 + j, ch = diagram[s2];
+        if (ch === 'C') { last = cornerAt[s2]; pos[s2] = last; }
+        else if (ch === 'c') pos[s2] = last;
+        else pos[s2] = edges[ei++];
+      }
+    }
+    var p = new FullPosition();
+    p.pos = pos;
+    p.middle = rng() < 0.5 ? 1 : -1;
+    if ((countParts(p).total ? 'Odd' : 'Even') !== parityWanted) {
+      var idx = [];
+      pos.forEach(function (v, i2) { if (v >= 8) idx.push(i2); });
+      var t = pos[idx[0]]; pos[idx[0]] = pos[idx[1]]; pos[idx[1]] = t;
+    }
+    return p;
+  }
+
+  /* opts: {selected:{name:true}, parity:'Even'|'Odd'|'Random',
+            fixedName, rng, maxSamples} */
+  function generate(opts) {
+    init();
+    var rng = opts.rng || Math.random;
+    var names = opts.fixedName ? [opts.fixedName]
+      : Object.keys(opts.selected || {}).filter(function (n) { return opts.selected[n]; });
+    if (!names.length) return null;
+    var maxSamples = opts.maxSamples || 8;
+    for (var attempt = 1; attempt <= maxSamples; attempt++) {
+      var name = names[Math.floor(rng() * names.length)];
+      var parity = (opts.parity && opts.parity !== 'Random')
+        ? opts.parity : (rng() < 0.5 ? 'Even' : 'Odd');
+      var pair = PAIRS[name];
+      if (!pair) continue;
+      var counting = construct(pair.diagram, parity, rng);
+      var parts = countParts(counting);
+      if ((parts.total ? 'Odd' : 'Even') !== parity) continue;
+      var alg = pair[parity];
+      if (alg) {
+        var chk = clone(counting);
+        if (!applyOps(chk, parseAlg(alg)) || !isCube(chk) || chk.getParityOdd())
+          continue;
+      }
+      var solOps = solveCounting(counting, alg);
+      if (!solOps) continue;
+      /* Random alignment: presented state is counting rotated back
+         by (alignA, alignB); solution starts by aligning. */
+      var alignA = Math.floor(rng() * 12), alignB = Math.floor(rng() * 12);
+      var presented = clone(counting);
+      presented.doTop(-alignA); presented.doBot(-alignB);
+      var fullSol = [{ rot: [alignA, alignB] }].concat(solOps);
+      var scrambleOps = invertOps(fullSol);
+      var reached = applyOpsState(new FullPosition(), scrambleOps);
+      if (!reached || reached.pos.join() !== presented.pos.join() ||
+          reached.middle !== presented.middle) continue;
+      return {
+        scramble: formatOps(scrambleOps),
+        alignA: normTurn(alignA), alignB: normTurn(alignB),
+        name: name, mirrored: false,
+        parity: parity, total: parts.total, K: parts.K,
+        corners: parts.corners, edges: parts.edges,
+        six: sixCounts(parts.corners, parts.edges),
+        alg: alg, pos: counting.pos.slice(), middle: counting.middle,
+        attempts: attempt, source: 'random-state',
+        slices: scrambleOps.filter(function (o) { return o.slice; }).length
+      };
+    }
+    return null;
+  }
+
+  var api = { generate: generate, init: init,
+              get initMs() { return initMs; } };
+  if (typeof window !== 'undefined') window.__cspRandomState = api;
+  if (typeof module !== 'undefined') module.exports = api;
+})();
+
+</script>
+<script>
+(function(){   var SIDES = {
+    c: { A:'go', B:'ob', C:'br', D:'rg', U:'gr', V:'rb', W:'bo', Z:'og' },
+    e: { A:'o', B:'b', C:'r', D:'g', U:'g', V:'r', W:'b', Z:'o' }
+  };
+  /* standard 3x3 scheme: white/yellow, green/blue, orange/red */
+  var SIDE_HEX = { g:'#009b48', b:'#0051ba', o:'#ff5800', r:'#c41e3a' };
+  var FACE_Y = '#ffd500', FACE_W = '#ffffff', INK = '#111827';
+  /* --- diagram: real SQ1 layers, side colours as thick outer bands ---
+     Slot->angle mapping identical to the old trainer (top sign -1 viewed
+     from above, bottom sign +1 viewed from below, slot 0 at the front
+     cut, bottom of the drawing). Corner band order [a0 side, a1 side]
+     verified piece-by-piece against the 2026-12-29 redesign drawing. */
+  function layerPieces(pos, layer) {
+    var base = layer * 12, pieces = [], seen = {};
+    for (var s = 0; s < 12; s++) {
+      var pc = pos[base + s];
+      if (seen[pc]) continue;
+      seen[pc] = 1;
+      pieces.push({ pc: pc, start: s, width: pc < 8 ? 2 : 1 });
+    }
+    return pieces;
+  }
+  var clipSeq = 0;
+  function layerSvg(pos, layer, cx, cy, r, sign, labels) {
+    function pt(a, rr) {
+      return [cx + sign * rr * Math.sin(a), cy + rr * Math.cos(a)];
+    }
+    function P(p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }
+    var out = '';
+    layerPieces(pos, layer).forEach(function (piece) {
+      var a0 = piece.start * Math.PI / 6;
+      var a1 = (piece.start + piece.width) * Math.PI / 6;
+      var am = (a0 + a1) / 2;
+      var isCorner = piece.pc < 8;
+      var letter = 'ABCDUVWZ'[piece.pc % 8];
+      var sides = SIDES[isCorner ? 'c' : 'e'][letter].split('');
+      var fill = (piece.pc % 8) < 4 ? FACE_Y : FACE_W;
+      var inner0 = pt(a0, r * 0.13), inner1 = pt(a1, r * 0.13);
+      var outer = [], bands = [];
+      if (isCorner) {
+        var o0 = pt(a0, r * 0.94), apex = pt(am, r * 1.16), o1 = pt(a1, r * 0.94);
+        outer = [o0, apex, o1];
+        bands = [
+          { pts: [o0, apex], color: SIDE_HEX[sides[0]] },
+          { pts: [apex, o1], color: SIDE_HEX[sides[1]] }
+        ];
+      } else {
+        for (var i = 0; i <= 6; i++) outer.push(pt(a0 + (a1 - a0) * i / 6, r * 0.94));
+        bands = [{ pts: outer, color: SIDE_HEX[sides[0]] }];
+      }
+      var poly = [inner0].concat(outer, [inner1]).map(P).join(' ');
+      var clipId = 'cspq-clip-' + (++clipSeq);
+      out += '<clipPath id="' + clipId + '"><polygon points="' + poly + '"/></clipPath>';
+      out += '<polygon points="' + poly + '" fill="' + fill + '"/>';
+      bands.forEach(function (b) {
+        out += '<polyline points="' + b.pts.map(P).join(' ') + '" fill="none" stroke="' +
+          b.color + '" stroke-width="' + (r * 0.17).toFixed(1) +
+          '" stroke-linejoin="round" clip-path="url(#' + clipId + ')"/>';
+      });
+      out += '<polygon points="' + poly + '" fill="none" stroke="' + INK +
+        '" stroke-width="3.5" stroke-linejoin="round"/>';
+      if (labels && labels[piece.pc]) {
+        var lp = pt(am, r * 0.52);
+        out += '<circle cx="' + lp[0].toFixed(1) + '" cy="' + lp[1].toFixed(1) +
+          '" r="17" fill="' + INK + '" stroke="#fff" stroke-width="2.5"/>' +
+          '<text x="' + lp[0].toFixed(1) + '" y="' + (lp[1] + 6).toFixed(1) +
+          '" font-size="15" font-weight="800" fill="#fff" text-anchor="middle">' +
+          labels[piece.pc] + '</text>';
+      }
+    });
+    out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r * 0.13).toFixed(1) +
+      '" fill="' + INK + '"/>';
+    /* front cut line */
+    out += '<line x1="' + cx + '" y1="' + (cy + r * 1.24) + '" x2="' + cx + '" y2="' +
+      (cy + r * 1.38) + '" stroke="#c41e3a" stroke-width="5" stroke-linecap="round"/>' +
+      '<text x="' + cx + '" y="' + (cy + r * 1.55) + '" font-size="16" font-weight="800" ' +
+      'fill="#c41e3a" text-anchor="middle">Front cut</text>';
+    return out;
+  }
+  function diagramSvg(pos, numbered) {
+    var labels = null;
+    if (numbered) {
+      labels = {};
+      var ci = 0, ei = 0;
+      seq16(pos).forEach(function (pc) {
+        labels[pc] = pc < 8 ? 'C' + (++ci) : 'E' + (++ei);
+      });
+    }
+    return '<svg viewBox="0 0 760 480" role="img" aria-label="Square-1 top and bottom layers">' +
+      layerSvg(pos, 0, 190, 200, 148, -1, labels) +
+      layerSvg(pos, 1, 570, 200, 148, 1, labels) +
+      '<text x="190" y="468" font-size="19" font-weight="700" text-anchor="middle">Top layer (from above)</text>' +
+      '<text x="570" y="468" font-size="19" font-weight="700" text-anchor="middle">Bottom layer (from below)</text>' +
+      '</svg>';
+  }
+
+  window.__cspDiagramSvg = diagramSvg;
+})();
+</script>
+<script>
+window.CSP = (function () {
+  'use strict';
+
+  /* ---------- pure logic (also exercised headlessly in tests) ---------- */
+
+  function cspSelectedNames(famOn) {
+    var sel = {};
+    CSP_FAMILIES.forEach(function (f, i) {
+      if (famOn[i]) f.names.forEach(function (n) { sel[n] = true; });
+    });
+    return sel;
+  }
+  function cspGenerate(famOn, parity) {
+    var sel = cspSelectedNames(famOn);
+    if (!Object.keys(sel).length) return null;
+    return generateCase({ selected: sel, parity: parity || 'Random',
+                          maxAttempts: 60000 });
+  }
+  /* Random-state generation: sample a random state on a selected
+     shape with the chosen parity, solve it, invert the solution.
+     Prefetched in the background; falls back to cspGenerate. */
+  var cspPool = {};   /* signature -> case */
+  function cspSignature(famOn, parity, fixed) {
+    return (fixed || famOn.map(function (x) { return x ? 1 : 0; }).join('')) +
+           '|' + (parity || 'Random');
+  }
+  function cspGenerateRandomState(famOn, parity, fixed) {
+    try {
+      if (typeof window !== 'undefined' && window.__cspRandomState) {
+        var sel = cspSelectedNames(famOn);
+        var c = window.__cspRandomState.generate(
+          fixed ? { fixedName: fixed, parity: parity || 'Random' }
+                : { selected: sel, parity: parity || 'Random' });
+        if (c) return c;
+      }
+    } catch (e) { /* fall through to fallback */ }
+    return fixed
+      ? generateCase({ fixedName: fixed, parity: parity || 'Random',
+                       maxAttempts: 60000 })
+      : cspGenerate(famOn, parity);
+  }
+  function cspPrefetch(famOn, parity, fixed) {
+    var sig = cspSignature(famOn, parity, fixed);
+    if (cspPool[sig]) return;
+    setTimeout(function () {
+      if (!cspPool[sig]) cspPool[sig] = cspGenerateRandomState(famOn, parity, fixed);
+    }, 30);
+  }
+  function cspGenerateAsync(famOn, parity, fixed, cb) {
+    var sig = cspSignature(famOn, parity, fixed);
+    if (cspPool[sig]) {
+      var pooled = cspPool[sig]; delete cspPool[sig];
+      cb(pooled);
+      cspPrefetch(famOn, parity, fixed);
+      return;
+    }
+    setTimeout(function () {
+      cb(cspGenerateRandomState(famOn, parity, fixed));
+      cspPrefetch(famOn, parity, fixed);
+    }, 30);
+  }
+
+
+  return { cspGenerate: cspGenerate, cspSelectedNames: cspSelectedNames,
+           cspGenerateAsync: cspGenerateAsync, cspPrefetch: cspPrefetch };
+})();
+</script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')};
+var famOn=CSP_FAMILIES.map(function(f){return /^(Square|Kite|Star)/.test(f.label)});
+var parity='Random', cur=null, revealed=false, generating=false;
+var expose=false, showClock=true;
+try{expose=localStorage.getItem('csp-expose-count')==='1';
+    showClock=localStorage.getItem('csp-show-clock')!=='0';}catch(e){}
+
+function sixHtml(c){
+  var s=c.six, rows=[['Yellow edges',s.ye.score],['White edges',s.we.score],
+    ['Edge colours',s.ce.score],['Yellow corners',s.yc.score],
+    ['White corners',s.wc.score],['Corner colours',s.cc.score]];
+  var sum=rows.reduce(function(a,r){return a+r[1]},0)+(c.K?1:0);
+  return '<div class="counts">'+rows.map(function(r){
+    return '<span>'+r[0]+' · '+r[1]+'</span>'}).join('')+
+    (c.K?'<span>Flip · +1</span>':'')+'</div>'+
+    '<div class="note">Six counts'+(c.K?' + flip':'')+' = '+sum+
+    ' ('+(sum%2?'odd':'even')+') → <b>'+c.parity+'</b></div>';
+}
+function answerHtml(c,alg){
+  return '<div class="rt">'+esc(c.name)+' — '+c.parity+'</div>'+sixHtml(c)+
+    (alg?(c.alg?'<div class="alg">'+esc(c.alg)+'</div>'+
+      '<div class="note">From the aligned position. Land in cube shape, even parity.</div>'
+      :'<div class="note">Already cube shape, even parity — no alg needed.</div>')
+     :'<div class="note">Count exposed for execution practice — look the alg up on the spreadsheet, or reveal it.</div>');
+}
+function renderAnswer(){
+  var box=$('answer');
+  if(!cur){box.hidden=true;return}
+  if(revealed){box.innerHTML=answerHtml(cur,true);box.hidden=false}
+  else if(expose){box.innerHTML=answerHtml(cur,false);box.hidden=false}
+  else box.hidden=true;
+  $('reveal').textContent=revealed?'Hide alg':'Reveal alg';
+}
+function renderToggles(){
+  $('expose').classList.toggle('on',expose);
+  $('expose').setAttribute('aria-pressed',expose);
+  $('expose').textContent=(expose?'✓ ':'')+'Expose CSP count';
+  $('showclock').classList.toggle('on',showClock);
+  $('showclock').setAttribute('aria-pressed',showClock);
+  $('showclock').textContent=(showClock?'✓ ':'')+'Show clock';
+  document.body.classList.toggle('noclock',!showClock);
+}
+$('expose').onclick=function(){expose=!expose;
+  try{localStorage.setItem('csp-expose-count',expose?'1':'0')}catch(e){}
+  renderToggles();renderAnswer();$('expose').blur();};
+$('showclock').onclick=function(){showClock=!showClock;
+  try{localStorage.setItem('csp-show-clock',showClock?'1':'0')}catch(e){}
+  renderToggles();$('showclock').blur();};
+
+function renderFamilies(){
+  $('families').innerHTML=CSP_FAMILIES.map(function(f,i){
+    return '<button class="chip'+(famOn[i]?' on':'')+'" data-i="'+i+'">'+
+      esc(f.label)+'<small>'+f.names.length+'</small></button>'}).join('');
+  Array.prototype.forEach.call($('families').children,function(b){
+    b.onclick=function(){famOn[+b.dataset.i]=!famOn[+b.dataset.i];
+      renderFamilies();CSP.cspPrefetch(famOn,parity,null);b.blur();};});
+  var n=Object.keys(CSP.cspSelectedNames(famOn)).length;
+  $('selcount').textContent=n?n+' shape pairs selected':'Nothing selected';
+  $('newscr').disabled=!n||generating;
+}
+$('preset-starter').onclick=function(){
+  famOn=CSP_FAMILIES.map(function(f){return /^(Square|Kite|Star)/.test(f.label)});
+  renderFamilies();newScramble();};
+$('preset-all').onclick=function(){famOn=CSP_FAMILIES.map(function(){return true});
+  renderFamilies();newScramble();};
+$('preset-none').onclick=function(){famOn=CSP_FAMILIES.map(function(){return false});
+  renderFamilies();};
+Array.prototype.forEach.call($('parity').children,function(b){
+  b.onclick=function(){parity=b.dataset.v;
+    Array.prototype.forEach.call($('parity').children,function(x){
+      x.classList.toggle('on',x===b)});CSP.cspPrefetch(famOn,parity,null);b.blur();};});
+
+function newScramble(){
+  if(generating||!Object.keys(CSP.cspSelectedNames(famOn)).length)return;
+  generating=true;$('newscr').disabled=true;$('newscr').textContent='…';
+  CSP.cspGenerateAsync(famOn,parity,null,function(c){
+    generating=false;$('newscr').disabled=false;$('newscr').textContent='New scramble';
+    if(!c){$('align').textContent='No case found — widen the selection.';return}
+    cur=c;revealed=false;
+    $('scramble').textContent=c.scramble;
+    $('align').textContent='Align with ('+c.alignA+', '+c.alignB+')'+
+      (c.mirrored?', then flip the puzzle over':'')+'. Red mark = front cut.';
+    $('diagram').innerHTML=window.__cspDiagramSvg(c.pos,false);
+    renderAnswer();resetClock();
+  });
+}
+$('newscr').onclick=function(){newScramble();$('newscr').blur();};
+$('reveal').onclick=function(){revealed=!revealed;renderAnswer();$('reveal').blur();};
+
+/* ---- clock (csTimer style: hold, release to start, press to stop) ---- */
+var state='idle',t0=0,downAt=0,raf=0,holdTimer=0,activePointer=null;
+var times=[];try{times=JSON.parse(localStorage.getItem('csp-times')||'[]')}catch(e){}
+function fmt(ms){if(ms==null||!isFinite(ms))return'—';
+  var s=ms/1000;return s<60?s.toFixed(3):Math.floor(s/60)+':'+(s%60).toFixed(3).padStart(6,'0')}
+function saveTimes(){try{localStorage.setItem('csp-times',JSON.stringify(times.slice(-200)))}catch(e){}}
+function renderStats(){
+  var a=times.slice(-5);
+  $('ao5').textContent=a.length===5?fmt(a.reduce(function(x,y){return x+y},0)/5):'—';
+  $('best').textContent=times.length?fmt(Math.min.apply(null,times)):'—';
+  $('count').textContent=times.length;
+  $('list').innerHTML=times.slice(-12).map(function(t,i){
+    var idx=times.length-Math.min(12,times.length)+i;
+    return '<span class="tchip">'+fmt(t)+'<button data-del="'+idx+'" aria-label="Delete">×</button></span>'}).join('');
+  Array.prototype.forEach.call($('list').querySelectorAll('[data-del]'),function(b){
+    b.onclick=function(){times.splice(+b.dataset.del,1);saveTimes();renderStats();};});
+}
+function showClockTxt(t,cls){var el=$('clock');el.textContent=t;el.className=cls||''}
+function resetClock(){if(state!=='running'){state='idle';showClockTxt('0.000')}}
+function tick(){if(state==='running'){
+  showClockTxt(fmt(performance.now()-t0));raf=requestAnimationFrame(tick)}}
+function isControl(e){return e.target.closest&&
+  e.target.closest('button,select,a,input,summary,#panel')}
+function down(e){
+  if(state==='running'){ /* any press stops */
+    cancelAnimationFrame(raf);state='stopped';
+    var t=Math.round(performance.now()-t0);
+    showClockTxt(fmt(t));times.push(t);saveTimes();renderStats();
+    setTimeout(newScramble,350);return;
+  }
+  if(isControl(e))return;
+  if(e.pointerId!==undefined){if(activePointer!==null)return;activePointer=e.pointerId}
+  downAt=performance.now();state='holding';
+  holdTimer=setTimeout(function(){if(state==='holding'){state='ready';
+    showClockTxt('0.000','ready')}},300);
+}
+function up(e){
+  if(e.pointerId!==undefined&&activePointer!==null&&e.pointerId!==activePointer)return;
+  activePointer=null;clearTimeout(holdTimer);
+  if(state==='holding'||state==='ready'){
+    if(performance.now()-downAt<50){state='idle';showClockTxt('0.000');return}
+    state='running';t0=performance.now();showClockTxt('0.000');tick();
+  }
+}
+$('pad').addEventListener('pointerdown',function(e){e.preventDefault();down(e)});
+document.addEventListener('pointerdown',function(e){
+  if(state!=='running')return;
+  e.preventDefault();e.stopPropagation();
+  down({target:document.body,pointerId:e.pointerId});
+},true);
+addEventListener('pointerup',up);
+addEventListener('pointercancel',function(){activePointer=null;
+  clearTimeout(holdTimer);if(state==='holding'||state==='ready')resetClock();});
+function isSpace(e){return e.code==='Space'||e.key===' '}
+addEventListener('keydown',function(e){if(!isSpace(e))return;
+  e.preventDefault();if(!e.repeat)down({target:document.body})},true);
+addEventListener('keyup',function(e){if(!isSpace(e))return;
+  e.preventDefault();up({target:document.body})},true);
+$('clear').onclick=function(){times=[];saveTimes();renderStats();$('clear').blur();};
+$('paneltoggle').onclick=function(){
+  document.body.classList.toggle('panelopen');$('paneltoggle').blur();};
+
+renderToggles();renderFamilies();renderStats();newScramble();
+window.__cspTrainer={get state(){return state},get cur(){return cur},
+  get times(){return times}};
+})();
+</script>
+</body></html>

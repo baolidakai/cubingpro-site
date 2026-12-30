@@ -983,8 +983,29 @@ function render() {
   $("list").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>deleteSolveAt(+b.dataset.del));
 }
 function show(txt, cls) { const t = $("time"); t.textContent = txt; t.className = cls || ""; }
+/* Fullscreen while running: overlay covers everything, any press
+   stops. On stop the overlay stays until release so the click
+   cannot land on a button underneath. */
+let fsStopping = false;
+function fsEl() { return document.getElementById("fs-timer"); }
+function fsShow() {
+  const f = fsEl(); if (!f) return;
+  fsStopping = false;
+  document.getElementById("fs-time").textContent = "0.000";
+  document.getElementById("fs-hint").textContent = "Press anywhere to stop";
+  f.classList.add("show");
+}
+function fsStop(txt) {
+  const f = fsEl(); if (!f) return;
+  fsStopping = true;
+  document.getElementById("fs-time").textContent = txt;
+  document.getElementById("fs-hint").textContent = "";
+  f.classList.add("show");
+}
+function fsHide() { const f = fsEl(); if (f) f.classList.remove("show"); fsStopping = false; }
+
 function tick() {
-  if (state === "running") { show(fmt(performance.now() - t0)); raf = requestAnimationFrame(tick); }
+  if (state === "running") { const ft = fmt(performance.now() - t0); show(ft); const fe = document.getElementById("fs-time"); if (fe) fe.textContent = ft; raf = requestAnimationFrame(tick); }
   else if (state === "inspect" || (state === "holding" && inspStart)) {
     const el = (performance.now() - inspStart) / 1000;
     show(el <= 15 ? Math.ceil(15 - el) : (el <= 17 ? "+2" : "DNF"), "inspect");
@@ -995,7 +1016,7 @@ function isControl(e) { return e.target.closest && e.target.closest("button,sele
 function down(e) {
   if (isControl(e)) return;
   if (e.pointerId !== undefined) {
-    if (activePointer !== null) return;  // ignore extra fingers
+    if (activePointer !== null && state !== "running") return;  // ignore extra fingers
     activePointer = e.pointerId;
   }
   const now = performance.now();
@@ -1011,7 +1032,7 @@ function down(e) {
     a.push({ t: Math.round(t), pen: inspPen }); save(a);
     if(window.cpMarkTimerUser)cpMarkTimerUser();
     if(window.cpTrack)cpTrack("timer_solve_complete",{puzzle:ev,solve_time_bucket:solveBucket(t),penalty:inspPen==="dnf"?"dnf":(inspPen?"+2":"none"),solve_count:a.length});
-    show(inspPen === "dnf" ? "DNF" : fmt(t + (inspPen || 0)) + (inspPen ? "+" : ""));
+    const finalTxt = inspPen === "dnf" ? "DNF" : fmt(t + (inspPen || 0)) + (inspPen ? "+" : ""); show(finalTxt); fsStop(finalTxt);
     inspPen = 0; inspStart = 0; lastStopAt = performance.now(); render(); newScr(); return;
   }
   if (state === "inspect" && prev !== "inspect") { inspStart = performance.now(); inspPen = 0; tick();
@@ -1043,11 +1064,31 @@ function up(e) {
       const el = (performance.now() - inspStart) / 1000;
       inspPen = el > 17 ? "dnf" : (el > 15 ? 2000 : 0);
     }
-    t0 = performance.now(); show("0.000"); tick();
+    t0 = performance.now(); show("0.000"); fsShow(); tick();
     if(window.cpTrack)cpTrack("timer_start",{puzzle:ev});
   }
 }
 $("pad").addEventListener("pointerdown", down);
+(function () {
+  /* The overlay div is injected after this script, so binding to it
+     directly finds nothing. Listen on document (capture) instead:
+     while running, ANY press anywhere stops, whatever it lands on. */
+  document.addEventListener("pointerdown", e => {
+    if (state !== "running") return;
+    e.preventDefault(); e.stopPropagation();
+    down({ target: document.body, pointerId: e.pointerId, preventDefault(){} });
+  }, true);
+  document.addEventListener("contextmenu", e => { if (state === "running") e.preventDefault(); });
+  addEventListener("pointerup", () => {
+    if (!fsStopping) return;
+    fsHide();
+    const swallow = ev => { ev.preventDefault(); ev.stopPropagation(); };
+    addEventListener("click", swallow, { capture: true, once: true });
+    setTimeout(() => removeEventListener("click", swallow, { capture: true }), 400);
+  });
+  // Space stop also leaves fullscreen (no pointer release coming).
+  addEventListener("keyup", () => { if (fsStopping) fsHide(); }, true);
+})();
 addEventListener("pointerup", up);
 addEventListener("pointercancel", e => {
   if (e.pointerId !== undefined && activePointer !== null && e.pointerId !== activePointer) return;
@@ -1875,33 +1916,131 @@ if (document.body.classList.contains("csp-mode") && window.__cspPanel) window.__
 #cp-scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:60;display:none}
 #trainer-panel{display:none;max-width:980px;margin:10px auto;padding:0 10px}
 #trainer-panel iframe{width:100%;height:78vh;border:1px solid #ddd;border-radius:12px;background:#fff}
+
+/* fullscreen running timer: press anywhere to stop */
+#fs-timer{position:fixed;inset:0;z-index:90;background:#eef1f6;display:none;
+ flex-direction:column;align-items:center;justify-content:center;
+ touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+#fs-timer.show{display:flex}
+#fs-time{font-size:clamp(90px,26vw,240px);font-weight:800;
+ font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1}
+#fs-hint{color:#999;font-size:15px;margin-top:18px}
+#cp-drawer{width:min(340px,88vw)}
+#cp-drawer a{padding:7px 6px}
 #trainer-panel .bar2{display:flex;justify-content:space-between;align-items:center;padding:8px 2px;font-weight:700}
 </style>
+<div id="fs-timer" aria-label="Timer running. Press anywhere to stop.">
+<div id="fs-time">0.000</div><div id="fs-hint">Press anywhere to stop</div></div>
 <button id="cp-menu-btn" aria-label="Menu" aria-expanded="false">&#9776;</button>
 <div id="cp-scrim"></div>
 <nav id="cp-drawer" aria-label="Site menu">
   <div style="font-size:20px;font-weight:800">Cubing Pro</div>
-  <h2>Learn</h2>
+  <h2>Timer</h2>
+  <a href="/">Cube Timer <span class="sub">3x3 / 2x2 / Square-1 / FTO</span></a>
+  <a href="/trainers/">All Trainers</a>
+  <h2>Beginner Tutorials</h2>
   <a href="/3x3x3/beginner">Learn 3x3 <span class="sub">beginner tutorial</span></a>
   <a href="/2x2x2/beginner">Learn 2x2 <span class="sub">Ortega</span></a>
-  <a href="/4x4x4/beginner">Learn 4x4</a>
-  <a href="/3x3x3/2look">2-Look OLL/PLL</a>
-  <a href="/quiz">Quiz Tutorials</a>
-  <h2>Algorithms</h2>
+  <a href="/4x4x4/beginner">Learn 4x4 <span class="sub">reduction</span></a>
+  <a href="/sq1/beginner">Learn Square-1</a>
+  <a href="/fto/tutorial/">Learn FTO <span class="sub">Bencisco</span></a>
+  <a href="/3x3x3/2look">2-Look OLL &amp; PLL Cheat Sheet</a>
+  <a href="/progression/">Progression Advisor</a>
+  <h2>Quiz Tutorials</h2>
+  <a href="/quiz">Quiz Hub <span class="sub">195 levels</span></a>
+  <a href="/3x3x3/beginner_quiz">3x3 Beginner Quiz</a>
+  <a href="/2x2x2/beginner_quiz">2x2 Beginner Quiz</a>
+  <a href="/3x3x3/cfop_quiz">3x3 CFOP Quiz</a>
+  <a href="/clock/beginner_quiz">Clock Beginner Quiz</a>
+  <a href="/clock/7simul_quiz">Clock 7-Simul Quiz</a>
+  <a href="/fmc/quiz">FMC Quiz</a>
+  <h2>3x3</h2>
+  <a href="/3x3x3/roadmap">Roadmap <span class="sub">beginner to ZBLL</span></a>
+  <a href="/3x3x3/cfop_basics">CFOP Basics</a>
+  <a href="/3x3x3/cfop">CFOP Guide</a>
+  <a href="/3x3x3/cross">Cross</a>
+  <a href="/3x3x3/f2l">F2L Algorithms</a>
+  <a href="/3x3x3/oll">OLL Algorithms</a>
+  <a href="/3x3x3/pll">PLL Algorithms</a>
+  <a href="/3x3x3/coll">COLL Tutorial</a>
+  <a href="/3x3x3/coll_algs">COLL Algorithms</a>
+  <a href="/3x3x3/vhls">VHLS Algorithms</a>
+  <a href="/3x3x3/zb_stepping_stone">VHLS + COLL <span class="sub">ZB stepping stone</span></a>
+  <a href="/3x3x3/cll_vs_cmll">CLL vs CMLL</a>
+  <a href="/3x3x3/oh_cmll">One-Handed CMLL</a>
+  <a href="/3x3x3/oh_pll">One-Handed PLL</a>
+  <h2>Roux</h2>
+  <a href="/3x3x3/roux">Roux Method</a>
+  <a href="/3x3x3/roux_sb">Second Block</a>
+  <a href="/3x3x3/eolr">EOLR <span class="sub">MUM method</span></a>
+  <h2>2x2</h2>
+  <a href="/2x2x2/eg_intro">EG Introduction</a>
+  <a href="/2x2x2/eg_alg">EG Algorithms</a>
+  <a href="/2x2x2/eg_trainer">EG Trainer</a>
+  <h2>Big Cubes</h2>
+  <a href="/big_cube/yau.html">Yau Method</a>
+  <a href="/big_cube/l2c_6x6.html">6x6 Last Two Centers</a>
+  <h2>Square-1</h2>
+  <a href="/sq1/beginner">Beginner Tutorial</a>
+  <a href="/sq1/advanced">Advanced Tutorial</a>
+  <a href="/sq1/cube_shape">Cube Shape</a>
+  <a href="/sq1/csp">CSP <span class="sub">Cube Shape Parity</span></a>
+  <a href="/sq1/eo">EO</a>
+  <a href="/sq1/ep">EP Algorithms</a>
+  <a href="/sq1/ep_sarah">EP Algorithms <span class="sub">Sarah</span></a>
+  <a href="/sq1/obl">OBL Algorithms</a>
+  <a href="/sq1/trainer">Square-1 Trainer</a>
+  <a href="/sq1/csp_trainer">CSP Trainer <span class="sub">standalone</span></a>
+  <h2>FTO</h2>
   <a href="/fto/algorithms">FTO Algorithms <span class="sub">PF / TCP / 1L3T</span></a>
   <a href="/fto/notation">FTO Notation</a>
-  <a href="/sq1/csp">Square-1 CSP</a>
-  <h2>Trainers</h2>
+  <a href="/fto/tutorial/">Bencisco Tutorial</a>
+  <a href="/fto/bencisco.html">Bencisco Method <span class="sub">full guide</span></a>
+  <a href="/fto/hardware.html">FTO Hardware</a>
+  <a href="/fto/1l3t-x-trainer/">1L3T X Trainer</a>
+  <h2>Clock</h2>
+  <a href="/clock/7simul_intro.html">7-Simul Introduction</a>
+  <a href="/clock/7simul_simplified.html">7-Simul Simplified</a>
+  <a href="/clock/7simul_flip_intro.html">7-Simul Flip Introduction</a>
+  <a href="/clock/7simul_flip_2letter.html">7-Simul Flip <span class="sub">2-letter</span></a>
+  <a href="/clock/7simul_flip_improved.html">7-Simul Flip Improved</a>
+  <a href="/clock/7simul_flip_theory.html">Why Tommy Is Optimal</a>
+  <a href="/clock/7simul_flip_tool.html">7-Simul Flip Tool</a>
+  <h2>Pyraminx &amp; Skewb</h2>
+  <a href="/pyraminx/corner_first_intro.html">Pyraminx Corner First</a>
+  <a href="/pyraminx/corner_first_alg.html">Pyraminx Corner First Algorithms</a>
+  <a href="/pyraminx/v_first_alg.html">Pyraminx V-First Algorithms</a>
+  <a href="/skewb/sarah_beginner.html">Skewb Beginner <span class="sub">Sarah</span></a>
+  <a href="/skewb/sarah_intermediate.html">Skewb Intermediate <span class="sub">Sarah</span></a>
+  <a href="/skewb/sarah_advanced.html">Skewb Advanced <span class="sub">Sarah</span></a>
+  <h2>Blindfolded</h2>
+  <a href="/3bld/progression.html">3BLD Progression</a>
+  <a href="/3bld/memo.html">3BLD Memorization</a>
+  <a href="/3bld/m2op.html">M2 / Old Pochmann</a>
+  <a href="/3bld/orozco.html">Orozco</a>
+  <a href="/3bld/exec_trainer.html">3BLD Execution Trainer</a>
+  <a href="/4bld/u2r2.html">4BLD U2 / r2</a>
+  <a href="/5bld/u2r2.html">5BLD U2 / r2</a>
+  <a href="/5bld/trainer.html">5BLD Trainer</a>
+  <h2>FMC</h2>
+  <a href="/fmc/theory.html">FMC Theory</a>
+  <a href="/fmc/dr.html">DR Guide</a>
+  <a href="/fmc/dr_htr_trainer">DR / HTR Trainer</a>
+  <a href="/fmc/recon.html">Reconstructions</a>
+  <h2>Trainers in Timer</h2>
   <a href="#" data-trainer="sq1csp">SQ-1 CSP Trainer</a>
   <a href="#" data-trainer="cspquiz">SQ-1 CSP Quiz</a>
   <a href="#" data-trainer="csptrainer">SQ-1 CSP Case Trainer</a>
   <a href="#" data-trainer="ftotcp">FTO TCP Trainer</a>
   <a href="#" data-trainer="fto1l3tfull">FTO 1L3T Trainer</a>
   <a href="#" data-trainer="fto1l3t">FTO 1L3T X Trainer</a>
-  <h2>Timer</h2>
-  <a href="#" data-trainer="">Cube Timer</a>
-  <h2>Contact</h2>
+  <h2>More</h2>
+  <a href="/comp_visualization.html">Competition Visualization</a>
+  <a href="/game/flag_trainer.html">Flag Trainer</a>
+  <a href="/game/geoguesser.html">GeoGuesser Guide</a>
+  <a href="/game/turtle_soup.html">Turtle Soup Puzzles</a>
   <a href="/contact">Contact <span class="sub">2009deng01@gmail.com</span></a>
+  <a href="/privacy.html">Privacy</a>
 </nav>
 <section id="trainer-panel" aria-label="Trainer">
   <div class="bar2"><span id="trainer-title"></span><a id="trainer-open" href="#" target="_blank" rel="noopener">Open full page</a></div>
