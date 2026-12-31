@@ -1,0 +1,1 @@
+window.__cpPagePhrases={"Click to copy": "Klicken zum Kopieren", "Toggle navigation": "Navigation umschalten", "🥈 5% off at TheCubicle & SpeedCubeShop with code": "🥈 5% Rabatt bei TheCubicle & SpeedCubeShop mit dem Code"};

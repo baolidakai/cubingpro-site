@@ -1,0 +1,1 @@
+window.__cpPagePhrases={"Click to copy": "Klicken zum Kopieren", "SQ-1 Optimal Cube Shape": "SQ-1 Optimale Cube Shape", "Toggle navigation": "Navigation umschalten", "🥈 5% off at TheCubicle & SpeedCubeShop with code": "🥈 5% Rabatt bei TheCubicle & SpeedCubeShop mit dem Code"};

@@ -1,0 +1,1 @@
+window.__cpPagePhrases={"FTO 1L3T X Trainer - Cubing Pro": "Trainer X FTO 1L3T - Cubing Pro", "FTO 1L3T · X Trainer": "FTO 1L3T · Trainer X", "Xb · OLP 7 ODD": "Xb · OLP 7 DISPARI", "Xs · OLP 7 EVEN": "Xs · OLP 7 PARI"};

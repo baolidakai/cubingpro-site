@@ -1,0 +1,1 @@
+window.__cpPagePhrases={"If you found a wrong algorithm or a broken page, a link to the page helps a lot.": "잘못된 공식이나 깨진 페이지를 발견하셨다면, 해당 페이지 링크를 함께 보내 주시면 큰 도움이 됩니다.", "Questions, corrections, or suggestions about the timer, tutorials, or trainers? Email me:": "타이머, 튜토리얼, 트레이너에 대한 질문, 정정, 제안이 있으신가요? 이메일로 보내 주세요:"};
