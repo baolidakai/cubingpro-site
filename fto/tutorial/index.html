@@ -1,29 +1,801 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FTO Bencisco Tutorial - Cubing Pro</title>
-<meta name="description" content="Learn the Face-Turning Octahedron with the Bencisco method, stage by stage, with animated algorithms.">
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FTO 新手教程 · CubingPro</title>
 <style>
-body{margin:0;font-family:-apple-system,system-ui,"PingFang SC",sans-serif;color:#111;background:#fff;line-height:1.65}
-main{max-width:860px;margin:0 auto;padding:24px 18px 60px}h1{font-size:34px;margin:8px 0 4px}
-h2{font-size:24px;margin:38px 0 8px;border-bottom:2px solid #111;padding-bottom:6px}
-.sub{color:#666}.goal{font-weight:600}.check{background:#eef7ee;padding:10px 14px;border-radius:6px}
-.mistake{background:#fdf1ec;padding:10px 14px;border-radius:6px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px;margin:16px 0}
-.card{border:1px solid #ddd;border-radius:8px;padding:10px;cursor:pointer;background:#fff}
-.tile{position:relative;aspect-ratio:1/1.02}.tile canvas{width:100%;height:100%}
-.play{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
-.cname{font-weight:700;margin-top:6px}.alg{font-family:ui-monospace,Menlo,monospace;font-size:15px}
-.card p{color:#555;font-size:14px;margin:6px 0 2px}code{font-family:ui-monospace,monospace;background:#f2f2f2;padding:1px 5px;border-radius:4px}
-table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #ddd;padding:8px;text-align:left}
-.scramble{font-family:ui-monospace,monospace;background:#f7f7f7;padding:12px;border-radius:6px;word-break:break-word}
-#scrim{position:fixed;inset:0;background:rgba(10,12,16,.45);z-index:30;display:none}
-#sheet{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid #111;padding:16px;display:none;z-index:31;max-height:94dvh;overflow:auto;border-radius:18px 18px 0 0}
-#pcanvas{width:min(420px,92vw);aspect-ratio:1/.92;display:block;margin:auto;touch-action:none}
-.controls{text-align:center}.controls button{font-size:16px;padding:8px 18px;margin:4px;border:1px solid #111;background:#fff;border-radius:6px;cursor:pointer}
-#ptitle{text-align:center;font-weight:700}#palg{text-align:center;font-family:ui-monospace,monospace;font-size:18px}
-#palg .cur{background:#ffe58a;border-radius:4px;padding:0 3px}a{color:#06c}
-.note{color:#666;font-size:14px}
-</style><!-- Analytics: GA4 + notrack opt-out (?notrack=1 excludes this browser,
+*{box-sizing:border-box}html,body{overflow-x:clip}
+body{margin:0;background:#f4f4f1;color:#1c1c1c;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:17px;line-height:1.55;touch-action:manipulation}
+.topbar{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid #ddd;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px}
+.topbar b{font-size:16px;white-space:nowrap}
+.topnav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.topbtn{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;background:#111;color:#fff;font-weight:900;text-decoration:none;font-size:15px}
+.topbtn.timer{color:#ffd500}
+.topbtn.close{padding:0 12px}
+.topbar select{font-size:15px;padding:10px 6px;border:1px solid #bbb;border-radius:8px;background:#fff;min-height:44px}
+main{max-width:560px;margin:0 auto;padding:10px 12px 110px}
+h1{font-size:27px;margin:14px 0 2px}.promise{margin:0 0 6px;color:#444}.hint{color:#555;margin:4px 0 10px}
+.wizard{position:sticky;top:61px;z-index:20;background:#f4f4f1;padding:8px 2px 6px}
+.wizrow{display:flex;justify-content:space-between;align-items:baseline}
+.wizgroup{font-weight:800;font-size:17px}.wizcount{color:#666;font-size:14px}
+.wizbar{height:10px;background:#e3e3de;border-radius:999px;margin:6px 0;overflow:hidden}
+.wizfill{height:100%;background:#1d9e4b;border-radius:999px;transition:width .3s}
+.wizdots{display:flex;gap:5px;justify-content:space-between;margin:4px 0}
+.dot{flex:1;height:36px;border-radius:999px;border:1.5px solid #ccc;background:#fff;font-size:14px;cursor:pointer;color:#555;padding:0}
+.dot.on{background:#ffd500;border-color:#e3c200;color:#111;font-weight:800}
+.dot.done{background:#d9f2df;border-color:#1d9e4b;color:#146c36}
+.wiztabs{display:flex;gap:8px;margin-top:6px}
+.wiztab{flex:1;height:44px;border-radius:12px;border:1.5px solid #ccc;background:#fff;font-size:16px;cursor:pointer}
+.wiztab.on{background:#1c1c1c;color:#ffd500;border-color:#1c1c1c;font-weight:700}
+html.js .step{display:none}html.js .step.active{display:block}
+.step{background:#fff;border:1px solid #e2e2de;border-radius:18px;padding:16px 14px 18px;margin:16px 0}
+.step h2{font-size:22px;margin:0 0 8px;display:flex;gap:10px;align-items:center}
+.step h3{font-size:19px;margin:20px 0 4px}
+.stepno{background:#ffd500;border-radius:999px;padding:2px 12px;font-size:15px}
+figure{margin:0;text-align:center}figcaption{color:#555;font-size:15px;margin-top:2px}
+.stage{position:relative;width:min(80vw,340px);margin:0 auto}
+.stage canvas{width:100%;height:auto;display:block}
+.smallfig .stage{width:min(62vw,260px)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.grid2 .stage,.grid3 .stage{width:100%}
+.grid3 figcaption{font-size:13px}
+.how{margin:10px 2px;font-size:18px}
+.mini{border:2px solid #eee;border-radius:16px;padding:12px 10px;margin:14px 0;text-align:center}
+.mini.next{border-color:#ffd500;box-shadow:0 2px 10px rgba(227,194,0,.25)}
+.mini.done{border-color:#1d9e4b;background:#f2fbf4}
+.minihead{display:flex;gap:10px;align-items:flex-start;text-align:left}
+.minin{background:#1c1c1c;color:#ffd500;border-radius:999px;min-width:30px;height:30px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-weight:800;padding:0 6px}
+.minihead .how{margin:2px 0 8px}
+.demo .stage{cursor:pointer}
+.playbtn{position:absolute;top:2px;right:2px;width:52px;height:52px;border:none;border-radius:50%;background:#ffd500;font-size:22px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.algline{font-family:ui-monospace,Menlo,monospace;font-size:19px;font-weight:700;margin:8px 2px 2px;word-break:break-word}
+.algline .tok{padding:1px 3px;border-radius:6px}
+.algline .tok.on{background:#ffd500}
+.controls{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:6px}
+.cbtn{width:46px;height:46px;border-radius:50%;border:1px solid #ccc;background:#fff;font-size:18px;cursor:pointer}
+.counter{color:#777;font-size:14px;min-width:52px}
+.minidone{margin-top:8px;background:#fff;border:2px solid #1d9e4b;color:#146c36;border-radius:999px;font-size:17px;font-weight:800;padding:10px 26px;cursor:pointer;min-height:48px}
+.mini.done .minidone{background:#1d9e4b;color:#fff}
+.checkpoint{margin-top:20px;border-top:2px dashed #ddd;padding-top:16px;text-align:center}
+.cp-q{font-size:19px;font-weight:800;margin:0}.cp-cheer{color:#146c36;margin:6px 0 12px;font-weight:600}
+.donebtn{background:#1d9e4b;color:#fff;border:none;border-radius:999px;font-size:19px;font-weight:800;padding:14px 34px;cursor:pointer;box-shadow:0 3px 10px rgba(29,158,75,.35);min-height:52px}
+.fold{margin-top:14px;border-top:1px solid #eee;padding-top:8px}
+.fold summary{cursor:pointer;color:#555;font-size:16px;padding:10px 2px}
+.foldbody{padding:4px 2px}.foldbody p{margin:8px 0}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.fcard{border:2px solid #eee;border-radius:14px;padding:10px;text-align:center}
+.fcard p{margin:6px 0 0;font-size:15px}
+.next{margin:14px 2px}
+.wizfoot{display:none}
+html.js .wizfoot{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:8px;background:rgba(255,255,255,.96);border-top:1px solid #ddd;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.footbtn{flex:1;height:52px;border-radius:14px;border:1.5px solid #ccc;background:#fff;font-size:16px;cursor:pointer}
+.footbtn.done{flex:1.4;background:#1d9e4b;color:#fff;border-color:#1d9e4b;font-weight:800;font-size:17px}
+.footbtn:disabled{opacity:.35}
+@media (max-width:520px){.topbar b{display:none}.topbar{justify-content:flex-end}
+.topbtn{padding:0 10px;font-size:14px}.topnav{gap:6px;flex-wrap:nowrap}
+.topbar select{max-width:104px}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header class="topbar"><b>CubingPro · FTO</b>
+<span class="topnav">
+<a class="topbtn" href="/"><span data-zh="⌂ 主页" data-en="⌂ Home">⌂ 主页</span></a>
+<a class="topbtn timer" href="/timer/"><span data-zh="⏱ 开始计时" data-en="⏱ Start timer">⏱ 开始计时</span></a>
+<a class="topbtn close" href="/" aria-label="close">✕</a>
+<select id="lang" aria-label="language" style="display:none">
+<option value="zh">简体中文</option>
+<option value="en">English</option>
+</select></span></header>
+<main>
+<h1><span data-zh="FTO 新手教程" data-en="FTO for Beginners">FTO 新手教程</span></h1>
+<p class="promise"><span data-zh="你的第一次 FTO 还原：先认识三种零件，再走完六个 Bencisco stage。" data-en="Your first FTO solve — identify the three piece types, then work through the six Bencisco stages.">你的第一次 FTO 还原：先认识三种零件，再走完六个 Bencisco stage。</span></p>
+<p class="hint"><span data-zh="每 stage 给起始/目标状态图和一个例子：点图播放，或用 ⏮ ⏭ 一步步走。灰色 = 这步不用管。" data-en="Each stage gives Starting/Goal state pictures and one example: play it, or step through it with ⏮ ⏭. Grey = ignore for this stage.">每 stage 给起始/目标状态图和一个例子：点图播放，或用 ⏮ ⏭ 一步步走。灰色 = 这步不用管。</span></p>
+
+<div class="wizard">
+<div class="wizrow"><span class="wizgroup" id="wizgroup"><span data-zh="" data-en=""></span></span><span class="wizcount" id="wizcount"><span data-zh="" data-en=""></span></span></div>
+<div class="wizbar"><div class="wizfill" id="wizfill"></div></div>
+<div class="wizdots" id="dots"></div>
+<div class="wiztabs"><button type="button" class="wiztab" id="tab-tutorial"><span data-zh="教程" data-en="Tutorial">教程</span></button>
+<button type="button" class="wiztab" id="tab-algorithms"><span data-zh="公式整理" data-en="Algorithms">公式整理</span></button></div>
+</div>
+<section class="step" data-step="intro">
+<h2><span class="stepno">0</span><span data-zh="认识三种零件" data-en="Identify the three piece types">认识三种零件</span></h2>
+
+<figure class="goal"><div class="stage static"><canvas class="fto" width="560" height="560" data-view="cif" data-setup=""></canvas></div><figcaption><span data-zh="标准握法（全程地标）：&lt;b&gt;黄面 U 在上、白面 D 在下、正对你的角&lt;/b&gt;是黄/紫/橙/靛四色角。F 紫在前下、L 橙在左、R 靛在右；翻盖：B 绿在后上、BL 红在后左、BR 蓝在后右。" data-en="Standard grip (your landmark throughout): &lt;b&gt;yellow U on top, white D underneath, the corner pointing at you&lt;/b&gt; is the yellow/purple/orange/indigo corner. F purple front-below, L orange left, R indigo right; flaps: B green back-top, BL red back-left, BR blue back-right.">标准握法（全程地标）：<b>黄面 U 在上、白面 D 在下、正对你的角</b>是黄/紫/橙/靛四色角。F 紫在前下、L 橙在左、R 靛在右；翻盖：B 绿在后上、BL 红在后左、BR 蓝在后右。</span></figcaption></figure>
+<p class="how"><span data-zh="它叫 &lt;b&gt;FTO&lt;/b&gt;，8 个三角形面。转一个面 = 转 &lt;b&gt;120°&lt;/b&gt;。字母是&lt;b&gt;位置&lt;/b&gt;，不是颜色：U 上、F 前下、L 左、R 右、B 后上、BL 后左、BR 后右、D 下。带 &lt;b&gt;&#x27;&lt;/b&gt; 是反方向转。正对那个面看：顺时针是字母本身，逆时针带 &#x27;。" data-en="This is the &lt;b&gt;FTO&lt;/b&gt;: 8 triangular faces. One turn = &lt;b&gt;120°&lt;/b&gt;. Letters are &lt;b&gt;positions&lt;/b&gt;, not colours: U top, F front-below, L left, R right, B back-top, BL back-left, BR back-right, D bottom. &lt;b&gt;&#x27;&lt;/b&gt; turns the other way. Looking straight at a face: clockwise is the plain letter, counterclockwise has &#x27;.">它叫 <b>FTO</b>，8 个三角形面。转一个面 = 转 <b>120°</b>。字母是<b>位置</b>，不是颜色：U 上、F 前下、L 左、R 右、B 后上、BL 后左、BR 后右、D 下。带 <b>'</b> 是反方向转。正对那个面看：顺时针是字母本身，逆时针带 '。</span></p>
+<div class="grid3">
+<figure class="smallfig"><div class="stage static"><canvas class="fto" width="560" height="560" data-view="cif" data-setup="" data-keep="47"></canvas></div><figcaption><span data-zh="角块 ×6：4 色（2 个中心色 + 2 个 triple 色）" data-en="Corners ×6: 4 colours (2 centre + 2 triple)">角块 ×6：4 色（2 个中心色 + 2 个 triple 色）</span></figcaption></figure>
+<figure class="smallfig"><div class="stage static"><canvas class="fto" width="560" height="560" data-view="cif" data-setup="" data-keep="36"></canvas></div><figcaption><span data-zh="棱块 ×12：2 色（1 中心色 + 1 triple 色）" data-en="Edges ×12: 2 colours (1 centre + 1 triple)">棱块 ×12：2 色（1 中心色 + 1 triple 色）</span></figcaption></figure>
+<figure class="smallfig"><div class="stage static"><canvas class="fto" width="560" height="560" data-view="cif" data-setup="" data-keep="40"></canvas></div><figcaption><span data-zh="三角块 ×24：1 色" data-en="Triangles ×24: 1 colour">三角块 ×24：1 色</span></figcaption></figure>
+</div>
+<p class="how"><span data-zh="&lt;b&gt;只有 4 个中心要拼&lt;/b&gt;：白、绿、橙、靛（中心色）。另外 4 个面黄、红、蓝、紫（triple 色）&lt;b&gt;不用拼中心&lt;/b&gt;：它们的中间六边形 = 3 个属于 triple 的三角 + 3 个属于邻居中心的棱，拼好中心和 triple 后自动完整。" data-en="&lt;b&gt;Only 4 centres to build&lt;/b&gt;: white, green, orange, indigo (centre colours). The other 4 faces — yellow, red, blue, purple (triple colours) — need &lt;b&gt;no centre building&lt;/b&gt;: their middle hexagon is 3 triangles belonging to triples + 3 edges belonging to neighbouring centres. It completes itself."><b>只有 4 个中心要拼</b>：白、绿、橙、靛（中心色）。另外 4 个面黄、红、蓝、紫（triple 色）<b>不用拼中心</b>：它们的中间六边形 = 3 个属于 triple 的三角 + 3 个属于邻居中心的棱，拼好中心和 triple 后自动完整。</span></p>
+<div class="grid2">
+<figure class="smallfig"><div class="stage static"><canvas class="fto" width="560" height="560" data-view="face:0,2" data-setup="" data-keep="4,8,11,15,16,17"></canvas></div><figcaption><span data-zh="&lt;b&gt;中心&lt;/b&gt;：一个面中间的六边形，3 棱 + 3 三角。灰色 = 这步不用管。" data-en="&lt;b&gt;Centre&lt;/b&gt;: the hexagon in a face, 3 edges + 3 triangles. Grey = ignore for now."><b>中心</b>：一个面中间的六边形，3 棱 + 3 三角。灰色 = 这步不用管。</span></figcaption></figure>
+<figure class="smallfig"><div class="stage static"><canvas class="fto" width="560" height="560" data-view="cif" data-setup="" data-keep="36,39,44,40,45,49"></canvas></div><figcaption><span data-zh="黄色中间不用拼：3 条棱属于绿/橙/靛中心，3 个黄三角属于上面 3 个 triple。" data-en="Yellow middle is not built: its 3 edges belong to the green/orange/indigo centres, its 3 yellow triangles to the top triples.">黄色中间不用拼：3 条棱属于绿/橙/靛中心，3 个黄三角属于上面 3 个 triple。</span></figcaption></figure>
+</div>
+<figure class="smallfig"><div class="stage static"><canvas class="fto" width="560" height="560" data-view="cif" data-setup="" data-keep="47,45,29"></canvas></div><figcaption><span data-zh="&lt;b&gt;Triple（三件套）&lt;/b&gt;：1 个角 + 它两边的 2 个三角。三角颜色 = 角块的两个 triple 色（图里黄 + 蓝）。" data-en="&lt;b&gt;Triple&lt;/b&gt;: 1 corner + the 2 triangles beside it. Triangle colours = the corner two triple colours (yellow + blue here)."><b>Triple（三件套）</b>：1 个角 + 它两边的 2 个三角。三角颜色 = 角块的两个 triple 色（图里黄 + 蓝）。</span></figcaption></figure>
+<p class="how"><span data-zh="分清两种动作：&lt;b&gt;转 U 面&lt;/b&gt;只转黄面那一层；&lt;b&gt;转整个魔方&lt;/b&gt;（下面写 ROT）不拧任何面，黄面仍在上、白面仍在下，只是正对你的角换了一个。教程里说「转整个魔方」时绝不要转 U。" data-en="Two different actions: a &lt;b&gt;U turn&lt;/b&gt; twists only the yellow layer; &lt;b&gt;rotating the whole puzzle&lt;/b&gt; (written ROT below) twists nothing — yellow stays on top, white underneath, only the corner facing you changes. When the tutorial says rotate the whole puzzle, never do a U turn.">分清两种动作：<b>转 U 面</b>只转黄面那一层；<b>转整个魔方</b>（下面写 ROT）不拧任何面，黄面仍在上、白面仍在下，只是正对你的角换了一个。教程里说「转整个魔方」时绝不要转 U。</span></p>
+<div class="mini demo" data-setup="" data-alg="U" data-view="cif">
+<div class="minihead"><span class="minin">U</span><p class="how"><span data-zh="转 &lt;b&gt;U 面&lt;/b&gt;：黄面一层转 120°，下面不动，中心会被暂时带乱。" data-en="A &lt;b&gt;U turn&lt;/b&gt;: the yellow layer twists 120°, the bottom stays, centres are temporarily disturbed.">转 <b>U 面</b>：黄面一层转 120°，下面不动，中心会被暂时带乱。</span></p></div>
+<div class="stage"><canvas class="fto" width="560" height="560"></canvas><button type="button" class="playbtn" aria-label="play">▶</button></div>
+<p class="algline">U</p>
+<div class="controls"><button type="button" class="cbtn js-prev" aria-label="previous">⏮</button><button type="button" class="cbtn js-replay" aria-label="replay">↺</button><button type="button" class="cbtn js-next" aria-label="next">⏭</button><span class="counter"></span></div>
+<button type="button" class="minidone"><span data-zh="✓ 做到啦" data-en="✓ Done this one">✓ 做到啦</span></button>
+</div>
+<div class="mini demo" data-setup="" data-alg="ROT" data-view="cif">
+<div class="minihead"><span class="minin">ROT</span><p class="how"><span data-zh="&lt;b&gt;转整个魔方&lt;/b&gt;（俯视顺时针 120°）：什么都不拧，黄上白下不变，紫面转到后左、橙面转到后上、靛面转到左。ROT&#x27; 是反方向。" data-en="&lt;b&gt;Rotate the whole puzzle&lt;/b&gt; (120° clockwise from above): nothing twists, yellow/white stay, purple moves to back-left, orange to back-top, indigo to the left. ROT&#x27; is the other way."><b>转整个魔方</b>（俯视顺时针 120°）：什么都不拧，黄上白下不变，紫面转到后左、橙面转到后上、靛面转到左。ROT' 是反方向。</span></p></div>
+<div class="stage"><canvas class="fto" width="560" height="560"></canvas><button type="button" class="playbtn" aria-label="play">▶</button></div>
+<p class="algline">ROT</p>
+<div class="controls"><button type="button" class="cbtn js-prev" aria-label="previous">⏮</button><button type="button" class="cbtn js-replay" aria-label="replay">↺</button><button type="button" class="cbtn js-next" aria-label="next">⏭</button><span class="counter"></span></div>
+<button type="button" class="minidone"><span data-zh="✓ 做到啦" data-en="✓ Done this one">✓ 做到啦</span></button>
+</div>
+<p class="how"><span data-zh="全程只学两个动作 &lt;b&gt;S&lt;/b&gt; 和 &lt;b&gt;H&lt;/b&gt;，它们把上面 triple 翻个面，中心和底部不动。带 &#x27; 的是把动作倒着做。点图播放，跟着拧，拧完回到地标握法。" data-en="Only two moves to learn: &lt;b&gt;S&lt;/b&gt; and &lt;b&gt;H&lt;/b&gt;. Each flips top triples; centres and the bottom stay put. A prime means do the move backwards. Tap to play, copy it, then return to the landmark grip.">全程只学两个动作 <b>S</b> 和 <b>H</b>，它们把上面 triple 翻个面，中心和底部不动。带 ' 的是把动作倒着做。点图播放，跟着拧，拧完回到地标握法。</span></p>
+<div class="mini demo" data-setup="" data-alg="S" data-view="cif">
+<div class="minihead"><span class="minin">S</span><p class="how"><span data-zh="S（sledge）：&lt;b&gt;R&#x27; L R L&#x27;&lt;/b&gt;。右面逆时针、左面顺时针、右面顺时针、左面逆时针。" data-en="S (sledge): &lt;b&gt;R&#x27; L R L&#x27;&lt;/b&gt;. Right counterclockwise, left clockwise, right clockwise, left counterclockwise.">S（sledge）：<b>R' L R L'</b>。右面逆时针、左面顺时针、右面顺时针、左面逆时针。</span></p></div>
+<div class="stage"><canvas class="fto" width="560" height="560"></canvas><button type="button" class="playbtn" aria-label="play">▶</button></div>
+<p class="algline">S = R' L R L'</p>
+<div class="controls"><button type="button" class="cbtn js-prev" aria-label="previous">⏮</button><button type="button" class="cbtn js-replay" aria-label="replay">↺</button><button type="button" class="cbtn js-next" aria-label="next">⏭</button><span class="counter"></span></div>
+<button type="button" class="minidone"><span data-zh="✓ 做到啦" data-en="✓ Done this one">✓ 做到啦</span></button>
+</div>
+<div class="mini demo" data-setup="" data-alg="S'" data-view="cif">
+<div class="minihead"><span class="minin">S'</span><p class="how"><span data-zh="S&#x27;：&lt;b&gt;L R&#x27; L&#x27; R&lt;/b&gt;，S 的逆动作。" data-en="S&#x27;: &lt;b&gt;L R&#x27; L&#x27; R&lt;/b&gt;, S backwards.">S'：<b>L R' L' R</b>，S 的逆动作。</span></p></div>
+<div class="stage"><canvas class="fto" width="560" height="560"></canvas><button type="button" class="playbtn" aria-label="play">▶</button></div>
+<p class="algline">S' = L R' L' R</p>
+<div class="controls"><button type="button" class="cbtn js-prev" aria-label="previous">⏮</button><button type="button" class="cbtn js-replay" aria-label="replay">↺</button><button type="button" class="cbtn js-next" aria-label="next">⏭</button><span class="counter"></span></div>
+<button type="button" class="minidone"><span data-zh="✓ 做到啦" data-en="✓ Done this one">✓ 做到啦</span></button>
+</div>
+<div class="mini demo" data-setup="" data-alg="H" data-view="cif">
+<div class="minihead"><span class="minin">H</span><p class="how"><span data-zh="H（hedge）：&lt;b&gt;R B&#x27; R&#x27; B&lt;/b&gt;。B 是后上绿面：把魔方上部向后倾一点看清绿面再转 B&#x27;，转完倾回来、认准地标角，再做 R&#x27; B。不要把整个魔方转过去。" data-en="H (hedge): &lt;b&gt;R B&#x27; R&#x27; B&lt;/b&gt;. B is the green back-top face: tilt the top away slightly to see green, turn B&#x27;, tilt back, find the landmark corner, then R&#x27; B. Do not rotate the whole puzzle around.">H（hedge）：<b>R B' R' B</b>。B 是后上绿面：把魔方上部向后倾一点看清绿面再转 B'，转完倾回来、认准地标角，再做 R' B。不要把整个魔方转过去。</span></p></div>
+<div class="stage"><canvas class="fto" width="560" height="560"></canvas><button type="button" class="playbtn" aria-label="play">▶</button></div>
+<p class="algline">H = R B' R' B</p>
+<div class="controls"><button type="button" class="cbtn js-prev" aria-label="previous">⏮</button><button type="button" class="cbtn js-replay" aria-label="replay">↺</button><button type="button" class="cbtn js-next" aria-label="next">⏭</button><span class="counter"></span></div>
+<button type="button" class="minidone"><span data-zh="✓ 做到啦" data-en="✓ Done this one">✓ 做到啦</span></button>
+</div>
+<div class="mini demo" data-setup="" data-alg="H'" data-view="cif">
+<div class="minihead"><span class="minin">H'</span><p class="how"><span data-zh="H&#x27;：&lt;b&gt;B&#x27; R B R&#x27;&lt;/b&gt;，H 的逆动作。" data-en="H&#x27;: &lt;b&gt;B&#x27; R B R&#x27;&lt;/b&gt;, H backwards.">H'：<b>B' R B R'</b>，H 的逆动作。</span></p></div>
+<div class="stage"><canvas class="fto" width="560" height="560"></canvas><button type="button" class="playbtn" aria-label="play">▶</button></div>
+<p class="algline">H' = B' R B R'</p>
+<div class="controls"><button type="button" class="cbtn js-prev" aria-label="previous">⏮</button><button type="button" class="cbtn js-replay" aria-label="replay">↺</button><button type="button" class="cbtn js-next" aria-label="next">⏭</button><span class="counter"></span></div>
+<button type="button" class="minidone"><span data-zh="✓ 做到啦" data-en="✓ Done this one">✓ 做到啦</span></button>
+</div>
+<details class="fold"><summary><span data-zh="卡住了？颜色和图里对不上" data-en="Stuck? Your colours differ from the pictures">卡住了？颜色和图里对不上</span></summary><div class="foldbody"><p><span data-zh="先认位置字母和地标角，不要认颜色。你的魔方配色若不同，把图里的颜色整体换成你的配色，位置和顺序不变。" data-en="Follow position letters and the landmark corner, not colours. If your colour scheme differs, rename the picture colours to yours; positions and order stay the same.">先认位置字母和地标角，不要认颜色。你的魔方配色若不同，把图里的颜色整体换成你的配色，位置和顺序不变。</span></p></div></details>
+
+<div class="checkpoint"><p class="cp-q"><span data-zh="能找到地标角、分清转 U 和转整个魔方，并做 S、S&#x27;、H、H&#x27; 了吗？" data-en="Can you find the landmark corner, tell a U turn from a whole-puzzle rotation, and do S, S&#x27;, H, H&#x27;?">能找到地标角、分清转 U 和转整个魔方，并做 S、S'、H、H' 了吗？</span></p>
+<p class="cp-cheer"><span data-zh="很好，后面全靠这两个动作收尾。" data-en="Great — the finish is all S and H.">很好，后面全靠这两个动作收尾。</span></p>
+<button type="button" class="donebtn js-done"><span data-zh="✓ 完成这步" data-en="✓ Done">✓ 完成这步</span></button></div>
+</section><section class="step" data-step="first-centre">
+<h2><span class="stepno">1</span><span data-zh="第一个中心（白色）" data-en="First centre (white)">第一个中心（白色）</span></h2>
+
+<div class="grid2"><figure class="smallfig"><div class="stage static"><canvas class="fto" width="560" height="560" data-view="cif" data-setup="F U F U F BL'" data-keep="4,8,11,15,16,17"></canvas></div><figcaption><span data-zh="&lt;b&gt;起始状态&lt;/b&gt;：打乱的魔方，只看白色 6 块。" data-en="&lt;b&gt;Starting state&lt;/b&gt;: scrambled puzzle, only the 6 white pieces shown."><b>起始状态</b>：打乱的魔方，只看白色 6 块。</span></figcaption></figure><figure class="smallfig"><div class="stage static"><canvas class="fto" width="560" height="560" data-view="face:0,2" data-setup="" data-keep="4,8,11,15,16,17"></canvas></div><figcaption><span data-zh="&lt;b&gt;目标状态&lt;/b&gt;：白色六边形完整，棱侧面顺时针红 → 紫 → 蓝。" data-en="&lt;b&gt;Goal state&lt;/b&gt;: complete white hexagon, edge sides clockwise red → purple → blue."><b>目标状态</b>：白色六边形完整，棱侧面顺时针红 → 紫 → 蓝。</span></figcaption></figure></div>
+<p class="how"><span data-zh="白色中心只有 &lt;b&gt;6 块&lt;/b&gt;：3 个白三角 + 3 个带白色的棱（白红、白蓝、白紫）。带白色的角块是 triple 的，这步不管。" data-en="The white centre is exactly &lt;b&gt;6 pieces&lt;/b&gt;: 3 white triangles + 3 edges with white (white-red, white-blue, white-purple). Corners with white belong to triples; ignore them now.">白色中心只有 <b>6 块</b>：3 个白三角 + 3 个带白色的棱（白红、白蓝、白紫）。带白色的角块是 triple 的，这步不管。</span></p>
+<p class="how"><span data-zh="分两半拼。&lt;b&gt;大梯形&lt;/b&gt;：1 个白三角，红棱贴一边、蓝棱贴另一边。&lt;b&gt;小梯形&lt;/b&gt;：白紫棱，两边各贴 1 个白三角。" data-en="Build two halves. &lt;b&gt;Large trapezoid&lt;/b&gt;: 1 white triangle with the red edge on one side, blue edge on the other. &lt;b&gt;Small trapezoid&lt;/b&gt;: the white-purple edge with a white triangle on each side.">分两半拼。<b>大梯形</b>：1 个白三角，红棱贴一边、蓝棱贴另一边。<b>小梯形</b>：白紫棱，两边各贴 1 个白三角。</span></p>
+<div class="grid2">
+<figure class="smallfig"><div class="stage static"><canvas class="fto" width="560" height="560" data-view="face:0,2" data-setup="" data-keep="11,4,8"></canvas></div><figcaption><span data-zh="大梯形：白三角 + 红棱 + 蓝棱。" data-en="Large trapezoid: white triangle + red and blue edges.">大梯形：白三角 + 红棱 + 蓝棱。</span></figcaption></figure>
+<figure class="smallfig"><div class="stage static"><canvas class="fto" width="560" height="560" data-view="face:0,2" data-setup="" data-keep="15,16,17"></canvas></div><figcaption><span data-zh="小梯形：白紫棱 + 2 个白三角。" data-en="Small trapezoid: white-purple edge + 2 white triangles.">小梯形：白紫棱 + 2 个白三角。</span></figcaption></figure>
+</div>
+<p class="how"><span data-zh="看一个完整例子（只看白色 6 块，灰色不管）。&lt;b&gt;第 1 下 BL&lt;/b&gt; 拼好大梯形；之后大梯形停着不动，&lt;b&gt;F&#x27; U&#x27; F&#x27; U&#x27;&lt;/b&gt; 拼小梯形；&lt;b&gt;最后 F&#x27;&lt;/b&gt; 两半合起来。BL 是后左红面，倾一下魔方看清再转，转完回地标。" data-en="Watch one full example (only the 6 white pieces; grey is ignored). &lt;b&gt;Move 1, BL&lt;/b&gt;, completes the large trapezoid; it then stays parked while &lt;b&gt;F&#x27; U&#x27; F&#x27; U&#x27;&lt;/b&gt; builds the small one; &lt;b&gt;final F&#x27;&lt;/b&gt; joins the halves. BL is the red back-left face: tilt to see it, turn, return to the landmark.">看一个完整例子（只看白色 6 块，灰色不管）。<b>第 1 下 BL</b> 拼好大梯形；之后大梯形停着不动，<b>F' U' F' U'</b> 拼小梯形；<b>最后 F'</b> 两半合起来。BL 是后左红面，倾一下魔方看清再转，转完回地标。</span></p>
+<div class="mini demo" data-setup="F U F U F BL'" data-alg="BL F' U' F' U' F'" data-view="cif" data-keep="4,8,11,15,16,17">
+<div class="minihead"><span class="minin">▶</span><p class="how"><span data-zh="例子：BL 拼大梯形 → F&#x27; U&#x27; F&#x27; U&#x27; 拼小梯形 → F&#x27; 合起来。你的打乱不同，做法一样：先拼一半停住，再拼另一半，最后合。" data-en="Example: BL builds the large trapezoid, F&#x27; U&#x27; F&#x27; U&#x27; the small, F&#x27; joins them. Your scramble differs; the method is the same: build one half, park it, build the other, join.">例子：BL 拼大梯形 → F' U' F' U' 拼小梯形 → F' 合起来。你的打乱不同，做法一样：先拼一半停住，再拼另一半，最后合。</span></p></div>
+<div class="stage"><canvas class="fto" width="560" height="560"></canvas><button type="button" class="playbtn" aria-label="play">▶</button></div>
+<p class="algline">BL F' U' F' U' F'</p>
+<div class="controls"><button type="button" class="cbtn js-prev" aria-label="previous">⏮</button><button type="button" class="cbtn js-replay" aria-label="replay">↺</button><button type="button" class="cbtn js-next" aria-label="next">⏭</button><span class="counter"></span></div>
+<button type="button" class="minidone"><span data-zh="✓ 做到啦" data-en="✓ Done this one">✓ 做到啦</span></button>
+</div>
+<p class="how"><span data-zh="自己拼时：先找白三角，把红、蓝棱分别转到它两边贴紧；拼好的大梯形&lt;b&gt;停在一个面上别再转那个面以外的面碰它&lt;/b&gt;，去别处拼小梯形；最后把两半转到同一个面合起来，核对顺时针红 → 紫 → 蓝。" data-en="On your own: find a white triangle, turn the red and blue edges beside it until they stick; &lt;b&gt;park the large trapezoid and do not turn faces that touch it&lt;/b&gt; while building the small one elsewhere; bring both halves onto one face and check clockwise red → purple → blue.">自己拼时：先找白三角，把红、蓝棱分别转到它两边贴紧；拼好的大梯形<b>停在一个面上别再转那个面以外的面碰它</b>，去别处拼小梯形；最后把两半转到同一个面合起来，核对顺时针红 → 紫 → 蓝。</span></p>
+<details class="fold"><summary><span data-zh="卡住了？六边形全白但顺序是红 → 蓝 → 紫" data-en="Stuck? All white but order is red → blue → purple">卡住了？六边形全白但顺序是红 → 蓝 → 紫</span></summary><div class="foldbody"><p><span data-zh="顺序镜像了。把两半分开，大梯形里红、蓝棱左右互换重拼（小梯形的两个白三角一样，不用动），再合。不要硬转，中心没有固定块，顺序只能拼的时候定。" data-en="The order is mirrored. Separate the halves and rebuild the large trapezoid with red and blue swapped sides (the small trapezoid white triangles are identical; leave them), then join again. There is no fixed centre to save you.">顺序镜像了。把两半分开，大梯形里红、蓝棱左右互换重拼（小梯形的两个白三角一样，不用动），再合。不要硬转，中心没有固定块，顺序只能拼的时候定。</span></p></div></details>
+
+<div class="checkpoint"><p class="cp-q"><span data-zh="白色六边形完整，顺时针红 → 紫 → 蓝了吗？" data-en="White hexagon complete, clockwise red → purple → blue?">白色六边形完整，顺时针红 → 紫 → 蓝了吗？</span></p>
+<p class="cp-cheer"><span data-zh="第一个中心好了。" data-en="First centre done.">第一个中心好了。</span></p>
+<button type="button" class="donebtn js-done"><span data-zh="✓ 完成这步" data-en="✓ Done">✓ 完成这步</span></button></div>
+</section><section class="step" data-step="first-two-triples">
+<h2><span class="stepno">2</span><span data-zh="头两个 triple" data-en="First two triples">头两个 triple</span></h2>
+
+<div class="grid2"><figure class="smallfig"><div class="stage static"><canvas class="fto" width="560" height="560" data-view="cif" data-setup="B L B' L' R L R' L' S' U S' U'" data-keep="4,8,11,15,16,17,13,6,10,33,28,31"></canvas></div><figcaption><span data-zh="&lt;b&gt;起始状态&lt;/b&gt;：白色中心完整，triple 还没放好。" data-en="&lt;b&gt;Starting state&lt;/b&gt;: white centre complete, triples not yet placed."><b>起始状态</b>：白色中心完整，triple 还没放好。</span></figcaption></figure><figure class="smallfig"><div class="stage static"><canvas class="fto" width="560" height="560" data-view="cif" data-setup="" data-keep="4,8,11,15,16,17,13,6,10,33,28,31"></canvas></div><figcaption><span data-zh="&lt;b&gt;目标状态&lt;/b&gt;：后槽 + 前右槽 triple，前左槽留空。" data-en="&lt;b&gt;Goal state&lt;/b&gt;: back and front-right triples placed, front-left slot empty."><b>目标状态</b>：后槽 + 前右槽 triple，前左槽留空。</span></figcaption></figure></div>
+<p class="how"><span data-zh="白色中心旁有 3 个槽，认角块颜色：后槽 = 白/绿/红/蓝，前左槽 = 白/红/紫/橙（留空），前右槽 = 白/蓝/紫/靛。" data-en="Three slots around the white centre, named by corner colours: back = white/green/red/blue, front-left = white/red/purple/orange (leave empty), front-right = white/blue/purple/indigo.">白色中心旁有 3 个槽，认角块颜色：后槽 = 白/绿/红/蓝，前左槽 = 白/红/紫/橙（留空），前右槽 = 白/蓝/紫/靛。</span></p>
+<div class="grid3">
+<figure class="smallfig"><div class="stage static"><canvas class="fto" width="560" height="560" data-view="cif" data-setup="" data-keep="13,6,10"></canvas></div><figcaption><span data-zh="后槽 triple：红 + 蓝三角" data-en="Back triple: red + blue triangles">后槽 triple：红 + 蓝三角</span></figcaption></figure>
+<figure class="smallfig"><div class="stage static"><canvas class="fto" width="560" height="560" data-view="cif" data-setup="" data-keep="25,20,23"></canvas></div><figcaption><span data-zh="前左槽：留空" data-en="Front-left: leave empty">前左槽：留空</span></figcaption></figure>
+<figure class="smallfig"><div class="stage static"><canvas class="fto" width="560" height="560" data-view="cif" data-setup="" data-keep="33,28,31"></canvas></div><figcaption><span data-zh="前右槽 triple：蓝 + 紫三角" data-en="Front-right triple: blue + purple triangles">前右槽 triple：蓝 + 紫三角</span></figcaption></figure>
+</div>
+<p class="how"><span data-zh="每个角块 4 色里，&lt;b&gt;两个中心色不管&lt;/b&gt;（白 + 绿/橙/靛之一），&lt;b&gt;另外两色就是要贴的三角&lt;/b&gt;。例：前右角白/蓝/紫/靛 → 贴蓝三角和紫三角。白三角是中心的，不要拿来配 triple。" data-en="Of a corner 4 colours, &lt;b&gt;ignore the two centre colours&lt;/b&gt; (white + one of green/orange/indigo); &lt;b&gt;the other two colours are its triangles&lt;/b&gt;. Example: front-right corner white/blue/purple/indigo takes the blue and purple triangles. White triangles belong to the centre, never to triples.">每个角块 4 色里，<b>两个中心色不管</b>（白 + 绿/橙/靛之一），<b>另外两色就是要贴的三角</b>。例：前右角白/蓝/紫/靛 → 贴蓝三角和紫三角。白三角是中心的，不要拿来配 triple。</span></p>
+<p class="how"><span data-zh="做法（两个 triple 都一样）：① 把角块弄到&lt;b&gt;上面一层&lt;/b&gt;；② 转 &lt;b&gt;U 面&lt;/b&gt;把一个三角贴到角块同色贴纸旁，成一对（pair）；③ 用 &lt;b&gt;S&lt;/b&gt; 把这一对翻到黄面上，之后转 U 不散；④ 转 U 贴第二个三角，整个 triple 拼好；⑤ &lt;b&gt;S&lt;/b&gt; 翻到正前槽，&lt;b&gt;L R L&#x27; R&#x27;&lt;/b&gt; 插入白色层。" data-en="Method (same for both triples): ① get the corner into the &lt;b&gt;top layer&lt;/b&gt;; ② turn &lt;b&gt;U&lt;/b&gt; to stick one triangle beside the matching corner sticker — a pair; ③ flip the pair onto yellow with &lt;b&gt;S&lt;/b&gt;, so later U turns keep it together; ④ turn U to stick the second triangle, completing the triple; ⑤ &lt;b&gt;S&lt;/b&gt; flips it to the front slot, &lt;b&gt;L R L&#x27; R&#x27;&lt;/b&gt; inserts it into the white layer.">做法（两个 triple 都一样）：① 把角块弄到<b>上面一层</b>；② 转 <b>U 面</b>把一个三角贴到角块同色贴纸旁，成一对（pair）；③ 用 <b>S</b> 把这一对翻到黄面上，之后转 U 不散；④ 转 U 贴第二个三角，整个 triple 拼好；⑤ <b>S</b> 翻到正前槽，<b>L R L' R'</b> 插入白色层。</span></p>
+<div class="mini demo" data-setup="B L B' L' R L R' L' S' U S' U'" data-alg="U S U' S L R L' R'" data-view="cif" data-keep="4,8,11,15,16,17,13,6,10,33,28,31">
+<div class="minihead"><span class="minin">▶</span><p class="how"><span data-zh="例子（前右 triple）：U 贴蓝三角成对 → S 翻上黄面 → U&#x27; 贴紫三角 → S 翻到正前 → L R L&#x27; R&#x27; 插入。后 triple 和前左空位全程不动（灰色）。" data-en="Example (front-right triple): U pairs the blue triangle, S flips the pair onto yellow, U&#x27; pairs purple, S flips the triple to the front, L R L&#x27; R&#x27; inserts it. Back triple and front-left gap stay untouched (grey).">例子（前右 triple）：U 贴蓝三角成对 → S 翻上黄面 → U' 贴紫三角 → S 翻到正前 → L R L' R' 插入。后 triple 和前左空位全程不动（灰色）。</span></p></div>
+<div class="stage"><canvas class="fto" width="560" height="560"></canvas><button type="button" class="playbtn" aria-label="play">▶</button></div>
+<p class="algline">U S U' S L R L' R'</p>
+<div class="controls"><button type="button" class="cbtn js-prev" aria-label="previous">⏮</button><button type="button" class="cbtn js-replay" aria-label="replay">↺</button><button type="button" class="cbtn js-next" aria-label="next">⏭</button><span class="counter"></span></div>
+<button type="button" class="minidone"><span data-zh="✓ 做到啦" data-en="✓ Done this one">✓ 做到啦</span></button>
+</div>
+<p class="how"><span data-zh="先做&lt;b&gt;后槽&lt;/b&gt;：&lt;b&gt;转整个魔方 ROT&lt;/b&gt;（俯视顺时针，黄上白下不变）让后槽转到前右位置，照上面做法插入红/蓝 triple，再 &lt;b&gt;ROT&#x27; 转回来&lt;/b&gt;认地标。然后做前右槽。&lt;b&gt;前左槽始终留空。&lt;/b&gt;" data-en="Do the &lt;b&gt;back slot&lt;/b&gt; first: &lt;b&gt;rotate the whole puzzle ROT&lt;/b&gt; (clockwise from above, yellow/white stay) so the back slot comes to the front-right, insert the red/blue triple as above, then &lt;b&gt;ROT&#x27; back&lt;/b&gt; to the landmark. Then the front-right slot. &lt;b&gt;Front-left stays empty.&lt;/b&gt;">先做<b>后槽</b>：<b>转整个魔方 ROT</b>（俯视顺时针，黄上白下不变）让后槽转到前右位置，照上面做法插入红/蓝 triple，再 <b>ROT' 转回来</b>认地标。然后做前右槽。<b>前左槽始终留空。</b></span></p>
+<p class="how"><span data-zh="角块在底部槽里出不来？转整个魔方让那个槽到前右位置，做插入的逆动作 &lt;b&gt;R L R&#x27; L&#x27;&lt;/b&gt; 把它取到上面，再配对。triple 拼好但在槽里扭着（白贴纸不在白面）也这样取出来重配。" data-en="Corner stuck in a bottom slot? Rotate the whole puzzle so that slot is front-right and take it out with the reverse insert &lt;b&gt;R L R&#x27; L&#x27;&lt;/b&gt;, then pair it on top. A triple assembled but twisted in its slot (white sticker not on white) comes out the same way.">角块在底部槽里出不来？转整个魔方让那个槽到前右位置，做插入的逆动作 <b>R L R' L'</b> 把它取到上面，再配对。triple 拼好但在槽里扭着（白贴纸不在白面）也这样取出来重配。</span></p>
+<details class="fold"><summary><span data-zh="卡住了？三角贴在角块旁边但颜色对不上" data-en="Stuck? Triangle beside the corner but colours mismatch">卡住了？三角贴在角块旁边但颜色对不上</span></summary><div class="foldbody"><p><span data-zh="贴错边了：三角颜色必须等于它挨着的角块贴纸颜色。把刚才的翻转倒着做（S 的逆是 S&#x27;）拆开这对，转 U 换一边重新贴。" data-en="Wrong side: a triangle colour must equal the corner sticker it touches. Undo the flip (S&#x27; undoes S) to split the pair, turn U to the other side, and pair again.">贴错边了：三角颜色必须等于它挨着的角块贴纸颜色。把刚才的翻转倒着做（S 的逆是 S'）拆开这对，转 U 换一边重新贴。</span></p></div></details>
+
+<div class="checkpoint"><p class="cp-q"><span data-zh="白色中心 + 后槽 + 前右槽 triple，前左槽空着吗？" data-en="White centre + back and front-right triples, front-left slot empty?">白色中心 + 后槽 + 前右槽 triple，前左槽空着吗？</span></p>
+<p class="cp-cheer"><span data-zh="留好空位，拼橙中心。" data-en="Gap kept. Orange centre next.">留好空位，拼橙中心。</span></p>
+<button type="button" class="donebtn js-done"><span data-zh="✓ 完成这步" data-en="✓ Done">✓ 完成这步</span></button></div>
+</section><section class="step" data-step="second-centre">
+<h2><span class="stepno">3a</span><span data-zh="中心：第二个（橙色）" data-en="Centres: second (orange)">中心：第二个（橙色）</span></h2>
+
+<div class="grid2"><figure class="smallfig"><div class="stage static"><canvas class="fto" width="560" height="560" data-view="cif" data-setup="U L U' L U L" data-keep="4,8,11,15,16,17,19,22,24,39,41,43,13,6,10,33,28,31"></canvas></div><figcaption><span data-zh="&lt;b&gt;起始状态&lt;/b&gt;：白中心 + 两个 triple，前左槽空。" data-en="&lt;b&gt;Starting state&lt;/b&gt;: white centre + two triples, front-left slot empty."><b>起始状态</b>：白中心 + 两个 triple，前左槽空。</span></figcaption></figure><figure class="smallfig"><div class="stage static"><canvas class="fto" width="560" height="560" data-view="cif" data-setup="" data-keep="4,8,11,15,16,17,19,22,24,39,41,43,13,6,10,33,28,31"></canvas></div><figcaption><span data-zh="&lt;b&gt;目标状态&lt;/b&gt;：橙中心完整（左面 L），已好的不动。" data-en="&lt;b&gt;Goal state&lt;/b&gt;: orange centre complete (left face L), finished work unbroken."><b>目标状态</b>：橙中心完整（左面 L），已好的不动。</span></figcaption></figure></div>
+<p class="how"><span data-zh="橙中心 6 块：3 个橙三角 + 橙红、橙紫、橙黄棱。站在橙面外看，棱侧面&lt;b&gt;顺时针红 → 黄 → 紫&lt;/b&gt;。梯形分法：大梯形 = 橙三角 + 红棱 + 紫棱；小梯形 = 橙黄棱 + 2 个橙三角。" data-en="Orange centre, 6 pieces: 3 orange triangles + orange-red, orange-purple, orange-yellow edges. From outside the orange face, edge sides run &lt;b&gt;clockwise red → yellow → purple&lt;/b&gt;. Trapezoids: large = orange triangle + red and purple edges; small = orange-yellow edge + 2 orange triangles.">橙中心 6 块：3 个橙三角 + 橙红、橙紫、橙黄棱。站在橙面外看，棱侧面<b>顺时针红 → 黄 → 紫</b>。梯形分法：大梯形 = 橙三角 + 红棱 + 紫棱；小梯形 = 橙黄棱 + 2 个橙三角。</span></p>
+<p class="how"><span data-zh="&lt;b&gt;安全转动只有两个：L（橙面）和 U（黄面）。&lt;/b&gt;它们不碰白色中心和两个 triple。其他任何面（F/R/B/BL/BR/D）一转就动已好的部分，这步不要转。S/H 也不碰中心，但对拼中心没用。" data-en="&lt;b&gt;Only two safe turns: L (orange) and U (yellow).&lt;/b&gt; They never touch the white centre or the two triples. Every other face (F/R/B/BL/BR/D) moves finished work — do not turn them in this step. S/H also spare centres but do not help build one."><b>安全转动只有两个：L（橙面）和 U（黄面）。</b>它们不碰白色中心和两个 triple。其他任何面（F/R/B/BL/BR/D）一转就动已好的部分，这步不要转。S/H 也不碰中心，但对拼中心没用。</span></p>
+<div class="mini demo" data-setup="U L U' L U L" data-alg="L' U' L' U L' U'" data-view="cif" data-keep="4,8,11,15,16,17,19,22,24,39,41,43,13,6,10,33,28,31">
+<div class="minihead"><span class="minin">▶</span><p class="how"><span data-zh="例子（只用 L/U）：L&#x27; U&#x27; 先拼小梯形 → L&#x27; U 拼大梯形、两半分开 → L&#x27; U&#x27; 合起来。白色中心和两个 triple 全程不动。" data-en="Example (L/U only): L&#x27; U&#x27; builds the small trapezoid, L&#x27; U the large with halves apart, L&#x27; U&#x27; joins them. White centre and both triples never move.">例子（只用 L/U）：L' U' 先拼小梯形 → L' U 拼大梯形、两半分开 → L' U' 合起来。白色中心和两个 triple 全程不动。</span></p></div>
+<div class="stage"><canvas class="fto" width="560" height="560"></canvas><button type="button" class="playbtn" aria-label="play">▶</button></div>
+<p class="algline">L' U' L' U L' U'</p>
+<div class="controls"><button type="button" class="cbtn js-prev" aria-label="previous">⏮</button><button type="button" class="cbtn js-replay" aria-label="replay">↺</button><button type="button" class="cbtn js-next" aria-label="next">⏭</button><span class="counter"></span></div>
+<button type="button" class="minidone"><span data-zh="✓ 做到啦" data-en="✓ Done this one">✓ 做到啦</span></button>
+</div>
+<p class="how"><span data-zh="自己拼：只用 L 和 U，梯形拼法和白色一样（哪一半先拼好都可以），合之前核对顺时针红 → 黄 → 紫。需要的橙块在上面一层时，用 U 把它转到橙面边上，再用 L 带进来。" data-en="On your own: L and U only, trapezoids as for white (either half first), check clockwise red → yellow → purple before joining. When a needed orange piece is in the top layer, U it next to the orange face, then L brings it in.">自己拼：只用 L 和 U，梯形拼法和白色一样（哪一半先拼好都可以），合之前核对顺时针红 → 黄 → 紫。需要的橙块在上面一层时，用 U 把它转到橙面边上，再用 L 带进来。</span></p>
+<details class="fold"><summary><span data-zh="卡住了？橙色拼好但白色散了" data-en="Stuck? Orange done, white broken">卡住了？橙色拼好但白色散了</span></summary><div class="foldbody"><p><span data-zh="你转了 L/U 以外的面。不用重打乱：回到第 1、2 步补好白色和 triple，再回来只用 L/U 拼橙色。" data-en="You turned a face other than L/U. No re-scramble: repair white and the triples from steps 1–2, then redo orange with L/U only.">你转了 L/U 以外的面。不用重打乱：回到第 1、2 步补好白色和 triple，再回来只用 L/U 拼橙色。</span></p></div></details>
+
+<div class="checkpoint"><p class="cp-q"><span data-zh="橙中心完整，白色和两个 triple 还完整吗？" data-en="Orange centre complete, white and both triples still complete?">橙中心完整，白色和两个 triple 还完整吗？</span></p>
+<p class="cp-cheer"><span data-zh="还剩绿、靛两个中心。" data-en="Green and indigo centres remain.">还剩绿、靛两个中心。</span></p>
+<button type="button" class="donebtn js-done"><span data-zh="✓ 完成这步" data-en="✓ Done">✓ 完成这步</span></button></div>
+</section><section class="step" data-step="last-two-centres">
+<h2><span class="stepno">3b</span><span data-zh="中心：最后两个（绿 + 靛）" data-en="Centres: last two (green + indigo)">中心：最后两个（绿 + 靛）</span></h2>
+
+<div class="grid2"><figure class="smallfig"><div class="stage static"><canvas class="fto" width="560" height="560" data-view="cif" data-setup="U R L R L' R' U'" data-keep="4,8,11,15,16,17,5,9,12,36,37,38,19,22,24,39,41,43,27,30,32,44,46,48,13,6,10,33,28,31"></canvas></div><figcaption><span data-zh="&lt;b&gt;起始状态&lt;/b&gt;：白、橙中心完整，绿、靛还没拼。" data-en="&lt;b&gt;Starting state&lt;/b&gt;: white and orange centres complete, green and indigo not yet."><b>起始状态</b>：白、橙中心完整，绿、靛还没拼。</span></figcaption></figure><figure class="smallfig"><div class="stage static"><canvas class="fto" width="560" height="560" data-view="cif" data-setup="" data-keep="4,8,11,15,16,17,5,9,12,36,37,38,19,22,24,39,41,43,27,30,32,44,46,48,13,6,10,33,28,31"></canvas></div><figcaption><span data-zh="&lt;b&gt;目标状态&lt;/b&gt;：4 个中心全完整，棱块自动归位。" data-en="&lt;b&gt;Goal state&lt;/b&gt;: all 4 centres complete, every edge home."><b>目标状态</b>：4 个中心全完整，棱块自动归位。</span></figcaption></figure></div>
+<p class="how"><span data-zh="绿中心：3 个绿三角 + 绿红、绿蓝、绿黄棱，顺时针（站绿面外看）&lt;b&gt;红 → 蓝 → 黄&lt;/b&gt;。靛中心：3 个靛三角 + 靛蓝、靛紫、靛黄棱，顺时针&lt;b&gt;蓝 → 紫 → 黄&lt;/b&gt;。" data-en="Green centre: 3 green triangles + green-red, green-blue, green-yellow edges, clockwise from outside &lt;b&gt;red → blue → yellow&lt;/b&gt;. Indigo centre: 3 indigo triangles + indigo-blue, indigo-purple, indigo-yellow edges, clockwise &lt;b&gt;blue → purple → yellow&lt;/b&gt;.">绿中心：3 个绿三角 + 绿红、绿蓝、绿黄棱，顺时针（站绿面外看）<b>红 → 蓝 → 黄</b>。靛中心：3 个靛三角 + 靛蓝、靛紫、靛黄棱，顺时针<b>蓝 → 紫 → 黄</b>。</span></p>
+<p class="how"><span data-zh="只拼&lt;b&gt;绿中心&lt;/b&gt;（梯形拼法同前），&lt;b&gt;靛中心会自动拼好&lt;/b&gt;。这步没有全程安全的面：转 B/R/U 时已好的部分会暂时散开，&lt;b&gt;一串动作做完必须回来&lt;/b&gt;，做完检查白色、橙色和两个 triple。" data-en="Build only the &lt;b&gt;green centre&lt;/b&gt; (same trapezoids); &lt;b&gt;indigo completes itself&lt;/b&gt;. No face is safe throughout here: B/R/U turns temporarily disturb finished work, which &lt;b&gt;must come back by the end of each sequence&lt;/b&gt; — check white, orange and both triples after each one.">只拼<b>绿中心</b>（梯形拼法同前），<b>靛中心会自动拼好</b>。这步没有全程安全的面：转 B/R/U 时已好的部分会暂时散开，<b>一串动作做完必须回来</b>，做完检查白色、橙色和两个 triple。</span></p>
+<div class="mini demo" data-setup="U R L R L' R' U'" data-alg="U R L R' L' R' U'" data-view="cif" data-keep="4,8,11,15,16,17,5,9,12,36,37,38,19,22,24,39,41,43,27,30,32,44,46,48,13,6,10,33,28,31">
+<div class="minihead"><span class="minin">▶</span><p class="how"><span data-zh="例子：绿、靛中心各缺上面几块时，这一串把两边的块交换到位，白色/橙色中心和两个 triple 做完时完整回来。中途散开不要停，做完再检查。" data-en="Example: with green and indigo each missing top pieces, this sequence exchanges them into place; white/orange centres and both triples return complete at the end. Do not stop midway; check at the end.">例子：绿、靛中心各缺上面几块时，这一串把两边的块交换到位，白色/橙色中心和两个 triple 做完时完整回来。中途散开不要停，做完再检查。</span></p></div>
+<div class="stage"><canvas class="fto" width="560" height="560"></canvas><button type="button" class="playbtn" aria-label="play">▶</button></div>
+<p class="algline">U R L R' L' R' U'</p>
+<div class="controls"><button type="button" class="cbtn js-prev" aria-label="previous">⏮</button><button type="button" class="cbtn js-replay" aria-label="replay">↺</button><button type="button" class="cbtn js-next" aria-label="next">⏭</button><span class="counter"></span></div>
+<button type="button" class="minidone"><span data-zh="✓ 做到啦" data-en="✓ Done this one">✓ 做到啦</span></button>
+</div>
+<p class="how"><span data-zh="合绿中心前核对方向：顺时针红 → 蓝 → 黄。方向镜像时最后一个中心差一个旋转、怎么转都合不上——把大梯形红、蓝棱互换重拼。拼完回地标握法：黄上、白下、地标角朝前。" data-en="Check green orientation before joining: clockwise red → blue → yellow. If mirrored, the last centre can never close — rebuild the large trapezoid with red and blue swapped. Finish back in the landmark grip: yellow top, white bottom, landmark corner in front.">合绿中心前核对方向：顺时针红 → 蓝 → 黄。方向镜像时最后一个中心差一个旋转、怎么转都合不上——把大梯形红、蓝棱互换重拼。拼完回地标握法：黄上、白下、地标角朝前。</span></p>
+<details class="fold"><summary><span data-zh="卡住了？做完一串白色或橙色没回来" data-en="Stuck? White or orange did not come back">卡住了？做完一串白色或橙色没回来</span></summary><div class="foldbody"><p><span data-zh="这串做错了一步。不要继续拼：把这串倒着做回去，回到做之前的状态，重新对着图做。" data-en="You misturned in that sequence. Do not push on: undo the sequence backwards to the state before it, then redo it against the picture.">这串做错了一步。不要继续拼：把这串倒着做回去，回到做之前的状态，重新对着图做。</span></p></div></details>
+
+<div class="checkpoint"><p class="cp-q"><span data-zh="4 个中心全完整了吗？" data-en="All 4 centres complete?">4 个中心全完整了吗？</span></p>
+<p class="cp-cheer"><span data-zh="中心全好了，只剩 triple。" data-en="Centres done. Only triples left.">中心全好了，只剩 triple。</span></p>
+<button type="button" class="donebtn js-done"><span data-zh="✓ 完成这步" data-en="✓ Done">✓ 完成这步</span></button></div>
+</section><section class="step" data-step="last-bottom-triple">
+<h2><span class="stepno">4</span><span data-zh="最后一个底部 triple" data-en="Last bottom triple">最后一个底部 triple</span></h2>
+
+<div class="grid2"><figure class="smallfig"><div class="stage static"><canvas class="fto" width="560" height="560" data-view="cif" data-setup="R L R' L' S' U S' U'" data-keep="4,8,11,15,16,17,5,9,12,36,37,38,19,22,24,39,41,43,27,30,32,44,46,48,13,6,10,25,20,23,33,28,31"></canvas></div><figcaption><span data-zh="&lt;b&gt;起始状态&lt;/b&gt;：4 个中心 + 两个底部 triple，前左槽空。" data-en="&lt;b&gt;Starting state&lt;/b&gt;: 4 centres + two bottom triples, front-left slot empty."><b>起始状态</b>：4 个中心 + 两个底部 triple，前左槽空。</span></figcaption></figure><figure class="smallfig"><div class="stage static"><canvas class="fto" width="560" height="560" data-view="cif" data-setup="" data-keep="4,8,11,15,16,17,5,9,12,36,37,38,19,22,24,39,41,43,27,30,32,44,46,48,13,6,10,25,20,23,33,28,31"></canvas></div><figcaption><span data-zh="&lt;b&gt;目标状态&lt;/b&gt;：白色层完整，只剩上面 3 个 triple。" data-en="&lt;b&gt;Goal state&lt;/b&gt;: white layer complete, only the 3 top triples remain."><b>目标状态</b>：白色层完整，只剩上面 3 个 triple。</span></figcaption></figure></div>
+<p class="how"><span data-zh="&lt;b&gt;Pair（一对）&lt;/b&gt; = 角块 + 它的一个三角贴对位置（三角颜色 = 挨着的角块贴纸）。先把要补的角块弄到上面一层；它若在空槽里扭着，转整个魔方让空槽到前右，&lt;b&gt;R L R&#x27; L&#x27;&lt;/b&gt; 取出来。" data-en="A &lt;b&gt;pair&lt;/b&gt; is a corner + one of its triangles stuck in the correct place (triangle colour = the corner sticker it touches). Get the missing corner into the top layer; if it is twisted in the empty slot, rotate the whole puzzle so the slot is front-right and take it out with &lt;b&gt;R L R&#x27; L&#x27;&lt;/b&gt;."><b>Pair（一对）</b> = 角块 + 它的一个三角贴对位置（三角颜色 = 挨着的角块贴纸）。先把要补的角块弄到上面一层；它若在空槽里扭着，转整个魔方让空槽到前右，<b>R L R' L'</b> 取出来。</span></p>
+<p class="how"><span data-zh="配对和第 2 步一样：转 U 贴第一个三角成对，翻上黄面保护，再转 U 贴第二个。翻转按 pair 所在槽选（槽认正对你的角和后面两个角）：" data-en="Pairing is as in step 2: U sticks the first triangle into a pair, flip it onto yellow to protect it, U sticks the second. Choose the flip by which slot the pair is in (front corner facing you, plus the two back corners):">配对和第 2 步一样：转 U 贴第一个三角成对，翻上黄面保护，再转 U 贴第二个。翻转按 pair 所在槽选（槽认正对你的角和后面两个角）：</span></p>
+<div class="grid3">
+<figure class="smallfig"><div class="stage static"><canvas class="fto" width="560" height="560" data-view="cif" data-setup="" data-keep="50,49,34"></canvas></div><figcaption><span data-zh="pair 在正前槽 → S 落后左，或 H 落后右" data-en="Pair in front slot → S lands back-left, H back-right">pair 在正前槽 → S 落后左，或 H 落后右</span></figcaption></figure>
+<figure class="smallfig"><div class="stage static"><canvas class="fto" width="560" height="560" data-view="cif" data-setup="" data-keep="42,40,21"></canvas></div><figcaption><span data-zh="pair 在后左槽 → S&#x27; 落正前" data-en="Pair in back-left slot → S&#x27; lands front">pair 在后左槽 → S' 落正前</span></figcaption></figure>
+<figure class="smallfig"><div class="stage static"><canvas class="fto" width="560" height="560" data-view="cif" data-setup="" data-keep="47,45,29"></canvas></div><figcaption><span data-zh="pair 在后右槽 → S 落正前" data-en="Pair in back-right slot → S lands front">pair 在后右槽 → S 落正前</span></figcaption></figure>
+</div>
+<p class="how"><span data-zh="选落点时避开已经翻上黄面的 pair，不要把它翻回侧面。第二个三角贴好后，整个 triple 在后右槽用 &lt;b&gt;S&lt;/b&gt;、在后左槽用 &lt;b&gt;S&#x27;&lt;/b&gt; 翻到正前槽且一个三角在黄面上，就可以插入。" data-en="Pick a landing slot that does not flip an already-yellow pair back to the side. Once the second triangle is on, flip the whole triple to the front slot — &lt;b&gt;S&lt;/b&gt; from back-right, &lt;b&gt;S&#x27;&lt;/b&gt; from back-left — with one triangle on yellow, ready to insert.">选落点时避开已经翻上黄面的 pair，不要把它翻回侧面。第二个三角贴好后，整个 triple 在后右槽用 <b>S</b>、在后左槽用 <b>S'</b> 翻到正前槽且一个三角在黄面上，就可以插入。</span></p>
+<div class="mini demo" data-setup="R L R' L' S' U S' U'" data-alg="U S U' S L R L' R'" data-view="cif">
+<div class="minihead"><span class="minin">▶</span><p class="how"><span data-zh="例子：U 贴蓝三角 → S 翻上黄面 → U&#x27; 贴紫三角 → S 翻到正前 → L R L&#x27; R&#x27; 插入前右槽。你的空槽在前左：先转整个魔方 ROT&#x27; 让它到前右，照做，再 ROT 转回来。" data-en="Example: U pairs blue, S flips onto yellow, U&#x27; pairs purple, S flips to the front, L R L&#x27; R&#x27; inserts into the front-right slot. Your empty slot is front-left: rotate the whole puzzle ROT&#x27; to bring it front-right, do the same, then ROT back.">例子：U 贴蓝三角 → S 翻上黄面 → U' 贴紫三角 → S 翻到正前 → L R L' R' 插入前右槽。你的空槽在前左：先转整个魔方 ROT' 让它到前右，照做，再 ROT 转回来。</span></p></div>
+<div class="stage"><canvas class="fto" width="560" height="560"></canvas><button type="button" class="playbtn" aria-label="play">▶</button></div>
+<p class="algline">U S U' S L R L' R'</p>
+<div class="controls"><button type="button" class="cbtn js-prev" aria-label="previous">⏮</button><button type="button" class="cbtn js-replay" aria-label="replay">↺</button><button type="button" class="cbtn js-next" aria-label="next">⏭</button><span class="counter"></span></div>
+<button type="button" class="minidone"><span data-zh="✓ 做到啦" data-en="✓ Done this one">✓ 做到啦</span></button>
+</div>
+<p class="how"><span data-zh="空槽在别的位置：前左 → &lt;b&gt;ROT&#x27;&lt;/b&gt;，后槽 → &lt;b&gt;ROT&lt;/b&gt;，前右 → 不转。插入后转回地标。插入前检查 4 个中心完整；中心上面一排颜色被轮换了说明翻转选错，倒回去换另一个翻转。" data-en="Empty slot elsewhere: front-left → &lt;b&gt;ROT&#x27;&lt;/b&gt;, back → &lt;b&gt;ROT&lt;/b&gt;, front-right → no rotation. Rotate back to the landmark after inserting. Check all 4 centres before inserting; if their top row colours are cycled, you chose the wrong flip — undo it and use the other.">空槽在别的位置：前左 → <b>ROT'</b>，后槽 → <b>ROT</b>，前右 → 不转。插入后转回地标。插入前检查 4 个中心完整；中心上面一排颜色被轮换了说明翻转选错，倒回去换另一个翻转。</span></p>
+<details class="fold"><summary><span data-zh="卡住了？角块掉进空槽但没配三角" data-en="Stuck? Corner fell into the slot without triangles">卡住了？角块掉进空槽但没配三角</span></summary><div class="foldbody"><p><span data-zh="不要在槽里硬配。转整个魔方让空槽到前右，R L R&#x27; L&#x27; 取出来，在上面配好再插。" data-en="Do not force it in the slot. Rotate the whole puzzle so the slot is front-right, take it out with R L R&#x27; L&#x27;, pair it on top, then insert.">不要在槽里硬配。转整个魔方让空槽到前右，R L R' L' 取出来，在上面配好再插。</span></p></div></details>
+
+<div class="checkpoint"><p class="cp-q"><span data-zh="白色层完整，只剩上面 3 个 triple 了吗？" data-en="White layer complete, only 3 top triples left?">白色层完整，只剩上面 3 个 triple 了吗？</span></p>
+<p class="cp-cheer"><span data-zh="最后三个 triple，开始配对。" data-en="Last three triples: pair them up.">最后三个 triple，开始配对。</span></p>
+<button type="button" class="donebtn js-done"><span data-zh="✓ 完成这步" data-en="✓ Done">✓ 完成这步</span></button></div>
+</section><section class="step" data-step="pair-formation">
+<h2><span class="stepno">5</span><span data-zh="配对：三个顶部 pair" data-en="Form three top pairs">配对：三个顶部 pair</span></h2>
+
+<div class="grid2"><figure class="smallfig"><div class="stage static"><canvas class="fto" width="560" height="560" data-view="cif" data-setup="S' U' S' U' S' U'"></canvas></div><figcaption><span data-zh="&lt;b&gt;起始状态&lt;/b&gt;：白色层完整，上面还没配对。" data-en="&lt;b&gt;Starting state&lt;/b&gt;: white complete, top not yet paired."><b>起始状态</b>：白色层完整，上面还没配对。</span></figcaption></figure><figure class="smallfig"><div class="stage static"><canvas class="fto" width="560" height="560" data-view="cif" data-setup="S'"></canvas></div><figcaption><span data-zh="&lt;b&gt;目标状态&lt;/b&gt;：两个 pair 在黄面，一个 pair 在侧面。" data-en="&lt;b&gt;Goal state&lt;/b&gt;: two pairs on yellow and one sideways."><b>目标状态</b>：两个 pair 在黄面，一个 pair 在侧面。</span></figcaption></figure></div>
+<p class="how"><span data-zh="白色层完整后，做三个顶部 pair：两个在黄面、一个在侧面。" data-en="With white complete, make three top pairs: two on yellow and one sideways.">白色层完整后，做三个顶部 pair：两个在黄面、一个在侧面。</span></p>
+<p class="how"><span data-zh="&lt;b&gt;Pair&lt;/b&gt; = 角块 + 它的非黄三角（红/蓝/紫之一）贴对位置；黄三角会自己跟上。只盯非黄三角：转 &lt;b&gt;U&lt;/b&gt; 把它贴到角块同色贴纸旁成对，再翻上黄面。翻转按槽选，同第 4 步的表：后右 → S，后左 → S&#x27;，正前 → S 或 H（落点避开已在黄面的 pair）。" data-en="A &lt;b&gt;pair&lt;/b&gt; is a corner + its non-yellow triangle (red, blue or purple) stuck correctly; the yellow triangle follows by itself. Watch only non-yellow triangles: turn &lt;b&gt;U&lt;/b&gt; to stick one beside its matching corner sticker, then flip the pair onto yellow. Flip choice by slot, as in stage 4: back-right → S, back-left → S&#x27;, front → S or H (land away from a pair already on yellow)."><b>Pair</b> = 角块 + 它的非黄三角（红/蓝/紫之一）贴对位置；黄三角会自己跟上。只盯非黄三角：转 <b>U</b> 把它贴到角块同色贴纸旁成对，再翻上黄面。翻转按槽选，同第 4 步的表：后右 → S，后左 → S'，正前 → S 或 H（落点避开已在黄面的 pair）。</span></p>
+<div class="mini demo" data-setup="S' U' S' U' S' U'" data-alg="U S U S U" data-view="cif">
+<div class="minihead"><span class="minin">▶</span><p class="how"><span data-zh="例子：U 贴红三角成对 → S 翻上黄面 → U 贴紫三角成对（红 pair 不散）→ S 翻上黄面 → U 对齐侧面 pair。" data-en="Example: U pairs red, S flips it onto yellow, U pairs purple (red pair stays), S flips it onto yellow, U aligns the sideways pair.">例子：U 贴红三角成对 → S 翻上黄面 → U 贴紫三角成对（红 pair 不散）→ S 翻上黄面 → U 对齐侧面 pair。</span></p></div>
+<div class="stage"><canvas class="fto" width="560" height="560"></canvas><button type="button" class="playbtn" aria-label="play">▶</button></div>
+<p class="algline">U S U S U</p>
+<div class="controls"><button type="button" class="cbtn js-prev" aria-label="previous">⏮</button><button type="button" class="cbtn js-replay" aria-label="replay">↺</button><button type="button" class="cbtn js-next" aria-label="next">⏭</button><span class="counter"></span></div>
+<button type="button" class="minidone"><span data-zh="✓ 做到啦" data-en="✓ Done this one">✓ 做到啦</span></button>
+</div>
+<p class="how"><span data-zh="&lt;b&gt;决策顺序&lt;/b&gt;：① 数黄面上的非黄三角。② 不到 2 个：找一个还没成对的非黄三角，转 U 贴成对，翻上黄面，回到①。③ 正好 2 个且各贴着自己的角、第三个 pair 在侧面：&lt;b&gt;停&lt;/b&gt;，不要翻第三个。" data-en="&lt;b&gt;Decision loop&lt;/b&gt;: ① count non-yellow triangles on the yellow face. ② Fewer than 2: find an unpaired non-yellow triangle, U it into a pair, flip onto yellow, back to ①. ③ Exactly 2, each beside its own corner, third pair sideways: &lt;b&gt;stop&lt;/b&gt; — do not flip the third."><b>决策顺序</b>：① 数黄面上的非黄三角。② 不到 2 个：找一个还没成对的非黄三角，转 U 贴成对，翻上黄面，回到①。③ 正好 2 个且各贴着自己的角、第三个 pair 在侧面：<b>停</b>，不要翻第三个。</span></p>
+<details class="fold"><summary><span data-zh="卡住了？最后一个三角被困在黄面上没成对" data-en="Stuck? Last triangle trapped on yellow, unpaired">卡住了？最后一个三角被困在黄面上没成对</span></summary><div class="foldbody"><p><span data-zh="转 U 把一个已好的 pair 转到它旁边，做一次 S 或 H 把它翻回侧面（已好的 pair 会暂时翻下去），再按决策顺序重新配。不要拆已好的 pair 的贴合关系。" data-en="Turn U to bring a finished pair next to it and do S or H once to drop it back to the side (the finished pair flips down temporarily), then re-pair by the decision loop. Do not break a finished pair apart.">转 U 把一个已好的 pair 转到它旁边，做一次 S 或 H 把它翻回侧面（已好的 pair 会暂时翻下去），再按决策顺序重新配。不要拆已好的 pair 的贴合关系。</span></p></div></details>
+
+<div class="checkpoint"><p class="cp-q"><span data-zh="两个 pair 在黄面、一个在侧面了吗？" data-en="Two pairs on yellow, one sideways?">两个 pair 在黄面、一个在侧面了吗？</span></p>
+<p class="cp-cheer"><span data-zh="配对完成，最后收尾。" data-en="Pairs formed. Time to finish.">配对完成，最后收尾。</span></p>
+<button type="button" class="donebtn js-done"><span data-zh="✓ 完成这步" data-en="✓ Done">✓ 完成这步</span></button></div>
+</section><section class="step" data-step="finish">
+<h2><span class="stepno">6a</span><span data-zh="收尾：角块" data-en="Finish: corners">收尾：角块</span></h2>
+
+<div class="grid2"><figure class="smallfig"><div class="stage static"><canvas class="fto" width="560" height="560" data-view="cif" data-setup="S'"></canvas></div><figcaption><span data-zh="&lt;b&gt;起始状态&lt;/b&gt;：三个 pair 已配好。" data-en="&lt;b&gt;Starting state&lt;/b&gt;: three pairs formed."><b>起始状态</b>：三个 pair 已配好。</span></figcaption></figure><figure class="smallfig"><div class="stage static"><canvas class="fto" width="560" height="560" data-view="cif" data-setup="S' U S' U S' U' S U' S'"></canvas></div><figcaption><span data-zh="&lt;b&gt;目标状态&lt;/b&gt;：3 个角块归位，黄色都在黄面。" data-en="&lt;b&gt;Goal state&lt;/b&gt;: all 3 corners home, yellow on yellow."><b>目标状态</b>：3 个角块归位，黄色都在黄面。</span></figcaption></figure></div>
+<p class="how"><span data-zh="先检查：3 个黄贴纸都在黄面上、且每个角块侧面颜色都对上所在的面 → 角块已经好了，&lt;b&gt;跳过这步&lt;/b&gt;直接下一步。" data-en="Check first: all 3 yellow stickers on yellow and every corner side colour matching its face means corners are already solved — &lt;b&gt;skip this step&lt;/b&gt; to the next.">先检查：3 个黄贴纸都在黄面上、且每个角块侧面颜色都对上所在的面 → 角块已经好了，<b>跳过这步</b>直接下一步。</span></p>
+<p class="how"><span data-zh="否则&lt;b&gt;转整个魔方 ROT / ROT&#x27;&lt;/b&gt;（不要转 U 面，那会拆 pair）让它和某张图&lt;b&gt;完全一样&lt;/b&gt;，做那张图的动作。只看角块，侧面三角颜色先不管。3 个黄贴纸都在黄面是 A4/A5，不是没对上。" data-en="Otherwise &lt;b&gt;rotate the whole puzzle ROT / ROT&#x27;&lt;/b&gt; (not a U turn, which breaks pairs) until it matches one picture &lt;b&gt;exactly&lt;/b&gt;, then do that move. Watch corners only; ignore side triangle colours. Three yellow stickers on top is A4/A5, not a non-match.">否则<b>转整个魔方 ROT / ROT'</b>（不要转 U 面，那会拆 pair）让它和某张图<b>完全一样</b>，做那张图的动作。只看角块，侧面三角颜色先不管。3 个黄贴纸都在黄面是 A4/A5，不是没对上。</span></p>
+<div class="mini demo" data-setup="S'" data-alg="S" data-view="cif">
+<div class="minihead"><span class="minin">A1</span><p class="how"><span data-zh="1 个黄贴纸在黄面上，角块还要轮换。" data-en="One yellow sticker on top; corners still cycle.">1 个黄贴纸在黄面上，角块还要轮换。</span></p></div>
+<div class="stage"><canvas class="fto" width="560" height="560"></canvas><button type="button" class="playbtn" aria-label="play">▶</button></div>
+<p class="algline">S　(R' L R L')</p>
+<div class="controls"><button type="button" class="cbtn js-prev" aria-label="previous">⏮</button><button type="button" class="cbtn js-replay" aria-label="replay">↺</button><button type="button" class="cbtn js-next" aria-label="next">⏭</button><span class="counter"></span></div>
+<button type="button" class="minidone"><span data-zh="✓ 做到啦" data-en="✓ Done this one">✓ 做到啦</span></button>
+</div><div class="mini demo" data-setup="H'" data-alg="H" data-view="cif">
+<div class="minihead"><span class="minin">A2</span><p class="how"><span data-zh="1 个黄贴纸在黄面上，轮换方向相反。" data-en="One yellow sticker on top; cycle the other way.">1 个黄贴纸在黄面上，轮换方向相反。</span></p></div>
+<div class="stage"><canvas class="fto" width="560" height="560"></canvas><button type="button" class="playbtn" aria-label="play">▶</button></div>
+<p class="algline">H　(R B' R' B)</p>
+<div class="controls"><button type="button" class="cbtn js-prev" aria-label="previous">⏮</button><button type="button" class="cbtn js-replay" aria-label="replay">↺</button><button type="button" class="cbtn js-next" aria-label="next">⏭</button><span class="counter"></span></div>
+<button type="button" class="minidone"><span data-zh="✓ 做到啦" data-en="✓ Done this one">✓ 做到啦</span></button>
+</div><div class="mini demo" data-setup="S' H'" data-alg="H S" data-view="cif">
+<div class="minihead"><span class="minin">A3</span><p class="how"><span data-zh="1 个黄贴纸在黄面上，角块位置已对、两个翻着。" data-en="One yellow sticker on top; corners home but two flipped.">1 个黄贴纸在黄面上，角块位置已对、两个翻着。</span></p></div>
+<div class="stage"><canvas class="fto" width="560" height="560"></canvas><button type="button" class="playbtn" aria-label="play">▶</button></div>
+<p class="algline">H S　(R B' R' B + R' L R L')</p>
+<div class="controls"><button type="button" class="cbtn js-prev" aria-label="previous">⏮</button><button type="button" class="cbtn js-replay" aria-label="replay">↺</button><button type="button" class="cbtn js-next" aria-label="next">⏭</button><span class="counter"></span></div>
+<button type="button" class="minidone"><span data-zh="✓ 做到啦" data-en="✓ Done this one">✓ 做到啦</span></button>
+</div><div class="mini demo" data-setup="H' S" data-alg="S' H" data-view="cif">
+<div class="minihead"><span class="minin">A4</span><p class="how"><span data-zh="3 个黄贴纸都在黄面上，角块顺时针轮换。" data-en="All yellow stickers on top; corners cycle clockwise.">3 个黄贴纸都在黄面上，角块顺时针轮换。</span></p></div>
+<div class="stage"><canvas class="fto" width="560" height="560"></canvas><button type="button" class="playbtn" aria-label="play">▶</button></div>
+<p class="algline">S' H　(L R' L' R + R B' R' B)</p>
+<div class="controls"><button type="button" class="cbtn js-prev" aria-label="previous">⏮</button><button type="button" class="cbtn js-replay" aria-label="replay">↺</button><button type="button" class="cbtn js-next" aria-label="next">⏭</button><span class="counter"></span></div>
+<button type="button" class="minidone"><span data-zh="✓ 做到啦" data-en="✓ Done this one">✓ 做到啦</span></button>
+</div><div class="mini demo" data-setup="S' H" data-alg="H' S" data-view="cif">
+<div class="minihead"><span class="minin">A5</span><p class="how"><span data-zh="3 个黄贴纸都在黄面上，角块逆时针轮换。" data-en="All yellow stickers on top; corners cycle counterclockwise.">3 个黄贴纸都在黄面上，角块逆时针轮换。</span></p></div>
+<div class="stage"><canvas class="fto" width="560" height="560"></canvas><button type="button" class="playbtn" aria-label="play">▶</button></div>
+<p class="algline">H' S　(B' R B R' + R' L R L')</p>
+<div class="controls"><button type="button" class="cbtn js-prev" aria-label="previous">⏮</button><button type="button" class="cbtn js-replay" aria-label="replay">↺</button><button type="button" class="cbtn js-next" aria-label="next">⏭</button><span class="counter"></span></div>
+<button type="button" class="minidone"><span data-zh="✓ 做到啦" data-en="✓ Done this one">✓ 做到啦</span></button>
+</div>
+<details class="fold"><summary><span data-zh="卡住了？哪张图都对不上" data-en="Stuck? No picture matches">卡住了？哪张图都对不上</span></summary><div class="foldbody"><p><span data-zh="pair 没配好。回第 5 步：检查每个非黄三角是否贴着自己的角（颜色 = 挨着的角块贴纸），两个在黄面、一个在侧面，再回来。不要在这步硬转。" data-en="Pairs are not formed. Go back to stage 5: check each non-yellow triangle touches its own corner (colour = the corner sticker it touches), two on yellow and one sideways, then return. Do not force turns here.">pair 没配好。回第 5 步：检查每个非黄三角是否贴着自己的角（颜色 = 挨着的角块贴纸），两个在黄面、一个在侧面，再回来。不要在这步硬转。</span></p></div></details>
+
+<div class="checkpoint"><p class="cp-q"><span data-zh="3 个角块都归位、黄色都在黄面上了吗？" data-en="All 3 corners home, yellow on yellow?">3 个角块都归位、黄色都在黄面上了吗？</span></p>
+<p class="cp-cheer"><span data-zh="只剩侧面三角。" data-en="Only side triangles left.">只剩侧面三角。</span></p>
+<button type="button" class="donebtn js-done"><span data-zh="✓ 完成这步" data-en="✓ Done">✓ 完成这步</span></button></div>
+</section><section class="step" data-step="finish-triangles">
+<h2><span class="stepno">6b</span><span data-zh="收尾：侧面三角" data-en="Finish: side triangles">收尾：侧面三角</span></h2>
+
+<div class="grid2"><figure class="smallfig"><div class="stage static"><canvas class="fto" width="560" height="560" data-view="cif" data-setup="S' U S' U S' U' S U' S'"></canvas></div><figcaption><span data-zh="&lt;b&gt;起始状态&lt;/b&gt;：角块已好，侧面三角还没对。" data-en="&lt;b&gt;Starting state&lt;/b&gt;: corners solved, side triangles not yet."><b>起始状态</b>：角块已好，侧面三角还没对。</span></figcaption></figure><figure class="smallfig"><div class="stage static"><canvas class="fto" width="560" height="560" data-view="cif" data-setup=""></canvas></div><figcaption><span data-zh="&lt;b&gt;目标状态&lt;/b&gt;：全部还原。" data-en="&lt;b&gt;Goal state&lt;/b&gt;: fully solved."><b>目标状态</b>：全部还原。</span></figcaption></figure></div>
+<p class="how"><span data-zh="看红、蓝、紫三个侧面三角：都对上自己的面就完成了，跳过下面的卡。没对上就&lt;b&gt;转整个魔方 ROT / ROT&#x27;&lt;/b&gt;（不要转 U）到和某张图完全一样，做它的序列。三种互换都会出现：红紫、红蓝、蓝紫，分别对 B1、B4、B5。" data-en="Check the red, blue and purple side triangles: each on its own face means done — skip the cards. Otherwise &lt;b&gt;rotate the whole puzzle ROT / ROT&#x27;&lt;/b&gt; (not U) to match a picture exactly and do its sequence. All three swaps occur: red-purple, red-blue and blue-purple are B1, B4 and B5.">看红、蓝、紫三个侧面三角：都对上自己的面就完成了，跳过下面的卡。没对上就<b>转整个魔方 ROT / ROT'</b>（不要转 U）到和某张图完全一样，做它的序列。三种互换都会出现：红紫、红蓝、蓝紫，分别对 B1、B4、B5。</span></p>
+<div class="mini demo" data-setup="S' U S' U S' U' S U' S'" data-alg="S U S' U S U' S U' S" data-view="cif">
+<div class="minihead"><span class="minin">B1</span><p class="how"><span data-zh="红、紫三角互换，蓝三角已对。序列长，只用 S 和 U，跟着记号一个个做，中途角块会散、最后回来。" data-en="Red and purple triangles swapped, blue already right. Long sequence, only S and U: follow the tokens one by one. Corners break midway and come back.">红、紫三角互换，蓝三角已对。序列长，只用 S 和 U，跟着记号一个个做，中途角块会散、最后回来。</span></p></div>
+<div class="stage"><canvas class="fto" width="560" height="560"></canvas><button type="button" class="playbtn" aria-label="play">▶</button></div>
+<p class="algline">S U S' U S U' S U' S</p>
+<div class="controls"><button type="button" class="cbtn js-prev" aria-label="previous">⏮</button><button type="button" class="cbtn js-replay" aria-label="replay">↺</button><button type="button" class="cbtn js-next" aria-label="next">⏭</button><span class="counter"></span></div>
+<button type="button" class="minidone"><span data-zh="✓ 做到啦" data-en="✓ Done this one">✓ 做到啦</span></button>
+</div><div class="mini demo" data-setup="U' H' U S' U' H U S" data-alg="S' U' H' U S U' H U" data-view="cif">
+<div class="minihead"><span class="minin">B2</span><p class="how"><span data-zh="三个侧面三角轮换（红在紫面、蓝在红面、紫在蓝面）。只用 S、H、U，跟着记号做完，不要中途停。" data-en="Side triangles cycled (red on purple, blue on red, purple on blue). Only S, H, U: follow the tokens to the end, do not stop halfway.">三个侧面三角轮换（红在紫面、蓝在红面、紫在蓝面）。只用 S、H、U，跟着记号做完，不要中途停。</span></p></div>
+<div class="stage"><canvas class="fto" width="560" height="560"></canvas><button type="button" class="playbtn" aria-label="play">▶</button></div>
+<p class="algline">S' U' H' U S U' H U</p>
+<div class="controls"><button type="button" class="cbtn js-prev" aria-label="previous">⏮</button><button type="button" class="cbtn js-replay" aria-label="replay">↺</button><button type="button" class="cbtn js-next" aria-label="next">⏭</button><span class="counter"></span></div>
+<button type="button" class="minidone"><span data-zh="✓ 做到啦" data-en="✓ Done this one">✓ 做到啦</span></button>
+</div><div class="mini demo" data-setup="U H' U' H' U H U' S'" data-alg="S U H' U' H U H U'" data-view="cif">
+<div class="minihead"><span class="minin">B3</span><p class="how"><span data-zh="三个侧面三角反方向轮换（红在蓝面、蓝在紫面、紫在红面）。只用 S、H、U，跟着记号做完。" data-en="Side triangles cycled the other way (red on blue, blue on purple, purple on red). Only S, H, U: follow the tokens to the end.">三个侧面三角反方向轮换（红在蓝面、蓝在紫面、紫在红面）。只用 S、H、U，跟着记号做完。</span></p></div>
+<div class="stage"><canvas class="fto" width="560" height="560"></canvas><button type="button" class="playbtn" aria-label="play">▶</button></div>
+<p class="algline">S U H' U' H U H U'</p>
+<div class="controls"><button type="button" class="cbtn js-prev" aria-label="previous">⏮</button><button type="button" class="cbtn js-replay" aria-label="replay">↺</button><button type="button" class="cbtn js-next" aria-label="next">⏭</button><span class="counter"></span></div>
+<button type="button" class="minidone"><span data-zh="✓ 做到啦" data-en="✓ Done this one">✓ 做到啦</span></button>
+</div><div class="mini demo" data-setup="S U' S' U' H U H U H" data-alg="H' U' H' U' H' U S U S'" data-view="cif">
+<div class="minihead"><span class="minin">B4</span><p class="how"><span data-zh="红、蓝三角互换，紫三角已对。只用 S、H、U，跟着记号做完。" data-en="Red and blue triangles swapped, purple already right. Only S, H, U: follow the tokens to the end.">红、蓝三角互换，紫三角已对。只用 S、H、U，跟着记号做完。</span></p></div>
+<div class="stage"><canvas class="fto" width="560" height="560"></canvas><button type="button" class="playbtn" aria-label="play">▶</button></div>
+<p class="algline">H' U' H' U' H' U S U S'</p>
+<div class="controls"><button type="button" class="cbtn js-prev" aria-label="previous">⏮</button><button type="button" class="cbtn js-replay" aria-label="replay">↺</button><button type="button" class="cbtn js-next" aria-label="next">⏭</button><span class="counter"></span></div>
+<button type="button" class="minidone"><span data-zh="✓ 做到啦" data-en="✓ Done this one">✓ 做到啦</span></button>
+</div><div class="mini demo" data-setup="S U' S U' S U S' U S" data-alg="S' U' S U' S' U S' U S'" data-view="cif">
+<div class="minihead"><span class="minin">B5</span><p class="how"><span data-zh="蓝、紫三角互换，红三角已对。只用 S 和 U，跟着记号做完。" data-en="Blue and purple triangles swapped, red already right. Only S and U: follow the tokens to the end.">蓝、紫三角互换，红三角已对。只用 S 和 U，跟着记号做完。</span></p></div>
+<div class="stage"><canvas class="fto" width="560" height="560"></canvas><button type="button" class="playbtn" aria-label="play">▶</button></div>
+<p class="algline">S' U' S U' S' U S' U S'</p>
+<div class="controls"><button type="button" class="cbtn js-prev" aria-label="previous">⏮</button><button type="button" class="cbtn js-replay" aria-label="replay">↺</button><button type="button" class="cbtn js-next" aria-label="next">⏭</button><span class="counter"></span></div>
+<button type="button" class="minidone"><span data-zh="✓ 做到啦" data-en="✓ Done this one">✓ 做到啦</span></button>
+</div>
+<details class="fold"><summary><span data-zh="卡住了？序列做到一半角块散了" data-en="Stuck? Corners broke mid-sequence">卡住了？序列做到一半角块散了</span></summary><div class="foldbody"><p><span data-zh="正常，不要停，也不要倒回去。把序列做完，角块会自己回来。做错一步就从这张图重新对起。" data-en="Normal: do not stop or undo. Finish the sequence and corners come back. If you misturn, re-match the picture and restart that sequence.">正常，不要停，也不要倒回去。把序列做完，角块会自己回来。做错一步就从这张图重新对起。</span></p></div></details>
+
+<div class="checkpoint"><p class="cp-q"><span data-zh="全部还原了吗？" data-en="Fully solved?">全部还原了吗？</span></p>
+<p class="cp-cheer"><span data-zh="就差最后确认。" data-en="One last check.">就差最后确认。</span></p>
+<button type="button" class="donebtn js-done"><span data-zh="✓ 完成这步" data-en="✓ Done">✓ 完成这步</span></button></div>
+</section><section class="step" data-step="done">
+<h2><span class="stepno">✓</span><span data-zh="完成！" data-en="Solved!">完成！</span></h2>
+
+<figure class="goal"><div class="stage static"><canvas class="fto" width="560" height="560" data-view="cif" data-setup=""></canvas></div><figcaption><span data-zh="8 个面全部还原，黄上白下。" data-en="All 8 faces solved, yellow top, white bottom.">8 个面全部还原，黄上白下。</span></figcaption></figure>
+<p class="how"><span data-zh="打乱再来一遍：&lt;b&gt;白中心 → 后槽 + 前右槽 triple（前左留空）→ 橙中心（只用 L/U）→ 绿 + 靛中心 → 补前左 triple → 配对 → 收尾（6a/6b）&lt;/b&gt;。练到不用看图，就是学会了。" data-en="Scramble and go again: &lt;b&gt;white centre → back + front-right triples (front-left empty) → orange centre (L/U only) → green + indigo centres → last front-left triple → pair formation → finish (6a/6b)&lt;/b&gt;. When you do not need the pictures, you have it.">打乱再来一遍：<b>白中心 → 后槽 + 前右槽 triple（前左留空）→ 橙中心（只用 L/U）→ 绿 + 靛中心 → 补前左 triple → 配对 → 收尾（6a/6b）</b>。练到不用看图，就是学会了。</span></p>
+<p class="next"><span data-zh="想更快？下一步：" data-en="Want speed? Next: ">想更快？下一步：</span><a href="https://cubingpro.com/fto/algorithms/?notrack=1">TCP / 1L3T</a><span data-zh="，配对后一条公式收尾。" data-en=" — one algorithm after pairing.">，配对后一条公式收尾。</span></p>
+<p class="next"><span data-zh="结构与例子形式参考 " data-en="Stage structure and example format follow ">结构与例子形式参考 </span><a href="https://cuberoot.me/tutorial/fto-beginner?step=pair-formation">cuberoot FTO beginner</a><span data-zh="（Tingman 演示的六个 Bencisco stage）" data-en=" (the six Bencisco stages demonstrated by Tingman)">（Tingman 演示的六个 Bencisco stage）</span><span data-zh="；记号按 " data-en="; notation follows ">；记号按 </span><a href="https://www.lowcubes.com/fto/notation">LowCubes CIF</a><span data-zh="。" data-en=".">。</span></p>
+
+<div class="checkpoint"><p class="cp-q"><span data-zh="自己打乱还原了一遍吗？" data-en="Solved it once from a scramble?">自己打乱还原了一遍吗？</span></p>
+<p class="cp-cheer"><span data-zh="你会 FTO 了。" data-en="You can solve the FTO.">你会 FTO 了。</span></p>
+<button type="button" class="donebtn js-done"><span data-zh="✓ 完成这步" data-en="✓ Done">✓ 完成这步</span></button></div>
+</section>
+<section class="step" data-step="algorithms">
+<h2><span data-zh="公式整理" data-en="Algorithms">公式整理</span></h2>
+<p class="how"><span data-zh="握法：&lt;b&gt;黄上、白下、黄/紫/橙/靛角朝前&lt;/b&gt;（CIF）。字母是位置，&#x27; 是反方向转 120°。U 是转黄面；ROT 是转整个魔方，不是公式。" data-en="Grip: &lt;b&gt;yellow top, white bottom, yellow/purple/orange/indigo corner in front&lt;/b&gt; (CIF). Letters are positions; &#x27; turns 120° the other way. U turns the yellow face; ROT rotates the whole puzzle (not an algorithm).">握法：<b>黄上、白下、黄/紫/橙/靛角朝前</b>（CIF）。字母是位置，' 是反方向转 120°。U 是转黄面；ROT 是转整个魔方，不是公式。</span></p>
+<h3><span data-zh="两个基本动作" data-en="The two basic moves">两个基本动作</span></h3>
+<div class="mini demo" data-setup="" data-alg="S" data-view="cif">
+<div class="minihead"><span class="minin">S</span><p class="how"><span data-zh="S = &lt;b&gt;R&#x27; L R L&#x27;&lt;/b&gt;" data-en="S = &lt;b&gt;R&#x27; L R L&#x27;&lt;/b&gt;">S = <b>R' L R L'</b></span></p></div>
+<div class="stage"><canvas class="fto" width="560" height="560"></canvas><button type="button" class="playbtn" aria-label="play">▶</button></div>
+<p class="algline">S = R' L R L'</p>
+<div class="controls"><button type="button" class="cbtn js-prev" aria-label="previous">⏮</button><button type="button" class="cbtn js-replay" aria-label="replay">↺</button><button type="button" class="cbtn js-next" aria-label="next">⏭</button><span class="counter"></span></div>
+<button type="button" class="minidone"><span data-zh="✓ 做到啦" data-en="✓ Done this one">✓ 做到啦</span></button>
+</div><div class="mini demo" data-setup="" data-alg="S'" data-view="cif">
+<div class="minihead"><span class="minin">S'</span><p class="how"><span data-zh="S&#x27; = &lt;b&gt;L R&#x27; L&#x27; R&lt;/b&gt;" data-en="S&#x27; = &lt;b&gt;L R&#x27; L&#x27; R&lt;/b&gt;">S' = <b>L R' L' R</b></span></p></div>
+<div class="stage"><canvas class="fto" width="560" height="560"></canvas><button type="button" class="playbtn" aria-label="play">▶</button></div>
+<p class="algline">S' = L R' L' R</p>
+<div class="controls"><button type="button" class="cbtn js-prev" aria-label="previous">⏮</button><button type="button" class="cbtn js-replay" aria-label="replay">↺</button><button type="button" class="cbtn js-next" aria-label="next">⏭</button><span class="counter"></span></div>
+<button type="button" class="minidone"><span data-zh="✓ 做到啦" data-en="✓ Done this one">✓ 做到啦</span></button>
+</div><div class="mini demo" data-setup="" data-alg="H" data-view="cif">
+<div class="minihead"><span class="minin">H</span><p class="how"><span data-zh="H = &lt;b&gt;R B&#x27; R&#x27; B&lt;/b&gt;" data-en="H = &lt;b&gt;R B&#x27; R&#x27; B&lt;/b&gt;">H = <b>R B' R' B</b></span></p></div>
+<div class="stage"><canvas class="fto" width="560" height="560"></canvas><button type="button" class="playbtn" aria-label="play">▶</button></div>
+<p class="algline">H = R B' R' B</p>
+<div class="controls"><button type="button" class="cbtn js-prev" aria-label="previous">⏮</button><button type="button" class="cbtn js-replay" aria-label="replay">↺</button><button type="button" class="cbtn js-next" aria-label="next">⏭</button><span class="counter"></span></div>
+<button type="button" class="minidone"><span data-zh="✓ 做到啦" data-en="✓ Done this one">✓ 做到啦</span></button>
+</div><div class="mini demo" data-setup="" data-alg="H'" data-view="cif">
+<div class="minihead"><span class="minin">H'</span><p class="how"><span data-zh="H&#x27; = &lt;b&gt;B&#x27; R B R&#x27;&lt;/b&gt;" data-en="H&#x27; = &lt;b&gt;B&#x27; R B R&#x27;&lt;/b&gt;">H' = <b>B' R B R'</b></span></p></div>
+<div class="stage"><canvas class="fto" width="560" height="560"></canvas><button type="button" class="playbtn" aria-label="play">▶</button></div>
+<p class="algline">H' = B' R B R'</p>
+<div class="controls"><button type="button" class="cbtn js-prev" aria-label="previous">⏮</button><button type="button" class="cbtn js-replay" aria-label="replay">↺</button><button type="button" class="cbtn js-next" aria-label="next">⏭</button><span class="counter"></span></div>
+<button type="button" class="minidone"><span data-zh="✓ 做到啦" data-en="✓ Done this one">✓ 做到啦</span></button>
+</div>
+<h3><span data-zh="收尾 A · 角块（对图）" data-en="Finish A · corners (match the picture)">收尾 A · 角块（对图）</span></h3>
+<div class="fgrid"><div class="fcard"><p class="algline">S</p><p><span data-zh="1 个黄贴纸在黄面上，角块还要轮换。" data-en="One yellow sticker on top; corners still cycle.">1 个黄贴纸在黄面上，角块还要轮换。</span></p></div><div class="fcard"><p class="algline">H</p><p><span data-zh="1 个黄贴纸在黄面上，轮换方向相反。" data-en="One yellow sticker on top; cycle the other way.">1 个黄贴纸在黄面上，轮换方向相反。</span></p></div><div class="fcard"><p class="algline">H S</p><p><span data-zh="1 个黄贴纸在黄面上，角块位置已对、两个翻着。" data-en="One yellow sticker on top; corners home but two flipped.">1 个黄贴纸在黄面上，角块位置已对、两个翻着。</span></p></div><div class="fcard"><p class="algline">S' H</p><p><span data-zh="3 个黄贴纸都在黄面上，角块顺时针轮换。" data-en="All yellow stickers on top; corners cycle clockwise.">3 个黄贴纸都在黄面上，角块顺时针轮换。</span></p></div><div class="fcard"><p class="algline">H' S</p><p><span data-zh="3 个黄贴纸都在黄面上，角块逆时针轮换。" data-en="All yellow stickers on top; corners cycle counterclockwise.">3 个黄贴纸都在黄面上，角块逆时针轮换。</span></p></div></div>
+<h3><span data-zh="收尾 B · 侧面三角（对图）" data-en="Finish B · side triangles (match the picture)">收尾 B · 侧面三角（对图）</span></h3>
+<div class="fgrid"><div class="fcard"><p class="algline">S U S' U S U' S U' S</p><p><span data-zh="红、紫三角互换，蓝三角已对。序列长，只用 S 和 U，跟着记号一个个做，中途角块会散、最后回来。" data-en="Red and purple triangles swapped, blue already right. Long sequence, only S and U: follow the tokens one by one. Corners break midway and come back.">红、紫三角互换，蓝三角已对。序列长，只用 S 和 U，跟着记号一个个做，中途角块会散、最后回来。</span></p></div><div class="fcard"><p class="algline">S' U' H' U S U' H U</p><p><span data-zh="三个侧面三角轮换（红在紫面、蓝在红面、紫在蓝面）。只用 S、H、U，跟着记号做完，不要中途停。" data-en="Side triangles cycled (red on purple, blue on red, purple on blue). Only S, H, U: follow the tokens to the end, do not stop halfway.">三个侧面三角轮换（红在紫面、蓝在红面、紫在蓝面）。只用 S、H、U，跟着记号做完，不要中途停。</span></p></div><div class="fcard"><p class="algline">S U H' U' H U H U'</p><p><span data-zh="三个侧面三角反方向轮换（红在蓝面、蓝在紫面、紫在红面）。只用 S、H、U，跟着记号做完。" data-en="Side triangles cycled the other way (red on blue, blue on purple, purple on red). Only S, H, U: follow the tokens to the end.">三个侧面三角反方向轮换（红在蓝面、蓝在紫面、紫在红面）。只用 S、H、U，跟着记号做完。</span></p></div><div class="fcard"><p class="algline">H' U' H' U' H' U S U S'</p><p><span data-zh="红、蓝三角互换，紫三角已对。只用 S、H、U，跟着记号做完。" data-en="Red and blue triangles swapped, purple already right. Only S, H, U: follow the tokens to the end.">红、蓝三角互换，紫三角已对。只用 S、H、U，跟着记号做完。</span></p></div><div class="fcard"><p class="algline">S' U' S U' S' U S' U S'</p><p><span data-zh="蓝、紫三角互换，红三角已对。只用 S 和 U，跟着记号做完。" data-en="Blue and purple triangles swapped, red already right. Only S and U: follow the tokens to the end.">蓝、紫三角互换，红三角已对。只用 S 和 U，跟着记号做完。</span></p></div></div>
+<h3><span data-zh="插入" data-en="Insert">插入</span></h3>
+<div class="fgrid">
+<div class="fcard"><p class="algline">U S U' S L R L' R'</p><p><span data-zh="配对 + 插入例子（第 2/4 步）" data-en="Pairing + insert example (stages 2/4)">配对 + 插入例子（第 2/4 步）</span></p></div>
+<div class="fcard"><p class="algline">R L R' L'</p><p><span data-zh="把 triple 从前右槽取出来" data-en="Take a triple out of the front-right slot">把 triple 从前右槽取出来</span></p></div>
+<div class="fcard"><p class="algline">U S U S U</p><p><span data-zh="配对例子（第 5 步）" data-en="Pair formation example (stage 5)">配对例子（第 5 步）</span></p></div>
+<div class="fcard"><p class="algline">BL F' U' F' U' F'</p><p><span data-zh="白中心例子（第 1 步）" data-en="White centre example (step 1)">白中心例子（第 1 步）</span></p></div>
+<div class="fcard"><p class="algline">L' U' L' U L' U'</p><p><span data-zh="橙中心例子，只用 L/U（第 3a 步）" data-en="Orange centre example, L/U only (stage 3a)">橙中心例子，只用 L/U（第 3a 步）</span></p></div>
+</div>
+<div class="checkpoint"><button type="button" class="donebtn js-return">← <span data-zh="回到教程继续" data-en="Back to the tutorial">回到教程继续</span></button></div>
+</section>
+</main>
+<nav class="wizfoot"><button type="button" class="footbtn" id="btn-prev">← <span data-zh="上一步" data-en="Back">上一步</span></button>
+<button type="button" class="footbtn" id="btn-algorithms"><span data-zh="公式" data-en="Algorithms">公式</span></button>
+<button type="button" class="footbtn done" id="btn-done">✓ <span data-zh="完成这步" data-en="Done">完成这步</span></button></nav>
+<script>
+document.documentElement.classList.add('js');
+var GEO={"normals": [[0.0, 1.0, 0.0], [0.0, -0.333333, 0.942809], [-0.816497, 0.333333, 0.471405], [0.816497, 0.333333, 0.471405], [0.0, 0.333333, -0.942809], [-0.816497, -0.333333, -0.471405], [0.816497, -0.333333, -0.471405], [0.0, -1.0, 0.0]], "cells": [{"centroid": [-0.0, -0.0, -0.0], "facets": []}, {"centroid": [0.0, 0.5, 0.0], "facets": []}, {"centroid": [0.0, -0.166667, 0.471405], "facets": []}, {"centroid": [-0.408248, 0.166667, 0.235702], "facets": []}, {"centroid": [-0.408248, 0.666667, 0.235702], "facets": [{"face": 0, "pts": [[0.0, 1.0, 0.0], [-0.816497, 1.0, 0.0], [-0.408248, 1.0, 0.707107]]}, {"face": 2, "pts": [[-0.408248, 1.0, 0.707107], [-0.816497, 1.0, 0.0], [-0.816497, 0.333333, 0.471405]]}]}, {"centroid": [-0.408248, 0.0, 0.707107], "facets": [{"face": 1, "pts": [[-0.0, -0.333333, 0.942809], [-0.408248, 0.333333, 1.178511], [-0.816497, -0.333333, 0.942809]]}, {"face": 2, "pts": [[-0.408248, 0.333333, 1.178511], [-0.816497, 0.333333, 0.471405], [-0.816497, -0.333333, 0.942809]]}]}, {"centroid": [-0.408248, 0.5, 0.707107], "facets": [{"face": 2, "pts": [[-0.408248, 0.333333, 1.178511], [-0.408248, 1.0, 0.707107], [-0.816497, 0.333333, 0.471405]]}]}, {"centroid": [0.408248, 0.166667, 0.235702], "facets": []}, {"centroid": [0.408248, 0.666667, 0.235702], "facets": [{"face": 0, "pts": [[0.816497, 1.0, 0.0], [0.0, 1.0, 0.0], [0.408248, 1.0, 0.707107]]}, {"face": 3, "pts": [[0.816497, 0.333333, 0.471405], [0.816497, 1.0, 0.0], [0.408248, 1.0, 0.707107]]}]}, {"centroid": [0.408248, 0.0, 0.707107], "facets": [{"face": 1, "pts": [[0.816497, -0.333333, 0.942809], [0.408248, 0.333333, 1.178511], [-0.0, -0.333333, 0.942809]]}, {"face": 3, "pts": [[0.816497, -0.333333, 0.942809], [0.816497, 0.333333, 0.471405], [0.408248, 0.333333, 1.178511]]}]}, {"centroid": [0.408248, 0.5, 0.707107], "facets": [{"face": 3, "pts": [[0.816497, 0.333333, 0.471405], [0.408248, 1.0, 0.707107], [0.408248, 0.333333, 1.178511]]}]}, {"centroid": [0.0, 0.833333, 0.471405], "facets": [{"face": 0, "pts": [[0.408248, 1.0, 0.707107], [0.0, 1.0, 0.0], [-0.408248, 1.0, 0.707107]]}]}, {"centroid": [-0.0, 0.166667, 0.942809], "facets": [{"face": 1, "pts": [[0.408248, 0.333333, 1.178511], [-0.408248, 0.333333, 1.178511], [-0.0, -0.333333, 0.942809]]}]}, {"centroid": [-0.0, 0.666667, 0.942809], "facets": [{"face": 0, "pts": [[0.408248, 1.0, 0.707107], [-0.408248, 1.0, 0.707107], [-0.0, 1.0, 1.414214]]}, {"face": 1, "pts": [[0.408248, 0.333333, 1.178511], [-0.0, 1.0, 1.414214], [-0.408248, 0.333333, 1.178511]]}, {"face": 2, "pts": [[-0.0, 1.0, 1.414214], [-0.408248, 1.0, 0.707107], [-0.408248, 0.333333, 1.178511]]}, {"face": 3, "pts": [[0.408248, 0.333333, 1.178511], [0.408248, 1.0, 0.707107], [-0.0, 1.0, 1.414214]]}]}, {"centroid": [-0.0, 0.166667, -0.471405], "facets": []}, {"centroid": [0.0, 0.666667, -0.471405], "facets": [{"face": 0, "pts": [[0.408248, 1.0, -0.707107], [-0.408248, 1.0, -0.707107], [0.0, 1.0, 0.0]]}, {"face": 4, "pts": [[0.408248, 1.0, -0.707107], [0.0, 0.333333, -0.942809], [-0.408248, 1.0, -0.707107]]}]}, {"centroid": [-0.408248, 0.833333, -0.235702], "facets": [{"face": 0, "pts": [[0.0, 1.0, 0.0], [-0.408248, 1.0, -0.707107], [-0.816497, 1.0, 0.0]]}]}, {"centroid": [0.408248, 0.833333, -0.235702], "facets": [{"face": 0, "pts": [[0.816497, 1.0, 0.0], [0.408248, 1.0, -0.707107], [0.0, 1.0, 0.0]]}]}, {"centroid": [-0.408248, -0.166667, -0.235702], "facets": []}, {"centroid": [-0.816497, -0.0, -0.0], "facets": [{"face": 2, "pts": [[-0.816497, 0.333333, 0.471405], [-1.224745, 0.333333, -0.235702], [-1.224745, -0.333333, 0.235702]]}, {"face": 5, "pts": [[-0.816497, -0.333333, -0.471405], [-1.224745, -0.333333, 0.235702], [-1.224745, 0.333333, -0.235702]]}]}, {"centroid": [-0.816497, 0.5, -0.0], "facets": [{"face": 2, "pts": [[-0.816497, 0.333333, 0.471405], [-0.816497, 1.0, 0.0], [-1.224745, 0.333333, -0.235702]]}]}, {"centroid": [-0.816497, -0.166667, 0.471405], "facets": [{"face": 2, "pts": [[-0.816497, -0.333333, 0.942809], [-0.816497, 0.333333, 0.471405], [-1.224745, -0.333333, 0.235702]]}]}, {"centroid": [-0.408248, -0.0, -0.707107], "facets": [{"face": 4, "pts": [[0.0, 0.333333, -0.942809], [-0.408248, -0.333333, -1.178511], [-0.816497, 0.333333, -0.942809]]}, {"face": 5, "pts": [[-0.408248, -0.333333, -1.178511], [-0.816497, -0.333333, -0.471405], [-0.816497, 0.333333, -0.942809]]}]}, {"centroid": [-0.408248, 0.5, -0.707107], "facets": [{"face": 4, "pts": [[0.0, 0.333333, -0.942809], [-0.816497, 0.333333, -0.942809], [-0.408248, 1.0, -0.707107]]}]}, {"centroid": [-0.816497, 0.166667, -0.471405], "facets": [{"face": 5, "pts": [[-0.816497, 0.333333, -0.942809], [-0.816497, -0.333333, -0.471405], [-1.224745, 0.333333, -0.235702]]}]}, {"centroid": [-0.816497, 0.666667, -0.471405], "facets": [{"face": 0, "pts": [[-0.816497, 1.0, 0.0], [-0.408248, 1.0, -0.707107], [-1.224745, 1.0, -0.707107]]}, {"face": 2, "pts": [[-0.816497, 1.0, 0.0], [-1.224745, 1.0, -0.707107], [-1.224745, 0.333333, -0.235702]]}, {"face": 4, "pts": [[-0.408248, 1.0, -0.707107], [-0.816497, 0.333333, -0.942809], [-1.224745, 1.0, -0.707107]]}, {"face": 5, "pts": [[-0.816497, 0.333333, -0.942809], [-1.224745, 0.333333, -0.235702], [-1.224745, 1.0, -0.707107]]}]}, {"centroid": [0.408248, -0.166667, -0.235702], "facets": []}, {"centroid": [0.816497, -0.0, -0.0], "facets": [{"face": 3, "pts": [[1.224745, -0.333333, 0.235702], [1.224745, 0.333333, -0.235702], [0.816497, 0.333333, 0.471405]]}, {"face": 6, "pts": [[1.224745, 0.333333, -0.235702], [1.224745, -0.333333, 0.235702], [0.816497, -0.333333, -0.471405]]}]}, {"centroid": [0.816497, 0.5, -0.0], "facets": [{"face": 3, "pts": [[1.224745, 0.333333, -0.235702], [0.816497, 1.0, 0.0], [0.816497, 0.333333, 0.471405]]}]}, {"centroid": [0.816497, -0.166667, 0.471405], "facets": [{"face": 3, "pts": [[1.224745, -0.333333, 0.235702], [0.816497, 0.333333, 0.471405], [0.816497, -0.333333, 0.942809]]}]}, {"centroid": [0.408248, -0.0, -0.707107], "facets": [{"face": 4, "pts": [[0.816497, 0.333333, -0.942809], [0.408248, -0.333333, -1.178511], [0.0, 0.333333, -0.942809]]}, {"face": 6, "pts": [[0.816497, 0.333333, -0.942809], [0.816497, -0.333333, -0.471405], [0.408248, -0.333333, -1.178511]]}]}, {"centroid": [0.408248, 0.5, -0.707107], "facets": [{"face": 4, "pts": [[0.816497, 0.333333, -0.942809], [0.0, 0.333333, -0.942809], [0.408248, 1.0, -0.707107]]}]}, {"centroid": [0.816497, 0.166667, -0.471405], "facets": [{"face": 6, "pts": [[1.224745, 0.333333, -0.235702], [0.816497, -0.333333, -0.471405], [0.816497, 0.333333, -0.942809]]}]}, {"centroid": [0.816497, 0.666667, -0.471405], "facets": [{"face": 0, "pts": [[1.224745, 1.0, -0.707107], [0.408248, 1.0, -0.707107], [0.816497, 1.0, 0.0]]}, {"face": 3, "pts": [[1.224745, 0.333333, -0.235702], [1.224745, 1.0, -0.707107], [0.816497, 1.0, 0.0]]}, {"face": 4, "pts": [[1.224745, 1.0, -0.707107], [0.816497, 0.333333, -0.942809], [0.408248, 1.0, -0.707107]]}, {"face": 6, "pts": [[1.224745, 1.0, -0.707107], [1.224745, 0.333333, -0.235702], [0.816497, 0.333333, -0.942809]]}]}, {"centroid": [-0.0, -0.166667, -0.942809], "facets": [{"face": 4, "pts": [[0.408248, -0.333333, -1.178511], [-0.408248, -0.333333, -1.178511], [0.0, 0.333333, -0.942809]]}]}, {"centroid": [-0.0, -0.5, -0.0], "facets": []}, {"centroid": [0.0, -0.666667, 0.471405], "facets": [{"face": 1, "pts": [[0.408248, -1.0, 0.707107], [-0.0, -0.333333, 0.942809], [-0.408248, -1.0, 0.707107]]}, {"face": 7, "pts": [[0.408248, -1.0, 0.707107], [-0.408248, -1.0, 0.707107], [0.0, -1.0, 0.0]]}]}, {"centroid": [-0.408248, -0.5, 0.707107], "facets": [{"face": 1, "pts": [[-0.408248, -1.0, 0.707107], [-0.0, -0.333333, 0.942809], [-0.816497, -0.333333, 0.942809]]}]}, {"centroid": [0.408248, -0.5, 0.707107], "facets": [{"face": 1, "pts": [[0.816497, -0.333333, 0.942809], [-0.0, -0.333333, 0.942809], [0.408248, -1.0, 0.707107]]}]}, {"centroid": [-0.408248, -0.666667, -0.235702], "facets": [{"face": 5, "pts": [[-0.408248, -1.0, -0.707107], [-0.816497, -1.0, 0.0], [-0.816497, -0.333333, -0.471405]]}, {"face": 7, "pts": [[0.0, -1.0, 0.0], [-0.816497, -1.0, 0.0], [-0.408248, -1.0, -0.707107]]}]}, {"centroid": [-0.408248, -0.833333, 0.235702], "facets": [{"face": 7, "pts": [[0.0, -1.0, 0.0], [-0.408248, -1.0, 0.707107], [-0.816497, -1.0, 0.0]]}]}, {"centroid": [-0.816497, -0.5, -0.0], "facets": [{"face": 5, "pts": [[-0.816497, -0.333333, -0.471405], [-0.816497, -1.0, 0.0], [-1.224745, -0.333333, 0.235702]]}]}, {"centroid": [-0.816497, -0.666667, 0.471405], "facets": [{"face": 1, "pts": [[-0.408248, -1.0, 0.707107], [-0.816497, -0.333333, 0.942809], [-1.224745, -1.0, 0.707107]]}, {"face": 2, "pts": [[-0.816497, -0.333333, 0.942809], [-1.224745, -0.333333, 0.235702], [-1.224745, -1.0, 0.707107]]}, {"face": 5, "pts": [[-0.816497, -1.0, 0.0], [-1.224745, -1.0, 0.707107], [-1.224745, -0.333333, 0.235702]]}, {"face": 7, "pts": [[-0.408248, -1.0, 0.707107], [-1.224745, -1.0, 0.707107], [-0.816497, -1.0, 0.0]]}]}, {"centroid": [-0.408248, -0.5, -0.707107], "facets": [{"face": 5, "pts": [[-0.408248, -0.333333, -1.178511], [-0.408248, -1.0, -0.707107], [-0.816497, -0.333333, -0.471405]]}]}, {"centroid": [0.408248, -0.666667, -0.235702], "facets": [{"face": 6, "pts": [[0.816497, -0.333333, -0.471405], [0.816497, -1.0, 0.0], [0.408248, -1.0, -0.707107]]}, {"face": 7, "pts": [[0.816497, -1.0, 0.0], [0.0, -1.0, 0.0], [0.408248, -1.0, -0.707107]]}]}, {"centroid": [0.408248, -0.833333, 0.235702], "facets": [{"face": 7, "pts": [[0.816497, -1.0, 0.0], [0.408248, -1.0, 0.707107], [0.0, -1.0, 0.0]]}]}, {"centroid": [0.816497, -0.5, -0.0], "facets": [{"face": 6, "pts": [[1.224745, -0.333333, 0.235702], [0.816497, -1.0, 0.0], [0.816497, -0.333333, -0.471405]]}]}, {"centroid": [0.816497, -0.666667, 0.471405], "facets": [{"face": 1, "pts": [[1.224745, -1.0, 0.707107], [0.816497, -0.333333, 0.942809], [0.408248, -1.0, 0.707107]]}, {"face": 3, "pts": [[1.224745, -1.0, 0.707107], [1.224745, -0.333333, 0.235702], [0.816497, -0.333333, 0.942809]]}, {"face": 6, "pts": [[1.224745, -0.333333, 0.235702], [1.224745, -1.0, 0.707107], [0.816497, -1.0, 0.0]]}, {"face": 7, "pts": [[0.816497, -1.0, 0.0], [1.224745, -1.0, 0.707107], [0.408248, -1.0, 0.707107]]}]}, {"centroid": [0.408248, -0.5, -0.707107], "facets": [{"face": 6, "pts": [[0.816497, -0.333333, -0.471405], [0.408248, -1.0, -0.707107], [0.408248, -0.333333, -1.178511]]}]}, {"centroid": [-0.0, -0.833333, -0.471405], "facets": [{"face": 7, "pts": [[0.408248, -1.0, -0.707107], [0.0, -1.0, 0.0], [-0.408248, -1.0, -0.707107]]}]}, {"centroid": [0.0, -0.666667, -0.942809], "facets": [{"face": 4, "pts": [[0.408248, -0.333333, -1.178511], [0.0, -1.0, -1.414214], [-0.408248, -0.333333, -1.178511]]}, {"face": 5, "pts": [[0.0, -1.0, -1.414214], [-0.408248, -1.0, -0.707107], [-0.408248, -0.333333, -1.178511]]}, {"face": 6, "pts": [[0.408248, -0.333333, -1.178511], [0.408248, -1.0, -0.707107], [0.0, -1.0, -1.414214]]}, {"face": 7, "pts": [[0.0, -1.0, -1.414214], [0.408248, -1.0, -0.707107], [-0.408248, -1.0, -0.707107]]}]}]};
+var STEPS=[["intro", "认识三种零件", "Piece types"], ["first-centre", "1 · 第一个中心", "1 · First centre"], ["first-two-triples", "2 · 头两个 triple", "2 · First two triples"], ["second-centre", "3a · 中心：橙色", "3a · Centres: orange"], ["last-two-centres", "3b · 中心：绿 + 靛", "3b · Centres: green + indigo"], ["last-bottom-triple", "4 · 最后底部 triple", "4 · Last bottom triple"], ["pair-formation", "5 · 三个顶部 pair", "5 · Three top pairs"], ["finish", "6a · 收尾：角块", "6a · Finish: corners"], ["finish-triangles", "6b · 收尾：三角", "6b · Finish: triangles"], ["done", "完成", "Solved"]];
+// ---- language: global cubingpro-lang (zh* = Chinese, else English);
+// no saved preference: China timezones default Chinese, else English.
+var langSel=document.getElementById('lang');
+function applyLang(l){
+  document.querySelectorAll('[data-zh]').forEach(function(el){
+    el.innerHTML=(l==='en'?el.dataset.en:el.dataset.zh);});
+  document.documentElement.lang=(l==='en'?'en':'zh-CN');
+  document.title=(l==='en'?'FTO for Beginners · CubingPro'
+    :'FTO 新手教程 · CubingPro');
+  langSel.value=l;
+}
+function initialLang(){
+  try{
+    var saved=localStorage.getItem('cubingpro-lang');
+    if(saved)return saved.indexOf('zh')===0?'zh':'en';
+  }catch(e){}
+  var tz='';
+  try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
+  return /^(Asia\/(Shanghai|Chongqing|Harbin|Urumqi))$/.test(tz)?'zh':'en';
+}
+applyLang(initialLang());
+langSel.addEventListener('change',function(){
+  applyLang(langSel.value);
+  try{/* global key owned by homepage/top banner */}catch(e){}
+  show(inAlgorithms?'algorithms':slugs[cur]);
+});
+function lang(){return langSel.value==='en'?'en':'zh';}
+
+// ---- FTO geometry / simulator (CIF tokens) ----
+var CUT=1/3;
+var CIF_FACE={U:7,F:4,R:6,L:5,B:1,D:0,BL:2,BR:3};
+var SPELL={S:"R' L R L'","S'":"L R' L' R",H:"R B' R' B","H'":"B' R B R'"};
+var FACE_RGB=[[248,246,240],[34,160,90],[215,48,49],[38,102,201],
+  [133,80,180],[240,125,26],[63,81,181],[245,197,66]];
+var MASK_RGB=[168,176,196];
+function dot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}
+function cross(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}
+function norm(a){var l=Math.hypot(a[0],a[1],a[2]);return [a[0]/l,a[1]/l,a[2]/l];}
+function add(a,b){return [a[0]+b[0],a[1]+b[1],a[2]+b[2]];}
+function sub(a,b){return [a[0]-b[0],a[1]-b[1],a[2]-b[2]];}
+function scale(a,s){return [a[0]*s,a[1]*s,a[2]*s];}
+var IDENT=[1,0,0,0,1,0,0,0,1];
+function rotMatrix(axis,deg){
+  var a=norm(axis),x=a[0],y=a[1],z=a[2],th=deg*Math.PI/180,
+      c=Math.cos(th),s=Math.sin(th),t=1-c;
+  return [t*x*x+c,t*x*y-s*z,t*x*z+s*y,
+          t*x*y+s*z,t*y*y+c,t*y*z-s*x,
+          t*x*z-s*y,t*y*z+s*x,t*z*z+c];
+}
+function matVec(M,v){return [M[0]*v[0]+M[1]*v[1]+M[2]*v[2],
+  M[3]*v[0]+M[4]*v[1]+M[5]*v[2],M[6]*v[0]+M[7]*v[1]+M[8]*v[2]];}
+function matMul(A,B){var C=new Array(9);for(var i=0;i<3;i++)for(var j=0;j<3;j++)
+  C[i*3+j]=A[i*3]*B[j]+A[i*3+1]*B[3+j]+A[i*3+2]*B[6+j];return C;}
+function centroids(R){return GEO.cells.map(function(c,i){return matVec(R[i],c.centroid);});}
+function splitTok(tok){
+  if(tok.slice(-1)==="'")return [tok.slice(0,-1),"'"];
+  return [tok,''];
+}
+// one printed token -> list of {face,angle} primitive turns (CIF)
+function tokenTurns(tok){
+  var p=splitTok(tok);
+  if(p[0]==='ROT'){ // whole-puzzle rotation about yellow axis, not a turn
+    return [{face:7,angle:p[1]==="'"?120:-120,whole:true}];
+  }
+  if(p[0]==='S'||p[0]==='H'){
+    return SPELL[p[0]+p[1]].split(' ').map(function(t){
+      var q=splitTok(t);return {face:CIF_FACE[q[0]],angle:q[1]==="'"?120:-120};});
+  }
+  return [{face:CIF_FACE[p[0]],angle:p[1]==="'"?120:-120}];
+}
+function applyTurn(R,turn){
+  var axis=GEO.normals[turn.face],cents=centroids(R),M=rotMatrix(axis,turn.angle),idx=[];
+  cents.forEach(function(c,i){
+    if(turn.whole||dot(c,axis)>CUT+1e-7){R[i]=matMul(M,R[i]);idx.push(i);}});
+  return idx;
+}
+function stateAfter(setup){
+  var R=GEO.cells.map(function(){return IDENT.slice();});
+  (setup||'').split(/\s+/).filter(Boolean).forEach(function(tok){
+    tokenTurns(tok).forEach(function(t){applyTurn(R,t);});});
+  return R;
+}
+// ---- renderer: CIF corner-in-front unfolded, or face-front ----
+function frameRows(front,up){
+  var e1=norm(GEO.normals[front]);
+  var e2=norm(sub(GEO.normals[up],scale(e1,dot(GEO.normals[up],e1))));
+  return [e1,e2,cross(e1,e2)];
+}
+function viewSetup(view){
+  if(view==='cif'){
+    var n=GEO.normals;
+    var toward=norm(add(add(n[7],n[4]),add(n[5],n[6])));
+    var up=norm(sub(n[7],scale(toward,dot(n[7],toward))));
+    return {rot:IDENT,right:cross(up,toward),up:up,toward:toward,
+            flaps:[[1,0.34],[2,0.34],[3,0.34],[0,0.30]],hidden:-1,bound:1.56};
+  }
+  var p=view.split(':')[1].split(',').map(Number);
+  var Fs=frameRows(p[0],p[1]),Ft=frameRows(7,1);
+  // R = Ft^T * Fs (exact for adjacent front/up pairs)
+  var R=new Array(9);
+  for(var i=0;i<3;i++)for(var j=0;j<3;j++)
+    R[i*3+j]=Ft[0][i]*Fs[0][j]+Ft[1][i]*Fs[1][j]+Ft[2][i]*Fs[2][j];
+  var nF=GEO.normals[7],nU=GEO.normals[1];
+  var toward2=norm(add(nF,scale(nU,0.26)));
+  var up2=norm(sub(nU,scale(toward2,dot(nU,toward2))));
+  return {rot:R,right:cross(up2,toward2),up:up2,toward:toward2,
+          flaps:[[2,0.36],[3,0.36],[4,0.26]],hidden:0,bound:1.72};
+}
+function alignW(d){var t=Math.max(0,Math.min(1,(d-1/3)/(2/3)));return t*t*(3-2*t);}
+function draw(canvas,R,view,keep,anim){
+  var ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height;
+  var vs=viewSetup(view);
+  ctx.clearRect(0,0,W,H);
+  var animM=anim?rotMatrix(anim.axis,anim.angle):null;
+  var animSet=anim?new Set(anim.pieces):null;
+  var polys=[];
+  GEO.cells.forEach(function(cell,i){
+    var M=matMul(vs.rot,R[i]);
+    if(animSet&&animSet.has(i))M=matMul(matMul(vs.rot,animM),R[i]);
+    cell.facets.forEach(function(fac){
+      var nrm=norm(matVec(M,GEO.normals[fac.face]));
+      var alpha=1;
+      if(vs.hidden>=0)alpha=1-alignW(dot(nrm,GEO.normals[vs.hidden]));
+      if(alpha<=0.003)return;
+      var off=[0,0,0];
+      vs.flaps.forEach(function(fl){
+        var w=alignW(dot(nrm,GEO.normals[fl[0]]));
+        if(w>0)off=add(off,scale(GEO.normals[fl[0]],fl[1]*w));
+      });
+      var pts3=fac.pts.map(function(p){return add(matVec(M,p),off);});
+      var cen=scale(pts3.reduce(add,[0,0,0]),1/pts3.length);
+      var pts=pts3.map(function(q){return [dot(q,vs.right),-dot(q,vs.up)];});
+      polys.push({pts:pts,depth:dot(cen,vs.toward),face:fac.face,piece:i,alpha:alpha});
+    });
+  });
+  polys.sort(function(a,b){return a.depth-b.depth;});
+  var sc=Math.min(W,H)/(2*vs.bound),ox=W/2,oy=H/2;
+  ctx.lineJoin='round';
+  polys.forEach(function(p){
+    var P=p.pts.map(function(q){return [ox+q[0]*sc,oy+q[1]*sc];});
+    ctx.globalAlpha=p.alpha;
+    ctx.beginPath();
+    P.forEach(function(q,j){if(j)ctx.lineTo(q[0],q[1]);else ctx.moveTo(q[0],q[1]);});
+    ctx.closePath();ctx.fillStyle='#2a3042';ctx.fill();
+    var cx=0,cy=0;P.forEach(function(q){cx+=q[0];cy+=q[1];});
+    cx/=P.length;cy/=P.length;
+    var inner=P.map(function(q){return [cx+(q[0]-cx)*0.90,cy+(q[1]-cy)*0.90];});
+    var rgb=(keep&&!keep.has(p.piece))?MASK_RGB:FACE_RGB[p.face];
+    ctx.beginPath();
+    inner.forEach(function(q,j){if(j)ctx.lineTo(q[0],q[1]);else ctx.moveTo(q[0],q[1]);});
+    ctx.closePath();
+    ctx.fillStyle='rgb('+rgb[0]+','+rgb[1]+','+rgb[2]+')';ctx.fill();
+  });
+  ctx.globalAlpha=1;
+}
+function keepSet(el){
+  var k=el.dataset.keep;
+  if(!k)return null;
+  return new Set(k.split(',').map(Number));
+}
+// static figures
+document.querySelectorAll('canvas.fto[data-view]').forEach(function(cv){
+  draw(cv,stateAfter(cv.dataset.setup||''),cv.dataset.view,keepSet(cv),null);
+});
+// demos: tap stage to play in place, token highlight + counter
+document.querySelectorAll('.demo').forEach(function(card){
+  var canvas=card.querySelector('canvas'),stage=card.querySelector('.stage'),
+      btn=card.querySelector('.playbtn'),counter=card.querySelector('.counter'),
+      algline=card.querySelector('.algline');
+  var view=card.dataset.view,keep=keepSet(card);
+  var toks=(card.dataset.alg||'').split(/\s+/).filter(Boolean);
+  // substeps: one per primitive turn, tagged with parent token index
+  var substeps=[];
+  toks.forEach(function(tok,ti){
+    tokenTurns(tok).forEach(function(t){substeps.push({turn:t,tok:ti});});
+  });
+  // token spans over the printed algorithm text (first occurrence order)
+  var label=algline.textContent;
+  algline.innerHTML='';
+  var spans=[],pos=0;
+  toks.forEach(function(tok){
+    var at=label.indexOf(tok,pos);
+    if(at<0){spans.push(null);return;}
+    algline.appendChild(document.createTextNode(label.slice(pos,at)));
+    var sp=document.createElement('span');sp.className='tok';sp.textContent=tok;
+    algline.appendChild(sp);spans.push(sp);pos=at+tok.length;
+  });
+  algline.appendChild(document.createTextNode(label.slice(pos)));
+  var base=stateAfter(card.dataset.setup||'');
+  var idx=0,anim=null,playing=false;
+  function stateAt(k){
+    var R=base.map(function(m){return m.slice();});
+    for(var i=0;i<k;i++)applyTurn(R,substeps[i].turn);
+    return R;
+  }
+  function show(animFrame){
+    draw(canvas,stateAt(idx),view,keep,animFrame||null);
+    counter.textContent=(idx>=substeps.length?toks.length:(substeps[idx].tok+1))+' / '+toks.length;
+    var curTok=idx<substeps.length?substeps[idx].tok:-1;
+    spans.forEach(function(sp,i){if(sp)sp.classList.toggle('on',i===curTok&&idx<substeps.length);});
+    btn.textContent=playing?'⏸':(idx>=substeps.length?'↺':'▶');
+  }
+  function stop(){playing=false;if(anim)cancelAnimationFrame(anim);anim=null;show();}
+  function play(){
+    if(playing){stop();return;}
+    if(idx>=substeps.length)idx=0;
+    playing=true;show();
+    var t0=null,dur=800;
+    function frame(ts){
+      if(!playing)return;
+      if(idx>=substeps.length){stop();return;}
+      if(!t0)t0=ts;
+      var t=Math.min(1,(ts-t0)/dur),e=t*t*(3-2*t);
+      var turn=substeps[idx].turn;
+      var R=stateAt(idx),cents=centroids(R),axis=GEO.normals[turn.face],pieces=[];
+      cents.forEach(function(c,i){
+        if(turn.whole||dot(c,axis)>CUT+1e-7)pieces.push(i);});
+      show({pieces:pieces,axis:axis,angle:turn.angle*e});
+      if(t<1){anim=requestAnimationFrame(frame);}
+      else{idx++;t0=null;show();
+        if(idx<substeps.length)anim=requestAnimationFrame(frame);
+        else stop();}
+    }
+    anim=requestAnimationFrame(frame);
+  }
+  stage.addEventListener('click',play);
+  card.querySelector('.js-replay').addEventListener('click',function(e){
+    e.stopPropagation();stop();idx=0;play();});
+  card.querySelector('.js-prev').addEventListener('click',function(e){
+    e.stopPropagation();stop();idx=Math.max(0,idx-1);show();});
+  card.querySelector('.js-next').addEventListener('click',function(e){
+    e.stopPropagation();stop();idx=Math.min(substeps.length,idx+1);show();});
+  show();
+});
+// mini checkpoints
+document.querySelectorAll('.step').forEach(function(sec){
+  var minis=sec.querySelectorAll('.mini');
+  function markNext(){var found=false;minis.forEach(function(m){
+    var isNext=!found&&!m.classList.contains('done');if(isNext)found=true;
+    m.classList.toggle('next',isNext);});}
+  minis.forEach(function(m){var b=m.querySelector('.minidone');
+    if(b)b.addEventListener('click',function(){
+      m.classList.toggle('done');markNext();});});
+  markNext();
+});
+// ---- wizard ----
+var slugs=STEPS.map(function(s){return s[0];});
+var cur=0,lastTut=0,inAlgorithms=false,doneSet={};
+try{doneSet=JSON.parse(localStorage.getItem('cubingpro-fto-beginner-done')||'{}');}
+catch(e){doneSet={};}
+var dotsEl=document.getElementById('dots');
+slugs.forEach(function(s,i){
+  var b=document.createElement('button');b.className='dot';b.dataset.goto=s;
+  b.setAttribute('aria-label',s);
+  b.addEventListener('click',function(){show(s);});
+  dotsEl.appendChild(b);
+});
+function setSpan(id,zh,en){
+  var el=document.getElementById(id).querySelector('[data-zh]');
+  if(!el)return;
+  el.dataset.zh=zh;el.dataset.en=en;
+  el.innerHTML=lang()==='en'?en:zh;
+}
+function show(slug){
+  inAlgorithms=(slug==='algorithms');
+  if(!inAlgorithms){cur=slugs.indexOf(slug);lastTut=cur;}
+  document.querySelectorAll('.step').forEach(function(sec){
+    sec.classList.toggle('active',sec.dataset.step===slug);});
+  document.querySelectorAll('.dot').forEach(function(d,i){
+    d.classList.toggle('on',!inAlgorithms&&i===cur);
+    d.classList.toggle('done',!!doneSet[slugs[i]]);
+    d.textContent=doneSet[slugs[i]]&&i!==cur?'✓':String(i);});
+  document.getElementById('tab-tutorial').classList.toggle('on',!inAlgorithms);
+  document.getElementById('tab-algorithms').classList.toggle('on',inAlgorithms);
+  document.getElementById('wizfill').style.width=((cur+1)/slugs.length*100)+'%';
+  if(inAlgorithms){
+    setSpan('wizgroup','公式整理','Algorithms');
+    setSpan('wizcount','随时查，查完回来','Look up, then come back');
+  }else{
+    setSpan('wizgroup',STEPS[cur][1],STEPS[cur][2]);
+    setSpan('wizcount','第 '+(cur+1)+' 步 / 共 '+slugs.length+' 步',
+            'Step '+(cur+1)+' of '+slugs.length);
+  }
+  document.getElementById('btn-prev').disabled=inAlgorithms||cur===0;
+  var span=document.getElementById('btn-done').querySelector('[data-zh]');
+  var zh=inAlgorithms?'回到教程':(cur===slugs.length-1?'完成！看公式':'完成这步');
+  var en=inAlgorithms?'Back to tutorial':(cur===slugs.length-1?'Done! See algorithms':'Done');
+  span.dataset.zh=zh;span.dataset.en=en;
+  span.innerHTML=lang()==='en'?en:zh;
+  try{
+    var u=new URL(window.location.href);
+    u.searchParams.set('step',slug);
+    history.replaceState(null,'',u);
+    localStorage.setItem('cubingpro-fto-beginner-step',slug);
+    localStorage.setItem('cubingpro-fto-beginner-done',JSON.stringify(doneSet));
+  }catch(e){}
+  if(!/jsdom/i.test(navigator.userAgent))window.scrollTo(0,0);
+}
+function doDone(){
+  if(inAlgorithms){show(slugs[lastTut]);return;}
+  doneSet[slugs[cur]]=true;
+  if(cur>=slugs.length-1)show('algorithms');
+  else show(slugs[cur+1]);
+}
+document.querySelectorAll('.js-done').forEach(function(b){
+  b.addEventListener('click',doDone);});
+document.querySelectorAll('.js-return').forEach(function(b){
+  b.addEventListener('click',function(){show(slugs[lastTut]);});});
+document.getElementById('btn-done').addEventListener('click',doDone);
+document.getElementById('btn-prev').addEventListener('click',function(){
+  if(!inAlgorithms&&cur>0)show(slugs[cur-1]);});
+document.getElementById('btn-algorithms').addEventListener('click',function(){
+  show('algorithms');});
+document.getElementById('tab-algorithms').addEventListener('click',function(){
+  show('algorithms');});
+document.getElementById('tab-tutorial').addEventListener('click',function(){
+  show(slugs[lastTut]);});
+(function initWizard(){
+  var start=null;
+  var alias={'formulas':'algorithms','first-center':'first-centre',
+    'second-center':'second-centre','last-two-centers':'last-two-centres'};
+  try{
+    var q=new URL(window.location.href).searchParams.get('step');
+    if(q&&alias[q])q=alias[q];
+    if(q==='algorithms'||slugs.indexOf(q)>=0)start=q;
+    if(!start){
+      var saved=localStorage.getItem('cubingpro-fto-beginner-step');
+      if(slugs.indexOf(saved)>=0)start=saved;
+    }
+  }catch(e){}
+  show(start||slugs[0]);
+})();
+</script>
+<script>
+(function(){
+  function bucket(g){return (g&&g.indexOf('zh')===0)?'zh':'en';}
+  var g=''; try{g=localStorage.getItem('cubingpro-lang')||'';}catch(e){}
+  if(!g){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
+    g=/Asia\/(Shanghai|Chongqing|Harbin|Urumqi|Kashgar|Taipei|Hong_Kong|Macau)/.test(tz)||tz==='PRC'?'zh-cn':'en';}
+  function apply(l){ if(window.applyLang)applyLang(l);
+    if(window.show&&window.slugs&&typeof cur!=='undefined')show(inAlgorithms?'algorithms':slugs[cur]); }
+  apply(bucket(g));
+  window.addEventListener('message',function(e){
+    if(e.data&&e.data.type==='cp-lang')apply(e.data.lang==='zh'?'zh':'en');});
+  if(location.search.indexOf('embed=1')>=0){
+    var st=document.createElement('style');
+    st.textContent='header.topbar,.topbar{display:none!important}body{padding-top:0!important}';
+    document.head.appendChild(st);
+  }
+})();
+</script>
+<!-- Analytics: GA4 + notrack opt-out (?notrack=1 excludes this browser,
      ?track=1 undoes). cpTrack(name, params) sends custom events;
      cpMarkTimerUser() tags this visitor as a timer user (user property
      timer_user=true, re-asserted on every page from localStorage). -->
@@ -60,798 +832,5 @@ table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #
       try { gtag('set', 'user_properties', { timer_user: 'true' }); } catch (e) {}
     };
   })();
-</script>
-</head><body><nav style="max-width:900px;margin:0 auto;padding:10px 20px 0;font-size:14px"><a href="../../">Cubing Pro</a> · <a href="../algorithms/">FTO Algorithms</a> · <a href="../notation/">FTO Notation</a></nav><main>
-<h1>FTO Bencisco 教程</h1>
-<p class="sub">会拧三阶、第一次碰 FTO，也能跟做。点任意公式卡右上角 ▶，直接看动画。</p>
-<p class="note">这是备选版：公式改用 EIF 原生 R/L trigger 写法（Sledge = <code>R' L R L'</code>），不再是机械转换的 Br/Bl 写法。动作作用的槽位随之换到 R/L 一侧，图和打乱已按新公式重新生成。</p>
-<p>先认识这个魔方。它叫 FTO，长得像两个金字塔底对底拼起来，一共 <b>8 个三角形面</b>。拧的时候转的是整个面，一次转三分之一圈（120°）。</p>
-<p>和三阶最大的不同：<b>没有固定中心</b>。三阶的中心块永远在那儿，FTO 没有——每个面都要自己一块块拼出来。所以解法就是按顺序拼：先拼好一个面的一部分，再拼下一个，最后收尾。</p>
-<p>这个解法叫 <b>Bencisco</b>，一共五步：</p>
-<table><tr><th>步</th><th>做什么</th><th>要背公式吗</th></tr>
-<tr><td>1</td><td>拼好第一个面的中心</td><td>不用，看着拼</td></tr>
-<tr><td>2</td><td>在它旁边放好两个 triple（下面解释是什么）</td><td>不用，学两个插入动作</td></tr>
-<tr><td>3</td><td>拼好剩下几个面的中心</td><td>不用；想快有公式集</td></tr>
-<tr><td>4</td><td>补上第 2 步留空的那个位置</td><td>不用；想快有公式集</td></tr>
-<tr><td>5</td><td>最后剩下的三个 triple 收尾</td><td>要，这步背公式</td></tr></table>
-<p>公式用 EIF 记号（和 LowCubes 一样）。字母就是面名：<code>U</code>、<code>F</code>、<code>R</code>、<code>L</code>、<code>D</code>、<code>B</code>、<code>Br</code>、<code>Bl</code>。字母表示把那个面顺时针转 120°（正对着那个面看），带 <code>'</code> 是逆时针。拿法全程固定：<b>绿色面朝上（公式里叫 U），黄色面朝前下方（叫 F），白色面朝后（叫 B，和黄色面相对）</b>。记号细节见 <a href="../notation/">FTO 记号教程</a>。</p>
-
-<section><h2>0 · 先认零件，只学两个动作</h2>
-<p class="goal">目标：知道每块叫什么，练熟两个最常用的动作</p>
-<p>每个三角形面上有 9 个小贴纸，来自三种块：</p>
-<p>· <b>角块</b>：在三角形三个尖角上，一块有 4 个颜色。<br>
-· <b>棱块</b>：在三角形三条边的中间，一块有 2 个颜色。<br>
-· <b>中心三角</b>：在面中间，一块只有 1 个颜色。</p>
-<p>拼的时候只盯两个组合看：</p>
-<p>· <b>中心</b>：一个面中间的六边形，由 3 个中心三角 + 3 个棱块组成。拼好一个中心，就是这个六边形全是同一个颜色。<br>
-· <b>triple</b>（读"催炮"，意思是三件套）：1 个角块 + 紧挨着它的 2 个中心三角。角块和两个三角颜色对上、贴在一起，就叫配好了一个 triple。</p>
-<p>全程反复用两个动作，先练到不用想：</p>
-<div class="grid"><div class="card" data-alg="R' L R L'"><div class="tile"><canvas></canvas><div class="play">▶</div></div><div class="cname">Sledge</div><div class="alg">R' L R L'</div><p>把一个 triple 翻到相邻面。</p></div><div class="card" data-alg="R U' R' U"><div class="tile"><canvas></canvas><div class="play">▶</div></div><div class="cname">Hedge</div><div class="alg">R U' R' U</div><p>和 Sledge 一样翻 triple，方向相反。</p></div></div>
-<p>Sledge 和 Hedge 做的事一样：把一个 triple 从一个面翻到相邻面，方向相反。点卡片看动画，跟着拧几遍。</p>
-<p class="check">✓ 过关标准：不看公式能做 Sledge 和 Hedge，知道它们把哪块翻到哪。</p>
-<p class="mistake">常见错误：Sledge 是 <code>R' L R L'</code>，它的逆动作 <code>L R' L' R</code> 长得很像但效果不同，别混。</p></section>
-
-<section><h2>1 · 拼第一个中心</h2>
-<p class="goal">目标：选一个颜色，把它那个面的六边形中心拼完整</p>
-<p>六边形分两半拼，每半是一个梯形：</p>
-<p>· <b>大梯形</b>：1 个中心三角 + 它两边的 2 个棱块。<br>
-· <b>小梯形</b>：1 个棱块 + 它两边的 2 个中心三角。</p>
-<p>做法：选白色。先找一个白色中心三角，把两个带白色的棱块分别贴到它左右两边，大梯形就好了。再拼小梯形。最后把两半转到同一个面上合起来。</p>
-<p>拼之前先看一眼任意一个带白色的角块：它另外两个颜色，告诉你白色六边形周围棱块的先后顺序。顺序拼反了，后面会对不上。</p>
-<p>这一步纯靠看着拼，不用公式。唯一的基本动作是把一块从上面带进槽里：</p>
-<div class="grid"><div class="card" data-alg="R F R'"><div class="tile"><canvas></canvas><div class="play">▶</div></div><div class="cname">插入一块</div><div class="alg">R F R'</div><p>把上面一块带进中心槽里。</p></div></div>
-<p>移动时注意：已经拼好的半块，尽量让它整块待在同一个转动层里，别转散了。</p>
-<p class="check">✓ 过关标准：一个面中间的六边形全是白色，周围棱块侧面的颜色顺序也对。</p>
-<p class="mistake">常见错误：只看六边形是不是全白，不看棱块侧面颜色的顺序。</p></section>
-
-<section><h2>2 · 在白色中心旁放两个 triple</h2>
-<p class="goal">目标：白色那一层放好两个 triple，第三个位置故意留空</p>
-<p>白色中心周围有三个 triple 的位置。这一步只放两个，<b>第三个留空</b>——空位是下一步拼别面中心时的工作区，填满了就没地方操作。</p>
-<p>放一个 triple 的做法：找一个带白色的角块。先把一个白色中心三角贴到它旁边，再贴第二个。三个贴在一起后，整组转进白色中心旁边的空位。放之前核对：triple 侧面的颜色，要和挨着它的棱块侧面颜色一致。</p>
-<p>先放靠后的那个，第二个会好放很多。</p>
-<p>这一步<b>没有公式集</b>，全世界都这么直觉拼。只有三个插入动作要学：</p>
-<div class="grid"><div class="card" data-alg="R F R' F'"><div class="tile"><canvas></canvas><div class="play">▶</div></div><div class="cname">基本插入</div><div class="alg">R F R' F'</div><p>triple 在黄色面时，这样插进空位。</p></div><div class="card" data-alg="L' F' L F"><div class="tile"><canvas></canvas><div class="play">▶</div></div><div class="cname">镜像插入</div><div class="alg">L' F' L F</div><p>从另一侧插入。</p></div><div class="card" data-alg="U R' L R L' U'"><div class="tile"><canvas></canvas><div class="play">▶</div></div><div class="cname">共轭插入</div><div class="alg">U R' L R L' U'</div><p>槽里已经有一块三角时，把角块和另一块三角一起送进去。</p></div></div>
-<p class="check">✓ 过关标准：白色中心 + 两个 triple 在同一层，第三个位置空着。</p>
-<p class="mistake">常见错误：一顺手把第三个位置也填了；或者 triple 侧面颜色和旁边棱块对不上就硬塞。</p></section>
-
-<section><h2>3 · 拼剩下几个面的中心</h2>
-<p class="goal">目标：所有面的六边形中心都拼好</p>
-<p>方法跟第 1 步一样：大梯形 + 小梯形。区别是现在不能破坏已经拼好的部分，所以只能用不经过白色那一层的转动，靠第 2 步留的空位进出。</p>
-<p>最后剩下两个中心时有个小窍门：只拼其中一个，另一个会自动拼好。这一步有个名字叫 <b>L2C</b>，就是"最后两个中心"（Last 2 Centers）的缩写。拼之前先确认这两个中心的相对方向对不对，方向错了，最后一个会差一个旋转，怎么转都合不上。</p>
-<p>两个常用动作：</p>
-<div class="grid"><div class="card" data-alg="R F' R' F"><div class="tile"><canvas></canvas><div class="play">▶</div></div><div class="cname">中心交换</div><div class="alg">R F' R' F</div><p>在两个中心之间换一块。</p></div><div class="card" data-alg="F R F' R' F' R F R'"><div class="tile"><canvas></canvas><div class="play">▶</div></div><div class="cname">False insert</div><div class="alg">F R F' R' F' R F R'</div><p>块在槽里但方向错时，先取出来再正确放回。</p></div></div>
-<p>想拼得更快：L2C 有现成的公式集，27 种情况，见 <a href="../algorithms/#l2c">公式集页 L2C</a>（逐条验证过，标 Unverified 的别学）。新手先直觉拼。</p>
-<p class="check">✓ 过关标准：每个面的六边形中心都完整。这时所有棱块会自动归位，剩下没解的只有角块和中心三角。</p>
-<p class="mistake">常见错误：最后两个中心方向没确认就硬拼。</p></section>
-
-<section><h2>4 · 补上留空的那个 triple</h2>
-<p class="goal">目标：把第 2 步留空的位置填上，白色那一层完整</p>
-<p>这一步叫 <b>LBT</b>，意思是"最后一个底部 triple"（Last Bottom Triple）。做法：</p>
-<p>1. 把要用的角块转到黄色面那一层。<br>
-2. 转动黄色面，把一个白色中心三角贴到角块旁边。<br>
-3. 用 Sledge 或 Hedge 把这一对翻到黄色面上。翻上去之后再转黄色面，这一对不会散。<br>
-4. 同样贴上第二个白色三角。<br>
-5. 整组插入白色层留空的位置。</p>
-<div class="grid"><div class="card" data-alg="L R L' R'"><div class="tile"><canvas></canvas><div class="play">▶</div></div><div class="cname">LBT 插入</div><div class="alg">L R L' R'</div><p>整组 triple 在黄色面时，插进空位。</p></div><div class="card" data-alg="R' L' R L"><div class="tile"><canvas></canvas><div class="play">▶</div></div><div class="cname">LBT 取出</div><div class="alg">R' L' R L</div><p>角块卡在空位里没配三角时，先取出来。</p></div><div class="card" data-alg="U' R' L R L' U"><div class="tile"><canvas></canvas><div class="play">▶</div></div><div class="cname">共轭插入 A</div><div class="alg">U' R' L R L' U</div><p>空位里已有一块对的三角时用。</p></div><div class="card" data-alg="L' R U' R' U L"><div class="tile"><canvas></canvas><div class="play">▶</div></div><div class="cname">共轭插入 B</div><div class="alg">L' R U' R' U L</div><p>另一侧三角已经对时用。</p></div></div>
-<p>想更快：LBT 有公式集，2-Look 版 17 种、完整版 96 种，见 <a href="../algorithms/#lbt-2look">LBT 2-Look</a> / <a href="../algorithms/#lbt">LBT</a>（逐条验证，Unverified 别学）。新手先按上面直觉做。</p>
-<p class="check">✓ 过关标准：白色那一层完整（中心 + 三个 triple），只剩黄色面三个 triple 没解。</p>
-<p class="mistake">常见错误：角块掉进空位但没配三角。先用"LBT 取出"把它拿出来，在黄色面配好再放，不要在槽里硬配。</p></section>
-
-<section><h2>5 · 最后三个 triple 收尾</h2>
-<p class="goal">目标：解完黄色面剩下的三个 triple，整魔方还原</p>
-<p>这一步叫 <b>L3T</b>，意思是"最后三个 triple"（Last Three Triples）。这是唯一要背公式的一步，有三条路线，从易到难：</p>
-<p>· <b>3-Look</b>（分三小步看）：先配对（PF），再解黄色面（TL），最后轮换剩下的三角（LT）。公式最少，新手从这条开始。<br>
-· <b>2-Look</b>（分两小步）：配对（PF）之后，一条公式收尾（TCP，18 种情况）。<br>
-· <b>1-Look</b>（一步到位）：180 种情况，一条公式全解。以后再学。</p>
-<p>公式和动画都在 <a href="../algorithms/">FTO 公式集页</a>，点卡片右上角 ▶ 看动画。标 Unverified 的公式是验证没通过的，不要学。</p>
-<p>配对（PF）用的就是 Sledge 和 Hedge 把角块和三角翻到一起。下面两个组合最常用：</p>
-<div class="grid"><div class="card" data-alg="R U' R' U R' L R L'"><div class="tile"><canvas></canvas><div class="play">▶</div></div><div class="cname">Double flip</div><div class="alg">R U' R' U R' L R L'</div><p>Hedge + Sledge，连翻两个 triple。</p></div><div class="card" data-alg="R' L R L'"><div class="tile"><canvas></canvas><div class="play">▶</div></div><div class="cname">Sledge</div><div class="alg">R' L R L'</div><p>配对时反复用这个。</p></div></div>
-<p class="check">✓ 过关标准：整魔方还原。</p>
-<p class="mistake">常见错误：配对时把最后一个三角提前翻进它自己的位置，会形成一种叫 2-flip 的别扭情况。最后一次翻的时候，选不让它落进自己位置的那个动作。</p></section>
-
-<section><h2>完整走一遍</h2>
-<p>下面是一个构造好的例子：打乱是按五步解法的逆序生成的，所以每一步正好用该阶段的标准动作。点每张卡看动画，跟着拧。</p>
-<p class="scramble" id="scramble"></p>
-<div class="grid" id="example"></div>
-<p class="check">✓ 五步做完 = 还原。</p></section>
-
-<p class="note">公式来源：LowCubes / Raul Low 公式集，本站用模拟器逐条验证；标 Unverified 的不要学。第 2 步没有公式集，是直觉阶段。</p>
-</main>
-<div id="scrim"></div>
-<div id="sheet"><div id="ptitle"></div><canvas id="pcanvas"></canvas><p id="palg"></p>
-<p id="pmove" style="text-align:center;color:#666;margin:4px 0"></p>
-<div class="controls"><button id="pprev">⏮</button><button id="pplay">▶ Play</button><button id="pnext">⏭</button><button id="pclose">关闭</button></div></div>
-<script>// FTO core: simulator + notation conversion + renderer.
-// Ported from ~/workspace/fto-simplify-s/fto_sim.py (LowCubes EIF).
-// Display notation is native EIF, same as LowCubes / CubeRoot.
-'use strict';
-const FTOCore = (() => {
-  const CUT = 1/3;
-  // ---- vec/mat helpers (3x3 as flat row-major arrays) ----
-  const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
-  const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
-  const norm=a=>{const l=Math.hypot(...a);return a.map(x=>x/l);};
-  const add=(a,b)=>a.map((x,i)=>x+b[i]);
-  const sub=(a,b)=>a.map((x,i)=>x-b[i]);
-  const scale=(a,s)=>a.map(x=>x*s);
-  const IDENT=[1,0,0,0,1,0,0,0,1];
-  function rotMatrix(axis,deg){
-    const [x,y,z]=norm(axis), th=deg*Math.PI/180, c=Math.cos(th), s=Math.sin(th), t=1-c;
-    return [t*x*x+c,     t*x*y-s*z,   t*x*z+s*y,
-            t*x*y+s*z,   t*y*y+c,     t*y*z-s*x,
-            t*x*z-s*y,   t*y*z+s*x,   t*z*z+c];
-  }
-  const matVec=(M,v)=>[M[0]*v[0]+M[1]*v[1]+M[2]*v[2],
-                       M[3]*v[0]+M[4]*v[1]+M[5]*v[2],
-                       M[6]*v[0]+M[7]*v[1]+M[8]*v[2]];
-  const matMul=(A,B)=>{const C=new Array(9);for(let i=0;i<3;i++)for(let j=0;j<3;j++)
-    C[i*3+j]=A[i*3]*B[j]+A[i*3+1]*B[3+j]+A[i*3+2]*B[6+j];return C;};
-
-  // ---- notation ----
-  // Engine face indices are internal; EIF names come from
-  // DATA.eifFace (U=1 top, F=7 front, R=6, L=5, D=4, Bl=2, Br=3, B=0).
-  const ENGINE_NAME=['B','U','Bl','Br','D','L','R','F'];
-  const MACRO_SPELLING={S:"R' L R L'", "S'":"L R' L' R", H:"R U' R' U", "H'":"U' R U R'"};
-
-  function splitToken(tok){
-    if(tok.endsWith("2'")) return [tok.slice(0,-2),"2'"];
-    if(tok.endsWith("'")) return [tok.slice(0,-1),"'"];
-    if(tok.endsWith('2')) return [tok.slice(0,-1),'2'];
-    return [tok,''];
-  }
-  const isRotationToken=tok=>{const [b]=splitToken(tok);
-    return /^(Uo|Fo|Ro|Lo|Do|Bo|BLo|BRo|Rt|Lt|Ft)$/.test(b);};
-
-  // Expand S/H macros to EIF spelling tokens (verified equivalent in sim).
-  function expandMacros(text){
-    const out=[];
-    for(const tok of text.split(/\s+/).filter(Boolean)){
-      const [base,suf]=splitToken(tok);
-      if(base==='S'||base==='H'){
-        const key=base+(suf==="'"?"'":'');
-        if(!MACRO_SPELLING[key]) throw new Error('unknown macro '+tok);
-        out.push(...MACRO_SPELLING[key].split(' '));
-        if(suf==='2') out.push(...MACRO_SPELLING[key].split(' '));
-      } else out.push(tok);
-    }
-    return out;
-  }
-
-  // ---- simulator (port of fto_sim.py) ----
-  function makeSim(data){
-    const normals=data.normals, cells=data.cells;
-    const eifFace=data.eifFace;
-    function newState(){ return cells.map(()=>IDENT.slice()); }
-    function centroids(R){ return cells.map((c,i)=>matVec(R[i],c.centroid)); }
-    function applyStep(R,step){
-      const cents=centroids(R);
-      let axis,sel;
-      if(step.kind==='vertex'){ axis=step.axis; sel=cells.map(()=>true); }
-      else{
-        axis=normals[step.face];
-        const dots=cents.map(c=>dot(c,axis));
-        if(step.kind==='face') sel=dots.map(d=>d>CUT+1e-7);
-        else if(step.kind==='slice') sel=dots.map(d=>Math.abs(d)<=CUT+1e-7);
-        else if(step.kind==='wide') sel=dots.map(d=>d>=-CUT-1e-7);
-        else if(step.kind==='whole') sel=cells.map(()=>true);
-        else throw new Error('kind '+step.kind);
-      }
-      const M=rotMatrix(axis,step.angle);
-      const idx=[];
-      sel.forEach((s,i)=>{ if(s){ R[i]=matMul(M,R[i]); idx.push(i);} });
-      return {pieces:idx, axis:norm(axis), angle:step.angle};
-    }
-    // token -> primitive steps (EIF)
-    function tokenSteps(tok,dialect){
-      const [base,suf]=splitToken(tok);
-      const faceMap = eifFace;
-      const vertexAxes = data.vertexAxes;
-      if(vertexAxes[base]){
-        const ang = suf==="'"?-90:(suf==='2'||suf==="2'")?180:90;
-        return [{kind:'vertex',axis:vertexAxes[base],angle:ang}];
-      }
-      let m=base.match(/^(Bl|Br|U|F|R|L|D|B)(w|s|o)?$/);
-      if(!m || !(m[1] in faceMap)) throw new Error('unknown token '+tok);
-      const f=faceMap[m[1]];
-      const kind = m[2]==='w'?'wide':m[2]==='s'?'slice':m[2]==='o'?'whole':'face';
-      if(suf==="2'") return [{kind,face:f,angle:-120}];
-      const ang=suf==="'"?120:-120, reps=suf==='2'?2:1, steps=[];
-      for(let i=0;i<reps;i++) steps.push({kind,face:f,angle:ang});
-      return steps;
-    }
-    function applyText(R,text,dialect='eif'){
-      const toks = expandMacros(text);
-      for(const tok of toks) for(const st of tokenSteps(tok,dialect)) applyStep(R,st);
-      return R;
-    }
-    function isSolvedColour(R){
-      for(let i=0;i<cells.length;i++) for(const fac of cells[i].facets){
-        const n=matVec(R[i],normals[fac.face]);
-        if(Math.hypot(...sub(n,normals[fac.face]))>1e-4) return false;
-      }
-      return true;
-    }
-    function stateKey(R){ return R.map(m=>m.map(x=>x.toFixed(6)).join(',')).join(';'); }
-    return {newState,centroids,applyStep,tokenSteps,applyText,isSolvedColour,stateKey,normals,cells};
-  }
-
-  // ---- renderer ----
-  // Card diagram = flat top-down view (see topDownPolys below);
-  // player = perspective 3D with per-face lighting.
-  const BASE_RGB=[          // engine faces [B,U,Bl,Br,D,L,R,F]
-    [248,246,240], // B white (slightly warm) — first centre
-    [34,160,90],   // U green — top face in diagrams
-    [215,48,49],   // Bl red
-    [38,102,201],  // Br blue
-    [133,80,180],  // D purple
-    [240,125,26],  // L orange
-    [63,81,181],   // R indigo
-    [245,197,66]]; // F yellow — last/working face (LBT/L3T)
-  // Native EIF colour scheme: yellow is the front/working face
-  // (engine 7 = EIF F, scrambled during LBT/L3T), white opposite
-  // it (engine 0 = EIF B, first centre), green on top (engine 1 =
-  // EIF U). No colour rotation: FACE_RGB[f] is the colour whose
-  // home face is engine f (see ENGINE_NAME).
-  const COLOR_SRC=[0,1,2,3,4,5,6,7];
-  const FACE_RGB=COLOR_SRC.map(i=>BASE_RGB[i]);
-  const FACE_COLORS=FACE_RGB.map(c=>`rgb(${c[0]},${c[1]},${c[2]})`);
-  const MASK_RGB=[168,176,196];       // slate for masked stickers
-  const MASK_RGB_DARK=[86,94,116];
-  const clamp255=x=>Math.max(0,Math.min(255,Math.round(x)));
-  function lit(rgb,k){
-    return `rgb(${clamp255(rgb[0]*k)},${clamp255(rgb[1]*k)},${clamp255(rgb[2]*k)})`;
-  }
-  // camera basis {right,up,toward} in sim coords; view 'edge'|'corner' (EIF grip)
-  function cameraFor(data,view){
-    const n=data.normals, e=data.eifFace;
-    const nU=n[e.U], nF=n[e.F], nL=n[e.L], nR=n[e.R];
-    let toward = view==='corner'
-      ? norm(add(add(nU,nF),add(nL,nR)))
-      : norm(add(nU,nF));
-    let up=norm(sub(nU,scale(toward,dot(nU,toward))));
-    let right=cross(up,toward);
-    return {right,up,toward};
-  }
-  function orbitCamera(cam,dx,dy){
-    const yaw=rotMatrix(cam.up,-dx*0.01), pitch=rotMatrix(cam.right,-dy*0.01);
-    const M=matMul(pitch,yaw);
-    return {right:matVec(M,cam.right),up:matVec(M,cam.up),toward:matVec(M,cam.toward)};
-  }
-  // Virtual light: upper-left, slightly in front of the camera.
-  function lightDir(cam){
-    return norm(add(add(scale(cam.right,-0.55),scale(cam.up,0.78)),
-                    scale(cam.toward,0.62)));
-  }
-  function faceBrightness(normal,L){
-    return 0.74+0.40*Math.max(0,dot(normal,L));
-  }
-  function inset(pts,k){
-    const cx=pts.reduce((s,p)=>s+p[0],0)/pts.length;
-    const cy=pts.reduce((s,p)=>s+p[1],0)/pts.length;
-    return pts.map(p=>[cx+(p[0]-cx)*k, cy+(p[1]-cy)*k]);
-  }
-  function tracePath(ctx,pts){
-    ctx.beginPath();
-    pts.forEach((pt,j)=>j?ctx.lineTo(pt[0],pt[1]):ctx.moveTo(pt[0],pt[1]));
-    ctx.closePath();
-  }
-  // One sticker: dark plastic underlay (full polygon), inset sticker with
-  // diagonal light gradient, bevel highlight on upper-left edges, shade on
-  // lower-right edges. `unit` ~ sticker size in px, scales bevel width.
-  function drawSticker(ctx,pts,rgb,bright,unit,dark){
-    tracePath(ctx,pts);
-    ctx.fillStyle=dark?'#1d2130':'#2a3042';
-    ctx.fill();
-    const inner=inset(pts,0.90);
-    let minx=1e9,miny=1e9,maxx=-1e9,maxy=-1e9;
-    for(const p of inner){minx=Math.min(minx,p[0]);maxx=Math.max(maxx,p[0]);
-      miny=Math.min(miny,p[1]);maxy=Math.max(maxy,p[1]);}
-    const g=ctx.createLinearGradient(minx,miny,maxx,maxy);
-    g.addColorStop(0,lit(rgb,bright*1.13));
-    g.addColorStop(0.45,lit(rgb,bright));
-    g.addColorStop(1,lit(rgb,bright*0.84));
-    tracePath(ctx,inner);
-    ctx.fillStyle=g;
-    ctx.fill();
-    // bevel: light from upper-left
-    const cx=inner.reduce((s,p)=>s+p[0],0)/inner.length;
-    const cy=inner.reduce((s,p)=>s+p[1],0)/inner.length;
-    ctx.lineWidth=Math.max(0.7,unit*0.055);
-    ctx.lineCap='round';
-    for(let i=0;i<inner.length;i++){
-      const a=inner[i], b=inner[(i+1)%inner.length];
-      const mx=(a[0]+b[0])/2-cx, my=(a[1]+b[1])/2-cy;
-      const facing=mx*-0.6+my*-0.8; // toward upper-left?
-      ctx.strokeStyle=facing>0?'rgba(255,255,255,0.38)':'rgba(0,0,0,0.20)';
-      ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke();
-    }
-  }
-  function softShadow(ctx,cx,cy,rx,ry,dark){
-    const grad=ctx.createRadialGradient(cx,cy,0,cx,cy,rx);
-    grad.addColorStop(0,dark?'rgba(0,0,0,0.55)':'rgba(28,32,44,0.18)');
-    grad.addColorStop(1,'rgba(0,0,0,0)');
-    ctx.save();
-    ctx.translate(cx,cy); ctx.scale(1,ry/rx); ctx.translate(-cx,-cy);
-    ctx.fillStyle=grad;
-    ctx.beginPath(); ctx.arc(cx,cy,rx,0,Math.PI*2); ctx.fill();
-    ctx.restore();
-  }
-
-  // ---- octahedron geometry: face corners, adjacency, net unfolding ----
-  let _geom=null;
-  function geom(data){
-    if(_geom) return _geom;
-    const corners=[];
-    for(let f=0;f<8;f++){
-      const pts=[];
-      for(const cell of data.cells) for(const fac of cell.facets)
-        if(fac.face===f) for(const p of fac.pts) pts.push(p);
-      const cen=[0,1,2].map(i=>pts.reduce((s,p)=>s+p[i],0)/pts.length);
-      const uniq=[];
-      for(const p of pts)
-        if(!uniq.some(q=>Math.hypot(...sub(p,q))<1e-4)) uniq.push(p);
-      uniq.sort((a,b)=>Math.hypot(...sub(b,cen))-Math.hypot(...sub(a,cen)));
-      corners.push(uniq.slice(0,3));
-    }
-    const key=p=>p.map(x=>x.toFixed(3)).join(',');
-    const shared=(f,g)=>corners[f].filter(p=>
-      corners[g].some(q=>Math.hypot(...sub(p,q))<1e-4));
-    const adj=[];
-    for(let f=0;f<8;f++){ adj.push([]);
-      for(let g=0;g<8;g++) if(g!==f&&shared(f,g).length===2) adj[f].push(g); }
-    // barycentric basis per face: p = c0 + u*(c1-c0) + v*(c2-c0)
-    const bary=corners.map(cs=>{
-      const e1=sub(cs[1],cs[0]), e2=sub(cs[2],cs[0]);
-      const a=dot(e1,e1), b=dot(e1,e2), c=dot(e2,e2), det=a*c-b*b;
-      return {c0:cs[0],e1,e2,a,b,c,det};
-    });
-    _geom={corners,adj,shared,key,bary};
-    return _geom;
-  }
-  // Unfold all 8 faces into a net by reflecting each neighbour triangle
-  // across the shared edge (true adjacency); used as the sticker
-  // position source for the top-down card diagram.
-  function netLayout(data,view){
-    const G=geom(data);
-    const center=view==='corner'?data.eifFace.F:data.eifFace.U;
-    const priority=view==='corner'
-      ? [0,3,4,2,5,1,6,7]   // B Br D Bl L U R F
-      : [0,1,4,5,6,7,3,2];  // B U D L R F Br Bl
-    const tri=[[0.5,0],[0,0.866025],[1,0.866025]];
-    const placed=new Map();
-    placed.set(center,new Map(G.corners[center].map((p,i)=>[G.key(p),tri[i]])));
-    const queue=[center];
-    while(queue.length){
-      const f=queue.shift();
-      const nbrs=G.adj[f].slice()
-        .sort((a,b)=>priority.indexOf(a)-priority.indexOf(b));
-      for(const g of nbrs){
-        if(placed.has(g)) continue;
-        const sh=G.shared(f,g);
-        const A=placed.get(f).get(G.key(sh[0]));
-        const B=placed.get(f).get(G.key(sh[1]));
-        const fThird=G.corners[f].find(p=>
-          !sh.some(q=>Math.hypot(...sub(p,q))<1e-4));
-        const C=placed.get(f).get(G.key(fThird));
-        const ab=[B[0]-A[0],B[1]-A[1]];
-        const t=((C[0]-A[0])*ab[0]+(C[1]-A[1])*ab[1])/(ab[0]*ab[0]+ab[1]*ab[1]);
-        const D=[2*(A[0]+t*ab[0])-C[0], 2*(A[1]+t*ab[1])-C[1]];
-        const gThird=G.corners[g].find(p=>
-          !sh.some(q=>Math.hypot(...sub(p,q))<1e-4));
-        const map=new Map();
-        map.set(G.key(sh[0]),A); map.set(G.key(sh[1]),B);
-        map.set(G.key(gThird),D);
-        placed.set(g,map); queue.push(g);
-      }
-    }
-    // rotate 180°, collect per-face corner triangles + bbox
-    const faces={}; let minx=1e9,maxx=-1e9,miny=1e9,maxy=-1e9;
-    for(const [f,map] of placed){
-      const pts=G.corners[f].map(p=>{
-        const q=map.get(G.key(p)); return [-q[0],-q[1]]; });
-      faces[f]=pts;
-      for(const p of pts){ minx=Math.min(minx,p[0]); maxx=Math.max(maxx,p[0]);
-        miny=Math.min(miny,p[1]); maxy=Math.max(maxy,p[1]); }
-    }
-    return {faces,bbox:{minx,maxx,miny,maxy,w:maxx-minx,h:maxy-miny},center};
-  }
-  // All 72 stickers of state R as net polygons (unit net coordinates).
-  // Each sticker: {face: current face it sits on, home: colour face, pts}
-  function stickerNetPolys(data,R,view){
-    const G=geom(data), layout=netLayout(data,view), out=[];
-    data.cells.forEach((cell,i)=>{
-      const M=R[i];
-      for(const fac of cell.facets){
-        const nrm=matVec(M,data.normals[fac.face]);
-        let face=0,best=-2;
-        for(let f=0;f<8;f++){ const d=dot(nrm,data.normals[f]);
-          if(d>best){best=d;face=f;} }
-        const B=G.bary[face], P=layout.faces[face];
-        const pts=fac.pts.map(p0=>{
-          const p=matVec(M,p0), d=sub(p,B.c0);
-          const u=(dot(d,B.e1)*B.c-dot(d,B.e2)*B.b)/B.det;
-          const v=(dot(d,B.e2)*B.a-dot(d,B.e1)*B.b)/B.det;
-          return [(1-u-v)*P[0][0]+u*P[1][0]+v*P[2][0],
-                  (1-u-v)*P[0][1]+u*P[1][1]+v*P[2][1]];
-        });
-        out.push({face,home:fac.face,cell:i,pts});
-      }
-    });
-    return {layout,stickers:out};
-  }
-  function faceName(data,f){ // EIF naming
-    for(const k in data.eifFace) if(data.eifFace[k]===f) return k;
-    return '';
-  }
-  // Key piece = any sticker out of place after canonicalising
-  // whole-puzzle orientation (rotation-prefixed setups like TCP A4
-  // show in the standard grip).
-  let _rotGroup=null;
-  // Octahedral rotation group (24), generated as face permutations so
-  // floating-point matrices never need to close exactly. Each entry
-  // keeps a representative matrix M and its face permutation.
-  function rotationGroup(data){
-    if(_rotGroup) return _rotGroup;
-    const permOf=M=>data.normals.map(n=>{
-      const rn=matVec(M,n); let face=0,best=-2;
-      for(let f=0;f<8;f++){ const d=dot(rn,data.normals[f]);
-        if(d>best){best=d;face=f;} }
-      return face;
-    });
-    const gens=[];
-    for(const n of data.normals) gens.push(rotMatrix(n,120));
-    for(const k in data.vertexAxes) gens.push(rotMatrix(data.vertexAxes[k],90));
-    const seen=new Map();
-    const identity={M:IDENT,perm:permOf(IDENT)};
-    seen.set(identity.perm.join(','),identity);
-    const queue=[identity];
-    while(queue.length){
-      const cur=queue.shift();
-      for(const g of gens){
-        const M=matMul(g,cur.M), perm=permOf(M), k=perm.join(',');
-        if(!seen.has(k)){
-          const entry={M,perm};
-          seen.set(k,entry); queue.push(entry);
-        }
-      }
-    }
-    _rotGroup=[...seen.values()];
-    return _rotGroup;
-  }
-  // Whole-puzzle rotation minimising out-of-place stickers; identity
-  // wins ties, then most-solved back face (face 0). Returns {M,diff}.
-  function canonicalRotation(data,stickers){
-    let best=null;
-    for(const {M,perm} of rotationGroup(data)){
-      let diff=0, backSolved=0;
-      for(const st of stickers){
-        if(perm[st.face]!==st.home) diff++;
-        if(perm[st.face]===0&&st.home===0) backSolved++;
-      }
-      if(!best||diff<best.diff||
-         (diff===best.diff&&backSolved>best.backSolved))
-        best={M,diff,backSolved};
-    }
-    return best;
-  }
-  function bary2(p,tri){
-    const [a,b,c]=tri;
-    const d=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]);
-    const u=((b[1]-c[1])*(p[0]-c[0])+(c[0]-b[0])*(p[1]-c[1]))/d;
-    const v=((c[1]-a[1])*(p[0]-c[0])+(a[0]-c[0])*(p[1]-c[1]))/d;
-    return [u,v,1-u-v];
-  }
-  const fromBary=(w,tri)=>[w[0]*tri[0][0]+w[1]*tri[1][0]+w[2]*tri[2][0],
-                           w[0]*tri[0][1]+w[1]*tri[1][1]+w[2]*tri[2][1]];
-  // Card diagram: top-down view (OLL-style). Central triangle = top
-  // face (EIF U, green), point up, front
-  // edge (EIF F) at the bottom. Around the three
-  // edges, a ring of side stickers: the 3 stickers of each adjacent
-  // face that sit along the shared edge, as plain segments.
-  function topDownPolys(data,R){
-    const base=stickerNetPolys(data,R,'edge').stickers;
-    const canon=canonicalRotation(data,base);
-    const R2=R.map(m=>matMul(canon.M,m));
-    const {layout,stickers:net}=stickerNetPolys(data,R2,'edge');
-    const G=geom(data);
-    const TOP=1, FRONT=7;              // engine faces: EIF U (top), EIF F (front)
-    const neighbours=[2,3,7];          // EIF Bl, Br, F
-    // 2D top triangle by corner index of G.corners[TOP]:
-    // 0 = bottom-left (Bl/F), 1 = bottom-right (Br/F), 2 = apex (Bl/Br)
-    const tri2d=[[-0.66,0.54],[0.66,0.54],[0,-0.60]];
-    const centroid=[0,0.16];
-    const diffCells=new Set(net.filter(st=>st.face!==st.home).map(st=>st.cell));
-    const visible=[];
-    let diffTotal=0, visibleDiff=0;
-    const baryOf=st=>{
-      const tri=layout.faces[st.face];
-      return st.pts.map(p=>bary2(p,tri));
-    };
-    const cenBary=st=>{
-      const cen=[st.pts.reduce((s,p)=>s+p[0],0)/st.pts.length,
-                 st.pts.reduce((s,p)=>s+p[1],0)/st.pts.length];
-      return bary2(cen,layout.faces[st.face]);
-    };
-    // Slot templates from the solved state: sticker polygons always
-    // sit on the same 9 centroid slots per face, but a rotated piece
-    // draws a rotated triangle; the diagram uses the clean slot
-    // triangle coloured by whichever sticker occupies the slot.
-    if(!topDownPolys._slots){
-      const idR=data.cells.map(()=>[1,0,0,0,1,0,0,0,1]);
-      const idNet=stickerNetPolys(data,idR,'edge');
-      const slots={};
-      for(const st of idNet.stickers){
-        const cen=[st.pts.reduce((s,p)=>s+p[0],0)/st.pts.length,
-                   st.pts.reduce((s,p)=>s+p[1],0)/st.pts.length];
-        const w=bary2(cen,idNet.layout.faces[st.face]);
-        const key=w.map(x=>x.toFixed(2)).join(',');
-        (slots[st.face]=slots[st.face]||{})[key]=
-          st.pts.map(p=>bary2(p,idNet.layout.faces[st.face]));
-      }
-      topDownPolys._slots=slots;
-    }
-    const slotPoly=st=>{
-      const key=cenBary(st).map(x=>x.toFixed(2)).join(',');
-      return topDownPolys._slots[st.face][key];
-    };
-    for(const st of net){
-      const diff=st.face!==st.home;
-      if(diff) diffTotal++;
-      if(st.face===TOP){
-        const pts=slotPoly(st).map(w=>fromBary(w,tri2d));
-        visible.push({kind:'top',face:st.face,home:st.home,cell:st.cell,
-                      key:diffCells.has(st.cell),diff,pts});
-        if(diff) visibleDiff++;
-      }
-    }
-    for(const f of neighbours){
-      // shared edge: corner indices of face f that are also top corners
-      const sharedIdx=[];
-      G.corners[f].forEach((p,i)=>{
-        if(G.corners[TOP].some(q=>Math.hypot(...sub(p,q))<1e-4))
-          sharedIdx.push(i);
-      });
-      const opp=[0,1,2].find(i=>!sharedIdx.includes(i));
-      // edge endpoints in 2D, ordered along the edge
-      const ends=sharedIdx.map(i=>{
-        const p=G.corners[f][i];
-        const ti=G.corners[TOP].findIndex(q=>Math.hypot(...sub(p,q))<1e-4);
-        return tri2d[ti];
-      });
-      // order ends left-to-right (bottom edge) / bottom-to-top (sides)
-      ends.sort((a,b)=>(a[1]-b[1])||(a[0]-b[0]));
-      if(f===FRONT) ends.sort((a,b)=>a[0]-b[0]);
-      const [P,Q]=ends;
-      const mid=[(P[0]+Q[0])/2,(P[1]+Q[1])/2];
-      let n=[mid[0]-centroid[0],mid[1]-centroid[1]];
-      const nl=Math.hypot(...n); n=[n[0]/nl,n[1]/nl];
-      const ring=net.filter(st=>{
-        if(st.face!==f) return false;
-        return cenBary(st)[opp]<0.2;   // slot row along the shared edge
-      }).map(st=>{
-        const w=cenBary(st);
-        // position along shared edge: barycentric weight of the two
-        // shared corners, projected onto P->Q order
-        const t=w[sharedIdx[0]]/(w[sharedIdx[0]]+w[sharedIdx[1]]||1);
-        return {st,t};
-      }).sort((a,b)=>a.t-b.t);
-      // ring order must run P->Q; ends were sorted geometrically, and
-      // sharedIdx[0] may be the Q end: detect via corner positions
-      const firstCorner=G.corners[f][sharedIdx[0]];
-      const ti0=G.corners[TOP].findIndex(q=>Math.hypot(...sub(firstCorner,q))<1e-4);
-      const firstPos=tri2d[ti0];
-      const flip=Math.hypot(firstPos[0]-Q[0],firstPos[1]-Q[1])<
-                 Math.hypot(firstPos[0]-P[0],firstPos[1]-P[1]);
-      if(flip) ring.reverse();
-      const GAP=0.045, DEPTH=0.17;
-      ring.forEach(({st},i)=>{
-        const t0=i/3+0.014, t1=(i+1)/3-0.014;
-        const at=t=>[P[0]+(Q[0]-P[0])*t, P[1]+(Q[1]-P[1])*t];
-        const a=at(t0), b=at(t1);
-        const pts=[[a[0]+n[0]*GAP,a[1]+n[1]*GAP],
-                   [b[0]+n[0]*GAP,b[1]+n[1]*GAP],
-                   [b[0]+n[0]*(GAP+DEPTH),b[1]+n[1]*(GAP+DEPTH)],
-                   [a[0]+n[0]*(GAP+DEPTH),a[1]+n[1]*(GAP+DEPTH)]];
-        const diff=st.face!==st.home;
-        visible.push({kind:'ring',face:st.face,home:st.home,cell:st.cell,
-                      key:diffCells.has(st.cell),diff,pts});
-        if(diff) visibleDiff++;
-      });
-    }
-    let minx=1e9,maxx=-1e9,miny=1e9,maxy=-1e9;
-    for(const st of visible) for(const p of st.pts){
-      minx=Math.min(minx,p[0]); maxx=Math.max(maxx,p[0]);
-      miny=Math.min(miny,p[1]); maxy=Math.max(maxy,p[1]);
-    }
-    return {stickers:visible,diffTotal,visibleDiff,
-            topFace:TOP,frontFace:FRONT,
-            bbox:{minx,maxx,miny,maxy,w:maxx-minx,h:maxy-miny},
-            canonDiff:canon.diff};
-  }
-  function drawTopDown(ctx,data,R,W,H,opts={}){
-    const {stickers,diffTotal,visibleDiff,bbox,topFace,frontFace}=
-      topDownPolys(data,R);
-    const labelH=16, footH=20, pad=10;
-    const s=Math.min((W-2*pad)/bbox.w,(H-labelH-footH-pad)/bbox.h);
-    const ox=(W-bbox.w*s)/2-bbox.minx*s;
-    const oy=labelH+(H-labelH-footH-bbox.h*s)/2-bbox.miny*s;
-    const T=p=>[ox+p[0]*s,oy+p[1]*s];
-    const outline=opts.dark?'#111111':'#222222';
-    ctx.lineJoin='round';
-    for(const st of stickers){
-      const pts=inset(st.pts.map(T),st.kind==='top'?0.965:0.94);
-      tracePath(ctx,pts);
-      ctx.fillStyle=lit(FACE_RGB[st.home],1.0);
-      ctx.fill();
-      ctx.strokeStyle=outline;
-      ctx.lineWidth=1.3;
-      ctx.stroke();
-    }
-    // orientation labels: top face above apex, front face below
-    ctx.font='600 11px -apple-system,system-ui,sans-serif';
-    ctx.textAlign='center'; ctx.textBaseline='middle';
-    ctx.fillStyle=opts.dark?'#999999':'#888888';
-    const topLbl=faceName(data,topFace);
-    const frontLbl=faceName(data,frontFace);
-    ctx.fillText(topLbl,W/2,oy+bbox.miny*s-9);
-    const footY=H-footH+12;
-    ctx.fillText(frontLbl,W/2,footY-2);
-    return {drawn:stickers.length,visibleDiff,diffTotal};
-  }
-  // Player: perspective 3D, same realistic sticker rendering.
-  // opts:{cam,maskHomeFace,dark,anim:{pieces,axis,angle}}
-  function draw(ctx,data,R,W,H,opts={}){
-    const cam=opts.cam||cameraFor(data,'edge');
-    const L=lightDir(cam);
-    const anim=opts.anim;
-    const animM=anim?rotMatrix(anim.axis,anim.angle):null;
-    const animSet=anim?new Set(anim.pieces):null;
-    const maskRGB=opts.dark?MASK_RGB_DARK:MASK_RGB;
-    const focal=5.2;
-    const scalePx=Math.min(W,H)*0.27;
-    const cx=W/2, cy=H/2;
-    softShadow(ctx,cx,cy+scalePx*1.55,scalePx*1.25,scalePx*0.20,opts.dark);
-    const polys=[];
-    data.cells.forEach((cell,i)=>{
-      let M=R[i];
-      if(animSet&&animSet.has(i)) M=matMul(animM,M);
-      for(const fac of cell.facets){
-        const pts3=fac.pts.map(p=>matVec(M,p));
-        const cen=scale(pts3.reduce(add,[0,0,0]),1/pts3.length);
-        const depth=dot(cen,cam.toward);
-        const nrm=norm(matVec(M,data.normals[fac.face]));
-        const pts=pts3.map(p=>{
-          const d=dot(p,cam.toward), persp=focal/(focal-d);
-          return [cx+dot(p,cam.right)*scalePx*persp,
-                  cy-dot(p,cam.up)*scalePx*persp];
-        });
-        polys.push({pts,depth,face:fac.face,
-                    bright:faceBrightness(nrm,L)});
-      }
-    });
-    polys.sort((a,b)=>a.depth-b.depth);
-    ctx.lineJoin='round'; ctx.lineCap='round';
-    const unit=scalePx*0.42;
-    for(const p of polys){
-      const masked=opts.maskHomeFace!=null&&p.face===opts.maskHomeFace;
-      drawSticker(ctx,p.pts,masked?maskRGB:FACE_RGB[p.face],
-                  p.bright,unit,opts.dark);
-    }
-  }
-  return {dot,cross,norm,add,sub,scale,rotMatrix,matVec,matMul,
-    MACRO_SPELLING,splitToken,isRotationToken,expandMacros,
-    makeSim,cameraFor,orbitCamera,draw,drawTopDown,topDownPolys,canonicalRotation,rotationGroup,netLayout,stickerNetPolys,geom,FACE_COLORS,FACE_RGB,ENGINE_NAME};
-})();
-if(typeof module!=='undefined'&&module.exports) module.exports=FTOCore;</script>
-<script>const DATA={"normals": [[0.0, 1.0, 0.0], [0.0, -0.333333, 0.942809], [-0.816497, 0.333333, 0.471405], [0.816497, 0.333333, 0.471405], [0.0, 0.333333, -0.942809], [-0.816497, -0.333333, -0.471405], [0.816497, -0.333333, -0.471405], [0.0, -1.0, 0.0]], "eifFace": {"U": 1, "F": 7, "R": 6, "L": 5, "D": 4, "Bl": 2, "Br": 3, "B": 0}, "vertexAxes": {"Rt": [-0.707107, 0.57735, -0.408248], "Lt": [0.707107, 0.57735, -0.408248], "Ft": [0.0, 0.57735, 0.816497]}, "macros": {"S": "R Rs Bl Bl R R U R U U R Rs Bl Bl R Rs Bl Bl", "S'": "R Rs Bl Bl U R R U U R R Rs Bl Bl R Rs Bl Bl", "H": "R U U R R U", "H'": "U U R U R R"}, "cells": [{"centroid": [-0.0, -0.0, -0.0], "facets": []}, {"centroid": [0.0, 0.5, 0.0], "facets": []}, {"centroid": [0.0, -0.166667, 0.471405], "facets": []}, {"centroid": [-0.408248, 0.166667, 0.235702], "facets": []}, {"centroid": [-0.408248, 0.666667, 0.235702], "facets": [{"face": 0, "pts": [[0.0, 1.0, 0.0], [-0.816497, 1.0, 0.0], [-0.408248, 1.0, 0.707107]]}, {"face": 2, "pts": [[-0.408248, 1.0, 0.707107], [-0.816497, 1.0, 0.0], [-0.816497, 0.333333, 0.471405]]}]}, {"centroid": [-0.408248, 0.0, 0.707107], "facets": [{"face": 1, "pts": [[-0.0, -0.333333, 0.942809], [-0.408248, 0.333333, 1.178511], [-0.816497, -0.333333, 0.942809]]}, {"face": 2, "pts": [[-0.408248, 0.333333, 1.178511], [-0.816497, 0.333333, 0.471405], [-0.816497, -0.333333, 0.942809]]}]}, {"centroid": [-0.408248, 0.5, 0.707107], "facets": [{"face": 2, "pts": [[-0.408248, 0.333333, 1.178511], [-0.408248, 1.0, 0.707107], [-0.816497, 0.333333, 0.471405]]}]}, {"centroid": [0.408248, 0.166667, 0.235702], "facets": []}, {"centroid": [0.408248, 0.666667, 0.235702], "facets": [{"face": 0, "pts": [[0.816497, 1.0, 0.0], [0.0, 1.0, 0.0], [0.408248, 1.0, 0.707107]]}, {"face": 3, "pts": [[0.816497, 0.333333, 0.471405], [0.816497, 1.0, 0.0], [0.408248, 1.0, 0.707107]]}]}, {"centroid": [0.408248, 0.0, 0.707107], "facets": [{"face": 1, "pts": [[0.816497, -0.333333, 0.942809], [0.408248, 0.333333, 1.178511], [-0.0, -0.333333, 0.942809]]}, {"face": 3, "pts": [[0.816497, -0.333333, 0.942809], [0.816497, 0.333333, 0.471405], [0.408248, 0.333333, 1.178511]]}]}, {"centroid": [0.408248, 0.5, 0.707107], "facets": [{"face": 3, "pts": [[0.816497, 0.333333, 0.471405], [0.408248, 1.0, 0.707107], [0.408248, 0.333333, 1.178511]]}]}, {"centroid": [0.0, 0.833333, 0.471405], "facets": [{"face": 0, "pts": [[0.408248, 1.0, 0.707107], [0.0, 1.0, 0.0], [-0.408248, 1.0, 0.707107]]}]}, {"centroid": [-0.0, 0.166667, 0.942809], "facets": [{"face": 1, "pts": [[0.408248, 0.333333, 1.178511], [-0.408248, 0.333333, 1.178511], [-0.0, -0.333333, 0.942809]]}]}, {"centroid": [-0.0, 0.666667, 0.942809], "facets": [{"face": 0, "pts": [[0.408248, 1.0, 0.707107], [-0.408248, 1.0, 0.707107], [-0.0, 1.0, 1.414214]]}, {"face": 1, "pts": [[0.408248, 0.333333, 1.178511], [-0.0, 1.0, 1.414214], [-0.408248, 0.333333, 1.178511]]}, {"face": 2, "pts": [[-0.0, 1.0, 1.414214], [-0.408248, 1.0, 0.707107], [-0.408248, 0.333333, 1.178511]]}, {"face": 3, "pts": [[0.408248, 0.333333, 1.178511], [0.408248, 1.0, 0.707107], [-0.0, 1.0, 1.414214]]}]}, {"centroid": [-0.0, 0.166667, -0.471405], "facets": []}, {"centroid": [0.0, 0.666667, -0.471405], "facets": [{"face": 0, "pts": [[0.408248, 1.0, -0.707107], [-0.408248, 1.0, -0.707107], [0.0, 1.0, 0.0]]}, {"face": 4, "pts": [[0.408248, 1.0, -0.707107], [0.0, 0.333333, -0.942809], [-0.408248, 1.0, -0.707107]]}]}, {"centroid": [-0.408248, 0.833333, -0.235702], "facets": [{"face": 0, "pts": [[0.0, 1.0, 0.0], [-0.408248, 1.0, -0.707107], [-0.816497, 1.0, 0.0]]}]}, {"centroid": [0.408248, 0.833333, -0.235702], "facets": [{"face": 0, "pts": [[0.816497, 1.0, 0.0], [0.408248, 1.0, -0.707107], [0.0, 1.0, 0.0]]}]}, {"centroid": [-0.408248, -0.166667, -0.235702], "facets": []}, {"centroid": [-0.816497, -0.0, -0.0], "facets": [{"face": 2, "pts": [[-0.816497, 0.333333, 0.471405], [-1.224745, 0.333333, -0.235702], [-1.224745, -0.333333, 0.235702]]}, {"face": 5, "pts": [[-0.816497, -0.333333, -0.471405], [-1.224745, -0.333333, 0.235702], [-1.224745, 0.333333, -0.235702]]}]}, {"centroid": [-0.816497, 0.5, -0.0], "facets": [{"face": 2, "pts": [[-0.816497, 0.333333, 0.471405], [-0.816497, 1.0, 0.0], [-1.224745, 0.333333, -0.235702]]}]}, {"centroid": [-0.816497, -0.166667, 0.471405], "facets": [{"face": 2, "pts": [[-0.816497, -0.333333, 0.942809], [-0.816497, 0.333333, 0.471405], [-1.224745, -0.333333, 0.235702]]}]}, {"centroid": [-0.408248, -0.0, -0.707107], "facets": [{"face": 4, "pts": [[0.0, 0.333333, -0.942809], [-0.408248, -0.333333, -1.178511], [-0.816497, 0.333333, -0.942809]]}, {"face": 5, "pts": [[-0.408248, -0.333333, -1.178511], [-0.816497, -0.333333, -0.471405], [-0.816497, 0.333333, -0.942809]]}]}, {"centroid": [-0.408248, 0.5, -0.707107], "facets": [{"face": 4, "pts": [[0.0, 0.333333, -0.942809], [-0.816497, 0.333333, -0.942809], [-0.408248, 1.0, -0.707107]]}]}, {"centroid": [-0.816497, 0.166667, -0.471405], "facets": [{"face": 5, "pts": [[-0.816497, 0.333333, -0.942809], [-0.816497, -0.333333, -0.471405], [-1.224745, 0.333333, -0.235702]]}]}, {"centroid": [-0.816497, 0.666667, -0.471405], "facets": [{"face": 0, "pts": [[-0.816497, 1.0, 0.0], [-0.408248, 1.0, -0.707107], [-1.224745, 1.0, -0.707107]]}, {"face": 2, "pts": [[-0.816497, 1.0, 0.0], [-1.224745, 1.0, -0.707107], [-1.224745, 0.333333, -0.235702]]}, {"face": 4, "pts": [[-0.408248, 1.0, -0.707107], [-0.816497, 0.333333, -0.942809], [-1.224745, 1.0, -0.707107]]}, {"face": 5, "pts": [[-0.816497, 0.333333, -0.942809], [-1.224745, 0.333333, -0.235702], [-1.224745, 1.0, -0.707107]]}]}, {"centroid": [0.408248, -0.166667, -0.235702], "facets": []}, {"centroid": [0.816497, -0.0, -0.0], "facets": [{"face": 3, "pts": [[1.224745, -0.333333, 0.235702], [1.224745, 0.333333, -0.235702], [0.816497, 0.333333, 0.471405]]}, {"face": 6, "pts": [[1.224745, 0.333333, -0.235702], [1.224745, -0.333333, 0.235702], [0.816497, -0.333333, -0.471405]]}]}, {"centroid": [0.816497, 0.5, -0.0], "facets": [{"face": 3, "pts": [[1.224745, 0.333333, -0.235702], [0.816497, 1.0, 0.0], [0.816497, 0.333333, 0.471405]]}]}, {"centroid": [0.816497, -0.166667, 0.471405], "facets": [{"face": 3, "pts": [[1.224745, -0.333333, 0.235702], [0.816497, 0.333333, 0.471405], [0.816497, -0.333333, 0.942809]]}]}, {"centroid": [0.408248, -0.0, -0.707107], "facets": [{"face": 4, "pts": [[0.816497, 0.333333, -0.942809], [0.408248, -0.333333, -1.178511], [0.0, 0.333333, -0.942809]]}, {"face": 6, "pts": [[0.816497, 0.333333, -0.942809], [0.816497, -0.333333, -0.471405], [0.408248, -0.333333, -1.178511]]}]}, {"centroid": [0.408248, 0.5, -0.707107], "facets": [{"face": 4, "pts": [[0.816497, 0.333333, -0.942809], [0.0, 0.333333, -0.942809], [0.408248, 1.0, -0.707107]]}]}, {"centroid": [0.816497, 0.166667, -0.471405], "facets": [{"face": 6, "pts": [[1.224745, 0.333333, -0.235702], [0.816497, -0.333333, -0.471405], [0.816497, 0.333333, -0.942809]]}]}, {"centroid": [0.816497, 0.666667, -0.471405], "facets": [{"face": 0, "pts": [[1.224745, 1.0, -0.707107], [0.408248, 1.0, -0.707107], [0.816497, 1.0, 0.0]]}, {"face": 3, "pts": [[1.224745, 0.333333, -0.235702], [1.224745, 1.0, -0.707107], [0.816497, 1.0, 0.0]]}, {"face": 4, "pts": [[1.224745, 1.0, -0.707107], [0.816497, 0.333333, -0.942809], [0.408248, 1.0, -0.707107]]}, {"face": 6, "pts": [[1.224745, 1.0, -0.707107], [1.224745, 0.333333, -0.235702], [0.816497, 0.333333, -0.942809]]}]}, {"centroid": [-0.0, -0.166667, -0.942809], "facets": [{"face": 4, "pts": [[0.408248, -0.333333, -1.178511], [-0.408248, -0.333333, -1.178511], [0.0, 0.333333, -0.942809]]}]}, {"centroid": [-0.0, -0.5, -0.0], "facets": []}, {"centroid": [0.0, -0.666667, 0.471405], "facets": [{"face": 1, "pts": [[0.408248, -1.0, 0.707107], [-0.0, -0.333333, 0.942809], [-0.408248, -1.0, 0.707107]]}, {"face": 7, "pts": [[0.408248, -1.0, 0.707107], [-0.408248, -1.0, 0.707107], [0.0, -1.0, 0.0]]}]}, {"centroid": [-0.408248, -0.5, 0.707107], "facets": [{"face": 1, "pts": [[-0.408248, -1.0, 0.707107], [-0.0, -0.333333, 0.942809], [-0.816497, -0.333333, 0.942809]]}]}, {"centroid": [0.408248, -0.5, 0.707107], "facets": [{"face": 1, "pts": [[0.816497, -0.333333, 0.942809], [-0.0, -0.333333, 0.942809], [0.408248, -1.0, 0.707107]]}]}, {"centroid": [-0.408248, -0.666667, -0.235702], "facets": [{"face": 5, "pts": [[-0.408248, -1.0, -0.707107], [-0.816497, -1.0, 0.0], [-0.816497, -0.333333, -0.471405]]}, {"face": 7, "pts": [[0.0, -1.0, 0.0], [-0.816497, -1.0, 0.0], [-0.408248, -1.0, -0.707107]]}]}, {"centroid": [-0.408248, -0.833333, 0.235702], "facets": [{"face": 7, "pts": [[0.0, -1.0, 0.0], [-0.408248, -1.0, 0.707107], [-0.816497, -1.0, 0.0]]}]}, {"centroid": [-0.816497, -0.5, -0.0], "facets": [{"face": 5, "pts": [[-0.816497, -0.333333, -0.471405], [-0.816497, -1.0, 0.0], [-1.224745, -0.333333, 0.235702]]}]}, {"centroid": [-0.816497, -0.666667, 0.471405], "facets": [{"face": 1, "pts": [[-0.408248, -1.0, 0.707107], [-0.816497, -0.333333, 0.942809], [-1.224745, -1.0, 0.707107]]}, {"face": 2, "pts": [[-0.816497, -0.333333, 0.942809], [-1.224745, -0.333333, 0.235702], [-1.224745, -1.0, 0.707107]]}, {"face": 5, "pts": [[-0.816497, -1.0, 0.0], [-1.224745, -1.0, 0.707107], [-1.224745, -0.333333, 0.235702]]}, {"face": 7, "pts": [[-0.408248, -1.0, 0.707107], [-1.224745, -1.0, 0.707107], [-0.816497, -1.0, 0.0]]}]}, {"centroid": [-0.408248, -0.5, -0.707107], "facets": [{"face": 5, "pts": [[-0.408248, -0.333333, -1.178511], [-0.408248, -1.0, -0.707107], [-0.816497, -0.333333, -0.471405]]}]}, {"centroid": [0.408248, -0.666667, -0.235702], "facets": [{"face": 6, "pts": [[0.816497, -0.333333, -0.471405], [0.816497, -1.0, 0.0], [0.408248, -1.0, -0.707107]]}, {"face": 7, "pts": [[0.816497, -1.0, 0.0], [0.0, -1.0, 0.0], [0.408248, -1.0, -0.707107]]}]}, {"centroid": [0.408248, -0.833333, 0.235702], "facets": [{"face": 7, "pts": [[0.816497, -1.0, 0.0], [0.408248, -1.0, 0.707107], [0.0, -1.0, 0.0]]}]}, {"centroid": [0.816497, -0.5, -0.0], "facets": [{"face": 6, "pts": [[1.224745, -0.333333, 0.235702], [0.816497, -1.0, 0.0], [0.816497, -0.333333, -0.471405]]}]}, {"centroid": [0.816497, -0.666667, 0.471405], "facets": [{"face": 1, "pts": [[1.224745, -1.0, 0.707107], [0.816497, -0.333333, 0.942809], [0.408248, -1.0, 0.707107]]}, {"face": 3, "pts": [[1.224745, -1.0, 0.707107], [1.224745, -0.333333, 0.235702], [0.816497, -0.333333, 0.942809]]}, {"face": 6, "pts": [[1.224745, -0.333333, 0.235702], [1.224745, -1.0, 0.707107], [0.816497, -1.0, 0.0]]}, {"face": 7, "pts": [[0.816497, -1.0, 0.0], [1.224745, -1.0, 0.707107], [0.408248, -1.0, 0.707107]]}]}, {"centroid": [0.408248, -0.5, -0.707107], "facets": [{"face": 6, "pts": [[0.816497, -0.333333, -0.471405], [0.408248, -1.0, -0.707107], [0.408248, -0.333333, -1.178511]]}]}, {"centroid": [-0.0, -0.833333, -0.471405], "facets": [{"face": 7, "pts": [[0.408248, -1.0, -0.707107], [0.0, -1.0, 0.0], [-0.408248, -1.0, -0.707107]]}]}, {"centroid": [0.0, -0.666667, -0.942809], "facets": [{"face": 4, "pts": [[0.408248, -0.333333, -1.178511], [0.0, -1.0, -1.414214], [-0.408248, -0.333333, -1.178511]]}, {"face": 5, "pts": [[0.0, -1.0, -1.414214], [-0.408248, -1.0, -0.707107], [-0.408248, -0.333333, -1.178511]]}, {"face": 6, "pts": [[0.408248, -0.333333, -1.178511], [0.408248, -1.0, -0.707107], [0.0, -1.0, -1.414214]]}, {"face": 7, "pts": [[0.0, -1.0, -1.414214], [0.408248, -1.0, -0.707107], [-0.408248, -1.0, -0.707107]]}]}]};</script>
-<script>
-const sim=FTOCore.makeSim(DATA);
-const inv=a=>a.split(/\s+/).filter(Boolean).reverse().map(t=>t.endsWith("'")?t.slice(0,-1):t+"'").join(' ');
-// worked example segments (EIF)
-const SEG=[["1 第一中心","R F R'"],["2 前两 triple","U R' L R L' U'"],["3 中心/L2C","F R F' R' F' R F R'"],["4 LBT","L R L' R'"],["5 L3T","R U' R' U R' L R L'"]];
-const solution=SEG.map(s=>s[1]).join(' ');
-const scramble=inv(solution);
-document.getElementById('scramble').textContent='打乱（EIF）：'+scramble;
-{const R=sim.newState();sim.applyText(R,scramble,'eif');sim.applyText(R,solution,'eif');
- console.assert(sim.isSolvedColour(R),'worked example must solve');}
-const ex=document.getElementById('example');
-let prefix=scramble;
-SEG.forEach(([name,alg])=>{
-  const d=document.createElement('div');d.className='card';d.dataset.alg=alg;d.dataset.setup=prefix;
-  d.innerHTML=`<div class="tile"><canvas></canvas><div class="play">▶</div></div><div class="cname">${name}</div><div class="alg">${alg}</div>`;
-  ex.appendChild(d);prefix+=' '+alg;
-});
-function drawCard(c){
-  const canvas=c.querySelector('canvas');const w=canvas.clientWidth||170,h=canvas.clientHeight||173;
-  canvas.width=w*3;canvas.height=h*3;const ctx=canvas.getContext('2d');ctx.scale(3,3);
-  const R=sim.newState();sim.applyText(R,c.dataset.setup||inv(c.dataset.alg),'eif');
-  FTOCore.drawTopDown(ctx,DATA,R,w,h,{});
-}
-document.querySelectorAll('.card').forEach(c=>{drawCard(c);c.onclick=()=>openPlayer(c);});
-let cur=null,pos=0,playing=false,raf=null,cam=null,prims=[],snaps=[],toks=[];
-const $id=id=>document.getElementById(id);
-function buildPlayer(c){
-  cur={alg:c.dataset.alg,setup:c.dataset.setup||inv(c.dataset.alg),name:c.querySelector('.cname').textContent};
-  toks=cur.alg.split(/\s+/).filter(Boolean);
-  const R0=sim.newState();sim.applyText(R0,cur.setup,'eif');
-  snaps=[R0];prims=[];
-  let R=R0.map(m=>m.slice());
-  toks.forEach((tok,ti)=>{
-    for(const st of sim.tokenSteps(tok,'eif')){
-      const before=R.map(m=>m.slice());
-      const info=sim.applyStep(R,st);
-      prims.push({token:ti,...info,stateBefore:before,stateAfter:R.map(m=>m.slice())});
-    }
-    snaps.push(R.map(m=>m.slice()));
-  });
-  pos=0;cam=FTOCore.cameraFor(DATA,'edge');
-}
-function drawPlayer(anim,state){
-  const canvas=$id('pcanvas');
-  const dpr=Math.max(2,Math.min(window.devicePixelRatio||1,2)*1.5);
-  const w=canvas.clientWidth||340,h=w*0.92;
-  if(canvas.width!==Math.round(w*dpr)){canvas.width=w*dpr;canvas.height=h*dpr;}
-  const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
-  ctx.clearRect(0,0,w,h);
-  FTOCore.draw(ctx,DATA,state||snaps[pos],w,h,{cam,anim});
-}
-function uiPlayer(){
-  $id('palg').innerHTML=toks.map((t,i)=>i===pos&&pos<toks.length?`<span class="cur">${t}</span>`:t).join(' ');
-  $id('pmove').textContent=`Move ${pos} of ${toks.length}`;
-  $id('pplay').textContent=playing?'⏸ Pause':(pos>=toks.length?'↺ Replay':'▶ Play');
-}
-function animateToken(ti,dir,done){
-  const list=prims.filter(p=>p.token===ti);
-  const ordered=dir>0?list:[...list].reverse();
-  let k=0;const stepDur=460;
-  function nextPrim(){
-    if(k>=ordered.length){pos=ti+(dir>0?1:0);drawPlayer();uiPlayer();done&&done();return;}
-    const p=ordered[k++];const t0=performance.now();
-    const from=dir>0?0:p.angle,to=dir>0?p.angle:0;
-    const base=dir>0?p.stateBefore:p.stateAfter;
-    function frame(now){
-      const t=Math.min(1,(now-t0)/stepDur);
-      const e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
-      const ang=from+(to-from)*e;
-      drawPlayer({pieces:p.pieces,axis:p.axis,angle:dir>0?ang:ang-p.angle},base);
-      if(t<1)raf=requestAnimationFrame(frame);else nextPrim();
-    }
-    raf=requestAnimationFrame(frame);
-  }
-  nextPrim();
-}
-function playPlayer(){
-  if(pos>=toks.length){pos=0;drawPlayer();uiPlayer();}
-  playing=true;uiPlayer();
-  (function loop(){
-    if(!playing)return;
-    if(pos>=toks.length){playing=false;uiPlayer();return;}
-    animateToken(pos,1,()=>{if(playing)setTimeout(loop,120);});
-  })();
-}
-function stopPlayer(){playing=false;if(raf)cancelAnimationFrame(raf);uiPlayer();}
-function openPlayer(c){
-  buildPlayer(c);
-  $id('ptitle').textContent=cur.name;
-  $id('scrim').style.display='block';
-  const sheet=$id('sheet');sheet.style.display='block';sheet.scrollTop=0;
-  document.body.style.overflow='hidden';
-  // draw after layout so canvas has real size, then autoplay:
-  // clicking the play icon must visibly animate without a second tap.
-  requestAnimationFrame(()=>{drawPlayer();uiPlayer();playPlayer();});
-}
-function closePlayer(){
-  stopPlayer();
-  $id('sheet').style.display='none';$id('scrim').style.display='none';
-  document.body.style.overflow='';
-}
-$id('pnext').onclick=()=>{if(pos<toks.length){stopPlayer();animateToken(pos,1);}};
-$id('pprev').onclick=()=>{if(pos>0){stopPlayer();animateToken(pos-1,-1);}};
-$id('pclose').onclick=closePlayer;
-$id('scrim').onclick=closePlayer;
-$id('pplay').onclick=()=>playing?stopPlayer():playPlayer();
-</script><script>/*cp-i18n-zh*/window.__cpI18nZh="/static/js/i18n-zh/fto_tutorial_index.js";</script>
-<script>/*cp-i18n-multi*/window.__cpI18nPage={"de": "/static/js/i18n-de/fto_tutorial_index.js", "fr": "/static/js/i18n-fr/fto_tutorial_index.js", "it": "/static/js/i18n-it/fto_tutorial_index.js", "ko": "/static/js/i18n-ko/fto_tutorial_index.js"};</script>
-<script src="/static/js/global-lang.js" defer></script>
-<script src="/static/js/tutorials-nav.js" defer></script>
-</body></html>
+</script></body>
+</html>
