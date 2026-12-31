@@ -65,27 +65,9 @@
   function defaultLang() {
     try {
       var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-      if (/Asia\/(Shanghai|Chongqing|Urumqi)/.test(tz)) return 'zh-cn';
+      if (/Asia\/(Shanghai|Chongqing|Harbin|Urumqi|Kashgar)/.test(tz) || tz === 'PRC') return 'zh-cn';
       if (/Asia\/(Taipei|Hong_Kong|Macau)/.test(tz)) return 'zh-tw';
-      if (tz === 'Asia/Seoul') return 'ko';
-      if (tz === 'Asia/Tokyo') return 'ja';
-      if (/Europe\/(Berlin|Vienna|Zurich)/.test(tz)) return 'de';
-      if (/Europe\/(Paris|Brussels|Monaco|Luxembourg)/.test(tz)) return 'fr';
-      if (/Europe\/(Rome|Vatican|San_Marino)/.test(tz)) return 'it';
     } catch (e) {}
-    try {
-      var nav = (navigator.language || navigator.userLanguage || '').toLowerCase();
-      if (nav.indexOf('ko') === 0) return 'ko';
-      if (nav.indexOf('ja') === 0) return 'ja';
-      if (nav.indexOf('zh-tw') === 0 || nav.indexOf('zh-hk') === 0 || nav.indexOf('zh-mo') === 0) return 'zh-tw';
-      if (nav.indexOf('zh') === 0) return 'zh-cn';
-      if (nav.indexOf('de') === 0) return 'de';
-      if (nav.indexOf('fr') === 0) return 'fr';
-      if (nav.indexOf('it') === 0) return 'it';
-    } catch (e) {}
-    var off = new Date().getTimezoneOffset();
-    if (off / 60 === -8) return 'zh-cn';
-    if (off / 60 === -9) return 'ja';
     return 'en';
   }
   var lang = null;

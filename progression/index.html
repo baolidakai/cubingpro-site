@@ -438,7 +438,7 @@ function visibleQuestions(ev,st){
 </script>
 <script>
 var lang=1; // 0 zh 1 en, from top-banner global language
-try{var __cpLang=localStorage.getItem('cubingpro-lang');if(__cpLang&&__cpLang.indexOf('zh')===0)lang=0;}catch(e){}
+try{var __cpLang=localStorage.getItem('cubingpro-lang');if(__cpLang){if(__cpLang.indexOf('zh')===0)lang=0;}else{var __tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';if(/Asia\/(Shanghai|Chongqing|Harbin|Urumqi|Kashgar|Taipei|Hong_Kong|Macau)/.test(__tz)||__tz==='PRC')lang=0;}}catch(e){}
 var UI={
  title:["进步顾问 Progression Advisor","Progression Advisor"],
  sub:["选项目、报水平、选方法，回答几个追问，给你下一步练什么。规则写死、基于社区 progression 调研，不是 AI 聊天；收益是典型区间，不是承诺。","Pick an event, level and method, answer a few follow-ups, get your next step. Hardcoded rules from community progression research — not AI chat. Gains are typical ranges, not promises."],
