@@ -140,6 +140,7 @@
   if(!root) return;
   var lang='en';
   try{lang=localStorage.getItem('cubingpro-lang')||'en';}catch(e){}
+  try{if(!localStorage.getItem('cubingpro-lang')){var __tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';if(/Asia\/(Shanghai|Chongqing|Harbin|Urumqi|Kashgar|Taipei|Hong_Kong|Macau)/.test(__tz)||__tz==='PRC')lang='zh';}}catch(e){}
   function set(l){
     lang=l;
     root.querySelectorAll('[data-en]').forEach(function(el){
