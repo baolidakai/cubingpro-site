@@ -245,6 +245,13 @@ body.csp-mode .timer-top h1{color:#1d4ed8}
 
 <main class="timer-main">
 <div class="timer-top"><h1 data-i18n="h1">Cube Timer</h1><select id="event" aria-label="Event"></select></div>
+<div id="gan-panel" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0;padding:10px 12px;border:1px solid #d7dce5;border-radius:12px;background:#f7f9fc">
+  <button id="gan-connect" style="min-height:44px;padding:0 16px;border-radius:10px;border:0;background:#2563eb;color:#fff;font-weight:700;cursor:pointer">Connect GAN Timer</button>
+  <button id="gan-disconnect" style="display:none;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;font-weight:700;cursor:pointer">Disconnect</button>
+  <span id="gan-state" style="font-weight:800;padding:4px 10px;border-radius:999px;background:#e2e8f0;color:#334155">Not connected</span>
+  <span id="gan-msg" style="color:#475569;font-size:14px">Chrome on Android / desktop, over HTTPS. Hands on &rarr; ready (green) &rarr; release to start &rarr; hands on to stop; the recorded time goes into history below.</span>
+</div>
+
 <section id="csp-panel" style="display:none" aria-label="SQ-1 CSP trainer"><div class="cspq-hero"><div class="cspq-hero-badge">SQ-1 CSP TRAINER</div>
 <h1>SQ-1 CSP</h1>
 <div class="cspq-hero-sub">Cube Shape Parity</div></div>
@@ -1166,6 +1173,32 @@ if (toggle && navEl) toggle.addEventListener("click", () => {
   toggle.setAttribute("aria-expanded", open ? "true" : "false");
 });
 if (navEl) navEl.addEventListener("click", e => { if (e.target.closest("a")) navEl.classList.remove("open"); });
+
+/* --- GAN Smart Timer hooks (preview) --- */
+window.__cpGan = {
+  handsOn() { if (state === "running") return; cancelAnimationFrame(raf); state = "gan-hands"; inspStart = 0; inspPen = 0; show("0.000"); },
+  handsOff() { if (state === "gan-hands") { state = "idle"; show("0.000"); } },
+  getSet() { if (state === "running") return; state = "gan-ready"; show("0.000", "ready"); },
+  running() {
+    if (state === "running") return;
+    state = "running"; t0 = performance.now(); inspStart = 0; inspPen = 0;
+    show("0.000"); fsShow();
+    const h = document.getElementById("fs-hint"); if (h) h.textContent = "GAN timer running";
+    tick();
+    if (window.cpTrack) cpTrack("timer_start", { puzzle: ev, input: "gan_bluetooth" });
+  },
+  stopped(ms) {
+    cancelAnimationFrame(raf); fsHide();
+    state = "stopped"; lastStopAt = performance.now();
+    const t = Math.round(ms), a = solves();
+    a.push({ t: t, pen: 0 }); save(a);
+    if (window.cpMarkTimerUser) cpMarkTimerUser();
+    if (window.cpTrack) cpTrack("timer_solve_complete", { puzzle: ev, input: "gan_bluetooth", solve_time_bucket: solveBucket(t), penalty: "none", solve_count: a.length });
+    show(fmt(t)); render(); newScr();
+  },
+  idle() { if (state !== "running" && state !== "stopped") { state = "idle"; } },
+  getState() { return state; }
+};
 applyMode();
 if (!isCsp()) { newScr(); render(); }
 }
@@ -2115,4 +2148,91 @@ if (document.body.classList.contains("csp-mode") && window.__cspPanel) window.__
 </script>
 <footer style="text-align:center;padding:18px;color:#666;font-size:14px"><a href="/contact" style="color:#2563eb">Contact</a></footer>
 <script src="/static/js/global-lang.js" defer></script>
+<script src="/static/js/tutorials-nav.js" defer></script>
+
+<script>
+(function () {
+  var btn = document.getElementById("gan-connect"),
+      dis = document.getElementById("gan-disconnect"),
+      badge = document.getElementById("gan-state"),
+      msg = document.getElementById("gan-msg"),
+      conn = null, sub = null;
+  function setBadge(txt, bg, fg) { badge.textContent = txt; badge.style.background = bg; badge.style.color = fg; }
+  if (!navigator.bluetooth) {
+    btn.disabled = true; btn.style.opacity = ".5";
+    setBadge("Bluetooth not available", "#fee2e2", "#991b1b");
+    msg.textContent = "This browser has no Web Bluetooth (iOS Safari does not support it). Use Chrome on Android or desktop.";
+    return;
+  }
+  if (!window.isSecureContext) {
+    msg.textContent = "Web Bluetooth needs HTTPS (or localhost). Open this page over HTTPS in Chrome on Android.";
+  }
+  function toMs(rt) {
+    if (rt == null) return null;
+    if (typeof rt === "number") return rt;
+    if (typeof rt === "object") {
+      var m = rt.minutes != null ? rt.minutes : (rt.min || 0),
+          s = rt.seconds != null ? rt.seconds : (rt.sec || 0),
+          ms = rt.milliseconds != null ? rt.milliseconds : (rt.msec != null ? rt.msec : (rt.ms || 0));
+      if (m || s || ms) return m * 60000 + s * 1000 + ms;
+      if (typeof rt.asTimestamp === "function") return rt.asTimestamp();
+      if (typeof rt.toTimestamp === "function") return rt.toTimestamp();
+    }
+    var str = String(rt), mm = str.match(/(?:(\d+):)?(\d+)[.:](\d{1,3})/);
+    if (mm) return (+(mm[1] || 0)) * 60000 + (+mm[2]) * 1000 + (+(mm[3] + "000").slice(0, 3));
+    return null;
+  }
+  var LABELS = { IDLE: ["Idle", "#e2e8f0", "#334155"], HANDS_ON: ["Hands on", "#fef9c3", "#854d0e"],
+    HANDS_OFF: ["Hands off", "#e2e8f0", "#334155"], GET_SET: ["Ready", "#bbf7d0", "#166534"],
+    RUNNING: ["Running", "#bfdbfe", "#1e40af"], STOPPED: ["Stopped", "#e9d5ff", "#6b21a8"],
+    FINISHED: ["Finished", "#e2e8f0", "#334155"], DISCONNECT: ["Disconnected", "#fee2e2", "#991b1b"] };
+  function onEvent(GanTimerState, e) {
+    var name = GanTimerState[e.state] || String(e.state);
+    var L = LABELS[name] || [name, "#e2e8f0", "#334155"];
+    setBadge(L[0], L[1], L[2]);
+    var g = window.__cpGan; if (!g) return;
+    if (name === "HANDS_ON") g.handsOn();
+    else if (name === "HANDS_OFF") g.handsOff();
+    else if (name === "GET_SET") g.getSet();
+    else if (name === "RUNNING") g.running();
+    else if (name === "STOPPED") {
+      var ms = toMs(e.recordedTime);
+      if (ms != null && ms > 0) { g.stopped(ms); msg.textContent = "Recorded " + (ms / 1000).toFixed(3) + "s from the timer, saved to history."; }
+      else msg.textContent = "Stopped, but no recorded time in the event.";
+    }
+    else if (name === "IDLE" || name === "FINISHED") g.idle();
+    else if (name === "DISCONNECT") cleanup("Timer disconnected.");
+  }
+  function cleanup(note) {
+    try { if (sub && sub.unsubscribe) sub.unsubscribe(); } catch (e) {}
+    sub = null; conn = null;
+    btn.style.display = ""; dis.style.display = "none";
+    setBadge("Not connected", "#e2e8f0", "#334155");
+    if (note) msg.textContent = note;
+  }
+  btn.addEventListener("click", function () {
+    btn.disabled = true; msg.textContent = "Loading Bluetooth support\u2026";
+    import("https://cdn.jsdelivr.net/npm/gan-web-bluetooth@3/+esm")
+      .then(function (m) {
+        msg.textContent = "Pick your GAN timer in the browser dialog\u2026";
+        return m.connectGanTimer().then(function (c) {
+          conn = c;
+          sub = conn.events$.subscribe(function (e) { onEvent(m.GanTimerState, e); });
+          btn.style.display = "none"; dis.style.display = "";
+          setBadge("Connected", "#bbf7d0", "#166534");
+          msg.textContent = "Connected. Reset the timer, put both hands on, wait for Ready, release to start.";
+        });
+      })
+      .catch(function (err) {
+        msg.textContent = "Connect failed: " + (err && err.message ? err.message : err) +
+          ". Make sure the timer is on, Bluetooth is on, and no other app (CubeStation) is connected to it.";
+      })
+      .then(function () { btn.disabled = false; });
+  });
+  dis.addEventListener("click", function () {
+    try { if (conn && conn.disconnect) conn.disconnect(); } catch (e) {}
+    cleanup("Disconnected.");
+  });
+})();
+</script>
 </body></html>
