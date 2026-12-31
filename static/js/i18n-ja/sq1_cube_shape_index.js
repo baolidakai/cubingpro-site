@@ -1,0 +1,1 @@
+window.__cpPagePhrases={"Click to copy": "クリックしてコピー", "SQ-1 Optimal Cube Shape": "SQ-1 最適キューブシェイプ", "Toggle navigation": "ナビゲーションを切り替え", "Tutorials": "チュートリアル", "🥈 5% off at TheCubicle & SpeedCubeShop with code": "🥈 TheCubicle & SpeedCubeShopで5%オフ、コード"};

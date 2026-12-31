@@ -1,0 +1,1 @@
+window.__cpPagePhrases={"404 — Page not found": "404 — ページが見つかりません", "Back to homepage": "ホームページに戻る", "Click to copy": "クリックしてコピー", "The page you’re looking for doesn’t exist on this site.": "お探しのページはこのサイトに存在しません。", "Toggle navigation": "ナビゲーションを切り替え", "Tutorials": "チュートリアル", "🥈 5% off at TheCubicle & SpeedCubeShop with code": "🥈 TheCubicle & SpeedCubeShopで5%オフ、コード"};

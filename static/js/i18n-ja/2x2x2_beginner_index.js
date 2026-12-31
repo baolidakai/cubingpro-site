@@ -1,0 +1,1 @@
+window.__cpPagePhrases={"Click to copy": "クリックしてコピー", "Toggle navigation": "ナビゲーションを切り替え", "Tutorials": "チュートリアル", "🥈 5% off at TheCubicle & SpeedCubeShop with code": "🥈 TheCubicle & SpeedCubeShopで5%オフ、コード"};

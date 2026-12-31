@@ -1,0 +1,1 @@
+window.__cpPagePhrases={"3x3x3 OH PLL Algorithms": "3x3x3 OH PLL 手順", "Adjacent Corner Swap": "隣接コーナー交換", "Click to copy": "クリックしてコピー", "Corner-only": "コーナーのみ", "Diagonal Corner Swap": "対角コーナー交換", "Edges-only": "エッジのみ", "Toggle navigation": "ナビゲーションを切り替え", "Tutorials": "チュートリアル", "🥈 5% off at TheCubicle & SpeedCubeShop with code": "🥈 TheCubicle & SpeedCubeShopで5%オフ、コード"};

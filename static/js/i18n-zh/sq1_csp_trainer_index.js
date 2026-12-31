@@ -1,0 +1,1 @@
+window.__cpPagePhrases={"cn": {"SQ1 CSP Tutorial": "SQ1 CSP 教程", "Square-1 CSP Trainer - Cubing Pro": "Square-1 CSP 练习器 - Cubing Pro"}, "tw": {"SQ1 CSP Tutorial": "SQ1 CSP 教程", "Square-1 CSP Trainer - Cubing Pro": "Square-1 CSP 練習器 - Cubing Pro"}};

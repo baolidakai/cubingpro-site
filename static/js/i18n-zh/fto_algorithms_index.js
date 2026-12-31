@@ -1,0 +1,1 @@
+window.__cpPagePhrases={"cn": {"Centers and bottom triangles": "中心块与底部三角形", "FTO algorithm groups": "FTO 公式分组", "Search cases": "搜索 case"}, "tw": {"Centers and bottom triangles": "中心塊與底部三角形", "FTO algorithm groups": "FTO 公式分組", "Search cases": "搜尋 case"}};
