@@ -1,6 +1,6 @@
 /* Cubing Pro global language: one setting for the whole site.
-   localStorage 'cubingpro-lang'; default inferred from timezone,
-   then browser language. Whole page follows the selected language. */
+   localStorage 'cubingpro-lang' preference wins; with no preference,
+   China timezone -> Chinese, everywhere else -> English. */
 (function () {
   'use strict';
   if (window.__cpGlobalLang) return; window.__cpGlobalLang = true;
@@ -13,17 +13,12 @@
     if(v==='zh') v='zh-cn'; if(v.indexOf('zh-tw')===0||v.indexOf('zh-hk')===0||v.indexOf('zh-mo')===0) v='zh-tw';
     else if(v.indexOf('zh')===0) v='zh-cn'; else v=v.split('-')[0];
     return NAMES[v] ? v : null; }
-  function defaultLang(){
-    try { var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-      if (/Asia\/(Shanghai|Chongqing|Urumqi)/.test(tz)) return 'zh-cn';
+  function defaultLang() {
+    try {
+      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      if (/Asia\/(Shanghai|Chongqing|Harbin|Urumqi|Kashgar)/.test(tz) || tz === 'PRC') return 'zh-cn';
       if (/Asia\/(Taipei|Hong_Kong|Macau)/.test(tz)) return 'zh-tw';
-      if (tz === 'Asia/Seoul') return 'ko';
-      if (tz === 'Asia/Tokyo') return 'ja';
-      if (/Europe\/(Berlin|Vienna|Zurich)/.test(tz)) return 'de';
-      if (/Europe\/(Paris|Brussels|Monaco|Luxembourg)/.test(tz)) return 'fr';
-      if (/Europe\/(Rome|Vatican|San_Marino)/.test(tz)) return 'it';
-    } catch(e){}
-    try { var n = norm(navigator.language || navigator.userLanguage); if (n) return n; } catch(e){}
+    } catch (e) {}
     return 'en';
   }
   function savedLang(){

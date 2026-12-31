@@ -80,7 +80,9 @@ var NAMES = { /* event id -> [ja,de,fr,it,ko]; en/zh live in EVENTS */
  trainer:["トレーナー","Trainer","Entraîneurs","Trainer","트레이너"],
  prog:["上達ガイド","Progression","Progression","Progressione","실력 향상"]};
 function lang(){
-  var v="en"; try{ v=localStorage.getItem("cubingpro-lang")||"en"; }catch(e){}
+  var v=""; try{ v=localStorage.getItem("cubingpro-lang")||""; }catch(e){}
+  if(!v){ try{ var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"";
+    v=/Asia\/(Shanghai|Chongqing|Harbin|Urumqi|Kashgar|Taipei|Hong_Kong|Macau)/.test(tz)||tz==="PRC"?"zh":"en"; }catch(e){ v="en"; } }
   v=String(v).toLowerCase();
   if(v.indexOf("zh")===0) return "zh";
   return UI[v] ? v : "en";
