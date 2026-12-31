@@ -206,6 +206,10 @@ body.csp-mode .timer-top h1{color:#1d4ed8}
  cursor:pointer;touch-action:manipulation;white-space:nowrap}
 body.tcp-mode #tcp-adv-btn{display:inline-block}
 #tcp-adv-btn.on{border-color:#1cb0f6;background:#ddf4ff;color:#1899d6}
+#tcp-algo-btn{display:none;min-height:40px;padding:8px 14px;border-radius:999px;
+ border:1px solid #cbd5e1;background:#fff;color:#111;font-size:14px;font-weight:700;
+ text-decoration:none;align-items:center;touch-action:manipulation;white-space:nowrap}
+body.tcp-mode #tcp-algo-btn{display:inline-flex}
 #tcp-adv{display:none;max-width:760px;margin:12px auto 0;width:calc(100% - 32px);
  background:#fff;border-radius:18px;box-shadow:0 1px 5px rgba(0,0,0,.06);
  padding:16px;touch-action:manipulation}
@@ -280,7 +284,7 @@ label.tcp-toggle input{width:22px;height:22px;accent-color:#58cc02}
 <div class="layout">
 
 <main class="timer-main">
-<div class="timer-top"><h1 data-i18n="h1">Cube Timer</h1><select id="event" aria-label="Event"></select><button id="tcp-adv-btn" aria-expanded="false" aria-controls="tcp-adv">&#9881; Advanced</button><button id="gan-connect" title="Connect GAN Timer" aria-label="Connect GAN Timer" style="min-height:40px;padding:8px 12px;border-radius:999px;border:1px solid #2563eb;background:#fff;color:#1d4ed8;font-size:14px;font-weight:700;cursor:pointer;touch-action:manipulation;white-space:nowrap">&#5842; GAN</button><button id="gan-disconnect" style="display:none;min-height:40px;padding:8px 12px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;font-size:14px;font-weight:700;cursor:pointer;touch-action:manipulation;white-space:nowrap">Disconnect</button><span id="gan-state" style="display:none;font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px;background:#e2e8f0;color:#334155;white-space:nowrap"></span></div><div id="gan-msg" style="padding:6px 16px 0;color:#475569;font-size:13px"></div><style>#gan-msg:empty{display:none}#gan-connect:disabled{background:#e5e7eb!important;border-color:#d1d5db!important;color:#9ca3af!important;cursor:not-allowed}</style>
+<div class="timer-top"><h1 data-i18n="h1">Cube Timer</h1><select id="event" aria-label="Event"></select><button id="tcp-adv-btn" aria-expanded="false" aria-controls="tcp-adv">&#9881; Advanced</button><a id="tcp-algo-btn" href="/fto/algorithms/" target="_blank" rel="noopener">TCP Algorithms &#8599;</a><button id="gan-connect" title="Connect GAN Timer" aria-label="Connect GAN Timer" style="min-height:40px;padding:8px 12px;border-radius:999px;border:1px solid #2563eb;background:#fff;color:#1d4ed8;font-size:14px;font-weight:700;cursor:pointer;touch-action:manipulation;white-space:nowrap">&#5842; GAN</button><button id="gan-disconnect" style="display:none;min-height:40px;padding:8px 12px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;font-size:14px;font-weight:700;cursor:pointer;touch-action:manipulation;white-space:nowrap">Disconnect</button><span id="gan-state" style="display:none;font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px;background:#e2e8f0;color:#334155;white-space:nowrap"></span></div><div id="gan-msg" style="padding:6px 16px 0;color:#475569;font-size:13px"></div><style>#gan-msg:empty{display:none}#gan-connect:disabled{background:#e5e7eb!important;border-color:#d1d5db!important;color:#9ca3af!important;cursor:not-allowed}</style>
 
 
 <section id="tcp-adv" aria-label="FTO TCP advanced options">
