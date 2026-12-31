@@ -1,0 +1,1 @@
+window.__cpPagePhrases={"Click to copy": "클릭하여 복사", "SQ-1 Optimal Cube Shape": "SQ-1 최적 큐브셰이프", "Toggle navigation": "내비게이션 토글", "Tutorials": "튜토리얼", "🥈 5% off at TheCubicle & SpeedCubeShop with code": "🥈 코드로 TheCubicle & SpeedCubeShop에서 5% 할인"};

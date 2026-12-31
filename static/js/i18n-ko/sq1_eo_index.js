@@ -1,0 +1,1 @@
+window.__cpPagePhrases={"CP is not affected, but has AUF of U and D.": "CP에는 영향을 주지 않지만 U와 D의 AUF가 있습니다.", "CP is not affected.": "CP에는 영향을 주지 않습니다.", "Click to copy": "클릭하여 복사", "SQ-1 Edge Orientation": "SQ-1 엣지 방향 맞추기", "Toggle navigation": "내비게이션 토글", "Tutorials": "튜토리얼", "🥈 5% off at TheCubicle & SpeedCubeShop with code": "🥈 코드로 TheCubicle & SpeedCubeShop에서 5% 할인"};
