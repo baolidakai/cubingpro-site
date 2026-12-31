@@ -23,36 +23,6 @@
     
 
 <style>
-/* ── Language Toggle ── */
-.lang-toggle {
-    position: sticky;
-    top: 70px;
-    z-index: 500;
-    text-align: right;
-    margin-bottom: 10px;
-}
-.lang-toggle button {
-    padding: 6px 16px;
-    border: 2px solid #57B647;
-    background: #fff;
-    color: #333;
-    font-weight: 600;
-    font-size: 0.9rem;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-.lang-toggle button:first-child {
-    border-radius: 8px 0 0 8px;
-    border-right: 1px solid #57B647;
-}
-.lang-toggle button:last-child {
-    border-radius: 0 8px 8px 0;
-    border-left: 1px solid #57B647;
-}
-.lang-toggle button.active {
-    background: #57B647;
-    color: #fff;
-}
 /* Language visibility */
 .lang-zh { display: none; }
 body.zh .lang-en { display: none; }
@@ -247,27 +217,19 @@ body.zh li.lang-zh { display: list-item; }
 }
 </style>
 
-<!-- Language Toggle -->
-<div class="lang-toggle">
-    <button id="btn-en" class="active" onclick="setLang('en')">EN</button><button id="btn-zh" onclick="setLang('zh')">中文</button>
-</div>
+
 
 <script>
 function setLang(lang) {
-    if (lang === 'zh') {
+    /* EN/中文 page: follow the top-banner global language */
+    if (lang && lang.indexOf('zh') === 0) {
         document.body.classList.add('zh');
     } else {
         document.body.classList.remove('zh');
     }
-    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
-    document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
-    try { localStorage.setItem('cubingpro-lang', lang); } catch(e) {}
 }
 document.addEventListener('DOMContentLoaded', function() {
-    try {
-        var saved = localStorage.getItem('cubingpro-lang');
-        if (saved === 'zh') setLang('zh');
-    } catch(e) {}
+    try { setLang(localStorage.getItem('cubingpro-lang')); } catch(e) {}
 });
 </script>
 

@@ -109,8 +109,6 @@
 <p class="sub" data-en="After F2L: orient edges → orient corners → permute corners → permute edges. 17 cases, 16 algorithms (Dot and Line share one). Turn the top layer to match a diagram first. Yellow = top color; grey = ignore for now; back edge at the top of each diagram." data-zh="F2L 之后：棱朝向 → 角朝向 → 角位置 → 棱位置。共 17 种情况、16 个公式（点形与一字形共用一个）。先转顶层对准图再做公式。黄色是顶色，灰色表示这一步不用管；每张图的上方是后棱。">After F2L: orient edges → orient corners → permute corners → permute edges. 17 cases, 16 algorithms (Dot and Line share one). Turn the top layer to match a diagram first. Yellow = top color; grey = ignore for now; back edge at the top of each diagram.</p>
 </div>
 <div class="tools">
-<button id="twolook-btn-en" class="on" type="button">EN</button>
-<button id="twolook-btn-zh" type="button">简体中文</button>
 <button id="twolook-btn-print" type="button">🖨 Print</button>
 </div>
 </div>
@@ -147,19 +145,13 @@
     root.querySelectorAll('[data-en]').forEach(function(el){
       el.textContent=el.getAttribute(l==='zh'?'data-zh':'data-en');
     });
-    document.getElementById('twolook-btn-en').classList.toggle('on',l==='en');
-    document.getElementById('twolook-btn-zh').classList.toggle('on',l==='zh');
     document.getElementById('twolook-btn-print').textContent=
       (l==='zh'?'🖨 打印':'🖨 Print');
-    try{localStorage.setItem('cubingpro-lang',l);}catch(e){}
   }
-  document.getElementById('twolook-btn-en').addEventListener('click',
-    function(){set('en');});
-  document.getElementById('twolook-btn-zh').addEventListener('click',
-    function(){set('zh');});
   document.getElementById('twolook-btn-print').addEventListener('click',
     function(){window.print();});
-  set(lang==='zh'?'zh':'en');
+  /* EN/简体 page: follow the top-banner global language */
+  set(lang&&lang.indexOf('zh')===0?'zh':'en');
 })();
 </script>
 
