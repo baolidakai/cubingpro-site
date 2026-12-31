@@ -1,204 +1,64 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Cube Timer - Online Rubik's Cube Timer | Cubing Pro</title>
-<meta name="description" content="Free online cube timer for speedcubing: 3x3, 2x2, Square-1 and FTO scrambles, fixed 15-second WCA inspection, Ao5/Ao12/Ao100 averages and a scramble net diagram.">
-<meta name="keywords" content="cube timer,rubik's cube timer,online cube timer,speedcube timer">
-<link rel="canonical" href="https://cubingpro.com/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Cubing Pro">
-<meta property="og:title" content="Cube Timer - Online Rubik's Cube Timer">
-<meta property="og:description" content="Free online cube timer: 3x3, 2x2, Square-1 and FTO scrambles, 15-second inspection, Ao5/Ao12/Ao100 averages.">
-<meta property="og:url" content="https://cubingpro.com/">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Cube Timer - Online Rubik's Cube Timer">
-<meta name="twitter:description" content="Free online cube timer for 3x3 and 2x2 speedcubing, with 15-second inspection and averages.">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"Cubing Pro Cube Timer",
-"url":"https://cubingpro.com/","applicationCategory":"UtilitiesApplication",
-"operatingSystem":"Any","browserRequirements":"Requires JavaScript",
-"inLanguage":["en","zh-CN","zh-TW","ja","de","fr","it"],
-"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
-"description":"Free online Rubik's cube timer with 3x3, 2x2, Square-1 and FTO scrambles, fixed 15-second WCA inspection, and Ao5, Ao12, Ao100 and mean statistics."}
-</script>
+<title>Cubing Pro — 魔方新手教程 · 魔方计时 · 魔方进阶教程</title>
+<meta name="description" content="Cubing Pro: beginner cube tutorials, online cube timer, and advanced methods and algorithms.">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;background:#eef1f6;color:#111;touch-action:manipulation}
-a{text-decoration:none}
-/* site header + sidebar (mirrors static/css/main.css) */
-.site-header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:.8em;padding:.7em 1.2em;background:#fff;border-bottom:1px solid #e9ecef}
-.site-title{font-weight:800;font-size:18px;color:#111}
-#nav-toggle{display:none;font-size:1.3em;line-height:1;background:none;border:1px solid #dee2e6;border-radius:8px;padding:.35em .6em;cursor:pointer;color:#1c1c1e}
-.layout{display:flex;align-items:flex-start}
-#site-nav{width:264px;flex:none;position:sticky;top:57px;max-height:calc(100vh - 57px);overflow-y:auto;padding:1em .8em 2em 1.2em;border-right:1px solid #e9ecef;font-size:.94em;background:#fff}
-.nav-cats,.nav-cats ul{list-style:none;margin:0;padding:0}
-.nav-cats details{margin-bottom:.15em}
-.nav-cats summary{cursor:pointer;padding:.4em .5em;border-radius:6px;font-weight:600;color:#343a40;list-style:none}
-.nav-cats summary::-webkit-details-marker{display:none}
-.nav-cats summary::before{content:"▸ ";color:#868e96;font-size:.85em}
-.nav-cats details[open]>summary::before{content:"▾ "}
-.nav-cats summary:hover{background:#f1f3f5}
-.nav-cats details ul{padding:.15em 0 .5em 1.1em}
-.nav-cats details li a{display:block;padding:.28em .5em;border-radius:6px;color:#495057}
-.nav-cats details li a:hover{background:#f1f3f5;color:#1c1c1e}
-@media(max-width:820px){
- #nav-toggle{display:inline-block}
- #site-nav{display:none;position:fixed;top:57px;left:0;bottom:0;z-index:60;width:min(300px,84vw);box-shadow:8px 0 24px rgba(0,0,0,.08);max-height:none}
- #site-nav.open{display:block}
-}
-/* timer main */
-.timer-main{flex:1;min-width:0;display:flex;flex-direction:column;min-height:calc(100dvh - 57px);user-select:none;-webkit-user-select:none}
-.timer-top{display:flex;align-items:center;gap:10px;padding:12px 16px 0}
-select{font-size:17px;font-weight:700;padding:8px 12px;border:0;border-radius:12px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-#pad{flex:1;display:flex;flex-direction:column;align-items:center;padding:0 16px;cursor:pointer}
-#scramble{margin-top:5vh;font-size:clamp(17px,4.6vw,26px);font-weight:600;text-align:center;line-height:1.55;max-width:900px;min-height:2.6em;word-spacing:.15em}
-#note{font-size:12px;color:#888;margin-top:4px}
-#time{margin:auto;font-size:clamp(72px,18vw,150px);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-#time.ready{color:#16a34a}#time.hold{color:#dc2626}#time.inspect{color:#d97706}
-#hint{color:#999;font-size:13px;margin-bottom:10px;text-align:center}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:760px;margin:0 auto;padding:0 16px}
-#net svg{max-width:100%;height:auto;display:block}
-.card{background:#fff;border-radius:18px;padding:14px;box-shadow:0 1px 5px rgba(0,0,0,.06);min-height:118px;display:flex;align-items:center;justify-content:center}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;text-align:center;width:100%}
-.stats b{display:block;font-size:clamp(19px,5vw,27px);font-variant-numeric:tabular-nums}
-.stats span{font-size:12px;color:#777;font-weight:700;letter-spacing:.06em}
-.bar{display:flex;justify-content:center;gap:8px;padding:14px 10px calc(14px + env(safe-area-inset-bottom));flex-wrap:wrap}
-.bar button{font-size:15px;font-weight:600;padding:10px 16px;border:0;border-radius:999px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.08);cursor:pointer}
-.bar button.on{background:#2563eb;color:#fff}
-#list{max-width:760px;margin:0 auto;width:100%;padding:8px 16px 0;color:#555;font-size:14px;text-align:center;font-variant-numeric:tabular-nums}
-
-/* ===== Language toggle: big, obvious, site-wide component ===== */
-.lang-wrap{margin-left:auto;position:relative}
-#lang-btn{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:700;
- padding:9px 16px 9px 11px;border:2px solid #2563eb;border-radius:999px;background:#fff;
- color:#1d4ed8;cursor:pointer;box-shadow:0 2px 8px rgba(37,99,235,.18);touch-action:manipulation}
-#lang-btn:hover{background:#eff6ff}
-#lang-btn .chev{font-size:12px;transition:transform .15s}
-#lang-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
-#lang-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:80;min-width:240px;
- background:#fff;border:1px solid #e5e7eb;border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,.16);
- padding:8px;display:none}
-#lang-menu.open{display:block}
-#lang-menu button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;
- font-size:16px;font-weight:600;padding:11px 12px;border:0;border-radius:10px;background:none;
- cursor:pointer;touch-action:manipulation;color:#111}
-#lang-menu button:hover{background:#f1f5f9}
-#lang-menu button .en{margin-left:auto;font-size:12px;color:#94a3b8;font-weight:500}
-#lang-menu button .tick{width:18px;color:#2563eb;font-weight:800;visibility:hidden}
-#lang-menu button.active{background:#eff6ff;color:#1d4ed8}
-#lang-menu button.active .tick{visibility:visible}
-@media(max-width:520px){#lang-btn{font-size:15px;padding:8px 13px 8px 9px}}
-
-.timer-top h1{font-size:20px;margin:0;font-weight:800}
-.beginner{max-width:760px;margin:0 auto;width:100%;padding:4px 16px 22px}
-.beginner h2{font-size:19px;margin:16px 0 0;text-align:center;font-weight:800}
-.beginner-cards{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
-@media(min-width:560px){.beginner-cards{grid-template-columns:1fr 1fr}}
-.beginner-card{display:flex;align-items:center;gap:14px;min-height:76px;padding:16px 18px;background:#fff;border:2px solid transparent;border-radius:18px;box-shadow:0 1px 5px rgba(0,0,0,.06);color:#111;touch-action:manipulation}
-.beginner-card:hover,.beginner-card:active{border-color:#2563eb}
-.beginner-badge{flex:none;width:52px;height:52px;border-radius:14px;background:#eff6ff;color:#1d4ed8;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800}
-.beginner-txt{min-width:0}
-.beginner-txt b{display:block;font-size:17px;line-height:1.3}
-.beginner-txt span{display:block;font-size:13.5px;color:#666;line-height:1.45;margin-top:2px}
-.beginner-arrow{margin-left:auto;flex:none;font-size:24px;color:#9ca3af}
-.seo{max-width:760px;margin:0 auto;width:100%;padding:0 16px 28px;color:#555;font-size:14px;line-height:1.65}
-.seo summary{cursor:pointer;font-weight:700;color:#777;text-align:center;padding:6px}
-.seo h2{font-size:17px;color:#333;margin:14px 0 6px}
-.seo p{margin:6px 0}
-/* ===== SQ-1 CSP quiz panel (Duolingo style, cspq- namespaced) ===== */
-#csp-panel{max-width:640px;margin:0 auto;width:100%;padding:14px 16px 130px;touch-action:manipulation;color:#3c3c3c}
-#csp-panel button{touch-action:manipulation;font-family:inherit}
-.cspq-hero{background:linear-gradient(135deg,#1d4ed8,#1cb0f6);color:#fff;border-radius:20px;padding:20px 18px 16px;margin-bottom:14px}
-.cspq-hero-badge{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.12em;background:rgba(255,255,255,.22);border-radius:999px;padding:4px 10px}
-#csp-panel .cspq-hero h1{font-size:44px;font-weight:900;margin:8px 0 2px;letter-spacing:-.5px;color:#fff;line-height:1.05}
-.cspq-hero-sub{font-size:17px;font-weight:700;opacity:.95}
-.cspq-intro{font-size:15.5px;line-height:1.65;color:#374151;margin:0 0 6px}
-.cspq-h2{font-size:16px;font-weight:800;margin:22px 0 10px}
-.cspq-presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.cspq-preset{border:2px solid #b8e7fd;background:#ddf4ff;color:#1899d6;border-radius:999px;padding:9px 14px;font-size:15px;font-weight:700;cursor:pointer}
-.cspq-chips{display:flex;gap:8px;flex-wrap:wrap}
-.cspq-chip-fam{border:2px solid #e5e5e5;background:#fff;border-radius:999px;padding:9px 14px;font-size:15px;font-weight:700;cursor:pointer;color:#3c3c3c}
-.cspq-chip-fam small{color:#999;font-weight:600;margin-left:4px}
-.cspq-chip-fam.on{border-color:#1cb0f6;background:#ddf4ff;color:#1899d6;box-shadow:0 2px 0 #84d8ff}
-.cspq-chip-fam.on small{color:#1899d6}
-.cspq-selcount{color:#777;font-size:14px;margin-top:10px}
-.cspq-seg{display:flex;border:2px solid #e5e5e5;border-radius:14px;overflow:hidden;background:#fff}
-.cspq-seg button{flex:1;border:0;background:#fff;padding:11px 4px;font-size:15px;font-weight:700;color:#777;cursor:pointer}
-.cspq-seg button.on{background:#ddf4ff;color:#1899d6}
-.cspq-bigbtn{display:block;width:100%;border:0;border-radius:16px;background:#58cc02;color:#fff;font-size:17px;font-weight:800;letter-spacing:.06em;padding:16px;cursor:pointer;box-shadow:0 4px 0 #46a302;margin-top:26px}
-.cspq-bigbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #46a302}
-.cspq-bigbtn:disabled{background:#e5e5e5;color:#afafaf;box-shadow:0 4px 0 #d6d6d6;cursor:default}
-.cspq-ghostbtn{display:block;width:100%;border:2px solid #e5e5e5;border-radius:16px;background:#fff;color:#1cb0f6;font-size:16px;font-weight:800;padding:14px;cursor:pointer;margin-top:12px}
-.cspq-lifetime{color:#777;font-size:14px;margin-top:16px;text-align:center}
-/* quiz */
-.cspq-topbar{display:flex;align-items:center;gap:12px;margin:4px 0 14px}
-.cspq-quit{border:0;background:none;font-size:22px;color:#afafaf;cursor:pointer;padding:2px 4px}
-.cspq-progress{flex:1;height:16px;background:#e5e5e5;border-radius:999px;overflow:hidden}
-.cspq-progress i{display:block;height:100%;width:0;background:#58cc02;border-radius:999px;transition:width .35s}
-.cspq-progress i::after{content:"";display:block;height:5px;margin:3px 8px 0;background:rgba(255,255,255,.35);border-radius:999px}
-.cspq-stat{font-weight:800;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.cspq-stat .cspq-flame{color:#ff9600}
-.cspq-prompt{font-size:21px;font-weight:800;line-height:1.35;margin:0 0 4px}
-.cspq-shape-tag{color:#1899d6;font-weight:800}
-.cspq-scramble{font-family:ui-monospace,Menlo,monospace;font-size:14.5px;color:#555;line-height:1.6;word-spacing:.1em;margin:6px 0 2px}
-.cspq-align{color:#888;font-size:13.5px;margin:0 0 4px}
-.cspq-diagram svg{width:100%;height:auto;display:block}
-.cspq-legend{color:#888;font-size:13px;text-align:center;margin:2px 0 14px}
-.cspq-answers{display:flex;gap:12px}
-.cspq-answer{flex:1;border:2px solid #e5e5e5;border-bottom-width:5px;background:#fff;border-radius:16px;padding:20px 8px;font-size:26px;font-weight:900;cursor:pointer;color:#3c3c3c}
-.cspq-answer small{display:block;font-size:14px;font-weight:700;color:#999;margin-top:2px}
-.cspq-answer:active{transform:translateY(2px)}
-.cspq-answer:disabled{cursor:default;opacity:.55}
-.cspq-answer.cspq-right{border-color:#58cc02;background:#d7ffb8;color:#58a700;opacity:1}
-.cspq-answer.cspq-wrong{border-color:#ff4b4b;background:#ffdfe0;color:#ea2b2b;opacity:1}
-.cspq-reveal{border:2px solid #e5e5e5;border-radius:16px;padding:16px;margin-top:18px;background:#fff;line-height:1.7;font-size:15px}
-.cspq-reveal-title{font-size:18px;font-weight:900;margin-bottom:8px}
-.cspq-flip-badge{background:#fff3cd;color:#92400e;border-radius:999px;padding:2px 9px;font-size:12.5px;font-weight:800;vertical-align:2px}
-.cspq-stage{margin:10px 0}
-.cspq-stage-name{font-weight:800;color:#1899d6}
-.cspq-chip{display:inline-block;width:26px;height:22px;border:2px solid #111827;border-radius:5px;vertical-align:-5px;margin:0 2px}
-.cspq-total-line{margin-top:12px;font-weight:700}
-.cspq-alg{font-family:ui-monospace,Menlo,monospace;font-size:17px;font-weight:800;background:#f7f7f7;border-radius:10px;padding:10px 12px;margin-top:6px;word-spacing:.12em}
-.cspq-alg-label{font-weight:800;margin-top:14px}
-.cspq-alg-note{color:#777;font-size:13.5px;margin-top:4px}
-/* feedback bar */
-.cspq-feedback{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none}
-.cspq-feedback.show{display:block}
-.cspq-feedback .cspq-inner{max-width:640px;margin:0 auto;padding:16px 18px calc(16px + env(safe-area-inset-bottom));display:flex;gap:14px;align-items:center}
-.cspq-feedback.good{background:#d7ffb8}.cspq-feedback.bad{background:#ffdfe0}
-.cspq-feedback .cspq-icon{width:46px;height:46px;flex:none;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900}
-.cspq-feedback.good .cspq-icon{color:#46a302}.cspq-feedback.bad .cspq-icon{color:#ff4b4b}
-.cspq-feedback .cspq-msg{flex:1;font-size:15.5px;line-height:1.5;min-width:0}
-.cspq-feedback .cspq-msg b{font-size:19px}
-.cspq-feedback.good .cspq-msg b{color:#58a700}.cspq-feedback.bad .cspq-msg b{color:#ea2b2b}
-.cspq-feedback .cspq-detail-btn{border:0;background:none;color:#1899d6;font-weight:800;font-size:14.5px;cursor:pointer;padding:2px 0}
-.cspq-feedback .cspq-next{flex:none;border:0;border-radius:14px;padding:14px 26px;font-size:16px;font-weight:800;letter-spacing:.05em;color:#fff;cursor:pointer}
-.cspq-feedback.good .cspq-next{background:#58cc02;box-shadow:0 4px 0 #46a302}
-.cspq-feedback.bad .cspq-next{background:#ff4b4b;box-shadow:0 4px 0 #d33131}
-/* victory */
-.cspq-victory{text-align:center;padding-top:18px;position:relative;overflow:hidden}
-.cspq-trophy{font-size:84px;line-height:1.15}
-.cspq-victory h2{font-size:28px;font-weight:900;margin:6px 0 4px}
-.cspq-victory .cspq-vsub{color:#777;margin:0 0 20px}
-.cspq-vstats{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:440px;margin:0 auto}
-.cspq-vstat{border:2px solid #e5e5e5;border-radius:16px;padding:14px 8px;background:#fff}
-.cspq-vstat .cspq-vnum{font-size:28px;font-weight:900}
-.cspq-vstat .cspq-vlab{color:#999;font-size:13px;font-weight:700;margin-top:2px}
-.cspq-confetti{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:cspq-fall 2.6s ease-in forwards;pointer-events:none}
-@keyframes cspq-fall{to{transform:translateY(560px) rotate(720deg);opacity:.15}}
-body.csp-mode .timer-top h1{color:#1d4ed8}
-
-#list{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-.solve-chip{display:inline-flex;align-items:center;gap:2px;background:#fff;border-radius:999px;padding:2px 4px 2px 12px;box-shadow:0 1px 4px rgba(0,0,0,.08);font-size:15px;color:#111;min-height:44px}
-.solve-chip button{width:44px;height:44px;border:0;border-radius:50%;background:transparent;font-size:20px;line-height:1;color:#dc2626;cursor:pointer;touch-action:manipulation}
-.solve-chip button:active{background:#fee2e2}
-#undoToast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(80px);background:#111827;color:#fff;border-radius:999px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:14px;font-size:15px;z-index:200;transition:transform .2s;box-shadow:0 8px 24px rgba(0,0,0,.3)}
-#undoToast.show{transform:translateX(-50%)}
-#undoToast button{min-height:44px;padding:8px 18px;border:0;border-radius:999px;background:#2563eb;color:#fff;font-weight:700;font-size:15px;cursor:pointer;touch-action:manipulation}
-#clear.armed{background:#dc2626!important;color:#fff!important}
-.bar button{min-height:48px;touch-action:manipulation}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;background:#eef0f4;color:#111;touch-action:manipulation}
+a{text-decoration:none;color:inherit}
+header{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e3e6ec}
+.logo{font-weight:900;font-size:20px;letter-spacing:-.02em}
+.logo span{color:#16a34a}
+.langwrap{display:flex;align-items:center;gap:6px}
+.langwrap select{min-height:44px;border:1.5px solid #d4d9e2;border-radius:999px;background:#fff;padding:0 12px;font-size:15px;font-weight:600}
+main{max-width:880px;margin:0 auto;padding:18px 16px calc(28px + env(safe-area-inset-bottom))}
+.view[hidden]{display:none!important}
+/* --- home: ONLY three big cards --- */
+.home-cards{display:grid;gap:16px;margin-top:6px}
+@media(min-width:720px){.home-cards{grid-template-columns:repeat(3,1fr)} .bigcard{min-height:300px!important}}
+.bigcard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:190px;border-radius:28px;color:#fff;text-align:center;padding:28px 18px;box-shadow:0 14px 30px rgba(15,23,42,.18);transition:transform .12s ease}
+.bigcard:active{transform:scale(.98)}
+.iconbox{display:flex;align-items:center;justify-content:center;width:84px;height:84px;border-radius:22px;background:rgba(255,255,255,.22)}
+.iconbox svg{width:54px;height:54px}
+.bigtitle{font-size:30px;font-weight:900;letter-spacing:.01em;line-height:1.15}
+.bigsub{font-size:15px;font-weight:600;opacity:.92;line-height:1.4}
+.prog{font-size:14px;font-weight:800;background:rgba(255,255,255,.25);border-radius:999px;padding:5px 12px}
+/* --- sub views --- */
+.backrow{margin:2px 0 16px}
+.homebtn{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;min-height:72px;margin:0 0 18px;border-radius:22px;background:#111;color:#fff;font-weight:900;font-size:22px;letter-spacing:.01em;box-shadow:0 12px 26px rgba(15,23,42,.22);transition:transform .12s ease;touch-action:manipulation}
+.homebtn:active{transform:scale(.985)}
+.homebtn-icon{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.18);font-size:26px;line-height:1}
+.homebtn-bottom{margin:22px 0 0}
+.viewtitle{font-size:26px;font-weight:900;margin:0}
+.viewsub{color:#5b6472;font-size:15px;margin:4px 0 0}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(min-width:720px){.bgrid{grid-template-columns:repeat(4,1fr)}}
+.bcard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-height:168px;border-radius:24px;color:#fff;text-align:center;padding:20px 12px;box-shadow:0 10px 22px rgba(15,23,42,.16);transition:transform .12s ease}
+.bcard:active{transform:scale(.98)}
+.bcard .iconbox{width:64px;height:64px;border-radius:18px}
+.bcard .iconbox svg{width:42px;height:42px}
+.btitle{font-size:19px;font-weight:900;line-height:1.2}
+.bsub{font-size:13px;font-weight:600;opacity:.92;line-height:1.35}
+.asec{margin:0 0 20px}
+.asec h2{font-size:18px;font-weight:900;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#fff;border:1.5px solid #dde2ea;font-weight:700;font-size:15px}
+.chip:active{background:#111;color:#fff}
+footer{max-width:880px;margin:0 auto;padding:0 16px 26px;color:#8a93a3;font-size:13px;display:flex;gap:16px}
+footer a{min-height:44px;display:inline-flex;align-items:center;font-weight:600}
+#cp-overlay[hidden]{display:none!important}
+#cp-overlay{position:fixed;inset:0;z-index:200;background:#f4f4f1;display:flex;flex-direction:column}
+#cp-overlay .bar{flex:none;height:52px;display:flex;align-items:center;justify-content:space-between;padding:4px 10px 4px 16px;background:#fff;border-bottom:1px solid #ddd}
+#cp-overlay .bar b{font-size:16px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cp-close{width:44px;height:44px;border-radius:999px;border:1.5px solid #ccc;background:#fff;font-size:20px;cursor:pointer;touch-action:manipulation}
+#cp-overlay .bar .barbtns{display:flex;align-items:center;gap:8px}
+#cp-start{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:#111;color:#ffd500;font-size:16px;font-weight:900;cursor:pointer;touch-action:manipulation}
+#cp-home{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:#111;color:#fff;font-size:16px;font-weight:900;cursor:pointer;touch-action:manipulation}
+#cp-frame{flex:1;width:100%;border:0;display:block}
 </style>
+<link rel="canonical" href="https://cubingpro.com/"><meta property="og:type" content="website"><meta property="og:site_name" content="Cubing Pro"><meta property="og:title" content="Cubing Pro — Beginner Tutorials · Cube Timer · Advanced Tutorials"><meta property="og:description" content="Learn to solve the cube step by step, time your solves, then get faster with advanced methods and algorithms."><meta property="og:url" content="https://cubingpro.com/">
 <!-- Analytics: GA4 + notrack opt-out (?notrack=1 excludes this browser,
      ?track=1 undoes). cpTrack(name, params) sends custom events;
      cpMarkTimerUser() tags this visitor as a timer user (user property
@@ -237,2104 +97,226 @@ body.csp-mode .timer-top h1{color:#1d4ed8}
     };
   })();
 </script>
-</head><body>
-<header class="site-header">
-  <a class="site-title" href="/">Cubing Pro</a>
+</head>
+<body>
+<header>
+  <a class="logo" href="#home" id="logo">Cubing<span>Pro</span></a>
+  <label class="langwrap"><span aria-hidden="true">🌐</span>
+    <select id="lang" aria-label="Language">
+      <option value="en">English</option><option value="zh-cn">简体中文</option>
+      <option value="zh-tw">繁體中文</option><option value="ja">日本語</option>
+      <option value="de">Deutsch</option><option value="fr">Français</option>
+      <option value="it">Italiano</option><option value="ko">한국어</option>
+    </select></label>
 </header>
-<div class="layout">
-
-<main class="timer-main">
-<div class="timer-top"><h1 data-i18n="h1">Cube Timer</h1><select id="event" aria-label="Event"></select></div>
-<div id="gan-panel" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0;padding:10px 12px;border:1px solid #d7dce5;border-radius:12px;background:#f7f9fc">
-  <button id="gan-connect" style="min-height:44px;padding:0 16px;border-radius:10px;border:0;background:#2563eb;color:#fff;font-weight:700;cursor:pointer">Connect GAN Timer</button>
-  <button id="gan-disconnect" style="display:none;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;font-weight:700;cursor:pointer">Disconnect</button>
-  <span id="gan-state" style="font-weight:800;padding:4px 10px;border-radius:999px;background:#e2e8f0;color:#334155">Not connected</span>
-  <span id="gan-msg" style="color:#475569;font-size:14px">Chrome on Android / desktop, over HTTPS. Press <b>reset</b> on the timer to start inspection (fullscreen) &rarr; hands on &rarr; ready (green) &rarr; release to start &rarr; hands on to stop. Screen updates live in sync; final time comes from the timer. Press reset again for the next scramble + inspection.</span>
-</div>
-
-<section id="csp-panel" style="display:none" aria-label="SQ-1 CSP trainer"><div class="cspq-hero"><div class="cspq-hero-badge">SQ-1 CSP TRAINER</div>
-<h1>SQ-1 CSP</h1>
-<div class="cspq-hero-sub">Cube Shape Parity</div></div>
-
-<div id="cspq-start">
-  <p class="cspq-intro">This is not a timer: count the<b>six counts</b> and decide whether the parity is <b>Even</b> or <b>Odd</b>. Missed shapes come back at the end of the round with a new scramble.</p>
-  <p class="cspq-intro">How to read the diagram: top layer viewed from above, bottom layer viewed from below. Yellow/white is the face colour,<b>the thick band on the outer edge is the side sticker</b> (two bands on a corner, one on an edge). The red line is the front slice.</p>
-
-  <div class="cspq-h2">Shape families to practice</div>
-  <div class="cspq-presets">
-    <button class="cspq-preset" id="cspq-preset-learned">Learned: Square + Kite + Star</button>
-    <button class="cspq-preset" id="cspq-preset-all">All 92 pairs</button>
-    <button class="cspq-preset" id="cspq-preset-none">Clear</button>
-  </div>
-  <div class="cspq-chips" id="cspq-families"></div>
-  <div class="cspq-selcount" id="cspq-selcount"></div>
-
-  <div class="cspq-h2">Parity</div>
-  <div class="cspq-seg" id="cspq-parity-seg">
-    <button data-v="Even">Even only</button><button data-v="Odd">Odd only</button><button data-v="Random" class="on">Random</button>
+<main>
+  <!-- HOME: three options only -->
+  <div class="view" id="view-home">
+    <nav class="home-cards" aria-label="Cubing Pro">
+      <a class="bigcard" href="#beginner" style="background:linear-gradient(135deg,#15803d,#22c55e)">
+        <span class="iconbox"><svg viewBox="0 0 64 64"><path d="M32 14c-5-4-12-5-20-4v40c8-1 15 0 20 4 5-4 12-5 20-4V10c-8-1-15 0-20 4z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M32 14v40" stroke="#fff" stroke-width="4"/></svg></span>
+        <span class="bigtitle" data-zh="魔方新手教程" data-en="Beginner Tutorials" data-ja="初心者チュートリアル" data-de="Anfänger-Tutorials" data-fr="Tutoriels débutant" data-it="Tutorial per principianti" data-ko="초보 튜토리얼" data-zh-tw="魔方新手教學">魔方新手教程</span>
+        <span class="bigsub" data-zh="第一次还原？一步一步跟做" data-en="First solve? Follow along, step by step" data-ja="初めての完成？一歩ずつ一緒に" data-de="Erster Solve? Schritt für Schritt mitmachen" data-fr="Premier solve ? Suivez pas à pas" data-it="Prima risoluzione? Segui passo passo" data-ko="첫 완성? 한 단계씩 따라 하기" data-zh-tw="第一次還原？一步一步跟做">第一次还原？一步一步跟做</span>
+        <span class="prog" id="prog-home" hidden></span>
+      </a>
+      <a class="bigcard" href="/timer/" style="background:linear-gradient(135deg,#1d4ed8,#06b6d4)">
+        <span class="iconbox"><svg viewBox="0 0 64 64"><circle cx="32" cy="38" r="21" fill="none" stroke="#fff" stroke-width="5"/><path d="M32 38V26M32 38l8 5M24 6h16M32 6v8" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/></svg></span>
+        <span class="bigtitle" data-zh="魔方计时" data-en="Cube Timer" data-ja="キューブタイマー" data-de="Cube-Timer" data-fr="Chronomètre cube" data-it="Timer cubo" data-ko="큐브 타이머" data-zh-tw="魔方計時">魔方计时</span>
+        <span class="bigsub" data-zh="打乱 · 15 秒观察 · 计时" data-en="Scramble · 15s inspection · time it" data-ja="スクランブル・15秒インスペクション・計測" data-de="Scramble · 15s Inspektion · Zeit stoppen" data-fr="Mélange · inspection 15s · chronométrer" data-it="Scramble · ispezione 15s · cronometra" data-ko="스크램블 · 15초 인스펙션 · 측정" data-zh-tw="打亂 · 15 秒觀察 · 計時">打乱 · 15 秒观察 · 计时</span>
+      </a>
+      <a class="bigcard" href="#advanced" style="background:linear-gradient(135deg,#7c3aed,#db2777)">
+        <span class="iconbox"><svg viewBox="0 0 64 64"><path d="M36 4L14 36h14l-4 24 24-34H33z" fill="#fff"/></svg></span>
+        <span class="bigtitle" data-zh="魔方进阶教程" data-en="Advanced Tutorials" data-ja="上級チュートリアル" data-de="Fortgeschrittenen-Tutorials" data-fr="Tutoriels avancés" data-it="Tutorial avanzati" data-ko="고급 튜토리얼" data-zh-tw="魔方進階教學">魔方进阶教程</span>
+        <span class="bigsub" data-zh="方法 · 公式 · 训练器" data-en="Methods · algorithms · trainers" data-ja="メソッド・手順・トレーナー" data-de="Methoden · Algorithmen · Trainer" data-fr="Méthodes · algorithmes · entraîneurs" data-it="Metodi · algoritmi · trainer" data-ko="메소드 · 공식 · 트레이너" data-zh-tw="方法 · 公式 · 訓練器">方法 · 公式 · 训练器</span>
+      </a>
+    </nav>
   </div>
 
-  <div class="cspq-h2">Questions per round</div>
-  <div class="cspq-seg" id="cspq-len-seg">
-    <button data-v="6" class="on">6</button><button data-v="12">12</button><button data-v="24">24</button>
+  <!-- BEGINNER: first-solve tutorials only -->
+  <div class="view" id="view-beginner" hidden>
+    <div class="backrow"><a class="homebtn" href="#home"><span class="homebtn-icon" aria-hidden="true">⌂</span><span data-zh="回到主页" data-en="Back to Home" data-ja="ホームに戻る" data-de="Zur Startseite" data-fr="Retour à l&#x27;accueil" data-it="Torna alla home" data-ko="홈으로 돌아가기" data-zh-tw="回到主頁">回到主页</span></a>
+      <h1 class="viewtitle" data-zh="魔方新手教程" data-en="Beginner Tutorials" data-ja="初心者チュートリアル" data-de="Anfänger-Tutorials" data-fr="Tutoriels débutant" data-it="Tutorial per principianti" data-ko="초보 튜토리얼" data-zh-tw="魔方新手教學">魔方新手教程</h1>
+      <p class="viewsub" data-zh="选你的魔方，一步一步还原它" data-en="Pick your puzzle and solve it step by step" data-ja="パズルを選んで一歩ずつ解こう" data-de="Wähle dein Puzzle und löse es Schritt für Schritt" data-fr="Choisissez votre puzzle et résolvez-le pas à pas" data-it="Scegli il puzzle e risolvilo passo passo" data-ko="퍼즐을 골라 한 단계씩 풀어 보세요" data-zh-tw="選你的魔方，一步一步還原它">选你的魔方，一步一步还原它</p></div>
+    <div class="bgrid">
+<a class="bcard" href="#beginner" data-embed="3x3" style="background:linear-gradient(135deg,#16a34a,#22c55e)"><span class="iconbox"><svg viewBox="0 0 64 64"><g fill="#fff"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="23" y="4" width="16" height="16" rx="3"/><rect x="42" y="4" width="16" height="16" rx="3"/><rect x="4" y="23" width="16" height="16" rx="3"/><rect x="23" y="23" width="16" height="16" rx="3"/><rect x="42" y="23" width="16" height="16" rx="3"/><rect x="4" y="42" width="16" height="16" rx="3"/><rect x="23" y="42" width="16" height="16" rx="3"/><rect x="42" y="42" width="16" height="16" rx="3"/></g></svg></span><span class="btitle" data-zh="三阶魔方" data-en="3x3 Cube" data-ja="3x3キューブ" data-de="3x3 Würfel" data-fr="Cube 3x3" data-it="Cubo 3x3" data-ko="3x3 큐브" data-zh-tw="三階魔方">三阶魔方</span><span class="bsub" data-zh="第一次还原，从这里开始" data-en="Your first solve, step by step" data-ja="初めての完成を一歩ずつ" data-de="Dein erster Solve, Schritt für Schritt" data-fr="Votre premier solve, pas à pas" data-it="La tua prima risoluzione, passo passo" data-ko="첫 완성을 한 단계씩" data-zh-tw="第一次還原，從這裡開始">第一次还原，从这里开始</span><span class="prog" id="prog-3x3" hidden></span></a>
+<a class="bcard" href="#beginner" data-embed="2x2" style="background:linear-gradient(135deg,#dc2626,#f97316)"><span class="iconbox"><svg viewBox="0 0 64 64"><g fill="#fff"><rect x="6" y="6" width="24" height="24" rx="4"/><rect x="33" y="6" width="24" height="24" rx="4"/><rect x="6" y="33" width="24" height="24" rx="4"/><rect x="33" y="33" width="24" height="24" rx="4"/></g></svg></span><span class="btitle" data-zh="二阶魔方" data-en="2x2 Cube" data-ja="2x2キューブ" data-de="2x2 Würfel" data-fr="Cube 2x2" data-it="Cubo 2x2" data-ko="2x2 큐브" data-zh-tw="二階魔方">二阶魔方</span><span class="bsub" data-zh="Ortega 入门" data-en="Ortega beginner method" data-ja="Ortega初心者メソッド" data-de="Ortega Anfängermethode" data-fr="Méthode débutant Ortega" data-it="Metodo principianti Ortega" data-ko="Ortega 초보 메소드" data-zh-tw="Ortega 入門">Ortega 入门</span></a>
+<a class="bcard" href="#beginner" data-embed="4x4" style="background:linear-gradient(135deg,#2563eb,#06b6d4)"><span class="iconbox"><svg viewBox="0 0 64 64"><g fill="#fff"><rect x="3" y="3" width="12.5" height="12.5" rx="2"/><rect x="18" y="3" width="12.5" height="12.5" rx="2"/><rect x="33" y="3" width="12.5" height="12.5" rx="2"/><rect x="48" y="3" width="12.5" height="12.5" rx="2"/><rect x="3" y="18" width="12.5" height="12.5" rx="2"/><rect x="18" y="18" width="12.5" height="12.5" rx="2"/><rect x="33" y="18" width="12.5" height="12.5" rx="2"/><rect x="48" y="18" width="12.5" height="12.5" rx="2"/><rect x="3" y="33" width="12.5" height="12.5" rx="2"/><rect x="18" y="33" width="12.5" height="12.5" rx="2"/><rect x="33" y="33" width="12.5" height="12.5" rx="2"/><rect x="48" y="33" width="12.5" height="12.5" rx="2"/><rect x="3" y="48" width="12.5" height="12.5" rx="2"/><rect x="18" y="48" width="12.5" height="12.5" rx="2"/><rect x="33" y="48" width="12.5" height="12.5" rx="2"/><rect x="48" y="48" width="12.5" height="12.5" rx="2"/></g></svg></span><span class="btitle" data-zh="四阶魔方" data-en="4x4 Cube" data-ja="4x4キューブ" data-de="4x4 Würfel" data-fr="Cube 4x4" data-it="Cubo 4x4" data-ko="4x4 큐브" data-zh-tw="四階魔方">四阶魔方</span><span class="bsub" data-zh="降阶法入门" data-en="Reduction beginner method" data-ja="リダクション初心者メソッド" data-de="Reduction Anfängermethode" data-fr="Méthode débutant réduction" data-it="Metodo principianti riduzione" data-ko="리덕션 초보 메소드" data-zh-tw="降階法入門">降阶法入门</span></a>
+<a class="bcard" href="#beginner" data-embed="clock" style="background:linear-gradient(135deg,#7c3aed,#c026d3)"><span class="iconbox"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#fff" stroke-width="5"/><path d="M32 32V17M32 32l11 7" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="32" cy="32" r="3.5" fill="#fff"/></svg></span><span class="btitle" data-zh="魔表" data-en="Clock" data-ja="クロック" data-de="Clock" data-fr="Clock" data-it="Clock" data-ko="클락" data-zh-tw="魔表">魔表</span><span class="bsub" data-zh="十字 + 四角，一步步来" data-en="Cross + corners, step by step" data-ja="クロス＋コーナーを一歩ずつ" data-de="Kreuz + Ecken, Schritt für Schritt" data-fr="Croix + coins, pas à pas" data-it="Croce + angoli, passo passo" data-ko="크로스 + 코너, 한 단계씩" data-zh-tw="十字 + 四角，一步步來">十字 + 四角，一步步来</span></a>
+<a class="bcard" href="#beginner" data-embed="sq1" style="background:linear-gradient(135deg,#d97706,#facc15)"><span class="iconbox"><svg viewBox="0 0 64 64"><polygon points="32,4 58,18 58,46 32,60 6,46 6,18" fill="none" stroke="#fff" stroke-width="4"/><path d="M32 4v56M6 18l52 28M58 18L6 46" stroke="#fff" stroke-width="3"/></svg></span><span class="btitle" data-zh="Square-1" data-en="Square-1">Square-1</span><span class="bsub" data-zh="新手教程" data-en="Beginner tutorial" data-ja="初心者チュートリアル" data-de="Anfänger-Tutorial" data-fr="Tutoriel débutant" data-it="Tutorial per principianti" data-ko="초보 튜토리얼" data-zh-tw="新手教學">新手教程</span></a>
+<a class="bcard" href="#beginner" data-embed="skewb" style="background:linear-gradient(135deg,#0891b2,#2dd4bf)"><span class="iconbox"><svg viewBox="0 0 64 64"><rect x="9" y="9" width="46" height="46" rx="6" fill="none" stroke="#fff" stroke-width="4"/><path d="M9 9l46 46M55 9L9 55" stroke="#fff" stroke-width="3"/><rect x="24" y="24" width="16" height="16" fill="#fff" transform="rotate(45 32 32)"/></svg></span><span class="btitle" data-zh="斜转魔方" data-en="Skewb" data-ja="スキューブ" data-de="Skewb" data-fr="Skewb" data-it="Skewb" data-ko="스큐브" data-zh-tw="斜轉魔方">斜转魔方</span><span class="bsub" data-zh="Sarah 新手法" data-en="Sarah beginner method" data-ja="Sarah初心者メソッド" data-de="Sarah Anfängermethode" data-fr="Méthode débutant Sarah" data-it="Metodo principianti Sarah" data-ko="Sarah 초보 메소드" data-zh-tw="Sarah 新手法">Sarah 新手法</span></a>
+<a class="bcard" href="#beginner" data-embed="pyra" style="background:linear-gradient(135deg,#65a30d,#a3e635)"><span class="iconbox"><svg viewBox="0 0 64 64"><polygon points="32,6 59,55 5,55" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M32 6L19 55M32 6l13 49M13 39h38" stroke="#fff" stroke-width="3"/></svg></span><span class="btitle" data-zh="金字塔魔方" data-en="Pyraminx" data-ja="ピラミンクス" data-de="Pyraminx" data-fr="Pyraminx" data-it="Pyraminx" data-ko="피라밍크스" data-zh-tw="金字塔魔方">金字塔魔方</span><span class="bsub" data-zh="角先法入门" data-en="Corner-first beginner" data-ja="コーナーファースト初心者" data-de="Corner-First für Anfänger" data-fr="Corner-first débutant" data-it="Corner-first per principianti" data-ko="코너 퍼스트 초보" data-zh-tw="角先法入門">角先法入门</span></a>
+<a class="bcard" href="#beginner" data-embed="fto" style="background:linear-gradient(135deg,#db2777,#fb7185)"><span class="iconbox"><svg viewBox="0 0 64 64"><polygon points="32,4 60,32 32,60 4,32" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M32 4v56M4 32h56" stroke="#fff" stroke-width="3"/></svg></span><span class="btitle" data-zh="面转八面体" data-en="FTO">面转八面体</span><span class="bsub" data-zh="Bencisco 新手教程" data-en="Bencisco beginner tutorial" data-ja="Bencisco初心者チュートリアル" data-de="Bencisco Anfänger-Tutorial" data-fr="Tutoriel débutant Bencisco" data-it="Tutorial principianti Bencisco" data-ko="Bencisco 초보 튜토리얼" data-zh-tw="Bencisco 新手教學">Bencisco 新手教程</span></a>
+    </div>
+    <a class="homebtn homebtn-bottom" href="#home"><span class="homebtn-icon" aria-hidden="true">⌂</span><span data-zh="回到主页" data-en="Back to Home" data-ja="ホームに戻る" data-de="Zur Startseite" data-fr="Retour à l&#x27;accueil" data-it="Torna alla home" data-ko="홈으로 돌아가기" data-zh-tw="回到主頁">回到主页</span></a>
   </div>
 
-  <div class="cspq-h2">Hints</div>
-  <div class="cspq-seg" id="cspq-hint-seg">
-    <button data-v="name" class="on">Diagram + shape name</button><button data-v="noname">Diagram only</button>
+  <!-- ADVANCED -->
+  <div class="view" id="view-advanced" hidden>
+    <div class="backrow"><a class="homebtn" href="#home"><span class="homebtn-icon" aria-hidden="true">⌂</span><span data-zh="回到主页" data-en="Back to Home" data-ja="ホームに戻る" data-de="Zur Startseite" data-fr="Retour à l&#x27;accueil" data-it="Torna alla home" data-ko="홈으로 돌아가기" data-zh-tw="回到主頁">回到主页</span></a>
+      <h1 class="viewtitle" data-zh="魔方进阶教程" data-en="Advanced Tutorials" data-ja="上級チュートリアル" data-de="Fortgeschrittenen-Tutorials" data-fr="Tutoriels avancés" data-it="Tutorial avanzati" data-ko="고급 튜토리얼" data-zh-tw="魔方進階教學">魔方进阶教程</h1>
+      <p class="viewsub" data-zh="已经会还原了？学更快的方法" data-en="Can already solve it? Get faster" data-ja="もう解ける？もっと速く" data-de="Du kannst ihn schon lösen? Werde schneller" data-fr="Vous savez déjà le résoudre ? Allez plus vite" data-it="Sai già risolverlo? Diventa più veloce" data-ko="이미 풀 수 있나요? 더 빠르게" data-zh-tw="已經會還原了？學更快的方法">已经会还原了？学更快的方法</p></div>
+<section class="asec"><h2 data-zh="三阶进阶" data-en="3x3 Advanced" data-ja="3x3上級" data-de="3x3 Fortgeschritten" data-fr="3x3 avancé" data-it="3x3 avanzato" data-ko="3x3 고급" data-zh-tw="三階進階">三阶进阶</h2><div class="chips"><a class="chip" href="/3x3x3/cfop_basics" data-url="/3x3x3/cfop_basics" data-zh="CFOP 基础" data-en="CFOP Basics" data-ja="CFOP基礎" data-de="CFOP Grundlagen" data-fr="Bases CFOP" data-it="Basi CFOP" data-ko="CFOP 기초" data-zh-tw="CFOP 基礎">CFOP 基础</a><a class="chip" href="/3x3x3/2look" data-url="/3x3x3/2look" data-zh="2-Look 公式速查" data-en="2-Look Cheat Sheet" data-ja="2-Look早見表" data-de="2-Look Spickzettel" data-fr="Aide-mémoire 2-Look" data-it="Cheat sheet 2-Look" data-ko="2-Look 치트시트" data-zh-tw="2-Look 公式速查">2-Look 公式速查</a><a class="chip" href="/3x3x3/cross" data-url="/3x3x3/cross" data-zh="Cross" data-en="Cross">Cross</a><a class="chip" href="/3x3x3/f2l" data-url="/3x3x3/f2l" data-zh="F2L 公式" data-en="F2L Algorithms" data-ja="F2L手順" data-de="F2L Algorithmen" data-fr="Algorithmes F2L" data-it="Algoritmi F2L" data-ko="F2L 공식" data-zh-tw="F2L 公式">F2L 公式</a><a class="chip" href="/3x3x3/oll" data-url="/3x3x3/oll" data-zh="OLL 公式" data-en="OLL Algorithms" data-ja="OLL手順" data-de="OLL Algorithmen" data-fr="Algorithmes OLL" data-it="Algoritmi OLL" data-ko="OLL 공식" data-zh-tw="OLL 公式">OLL 公式</a><a class="chip" href="/3x3x3/pll" data-url="/3x3x3/pll" data-zh="PLL 公式" data-en="PLL Algorithms" data-ja="PLL手順" data-de="PLL Algorithmen" data-fr="Algorithmes PLL" data-it="Algoritmi PLL" data-ko="PLL 공식" data-zh-tw="PLL 公式">PLL 公式</a><a class="chip" href="/3x3x3/coll" data-url="/3x3x3/coll" data-zh="COLL" data-en="COLL">COLL</a><a class="chip" href="/3x3x3/vhls" data-url="/3x3x3/vhls" data-zh="VHLS" data-en="VHLS">VHLS</a><a class="chip" href="/3x3x3/roux" data-url="/3x3x3/roux" data-zh="Roux" data-en="Roux">Roux</a><a class="chip" href="/3x3x3/oh_cmll" data-url="/3x3x3/oh_cmll" data-zh="单手 CMLL" data-en="OH CMLL" data-ja="片手CMLL" data-de="OH CMLL" data-fr="CMLL une main" data-it="OH CMLL" data-ko="한손 CMLL" data-zh-tw="單手 CMLL">单手 CMLL</a><a class="chip" href="/3x3x3/roadmap" data-url="/3x3x3/roadmap" data-zh="进阶路线图" data-en="Roadmap" data-ja="ロードマップ" data-de="Roadmap" data-fr="Feuille de route" data-it="Roadmap" data-ko="로드맵" data-zh-tw="進階路線圖">进阶路线图</a><a class="chip" href="/progression/" data-url="/progression/" data-zh="进阶建议" data-en="Progression Advisor" data-ja="上達アドバイザー" data-de="Fortschritts-Berater" data-fr="Conseiller de progression" data-it="Consigliere di progressione" data-ko="실력 향상 조언" data-zh-tw="進階建議">进阶建议</a></div></section>
+<section class="asec"><h2 data-zh="二阶 / 高阶" data-en="2x2 / Big Cubes" data-ja="2x2 / ビッグキューブ" data-de="2x2 / Big Cubes" data-fr="2x2 / gros cubes" data-it="2x2 / cubi grandi" data-ko="2x2 / 빅 큐브" data-zh-tw="二階 / 高階">二阶 / 高阶</h2><div class="chips"><a class="chip" href="/2x2x2/eg_intro" data-url="/2x2x2/eg_intro" data-zh="EG 入门" data-en="EG Introduction" data-ja="EG入門" data-de="EG Einführung" data-fr="Introduction EG" data-it="Introduzione EG" data-ko="EG 입문" data-zh-tw="EG 入門">EG 入门</a><a class="chip" href="/2x2x2/eg_alg" data-url="/2x2x2/eg_alg" data-zh="EG 公式" data-en="EG Algorithms" data-ja="EG手順" data-de="EG Algorithmen" data-fr="Algorithmes EG" data-it="Algoritmi EG" data-ko="EG 공식" data-zh-tw="EG 公式">EG 公式</a><a class="chip" href="/2x2x2/eg_trainer" data-url="/2x2x2/eg_trainer" data-zh="EG 训练器" data-en="EG Trainer" data-ja="EGトレーナー" data-de="EG Trainer" data-fr="Entraîneur EG" data-it="Trainer EG" data-ko="EG 트레이너" data-zh-tw="EG 訓練器">EG 训练器</a><a class="chip" href="/big_cube/yau" data-url="/big_cube/yau" data-zh="Yau 法" data-en="Yau Method" data-ja="Yauメソッド" data-de="Yau Methode" data-fr="Méthode Yau" data-it="Metodo Yau" data-ko="Yau 메소드" data-zh-tw="Yau 法">Yau 法</a><a class="chip" href="/big_cube/l2c_6x6" data-url="/big_cube/l2c_6x6" data-zh="六阶 L2C" data-en="6x6 L2C">六阶 L2C</a></div></section>
+<section class="asec"><h2 data-zh="Square-1 / FTO / 魔表" data-en="Square-1 / FTO / Clock" data-ja="スクエア1 / FTO / クロック" data-de="Square-1 / FTO / Clock" data-fr="Square-1 / FTO / Clock" data-it="Square-1 / FTO / Clock" data-ko="Square-1 / FTO / 클락" data-zh-tw="Square-1 / FTO / 魔表">Square-1 / FTO / 魔表</h2><div class="chips"><a class="chip" href="/sq1/csp" data-url="/sq1/csp" data-zh="CSP" data-en="CSP">CSP</a><a class="chip" href="/sq1/ep" data-url="/sq1/ep" data-zh="EP 公式" data-en="EP Algorithms" data-ja="EP手順" data-de="EP Algorithmen" data-fr="Algorithmes EP" data-it="Algoritmi EP" data-ko="EP 공식" data-zh-tw="EP 公式">EP 公式</a><a class="chip" href="/sq1/obl" data-url="/sq1/obl" data-zh="OBL 公式" data-en="OBL Algorithms" data-ja="OBL手順" data-de="OBL Algorithmen" data-fr="Algorithmes OBL" data-it="Algoritmi OBL" data-ko="OBL 공식" data-zh-tw="OBL 公式">OBL 公式</a><a class="chip" href="/fto/algorithms" data-url="/fto/algorithms" data-zh="FTO 公式集" data-en="FTO Algorithms" data-ja="FTO手順集" data-de="FTO Algorithmen" data-fr="Algorithmes FTO" data-it="Algoritmi FTO" data-ko="FTO 공식집" data-zh-tw="FTO 公式集">FTO 公式集</a><a class="chip" href="/fto/notation" data-url="/fto/notation" data-zh="FTO 记号" data-en="FTO Notation" data-ja="FTO表記法" data-de="FTO Notation" data-fr="Notation FTO" data-it="Notazione FTO" data-ko="FTO 표기법" data-zh-tw="FTO 記號">FTO 记号</a><a class="chip" href="/clock/7simul_intro" data-url="/clock/7simul_intro" data-zh="Clock 7-Simul" data-en="Clock 7-Simul">Clock 7-Simul</a></div></section>
+<section class="asec"><h2 data-zh="盲拧 / 最少步" data-en="Blindfolded / FMC" data-ja="目隠し / FMC" data-de="Blindfolded / FMC" data-fr="Blindfolded / FMC" data-it="Blindfolded / FMC" data-ko="블라인드 / FMC" data-zh-tw="盲擰 / 最少步">盲拧 / 最少步</h2><div class="chips"><a class="chip" href="/3bld/progression.html" data-url="/3bld/progression.html" data-zh="三盲进阶" data-en="3BLD Progression" data-ja="3BLD上達" data-de="3BLD Fortschritt" data-fr="Progression 3BLD" data-it="Progressione 3BLD" data-ko="3BLD 실력 향상" data-zh-tw="三盲進階">三盲进阶</a><a class="chip" href="/3bld/memo" data-url="/3bld/memo" data-zh="三盲记忆" data-en="3BLD Memorization" data-ja="3BLD記憶" data-de="3BLD Memorieren" data-fr="Mémorisation 3BLD" data-it="Memorizzazione 3BLD" data-ko="3BLD 암기" data-zh-tw="三盲記憶">三盲记忆</a><a class="chip" href="/3bld/m2op" data-url="/3bld/m2op" data-zh="M2 / Old Pochmann" data-en="M2 / Old Pochmann">M2 / Old Pochmann</a><a class="chip" href="/fmc/theory" data-url="/fmc/theory" data-zh="FMC 理论" data-en="FMC Theory" data-ja="FMC理論" data-de="FMC Theorie" data-fr="Théorie FMC" data-it="Teoria FMC" data-ko="FMC 이론" data-zh-tw="FMC 理論">FMC 理论</a><a class="chip" href="/fmc/dr" data-url="/fmc/dr" data-zh="DR 指南" data-en="DR Guide" data-ja="DRガイド" data-de="DR Guide" data-fr="Guide DR" data-it="Guida DR" data-ko="DR 가이드" data-zh-tw="DR 指南">DR 指南</a><a class="chip" href="/fmc/dr_htr_trainer" data-url="/fmc/dr_htr_trainer" data-zh="DR 训练器" data-en="DR Trainer" data-ja="DRトレーナー" data-de="DR Trainer" data-fr="Entraîneur DR" data-it="Trainer DR" data-ko="DR 트레이너" data-zh-tw="DR 訓練器">DR 训练器</a></div></section>
+<section class="asec"><h2 data-zh="训练器" data-en="Trainers" data-ja="トレーナー" data-de="Trainer" data-fr="Entraîneurs" data-it="Trainer" data-ko="트레이너" data-zh-tw="訓練器">训练器</h2><div class="chips"><a class="chip" href="/trainers/" data-url="/trainers/" data-zh="全部训练器" data-en="All Trainers" data-ja="全トレーナー" data-de="Alle Trainer" data-fr="Tous les entraîneurs" data-it="Tutti i trainer" data-ko="모든 트레이너" data-zh-tw="全部訓練器">全部训练器</a><a class="chip" href="/trainers/csp-trainer/" data-url="/trainers/csp-trainer/" data-zh="CSP 训练器" data-en="CSP Trainer" data-ja="CSPトレーナー" data-de="CSP Trainer" data-fr="Entraîneur CSP" data-it="Trainer CSP" data-ko="CSP 트레이너" data-zh-tw="CSP 訓練器">CSP 训练器</a><a class="chip" href="/trainers/tcp-trainer/" data-url="/trainers/tcp-trainer/" data-zh="FTO TCP 训练器" data-en="FTO TCP Trainer" data-ja="FTO TCPトレーナー" data-de="FTO TCP Trainer" data-fr="Entraîneur FTO TCP" data-it="Trainer FTO TCP" data-ko="FTO TCP 트레이너" data-zh-tw="FTO TCP 訓練器">FTO TCP 训练器</a><a class="chip" href="/fto/1l3t-x-trainer/" data-url="/fto/1l3t-x-trainer/" data-zh="FTO 1L3T X" data-en="FTO 1L3T X">FTO 1L3T X</a></div></section>
+    <a class="homebtn homebtn-bottom" href="#home"><span class="homebtn-icon" aria-hidden="true">⌂</span><span data-zh="回到主页" data-en="Back to Home" data-ja="ホームに戻る" data-de="Zur Startseite" data-fr="Retour à l&#x27;accueil" data-it="Torna alla home" data-ko="홈으로 돌아가기" data-zh-tw="回到主頁">回到主页</span></a>
   </div>
-  <div class="cspq-seg" id="cspq-num-seg" style="margin-top:10px">
-    <button data-v="off" class="on">No count labels</button><button data-v="on">Label corners 1–8 / edges 1–8</button>
-  </div>
-
-  <button class="cspq-bigbtn" id="cspq-start-btn">Start round</button>
-  <div class="cspq-lifetime" id="cspq-lifetime"></div>
-</div>
-
-<div id="cspq-quiz" style="display:none">
-  <div class="cspq-topbar">
-    <button class="cspq-quit" id="cspq-quit" aria-label="Quit round">✕</button>
-    <div class="cspq-progress"><i id="cspq-progress-fill"></i></div>
-    <div class="cspq-stat"><span class="cspq-flame">🔥</span> <span id="cspq-streak">0</span></div>
-    <div class="cspq-stat" id="cspq-clock">0.0s</div>
-  </div>
-  <p class="cspq-prompt">Count the six counts: <span class="cspq-shape-tag" id="cspq-shape-tag"></span> — Even or Odd?</p>
-  <div class="cspq-scramble" id="cspq-scramble"></div>
-  <p class="cspq-align" id="cspq-align"></p>
-  <div class="cspq-diagram" id="cspq-diagram"></div>
-  <div class="cspq-legend">Yellow/white = face colour · outer band = side colour · large point = corner · small piece = edge</div>
-  <div class="cspq-answers">
-    <button class="cspq-answer" id="cspq-ans-even">Even</button>
-    <button class="cspq-answer" id="cspq-ans-odd">Odd</button>
-  </div>
-  <div class="cspq-reveal" id="cspq-reveal" style="display:none"></div>
-</div>
-
-<div id="cspq-victory" class="cspq-victory" style="display:none">
-  <div class="cspq-trophy">🏆</div>
-  <h2>Round complete!</h2>
-  <p class="cspq-vsub" id="cspq-vsub"></p>
-  <div class="cspq-vstats">
-    <div class="cspq-vstat"><div class="cspq-vnum" id="cspq-v-xp">0</div><div class="cspq-vlab">XP</div></div>
-    <div class="cspq-vstat"><div class="cspq-vnum" id="cspq-v-acc">0%</div><div class="cspq-vlab">Accuracy</div></div>
-    <div class="cspq-vstat"><div class="cspq-vnum" id="cspq-v-avg">0s</div><div class="cspq-vlab">Average time</div></div>
-    <div class="cspq-vstat"><div class="cspq-vnum" id="cspq-v-streak">0</div><div class="cspq-vlab">Best streak</div></div>
-  </div>
-  <button class="cspq-bigbtn" id="cspq-again">Play again</button>
-  <button class="cspq-ghostbtn" id="cspq-change">Change families / settings</button>
-</div>
-
-<div class="cspq-feedback" id="cspq-feedback">
-  <div class="cspq-inner">
-    <div class="cspq-icon" id="cspq-fb-icon">✓</div>
-    <div class="cspq-msg" id="cspq-fb-msg"></div>
-    <button class="cspq-next" id="cspq-next">Continue</button>
-  </div>
-</div>
-</section>
-<div id="pad">
-<div id="scramble">Loading scramble\u2026</div><div id="note" data-i18n="note">Random-state scramble</div>
-<div id="time">0.000</div><div id="hint" data-i18n="hint">Press to start the 15s inspection; press again and release to start (tap or hold); press to stop</div>
-</div>
-<div class="cards"><div class="card" id="net"></div>
-<div class="card"><div class="stats">
-<div><span>AO5</span><b id="ao5">–</b></div><div><span>AO12</span><b id="ao12">–</b></div>
-<div><span>AO100</span><b id="ao100">–</b></div><div><span>MEAN</span><b id="mean">–</b></div>
-</div></div></div>
-<div id="list"></div>
-<div id="undoToast" role="status"><span id="undoMsg"></span><button id="undoBtn">Undo</button></div>
-
-<div class="bar">
-<button id="plus2">+2</button><button id="dnf">DNF</button>
-<button id="del" data-i18n="del">Delete last</button><button id="newScr" data-i18n="newScr">New scramble</button><button id="clear" data-i18n="clear">Clear</button>
-</div>
-
-
-<section class="beginner" aria-label="Beginner tutorials"><h2 data-i18n="beg_h">New to cubing? Start here</h2><div class="beginner-cards"><a class="beginner-card" href="/3x3x3/beginner" onclick="if(window.cpTrack)cpTrack('beginner_tutorial_start',{tutorial:'3x3_beginner',source:'timer_home'})"><span class="beginner-badge" aria-hidden="true">3×3</span><span class="beginner-txt"><b data-i18n="beg_333_t">Learn the 3x3</b><span data-i18n="beg_333_d">Solve your first cube, step by step.</span></span><span class="beginner-arrow" aria-hidden="true">›</span></a><a class="beginner-card" href="/2x2x2/beginner" onclick="if(window.cpTrack)cpTrack('beginner_tutorial_start',{tutorial:'2x2_beginner',source:'timer_home'})"><span class="beginner-badge" aria-hidden="true">2×2</span><span class="beginner-txt"><b data-i18n="beg_222_t">Learn the 2x2</b><span data-i18n="beg_222_d">The easiest cube to start with.</span></span><span class="beginner-arrow" aria-hidden="true">›</span></a><a class="beginner-card" href="/3x3x3/2look" onclick="if(window.cpTrack)cpTrack('beginner_tutorial_start',{tutorial:'2look_cheatsheet',source:'timer_home'})"><span class="beginner-badge" aria-hidden="true">≡</span><span class="beginner-txt"><b data-i18n="beg_2look_t">2-Look OLL & PLL cheat sheet</b><span data-i18n="beg_2look_d">The essential last-layer algorithms on one page.</span></span><span class="beginner-arrow" aria-hidden="true">›</span></a></div></section>
-<details class="seo"><summary data-i18n="about">About this cube timer</summary><div data-lang-block="en"><h2>Online Rubik's Cube Timer</h2><p>This free online cube timer is built for everyday speedcubing practice. Pick 3x3, 2x2, Square-1 or FTO, read the scramble, and check your setup against the cube net diagram before you start.</p><p>Every attempt follows competition flow: a fixed 15-second inspection countdown, then press again and release to start, tap or hold. Starting after 15 seconds adds a +2 penalty and after 17 seconds is a DNF, just like a WCA event. Your session is saved in your browser with Ao5, Ao12, Ao100 and mean averages, no sign-up needed.</p></div></details>
 </main>
+<footer><a href="/contact/" data-zh="联系我" data-en="Contact" data-ja="連絡先" data-de="Kontakt" data-fr="Contact" data-it="Contatti" data-ko="연락처" data-zh-tw="聯絡我">联系我</a>
+<a href="/privacy.html" data-zh="隐私" data-en="Privacy" data-ja="プライバシー" data-de="Datenschutz" data-fr="Confidentialité" data-it="Privacy" data-ko="개인정보" data-zh-tw="隱私">隐私</a></footer>
+
+<div id="cp-overlay" hidden role="dialog" aria-modal="true">
+  <div class="bar"><b id="cp-overlay-title"></b>
+  <span class="barbtns"><button type="button" id="cp-home">⌂ <span data-zh="主页" data-en="Home" data-ja="ホーム" data-de="Startseite" data-fr="Accueil" data-it="Home" data-ko="홈" data-zh-tw="主頁">主页</span></button>
+  <button type="button" id="cp-start">⏱ <span data-zh="开始计时" data-en="Start timer" data-ja="タイマー開始" data-de="Timer starten" data-fr="Lancer le chrono" data-it="Avvia timer" data-ko="타이머 시작" data-zh-tw="開始計時">开始计时</span></button>
+  <button type="button" id="cp-close" aria-label="Close">✕</button></span></div>
+  <iframe id="cp-frame" title="Beginner tutorial"></iframe>
 </div>
-
-<script>
-"use strict";
-/* Site-wide language toggle. Stored preference wins; otherwise the
-   existing LANG_JS timezone/browser guessing is kept (user decision
-   2026-12-22: 保留时区猜测). Same localStorage key as LANG_JS. */
-const LANG_KEY = "cubingpro-lang";
-const LANG_NAMES = {en:"English","zh-cn":"简体中文","zh-tw":"繁體中文",ja:"日本語",
-  de:"Deutsch",fr:"Français",it:"Italiano",ko:"한국어"};
-const HTML_LANG = {en:"en","zh-cn":"zh-CN","zh-tw":"zh-TW",ja:"ja",de:"de",fr:"fr",it:"it",ko:"ko"};
-const STR = {
- en:{note:"Random-state scramble",
-  beg_h:"New to cubing? Start here",beg_333_t:"Learn the 3x3",beg_333_d:"Solve your first cube, step by step.",beg_222_t:"Learn the 2x2",beg_222_d:"The easiest cube to start with.",beg_quiz_t:"Quiz tutorials",beg_quiz_d:"Learn by doing, one level at a time.",beg_2look_t:"2-Look OLL & PLL cheat sheet",beg_2look_d:"The essential last-layer algorithms on one page.",
-  h1:"Cube Timer",about:"About this cube timer",
-  hint:"Hold screen or space, release when green to start; press again to stop",del:"Delete last",newScr:"New scramble",clear:"Clear",
-  clearConfirm:"Clear all {ev} solves in this session?",
-  nav_progression:"Progression Advisor",nav_quiz:"Quiz Tutorials",nav_quiz_hub:"Quiz Hub (195 levels)",
-  nav_clock_beginner:"Clock Beginner Quiz",nav_333_beginner:"3x3 Beginner Quiz",
-  nav_222_beginner:"2x2 Beginner Quiz",nav_cfop:"3x3 CFOP Quiz",nav_7simul:"Clock 7-Simul Quiz",
-  nav_fmc:"FMC Quiz",nav_turtle:"Turtle Soup Puzzles"},
- "zh-cn":{note:"随机状态打乱",
-  beg_h:"新手从这里开始",beg_333_t:"学三阶",beg_333_d:"一步一步，第一次还原三阶魔方。",beg_222_t:"学二阶",beg_222_d:"最好上手的一款魔方。",beg_quiz_t:"闯关教程",beg_quiz_d:"一关一关练，边做边学。",beg_2look_t:"2-look OLL/PLL 速查",beg_2look_d:"最后一层必备公式，一页查完。",
-  h1:"魔方计时器",about:"关于这个魔方计时器",
-  hint:"按一下开始15秒观察；再按一下松开就开始计时（点按或按住都行）；按一下停",del:"删上一把",newScr:"新打乱",clear:"清空",
-  clearConfirm:"清空 {ev} 本次记录？",
-  nav_progression:"进步顾问",nav_quiz:"闯关教程",nav_quiz_hub:"闯关教程总览（195关）",
-  nav_clock_beginner:"Clock 新手闯关",nav_333_beginner:"三阶新手闯关",
-  nav_222_beginner:"二阶新手闯关",nav_cfop:"三阶 CFOP 闯关",nav_7simul:"Clock 7-Simul 闯关",
-  nav_fmc:"FMC 闯关",nav_turtle:"海龟汤题库"},
- "zh-tw":{note:"隨機狀態打亂",
-  beg_h:"新手從這裡開始",beg_333_t:"學三階",beg_333_d:"一步一步，第一次還原三階魔方。",beg_222_t:"學二階",beg_222_d:"最好上手的一款魔方。",beg_quiz_t:"闖關教程",beg_quiz_d:"一關一關練，邊做邊學。",beg_2look_t:"2-look OLL/PLL 速查",beg_2look_d:"最後一層必備公式，一頁查完。",
-  h1:"魔方計時器",about:"關於這個魔方計時器",
-  hint:"按一下開始15秒觀察；再按一下放開就開始計時（點按或按住都行）；按一下停止",del:"刪除上一把",newScr:"新打亂",clear:"清空",
-  clearConfirm:"清空 {ev} 本次紀錄？",
-  nav_progression:"進步顧問",nav_quiz:"闖關教程",nav_quiz_hub:"闖關教程總覽（195關）",
-  nav_clock_beginner:"Clock 新手闖關",nav_333_beginner:"三階新手闖關",
-  nav_222_beginner:"二階新手闖關",nav_cfop:"三階 CFOP 闖關",nav_7simul:"Clock 7-Simul 闖關",
-  nav_fmc:"FMC 闖關",nav_turtle:"海龜湯題庫"},
- ja:{note:"ランダムステート・スクランブル",
-  beg_h:"初心者はここから",beg_333_t:"3x3を学ぶ",beg_333_d:"ステップごとに初めてのキューブを解く。",beg_222_t:"2x2を学ぶ",beg_222_d:"一番始めやすいキューブ。",beg_quiz_t:"クイズチュートリアル",beg_quiz_d:"一レベルずつ、やりながら学ぶ。",beg_2look_t:"2-Look OLL & PLL 早見表",beg_2look_d:"最終層の必須手順を1ページに。",
-  h1:"キューブタイマー",about:"このキューブタイマーについて",
-  hint:"押して15秒インスペクション開始。もう一度押して離すと計測開始（タップでも長押しでも可）、押して停止",del:"直前を削除",newScr:"新しいスクランブル",clear:"クリア",
-  clearConfirm:"{ev} の記録をすべて消去しますか？",
-  nav_progression:"上達アドバイザー",nav_quiz:"クイズチュートリアル",nav_quiz_hub:"クイズ一覧（195レベル）",
-  nav_clock_beginner:"クロック入門クイズ",nav_333_beginner:"3x3入門クイズ",
-  nav_222_beginner:"2x2入門クイズ",nav_cfop:"3x3 CFOPクイズ",nav_7simul:"クロック 7-Simulクイズ",
-  nav_fmc:"FMCクイズ",nav_turtle:"ウミガメのスープ"},
- de:{note:"Scramble mit zufälligem Zustand",
-  beg_h:"Neu beim Cubing? Hier starten",beg_333_t:"3x3 lernen",beg_333_d:"Löse deinen ersten Cube, Schritt für Schritt.",beg_222_t:"2x2 lernen",beg_222_d:"Der einfachste Cube zum Einstieg.",beg_quiz_t:"Quiz-Tutorials",beg_quiz_d:"Lernen durch Machen, ein Level nach dem anderen.",beg_2look_t:"2-Look OLL & PLL Spickzettel",beg_2look_d:"Die wichtigsten Algorithmen der letzten Ebene auf einer Seite.",
-  h1:"Cube-Timer",about:"Über diesen Cube-Timer",
-  hint:"Drücken für 15s Inspektion; erneut drücken und loslassen zum Starten (Tippen oder Halten); drücken zum Stoppen",del:"Letzte löschen",newScr:"Neuer Scramble",clear:"Leeren",
-  clearConfirm:"Alle {ev}-Zeiten dieser Session löschen?",
-  nav_progression:"Fortschritts-Berater",nav_quiz:"Quiz-Tutorials",nav_quiz_hub:"Quiz-Übersicht (195 Level)",
-  nav_clock_beginner:"Clock Anfänger-Quiz",nav_333_beginner:"3x3 Anfänger-Quiz",
-  nav_222_beginner:"2x2 Anfänger-Quiz",nav_cfop:"3x3 CFOP-Quiz",nav_7simul:"Clock 7-Simul-Quiz",
-  nav_fmc:"FMC-Quiz",nav_turtle:"Turtle-Soup-Rätsel"},
- fr:{note:"Mélange à état aléatoire",
-  beg_h:"Débutant ? Commencez ici",beg_333_t:"Apprendre le 3x3",beg_333_d:"Résolvez votre premier cube, étape par étape.",beg_222_t:"Apprendre le 2x2",beg_222_d:"Le cube le plus facile pour débuter.",beg_quiz_t:"Tutoriels quiz",beg_quiz_d:"Apprenez en pratiquant, un niveau à la fois.",beg_2look_t:"Aide-mémoire 2-Look OLL & PLL",beg_2look_d:"Les algorithmes essentiels de la dernière couche sur une page.",
-  h1:"Chronomètre de cube",about:"À propos de ce chronomètre",
-  hint:"Appuyez pour l'inspection de 15s ; appuyez à nouveau et relâchez pour démarrer (toucher ou maintenir) ; appuyez pour arrêter",del:"Supprimer le dernier",newScr:"Nouveau mélange",clear:"Effacer",
-  clearConfirm:"Effacer tous les temps {ev} de cette session ?",
-  nav_progression:"Conseiller de progression",nav_quiz:"Tutoriels quiz",nav_quiz_hub:"Tous les quiz (195 niveaux)",
-  nav_clock_beginner:"Quiz Clock débutant",nav_333_beginner:"Quiz 3x3 débutant",
-  nav_222_beginner:"Quiz 2x2 débutant",nav_cfop:"Quiz 3x3 CFOP",nav_7simul:"Quiz Clock 7-Simul",
-  nav_fmc:"Quiz FMC",nav_turtle:"Énigmes Turtle Soup"},
- it:{note:"Scramble a stato casuale",
-  beg_h:"Nuovo al cubo? Inizia qui",beg_333_t:"Impara il 3x3",beg_333_d:"Risolvi il tuo primo cubo, passo dopo passo.",beg_222_t:"Impara il 2x2",beg_222_d:"Il cubo più facile per iniziare.",beg_quiz_t:"Tutorial quiz",beg_quiz_d:"Impara facendo, un livello alla volta.",beg_2look_t:"Cheat sheet 2-Look OLL & PLL",beg_2look_d:"Gli algoritmi essenziali dell'ultimo strato in una pagina.",
-  h1:"Timer per cubo",about:"Informazioni su questo timer",
-  hint:"Premi per l'ispezione di 15s; premi di nuovo e rilascia per partire (tocco o pressione lunga); premi per fermare",del:"Elimina ultimo",newScr:"Nuovo scramble",clear:"Cancella",
-  clearConfirm:"Cancellare tutti i tempi {ev} di questa sessione?",
-  nav_progression:"Consulente di progressione",nav_quiz:"Tutorial quiz",nav_quiz_hub:"Tutti i quiz (195 livelli)",
-  nav_clock_beginner:"Quiz Clock principianti",nav_333_beginner:"Quiz 3x3 principianti",
-  nav_222_beginner:"Quiz 2x2 principianti",nav_cfop:"Quiz 3x3 CFOP",nav_7simul:"Quiz Clock 7-Simul",
-  nav_fmc:"Quiz FMC",nav_turtle:"Indovinelli Turtle Soup"},
- ko:{note:"랜덤 상태 스크램블",
-  beg_h:"큐빙이 처음이라면 여기서 시작",beg_333_t:"3x3 배우기",beg_333_d:"단계별로 첫 큐브를 맞춰보세요.",beg_222_t:"2x2 배우기",beg_222_d:"가장 시작하기 쉬운 큐브.",beg_quiz_t:"퀴즈 튜토리얼",beg_quiz_d:"한 단계씩 직접 하면서 배우세요.",beg_2look_t:"2-Look OLL & PLL 치트시트",beg_2look_d:"마지막 층 필수 알고리즘을 한 페이지에.",
-  h1:"큐브 타이머",about:"이 큐브 타이머 소개",
-  hint:"눌러서 15초 인스펙션 시작; 다시 눌렀다 놓으면 시작(탭/길게 누르기 가능); 눌러서 정지",del:"마지막 삭제",newScr:"새 스크램블",clear:"지우기",
-  clearConfirm:"{ev} 기록을 모두 지울까요?",
-  nav_progression:"실력 향상 조언",nav_quiz:"퀴즈 튜토리얼",nav_quiz_hub:"퀴즈 허브 (195단계)",
-  nav_clock_beginner:"Clock 초보 퀴즈",nav_333_beginner:"3x3 초보 퀴즈",
-  nav_222_beginner:"2x2 초보 퀴즈",nav_cfop:"3x3 CFOP 퀴즈",nav_7simul:"Clock 7-Simul 퀴즈",
-  nav_fmc:"FMC 퀴즈",nav_turtle:"바다거북 수프 퍼즐"}
-};
-let T = STR.en, curLang = "en";
-function applyLang(l) {
-  if (!LANG_NAMES[l]) l = "en";
-  curLang = l; T = STR[l] || STR.en;
-  try { localStorage.setItem(LANG_KEY, l); } catch (e) {}
-  document.documentElement.lang = HTML_LANG[l];
-  var lc=document.getElementById("lang-cur"); if(lc) lc.textContent = LANG_NAMES[l];
-  document.querySelectorAll("[data-i18n]").forEach(el => {
-    const v = T[el.getAttribute("data-i18n")];
-    if (v) el.textContent = v;
-  });
-  document.querySelectorAll("[data-lang-block]").forEach(el => {
-    el.style.display = el.getAttribute("data-lang-block") === (STR[l] ? l : "en") ? "" : "none";
-  });
-  document.querySelectorAll("#lang-menu button").forEach(b => {
-    const on = b.getAttribute("data-lang") === l;
-    b.classList.toggle("active", on);
-    b.setAttribute("aria-selected", on ? "true" : "false");
-  });
-}
-function defaultLang() {
-  /* Verbatim logic of the site's existing LANG_JS defaultLang(). */
-  try {
-    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-    if (/Asia\/(Shanghai|Chongqing|Urumqi)/.test(tz)) return "zh-cn";
-    if (/Asia\/(Taipei|Hong_Kong|Macau)/.test(tz)) return "zh-tw";
-    if (tz === "Asia/Seoul") return "ko";
-    if (tz === "Asia/Tokyo") return "ja";
-    if (/Europe\/(Berlin|Vienna|Zurich)/.test(tz)) return "de";
-    if (/Europe\/(Paris|Brussels|Monaco|Luxembourg)/.test(tz)) return "fr";
-    if (/Europe\/(Rome|Vatican|San_Marino)/.test(tz)) return "it";
-  } catch (e) {}
-  try {
-    const nav = (navigator.language || navigator.userLanguage || "").toLowerCase();
-    if (nav.indexOf("ko") === 0) return "ko";
-    if (nav.indexOf("ja") === 0) return "ja";
-    if (nav.indexOf("zh-tw") === 0 || nav.indexOf("zh-hk") === 0 || nav.indexOf("zh-mo") === 0) return "zh-tw";
-    if (nav.indexOf("zh") === 0) return "zh-cn";
-    if (nav.indexOf("de") === 0) return "de";
-    if (nav.indexOf("fr") === 0) return "fr";
-    if (nav.indexOf("it") === 0) return "it";
-  } catch (e) {}
-  const off = new Date().getTimezoneOffset();
-  if (off / 60 === -8) return "zh-cn";
-  if (off / 60 === -9) return "ja";
-  return "en";
-}
-(function initLang() {
-  let saved = null;
-  try { saved = localStorage.getItem(LANG_KEY) || localStorage.getItem('fto_lang') || localStorage.getItem('twolook-lang'); if(saved){saved=saved.toLowerCase().replace('_','-'); if(saved==='zh')saved='zh-cn'; localStorage.setItem(LANG_KEY,saved);} } catch (e) {}
-  applyLang(saved && LANG_NAMES[saved] ? saved : defaultLang());
-  const btn = document.getElementById("lang-btn"), menu = document.getElementById("lang-menu");
-  if (!btn || !menu) return;
-  btn.addEventListener("click", e => {
-    e.stopPropagation();
-    const open = menu.classList.toggle("open");
-    btn.setAttribute("aria-expanded", open ? "true" : "false");
-  });
-  menu.addEventListener("click", e => {
-    const b = e.target.closest("button[data-lang]");
-    if (!b) return;
-    applyLang(b.getAttribute("data-lang"));
-    menu.classList.remove("open");
-    btn.setAttribute("aria-expanded", "false");
-  });
-  document.addEventListener("click", e => {
-    if (!e.target.closest(".lang-wrap")) {
-      menu.classList.remove("open");
-      btn.setAttribute("aria-expanded", "false");
-    }
-  });
-  document.addEventListener("keydown", e => {
-    if (e.key === "Escape") { menu.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); }
-  });
-})();
-if (typeof module !== "undefined") module.exports = { STR, LANG_NAMES, applyLang, defaultLang };
-</script>
-<script>
-"use strict";
-/* Pure timer logic (node-testable). Scrambles are random-MOVE, not
-   random-state — labelled as such on the page (user decision 2026-12-22). */
-const EVENTS = {
-  "333": { label: "3x3", n: 3, len: 21 },
-  "222": { label: "2x2", n: 2, len: 11 },
-  "sq1": { label: "Square-1", n: 0, len: 0 },
-  "fto": { label: "FTO", n: 0, len: 30 }
-};
-function rnd(a) { return a[Math.floor(Math.random() * a.length)]; }
-function sq1Scramble() {
-  // 24-slot model ported from cubingpro-build/sq1_sim.py (jaap FullPosition):
-  // solved slots U 0..11, D 12..23; corners occupy 2 slots, edges 1.
-  // Random (x,y) turns, slice only when twistable, so every scramble is
-  // executable from solved. Random-move, not random-state.
-  let pos = [0,0,8,1,1,9,2,2,10,3,3,11, 12,4,4,13,5,5,14,6,6,15,7,7];
-  const rot = (a, lo, k) => { k = ((k % 12) + 12) % 12;
-    const seg = a.slice(lo, lo + 12);
-    for (let i = 0; i < 12; i++) a[lo + i] = seg[(i - k + 12) % 12]; };
-  const twistable = a => a[0] !== a[11] && a[5] !== a[6] && a[12] !== a[23] && a[17] !== a[18];
-  const out = [];
-  for (let slice = 0; slice < 12; slice++) {
-    let x, y, trial;
-    do {
-      x = Math.floor(Math.random() * 12) - 5;  // -5..6
-      y = Math.floor(Math.random() * 12) - 5;
-      trial = pos.slice(); rot(trial, 0, x); rot(trial, 12, y);
-    } while ((x === 0 && y === 0) || !twistable(trial));
-    pos = trial;
-    for (let i = 6; i < 12; i++) { const c = pos[i]; pos[i] = pos[i + 6]; pos[i + 6] = c; }
-    out.push("(" + x + "," + y + ") /");
-  }
-  let x, y;
-  do { x = Math.floor(Math.random() * 12) - 5; y = Math.floor(Math.random() * 12) - 5; }
-  while (x === 0 && y === 0);
-  out.push("(" + x + "," + y + ")");
-  return out.join(" ");
-}
-function ftoScramble() {
-  // FTO random-MOVE scramble (not random-state), CIF face names:
-  // white U, green F start, same grip as random-state scrambles.
-  // 8 faces, 120-degree turns: prime only, no "2" (two turns = prime).
-  // 30 moves, matching the usual random-state scramble length.
-  // No same face twice in a row; no three moves on one axis in a row
-  // (opposite pairs U-D, F-B, L-Br, R-Bl commute and would cancel).
-  const faces = ["U", "F", "R", "L", "B", "BL", "BR", "D"];
-  const axis = { U:0, D:0, F:1, B:1, L:2, BR:2, R:3, BL:3 };
-  const out = [];
-  let lastFace = "", lastAxis = -1, prevAxis = -1;
-  while (out.length < EVENTS.fto.len) {
-    const f = rnd(faces);
-    if (f === lastFace) continue;
-    if (axis[f] === lastAxis && axis[f] === prevAxis) continue;
-    out.push(f + rnd(["", "'"]));
-    prevAxis = lastAxis; lastAxis = axis[f]; lastFace = f;
-  }
-  return out.join(" ");
-}
-function scramble(ev) {
-  if (ev === "sq1") return sq1Scramble();
-  if (ev === "fto") return ftoScramble();
-  const e = EVENTS[ev], faces = "UDLRFB",
-        axis = { U:0, D:0, L:1, R:1, F:2, B:2 }, out = [];
-  let lastAxis = -1, lastFace = "";
-  while (out.length < e.len) {
-    const f = rnd(faces);
-    if (f === lastFace) continue;
-    // avoid three moves on same axis in a row (e.g. R L R)
-    if (axis[f] === lastAxis && out.length > 1 && axis[out[out.length-2][0]] === lastAxis) continue;
-    out.push(f + rnd(["", "'", "2"]));
-    lastAxis = axis[f]; lastFace = f;
-  }
-  return out.join(" ");
-}
-/* NxN sticker model: {p:[x,y,z], n:[nx,ny,nz], c} half-integer coords */
-const FACEDEF = { U:{n:[0,1,0],c:"#f8fafc"}, D:{n:[0,-1,0],c:"#facc15"},
-  F:{n:[0,0,1],c:"#22c55e"}, B:{n:[0,0,-1],c:"#2563eb"},
-  R:{n:[1,0,0],c:"#ef4444"}, L:{n:[-1,0,0],c:"#f97316"} };
-function solvedStickers(n) {
-  const s = [], h = (n - 1) / 2;
-  for (const f in FACEDEF) {
-    const nm = FACEDEF[f].n;
-    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
-      const p = [0,0,0]; let k = 0;
-      for (let a = 0; a < 3; a++) p[a] = nm[a] !== 0 ? nm[a]*h : (k++ === 0 ? i : j) - h;
-      s.push({ p, n: nm.slice(), c: FACEDEF[f].c, face: f });
-    }
-  }
-  return s;
-}
-function rot(v, axis, dir) {
-  const x = v[0], y = v[1], z = v[2];
-  if (axis === 0) return [x, -dir*z, dir*y];
-  if (axis === 1) return [dir*z, y, -dir*x];
-  return [-dir*y, dir*x, z];
-}
-const MOVEDEF = { U:{axis:1,layer:1,dir:-1}, D:{axis:1,layer:-1,dir:1},
-  R:{axis:0,layer:1,dir:-1}, L:{axis:0,layer:-1,dir:1},
-  F:{axis:2,layer:1,dir:-1}, B:{axis:2,layer:-1,dir:1} };
-function applyMove(st, n, token) {
-  const m = token.match(/^([UDLRFB])(2|')?$/); if (!m) return st;
-  const d = MOVEDEF[m[1]], h = (n - 1) / 2;
-  const turns = m[2] === "2" ? 2 : (m[2] === "'" ? 3 : 1);
-  for (let t = 0; t < turns; t++)
-    for (const s of st)
-      if (Math.abs(s.p[d.axis] - d.layer * h) < 1e-9) {
-        s.p = rot(s.p, d.axis, d.dir); s.n = rot(s.n, d.axis, d.dir);
-      }
-  return st;
-}
-function netSVG(n, scr) {
-  const st = solvedStickers(n);
-  scr.split(/\s+/).forEach(t => applyMove(st, n, t));
-  const h = (n - 1) / 2, cell = 13, gap = 3;
-  const W = 4*n*cell + 3*gap, H = 3*n*cell + 2*gap;
-  const pos = { U:[1,0], L:[0,1], F:[1,1], R:[2,1], B:[3,1], D:[1,2] };
-  let r = '<svg width="' + Math.min(W, 300) + '" viewBox="0 0 ' + W + ' ' + H +
-          '" role="img" aria-label="scramble net">';
-  for (const s of st) {
-    const f = Object.keys(FACEDEF).find(k => FACEDEF[k].n.join() === s.n.join());
-    const fx = pos[f][0], fy = pos[f][1];
-    let i, j; const x = s.p[0], y = s.p[1], z = s.p[2];
-    if (f === "U") { i = x+h; j = z+h; }
-    else if (f === "D") { i = x+h; j = h-z; }
-    else if (f === "F") { i = x+h; j = h-y; }
-    else if (f === "B") { i = h-x; j = h-y; }
-    else if (f === "R") { i = h-z; j = h-y; }
-    else { i = z+h; j = h-y; }
-    const X = fx*(n*cell+gap) + i*cell, Y = fy*(n*cell+gap) + j*cell;
-    r += '<rect x="' + X + '" y="' + Y + '" width="' + (cell-1) + '" height="' +
-         (cell-1) + '" rx="2" fill="' + s.c + '" stroke="#111" stroke-width=".6"/>';
-  }
-  return r + "</svg>";
-}
-/* stats: entries {t:ms, pen:0|2000|'dnf'} */
-function eff(e) { return e.pen === "dnf" ? Infinity : e.t + (e.pen || 0); }
-function ao(list, k) {
-  if (list.length < k) return null;
-  const v = list.slice(-k).map(eff).sort((a,b) => a-b);
-  const trim = Math.ceil(k * 0.05), mid = v.slice(trim, k - trim);
-  if (mid.some(x => x === Infinity)) return Infinity;
-  return mid.reduce((a,b) => a+b, 0) / mid.length;
-}
-function mean(list) {
-  if (!list.length) return null;
-  const v = list.map(eff);
-  if (v.some(x => x === Infinity)) return Infinity;
-  return v.reduce((a,b) => a+b, 0) / v.length;
-}
-function fmt(ms) {
-  if (ms === null || ms === undefined) return "–";
-  if (ms === Infinity) return "DNF";
-  const s = ms / 1000;
-  if (s < 60) return s.toFixed(3);
-  return Math.floor(s/60) + ":" + (s%60).toFixed(3).padStart(6, "0");
-}
-/* timer state machine: idle|inspect|holding|ready|running|stopped */
-/* Fixed 15s inspection, no config: press -> inspect countdown,
-   press again and release (tap or hold) -> running, press -> stopped. */
-function nextState(state, action) {
-  if (action === "down") {
-    if (state === "running") return "stopped";
-    if (state === "idle" || state === "stopped") return "inspect";
-    if (state === "inspect") return "holding";
-    return state;
-  }
-  if (action === "holdReady") return state === "holding" ? "ready" : state;
-  if (action === "up") {
-    // Beginner-friendly: releasing always starts once armed, tap or hold.
-    // Green (ready) is just an indicator, not a requirement.
-    if (state === "ready" || state === "holding") return "running";
-    return state;
-  }
-  return state;
-}
-/* ===== Scramble visualization (csTimer-style) =====
-   3x3/2x2 use netSVG above. Square-1: top/bottom layers ported from
-   the SQ-1 CSP quiz diagram (same slot model and side-colour bands).
-   FTO: front four faces only, in the CIF grip of the scramble
-   (white U above, green F below, purple L left, red R right
-   around the front vertex).
-   FTO sticker permutations were derived from the geometry simulator
-   in /fto/1l3t-x-trainer and verified against it on random
-   scrambles; CIF letters map to that simulator's EIF faces by
-   U->B (white), F->U (green), L->Bl (purple), R->Br (red),
-   B->D (blue), D->F (yellow), BL->L (orange), BR->R (grey).
-   The random-move fallback scramble is also CIF (BL/BR caps),
-   so every scramble starts white U, green F. */
-function sq1State(scr) {
-  var pos = [0,0,8,1,1,9,2,2,10,3,3,11,12,4,4,13,5,5,14,6,6,15,7,7];
-  var middle = 1, ok = true;
-  function rot(lo, m) {
-    m = ((m % 12) + 12) % 12;
-    while (m-- > 0) { var c = pos[lo+11];
-      for (var i = 11; i > 0; i--) pos[lo+i] = pos[lo+i-1];
-      pos[lo] = c; }
-  }
-  var re = /\/|\((-?\d+)\s*,\s*(-?\d+)\)/g, m, saw = false;
-  while ((m = re.exec(scr)) !== null) {
-    saw = true;
-    if (m[0] === "/") {
-      if (pos[0] === pos[11] || pos[5] === pos[6] ||
-          pos[12] === pos[23] || pos[17] === pos[18]) { ok = false; break; }
-      for (var i = 6; i < 12; i++) { var c = pos[i]; pos[i] = pos[i+6]; pos[i+6] = c; }
-      middle = -middle;
-    } else { rot(0, parseInt(m[1], 10)); rot(12, parseInt(m[2], 10)); }
-  }
-  return { pos: pos, middle: middle, ok: ok && saw };
-}
-var SQ1_SIDES = {
-  c: { A:"go", B:"ob", C:"br", D:"rg", U:"gr", V:"rb", W:"bo", Z:"og" },
-  e: { A:"o", B:"b", C:"r", D:"g", U:"g", V:"r", W:"b", Z:"o" }
-};
-var SQ1_SIDE_HEX = { g:"#009b48", b:"#0051ba", o:"#ff5800", r:"#c41e3a" };
-var sq1ClipSeq = 0;
-function sq1LayerSvg(pos, layer, cx, cy, r, sign) {
-  function pt(a, rr) { return [cx + sign * rr * Math.sin(a), cy + rr * Math.cos(a)]; }
-  function P(p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }
-  var base = layer * 12, seen = {}, pieces = [], s;
-  for (s = 0; s < 12; s++) {
-    var pc = pos[base + s];
-    if (seen[pc]) continue;
-    seen[pc] = 1;
-    pieces.push({ pc: pc, start: s, width: pc < 8 ? 2 : 1 });
-  }
-  var out = "";
-  pieces.forEach(function (piece) {
-    var a0 = piece.start * Math.PI / 6;
-    var a1 = (piece.start + piece.width) * Math.PI / 6;
-    var am = (a0 + a1) / 2;
-    var isCorner = piece.pc < 8;
-    var letter = "ABCDUVWZ"[piece.pc % 8];
-    var sides = SQ1_SIDES[isCorner ? "c" : "e"][letter].split("");
-    var fill = (piece.pc % 8) < 4 ? "#ffd500" : "#ffffff";
-    var outer = [], bands = [];
-    if (isCorner) {
-      var o0 = pt(a0, r * 0.94), apex = pt(am, r * 1.16), o1 = pt(a1, r * 0.94);
-      outer = [o0, apex, o1];
-      bands = [{ pts: [o0, apex], color: SQ1_SIDE_HEX[sides[0]] },
-               { pts: [apex, o1], color: SQ1_SIDE_HEX[sides[1]] }];
-    } else {
-      for (var i = 0; i <= 6; i++) outer.push(pt(a0 + (a1 - a0) * i / 6, r * 0.94));
-      bands = [{ pts: outer, color: SQ1_SIDE_HEX[sides[0]] }];
-    }
-    var poly = [pt(a0, r * 0.13)].concat(outer, [pt(a1, r * 0.13)]).map(P).join(" ");
-    var clipId = "sq1viz-clip-" + (++sq1ClipSeq);
-    out += '<clipPath id="' + clipId + '"><polygon points="' + poly + '"/></clipPath>';
-    out += '<polygon points="' + poly + '" fill="' + fill + '"/>';
-    bands.forEach(function (b) {
-      out += '<polyline points="' + b.pts.map(P).join(" ") + '" fill="none" stroke="' +
-        b.color + '" stroke-width="' + (r * 0.17).toFixed(1) +
-        '" stroke-linejoin="round" clip-path="url(#' + clipId + ')"/>';
-    });
-    out += '<polygon points="' + poly + '" fill="none" stroke="#111827" ' +
-      'stroke-width="3.5" stroke-linejoin="round"/>';
-  });
-  out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r * 0.13).toFixed(1) +
-    '" fill="#111827"/>';
-  out += '<line x1="' + cx + '" y1="' + (cy + r * 1.24) + '" x2="' + cx + '" y2="' +
-    (cy + r * 1.38) + '" stroke="#c41e3a" stroke-width="5" stroke-linecap="round"/>' +
-    '<text x="' + cx + '" y="' + (cy + r * 1.58) + '" font-size="17" font-weight="800" ' +
-    'fill="#c41e3a" text-anchor="middle">Front</text>';
-  return out;
-}
-function sq1VizSVG(scr) {
-  var st = sq1State(scr);
-  if (!st.ok) return "";
-  var mid = st.middle > 0
-    ? '<rect x="356" y="196" width="48" height="48" fill="#9ca3af" stroke="#111827" stroke-width="3"/>'
-    : '<polygon points="356,196 404,196 392,244 368,244" fill="#9ca3af" stroke="#111827" stroke-width="3"/>';
-  return '<svg width="320" viewBox="0 0 760 500" role="img" ' +
-    'aria-label="Square-1 scramble: top and bottom layers">' +
-    sq1LayerSvg(st.pos, 0, 190, 200, 148, -1) +
-    sq1LayerSvg(st.pos, 1, 570, 200, 148, 1) + mid +
-    '<text x="380" y="272" font-size="16" font-weight="700" text-anchor="middle">Middle</text>' +
-    '<text x="190" y="478" font-size="20" font-weight="700" text-anchor="middle">Top</text>' +
-    '<text x="570" y="478" font-size="20" font-weight="700" text-anchor="middle">Bottom</text>' +
-    "</svg>";
-}
-var FTO_POS = [{"f":0,"pts":[[0,1,0],[-0.816,1,0],[-0.408,1,0.707]]},{"f":2,"pts":[[-0.408,1,0.707],[-0.816,1,0],[-0.816,0.333,0.471]]},{"f":1,"pts":[[0,-0.333,0.943],[-0.408,0.333,1.179],[-0.816,-0.333,0.943]]},{"f":2,"pts":[[-0.408,0.333,1.179],[-0.816,0.333,0.471],[-0.816,-0.333,0.943]]},{"f":2,"pts":[[-0.408,0.333,1.179],[-0.408,1,0.707],[-0.816,0.333,0.471]]},{"f":0,"pts":[[0.816,1,0],[0,1,0],[0.408,1,0.707]]},{"f":3,"pts":[[0.816,0.333,0.471],[0.816,1,0],[0.408,1,0.707]]},{"f":1,"pts":[[0.816,-0.333,0.943],[0.408,0.333,1.179],[0,-0.333,0.943]]},{"f":3,"pts":[[0.816,-0.333,0.943],[0.816,0.333,0.471],[0.408,0.333,1.179]]},{"f":3,"pts":[[0.816,0.333,0.471],[0.408,1,0.707],[0.408,0.333,1.179]]},{"f":0,"pts":[[0.408,1,0.707],[0,1,0],[-0.408,1,0.707]]},{"f":1,"pts":[[0.408,0.333,1.179],[-0.408,0.333,1.179],[0,-0.333,0.943]]},{"f":0,"pts":[[0.408,1,0.707],[-0.408,1,0.707],[0,1,1.414]]},{"f":1,"pts":[[0.408,0.333,1.179],[0,1,1.414],[-0.408,0.333,1.179]]},{"f":2,"pts":[[0,1,1.414],[-0.408,1,0.707],[-0.408,0.333,1.179]]},{"f":3,"pts":[[0.408,0.333,1.179],[0.408,1,0.707],[0,1,1.414]]},{"f":0,"pts":[[0.408,1,-0.707],[-0.408,1,-0.707],[0,1,0]]},{"f":4,"pts":[[0.408,1,-0.707],[0,0.333,-0.943],[-0.408,1,-0.707]]},{"f":0,"pts":[[0,1,0],[-0.408,1,-0.707],[-0.816,1,0]]},{"f":0,"pts":[[0.816,1,0],[0.408,1,-0.707],[0,1,0]]},{"f":2,"pts":[[-0.816,0.333,0.471],[-1.225,0.333,-0.236],[-1.225,-0.333,0.236]]},{"f":5,"pts":[[-0.816,-0.333,-0.471],[-1.225,-0.333,0.236],[-1.225,0.333,-0.236]]},{"f":2,"pts":[[-0.816,0.333,0.471],[-0.816,1,0],[-1.225,0.333,-0.236]]},{"f":2,"pts":[[-0.816,-0.333,0.943],[-0.816,0.333,0.471],[-1.225,-0.333,0.236]]},{"f":4,"pts":[[0,0.333,-0.943],[-0.408,-0.333,-1.179],[-0.816,0.333,-0.943]]},{"f":5,"pts":[[-0.408,-0.333,-1.179],[-0.816,-0.333,-0.471],[-0.816,0.333,-0.943]]},{"f":4,"pts":[[0,0.333,-0.943],[-0.816,0.333,-0.943],[-0.408,1,-0.707]]},{"f":5,"pts":[[-0.816,0.333,-0.943],[-0.816,-0.333,-0.471],[-1.225,0.333,-0.236]]},{"f":0,"pts":[[-0.816,1,0],[-0.408,1,-0.707],[-1.225,1,-0.707]]},{"f":2,"pts":[[-0.816,1,0],[-1.225,1,-0.707],[-1.225,0.333,-0.236]]},{"f":4,"pts":[[-0.408,1,-0.707],[-0.816,0.333,-0.943],[-1.225,1,-0.707]]},{"f":5,"pts":[[-0.816,0.333,-0.943],[-1.225,0.333,-0.236],[-1.225,1,-0.707]]},{"f":3,"pts":[[1.225,-0.333,0.236],[1.225,0.333,-0.236],[0.816,0.333,0.471]]},{"f":6,"pts":[[1.225,0.333,-0.236],[1.225,-0.333,0.236],[0.816,-0.333,-0.471]]},{"f":3,"pts":[[1.225,0.333,-0.236],[0.816,1,0],[0.816,0.333,0.471]]},{"f":3,"pts":[[1.225,-0.333,0.236],[0.816,0.333,0.471],[0.816,-0.333,0.943]]},{"f":4,"pts":[[0.816,0.333,-0.943],[0.408,-0.333,-1.179],[0,0.333,-0.943]]},{"f":6,"pts":[[0.816,0.333,-0.943],[0.816,-0.333,-0.471],[0.408,-0.333,-1.179]]},{"f":4,"pts":[[0.816,0.333,-0.943],[0,0.333,-0.943],[0.408,1,-0.707]]},{"f":6,"pts":[[1.225,0.333,-0.236],[0.816,-0.333,-0.471],[0.816,0.333,-0.943]]},{"f":0,"pts":[[1.225,1,-0.707],[0.408,1,-0.707],[0.816,1,0]]},{"f":3,"pts":[[1.225,0.333,-0.236],[1.225,1,-0.707],[0.816,1,0]]},{"f":4,"pts":[[1.225,1,-0.707],[0.816,0.333,-0.943],[0.408,1,-0.707]]},{"f":6,"pts":[[1.225,1,-0.707],[1.225,0.333,-0.236],[0.816,0.333,-0.943]]},{"f":4,"pts":[[0.408,-0.333,-1.179],[-0.408,-0.333,-1.179],[0,0.333,-0.943]]},{"f":1,"pts":[[0.408,-1,0.707],[0,-0.333,0.943],[-0.408,-1,0.707]]},{"f":7,"pts":[[0.408,-1,0.707],[-0.408,-1,0.707],[0,-1,0]]},{"f":1,"pts":[[-0.408,-1,0.707],[0,-0.333,0.943],[-0.816,-0.333,0.943]]},{"f":1,"pts":[[0.816,-0.333,0.943],[0,-0.333,0.943],[0.408,-1,0.707]]},{"f":5,"pts":[[-0.408,-1,-0.707],[-0.816,-1,0],[-0.816,-0.333,-0.471]]},{"f":7,"pts":[[0,-1,0],[-0.816,-1,0],[-0.408,-1,-0.707]]},{"f":7,"pts":[[0,-1,0],[-0.408,-1,0.707],[-0.816,-1,0]]},{"f":5,"pts":[[-0.816,-0.333,-0.471],[-0.816,-1,0],[-1.225,-0.333,0.236]]},{"f":1,"pts":[[-0.408,-1,0.707],[-0.816,-0.333,0.943],[-1.225,-1,0.707]]},{"f":2,"pts":[[-0.816,-0.333,0.943],[-1.225,-0.333,0.236],[-1.225,-1,0.707]]},{"f":5,"pts":[[-0.816,-1,0],[-1.225,-1,0.707],[-1.225,-0.333,0.236]]},{"f":7,"pts":[[-0.408,-1,0.707],[-1.225,-1,0.707],[-0.816,-1,0]]},{"f":5,"pts":[[-0.408,-0.333,-1.179],[-0.408,-1,-0.707],[-0.816,-0.333,-0.471]]},{"f":6,"pts":[[0.816,-0.333,-0.471],[0.816,-1,0],[0.408,-1,-0.707]]},{"f":7,"pts":[[0.816,-1,0],[0,-1,0],[0.408,-1,-0.707]]},{"f":7,"pts":[[0.816,-1,0],[0.408,-1,0.707],[0,-1,0]]},{"f":6,"pts":[[1.225,-0.333,0.236],[0.816,-1,0],[0.816,-0.333,-0.471]]},{"f":1,"pts":[[1.225,-1,0.707],[0.816,-0.333,0.943],[0.408,-1,0.707]]},{"f":3,"pts":[[1.225,-1,0.707],[1.225,-0.333,0.236],[0.816,-0.333,0.943]]},{"f":6,"pts":[[1.225,-0.333,0.236],[1.225,-1,0.707],[0.816,-1,0]]},{"f":7,"pts":[[0.816,-1,0],[1.225,-1,0.707],[0.408,-1,0.707]]},{"f":6,"pts":[[0.816,-0.333,-0.471],[0.408,-1,-0.707],[0.408,-0.333,-1.179]]},{"f":7,"pts":[[0.408,-1,-0.707],[0,-1,0],[-0.408,-1,-0.707]]},{"f":4,"pts":[[0.408,-0.333,-1.179],[0,-1,-1.414],[-0.408,-0.333,-1.179]]},{"f":5,"pts":[[0,-1,-1.414],[-0.408,-1,-0.707],[-0.408,-0.333,-1.179]]},{"f":6,"pts":[[0.408,-0.333,-1.179],[0.408,-1,-0.707],[0,-1,-1.414]]},{"f":7,"pts":[[0,-1,-1.414],[0.408,-1,-0.707],[-0.408,-1,-0.707]]}];
-var FTO_PERM = {"U":[0,1,45,46,51,5,6,2,3,23,10,47,55,53,56,54,16,17,18,19,20,21,22,60,24,25,26,27,28,29,30,31,32,33,34,4,36,37,38,39,40,41,42,43,44,7,8,48,11,49,50,35,52,62,65,64,63,57,58,59,9,61,13,14,12,15,66,67,68,69,70,71],"F":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,49,50,57,52,58,59,67,66,69,68,70,71,61,45,46,51,47,55,54,53,56,48,60,63,64,62,65],"R":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,59,58,60,67,32,33,35,61,62,65,63,64,34,45,46,47,48,49,50,51,52,53,54,55,56,57,37,36,44,66,69,71,70,68,39,38,41,40,43,42],"L":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,24,25,44,26,50,49,67,57,70,68,71,69,32,33,34,35,36,37,38,39,40,41,42,43,51,45,46,47,48,21,20,22,27,28,30,31,29,52,58,59,60,61,62,63,64,65,66,23,56,55,53,54],"D":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,37,36,39,66,20,21,22,23,17,16,38,19,43,41,42,40,32,33,34,35,24,25,44,57,70,71,68,69,26,45,46,47,48,49,50,51,52,53,54,55,56,18,58,59,60,61,62,63,64,65,27,67,30,28,31,29],"B":[5,6,2,3,34,16,17,7,8,38,19,11,40,43,41,42,0,1,10,18,20,21,9,23,24,25,4,27,12,15,14,13,32,33,26,35,36,37,22,39,28,30,29,31,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71],"Bl":[21,20,0,1,22,5,6,7,8,9,27,18,31,28,29,30,16,17,52,19,3,2,23,4,24,25,26,47,55,54,56,53,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,10,48,49,50,51,11,12,14,13,15,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71],"Br":[0,1,2,3,4,7,8,33,32,35,48,61,62,64,65,63,16,17,18,11,20,21,22,23,24,25,26,27,28,29,30,31,6,5,9,34,36,37,38,10,13,15,14,12,44,45,46,47,39,49,50,51,52,53,54,55,56,57,58,59,60,19,43,41,40,42,66,67,68,69,70,71],"Uw":[49,50,45,46,51,21,20,2,3,23,52,47,55,53,56,54,16,17,18,19,59,58,67,60,24,25,26,27,28,29,30,31,1,0,22,4,36,37,38,39,40,41,42,43,44,7,8,48,11,33,32,35,61,62,65,64,63,57,5,6,9,10,13,14,12,15,66,34,68,69,70,71],"Fw":[0,1,25,24,4,5,6,21,20,9,10,27,12,13,14,15,16,17,18,19,36,37,22,44,32,33,26,39,28,29,30,31,3,2,34,23,8,7,38,11,40,41,42,43,35,49,50,57,52,58,59,67,66,69,68,70,71,61,45,46,51,47,55,54,53,56,48,60,63,64,62,65],"Rw":[0,1,2,3,4,45,46,49,50,51,10,11,12,13,14,15,7,8,18,48,20,21,22,23,6,5,9,27,28,29,30,31,59,58,60,67,32,33,35,61,62,65,63,64,34,25,24,47,57,16,17,26,52,53,54,55,56,19,37,36,44,66,69,71,70,68,39,38,41,40,43,42],"Lw":[37,36,16,17,38,5,6,7,8,9,10,11,12,13,14,15,58,59,66,19,24,25,44,26,50,49,67,57,70,68,71,69,32,33,34,35,46,45,60,39,40,41,42,43,51,0,1,18,48,21,20,22,27,28,30,31,29,52,2,3,4,61,62,63,64,65,47,23,56,55,53,54],"Dw":[33,32,2,3,4,58,59,7,8,9,61,11,12,13,14,15,37,36,39,66,6,5,34,23,17,16,38,19,43,41,42,40,50,49,67,35,24,25,44,57,70,71,68,69,26,45,46,47,48,0,1,51,10,53,54,55,56,18,21,20,60,52,62,63,64,65,27,22,30,28,31,29],"Bw":[5,6,33,32,34,16,17,37,36,38,19,39,40,43,41,42,0,1,10,18,8,7,9,35,3,2,4,11,12,15,14,13,24,25,26,44,20,21,22,27,28,30,29,31,23,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71],"Blw":[21,20,0,1,22,25,24,16,17,26,27,18,31,28,29,30,49,50,52,57,3,2,23,4,46,45,51,47,55,54,56,53,32,33,34,35,36,37,38,39,40,41,42,43,44,5,6,10,19,7,8,9,11,12,14,13,15,48,58,59,60,61,62,63,64,65,66,67,68,69,70,71],"Brw":[45,46,58,59,60,7,8,33,32,35,48,61,62,64,65,63,2,3,47,11,20,21,22,23,24,25,26,27,28,29,30,31,6,5,9,34,1,0,4,10,13,15,14,12,44,37,36,66,39,49,50,51,52,53,54,55,56,57,16,17,38,19,43,41,40,42,18,67,68,69,70,71]};
-var FTO_NORMALS = [[0,1,0],[0,-0.333333,0.942809],[-0.816497,0.333333,0.471405],[0.816497,0.333333,0.471405],[0,0.333333,-0.942809],[-0.816497,-0.333333,-0.471405],[0.816497,-0.333333,-0.471405],[0,-1,0]];
-/* engine face colours, same scheme as the FTO trainer/algorithm pages:
-   B white, U green, Bl purple, Br red, D blue, L orange, R black, F yellow */
-var FTO_COLORS = ["#ffffff", "#009b48", "#8a2be2", "#b71234",
-                  "#0051ba", "#ff5800", "#232323", "#ffd500"];
-var FTO_CIF2EIF = { U:"B", F:"U", L:"Bl", R:"Br", B:"D", D:"F", BL:"L", BR:"R" };
-function ftoState(scr) {
-  var state = FTO_POS.map(function (p) { return p.f; });
-  var toks = scr.split(/\s+/).filter(Boolean);
-  if (!toks.length) return null;
-  for (var i = 0; i < toks.length; i++) {
-    var m = toks[i].match(/^(BL|BR|Bl|Br|[UFLRDB])(w)?(2'|2|')?$/);
-    if (!m) return null;
-    var base = m[1];
-    if (base === "BL" || base === "BR" || /^[UFLRDB]$/.test(base))
-      base = FTO_CIF2EIF[base];           /* CIF scramble: white U, green F */
-    /* Bl/Br spellings (legacy EIF) are read as EIF */
-    var perm = FTO_PERM[base + (m[2] || "")];
-    if (!perm) return null;
-    var reps = m[3] === "'" || m[3] === "2" ? 2 : 1;
-    if (m[3] === "2'") reps = 1;
-    for (var r = 0; r < reps; r++)
-      state = perm.map(function (src) { return state[src]; });
-  }
-  return state;
-}
-function ftoVizSVG(scr) {
-  var state = ftoState(scr);
-  if (!state) return "";
-  /* front four CIF faces -> engine faces U=0 white, F=1 green,
-     L=2 purple, R=3 red (white U, green F start) */
-  var front = { 0: "U", 1: "F", 2: "L", 3: "R" };
-  function dot(a, b) { return a[0]*b[0] + a[1]*b[1] + a[2]*b[2]; }
-  function norm(a) { var l = Math.hypot(a[0], a[1], a[2]);
-    return [a[0]/l, a[1]/l, a[2]/l]; }
-  function sub(a, b) { return [a[0]-b[0], a[1]-b[1], a[2]-b[2]]; }
-  function scale(a, k) { return [a[0]*k, a[1]*k, a[2]*k]; }
-  function cross(a, b) { return [a[1]*b[2]-a[2]*b[1],
-                                 a[2]*b[0]-a[0]*b[2],
-                                 a[0]*b[1]-a[1]*b[0]]; }
-  var toward = norm([0,1,2,3].reduce(function (acc, i) {
-    var n = FTO_NORMALS[[0,1,2,3][i]];
-    return [acc[0]+n[0], acc[1]+n[1], acc[2]+n[2]];
-  }, [0,0,0]));
-  var up0 = FTO_NORMALS[0];               /* CIF U (white) direction */
-  var up = norm(sub(up0, scale(toward, dot(up0, toward))));
-  var right = cross(up, toward);
-  var polys = [], labels = {};
-  FTO_POS.forEach(function (p, idx) {
-    if (!(p.f in front)) return;
-    var pts = p.pts.map(function (q) {
-      return [dot(q, right), -dot(q, up)];
-    });
-    polys.push({ pts: pts, color: FTO_COLORS[state[idx]] });
-    var c = pts.reduce(function (a, q) {
-      return [a[0] + q[0]/3, a[1] + q[1]/3];
-    }, [0, 0]);
-    var lab = labels[front[p.f]] || (labels[front[p.f]] = [0, 0, 0]);
-    lab[0] += c[0]; lab[1] += c[1]; lab[2]++;
-  });
-  var minx = 1e9, maxx = -1e9, miny = 1e9, maxy = -1e9;
-  polys.forEach(function (p) { p.pts.forEach(function (q) {
-    minx = Math.min(minx, q[0]); maxx = Math.max(maxx, q[0]);
-    miny = Math.min(miny, q[1]); maxy = Math.max(maxy, q[1]);
-  }); });
-  var W = 320, H = 300, pad = 34;
-  var sc = Math.min((W - 2*pad) / (maxx - minx), (H - 2*pad) / (maxy - miny));
-  var ox = (W - (maxx - minx) * sc) / 2 - minx * sc;
-  var oy = (H - (maxy - miny) * sc) / 2 - miny * sc;
-  function T(q) { return (ox + q[0]*sc).toFixed(1) + "," + (oy + q[1]*sc).toFixed(1); }
-  var out = '<svg width="' + W + '" viewBox="0 0 ' + W + " " + H + '" role="img" ' +
-    'aria-label="FTO scramble, white U and green F start: front four faces U, F, L and R">';
-  polys.forEach(function (p) {
-    out += '<polygon points="' + p.pts.map(T).join(" ") + '" fill="' + p.color +
-      '" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/>';
-  });
-  var labelPos = { U: [0, -14], F: [0, 22], L: [-16, 6], R: [16, 6] };
-  for (var name in labels) {
-    var lab = labels[name];
-    var x = ox + (lab[0] / lab[2]) * sc + labelPos[name][0];
-    var y = oy + (lab[1] / lab[2]) * sc + labelPos[name][1];
-    out += '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) +
-      '" font-size="17" font-weight="800" text-anchor="middle" ' +
-      'paint-order="stroke" stroke="#fff" stroke-width="4">' + name + "</text>";
-  }
-  return out + "</svg>";
-}
-function scrambleVizSVG(ev, scr) {
-  if (EVENTS[ev] && EVENTS[ev].n) return netSVG(EVENTS[ev].n, scr);
-  var svg = ev === "sq1" ? sq1VizSVG(scr)
-          : ev === "fto" ? ftoVizSVG(scr) : "";
-  return svg || '<div style="padding:28px 8px;text-align:center;color:#888;' +
-    'font-weight:700">' + EVENTS[ev].label + "</div>";
-}
-if (typeof module !== "undefined")
-  module.exports = { EVENTS, scramble, sq1Scramble, ftoScramble, solvedStickers, applyMove, netSVG, sq1State, sq1VizSVG, ftoState, ftoVizSVG, scrambleVizSVG,
-                     ao, mean, fmt, nextState, FACEDEF };
-
-
-/* ---------- UI ---------- */
-if (typeof document !== "undefined") {
-const $ = id => document.getElementById(id);
-let ev = "333"; try { ev = localStorage.getItem("cp-timer-ev") || "333"; } catch(e) {}
-if (new URLSearchParams(location.search).get("csp")) ev = "sq1csp";
-if (!EVENTS[ev] && ev !== "sq1csp") ev = "333";
-let state = "idle", scr = "", t0 = 0, raf = 0, holdTimer = 0, inspStart = 0, inspPen = 0;
-/* Anti-mistouch: a press must be held at least MIN_PRESS_MS before
-   releasing starts the timer; a shorter tap is ignored (back to
-   inspection). Presses right after stopping are debounced too. */
-const MIN_PRESS_MS = 50;
-let downAt = 0, lastStopAt = 0, activePointer = null;
-const sel = $("event");
-for (const k in EVENTS) {
-  const o = document.createElement("option");
-  o.value = k; o.textContent = EVENTS[k].label; sel.appendChild(o);
-}
-{ const o = document.createElement("option");
-  o.value = "sq1csp"; o.textContent = "SQ-1 CSP"; sel.appendChild(o); }
-sel.value = ev;
-const isCsp = () => ev === "sq1csp";
-function applyMode() {
-  const csp = isCsp();
-  document.body.classList.toggle("csp-mode", csp);
-  $("csp-panel").style.display = csp ? "" : "none";
-  $("pad").style.display = csp ? "none" : "";
-  (document.querySelector(".cards")||{style:{}}).style.display = csp ? "none" : "";
-  $("list").style.display = csp ? "none" : "";
-  (document.querySelector(".bar")||{style:{}}).style.display = csp ? "none" : "";
-  (document.querySelector(".beginner")||{style:{}}).style.display = csp ? "none" : "";
-  (document.querySelector(".seo")||{style:{}}).style.display = csp ? "none" : "";
-  if (csp) { if (window.__cspPanel) window.__cspPanel.activate(); }
-  else if (window.__cspPanel) window.__cspPanel.deactivate();
-}
-function solves() { try { return JSON.parse(localStorage.getItem("cp-timer-" + ev) || "[]"); } catch(e) { return []; } }
-function save(a) { try { localStorage.setItem("cp-timer-" + ev, JSON.stringify(a.slice(-500))); } catch(e) {} }
-function solveBucket(ms){return ms<10000?"sub10":ms<20000?"10-20":ms<30000?"20-30":ms<60000?"30-60":"60+"}
-/* random-state scrambles: lazy dynamic import (worker+WASM
-   load on first use, not in the page bundle), one scramble prefetched
-   per event while solving. FTO included;
-   its notation is CIF with BL/BR (LowCubes spelling). If the CDN or
-   WASM fails, fall back to the old random-move generator and say so. */
-const CUBING_EVENT = { "333": "333", "222": "222", "sq1": "sq1", "fto": "fto" };
-let cubingMod = null, cubingFailed = false;
-const scrQueue = {};   // ev -> Promise<string|null> (prefetched next)
-function loadCubing() {
-  if (!cubingMod) cubingMod = import("https://cdn.cubing.net/v0/js/cubing/scramble")
-    .catch(e => { cubingFailed = true; throw e; });
-  return cubingMod;
-}
-function genRandomState(e) {
-  const timeout = new Promise(r => setTimeout(() => r(null), 4000));
-  return Promise.race([loadCubing()
-    .then(m => m.randomScrambleForEvent(CUBING_EVENT[e]))
-    .then(a => a.toString())
-    .catch(() => null), timeout]);
-}
-function prefetchScr(e) { if (!scrQueue[e]) scrQueue[e] = genRandomState(e); }
-function noteFor(e, randomState) {
-  const base = randomState ? "Random-state scramble"
-    : "Random-move scramble (random-state unavailable)";
-  return e === "fto" ? base + " \u00b7 White U, green F" : base;
-}
-let scrToken = 0;
-async function newScr() {
-  const e = ev, token = ++scrToken;
-  // show a fallback scramble immediately; random-state replaces it async
-  scr = scramble(e);
-  $("scramble").textContent = scr; fsSyncScramble();
-  $("note").textContent = "Random-move scramble (loading random-state\u2026)" + (e === "fto" ? " \u00b7 White U, green F" : "");
-  $("net").innerHTML = scrambleVizSVG(e, scr);
-  prefetchScr(e);
-  let next = await scrQueue[e];
-  delete scrQueue[e];
-  if (token !== scrToken || e !== ev) return;  // event switched meanwhile
-  const randomState = !!next;
-  scr = next || scramble(e);  // fallback: random-move, labelled in note
-  if (window.cpTrack) cpTrack("scramble_generated", { puzzle: e, random_state: randomState });
-  $("scramble").textContent = scr; fsSyncScramble();
-  $("note").textContent = noteFor(e, randomState);
-  $("net").innerHTML = scrambleVizSVG(e, scr);
-  prefetchScr(e);  // generate the next one in the background
-}
-
-let undoState=null, undoTimer=null, clearArmTimer=null;
-function showUndo(msg, restore){
-  undoState=restore; $("undoMsg").textContent=msg;
-  $("undoToast").classList.add("show");
-  clearTimeout(undoTimer);
-  undoTimer=setTimeout(()=>{$("undoToast").classList.remove("show");undoState=null;},6000);
-}
-function deleteSolveAt(idx){
-  const a=solves(); if(idx<0||idx>=a.length) return;
-  const removed=a.splice(idx,1)[0]; save(a); render();
-  showUndo("Deleted "+(removed.pen==="dnf"?"DNF":fmt(eff(removed))), ()=>{const b=solves(); b.splice(Math.min(idx,b.length),0,removed); save(b); render();});
-}
-function render() {
-  const a = solves();
-  $("ao5").textContent = fmt(ao(a,5));
-  $("ao12").textContent = fmt(ao(a,12));
-  $("ao100").textContent = fmt(ao(a,100));
-  $("mean").textContent = fmt(mean(a));
-  const start=Math.max(0,a.length-12);
-  $("list").innerHTML = a.slice(-12).map((e,i) =>
-    `<span class="solve-chip">${e.pen === "dnf" ? "DNF" : fmt(eff(e)) + (e.pen ? "+" : "")}<button aria-label="Delete this solve" data-del="${start+i}">×</button></span>`).join("");
-  $("list").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>deleteSolveAt(+b.dataset.del));
-}
-function show(txt, cls) { const t = $("time"); t.textContent = txt; t.className = cls || ""; }
-/* Fullscreen from inspection start: overlay covers everything so the
-   whole screen is the tap target (hold anywhere, release to start,
-   press anywhere to stop). Scramble stays at the top while inspecting.
-   On normal stop the overlay stays until release so the click cannot
-   land on a button underneath. GAN mode: screen taps ignored during
-   inspection/running (hands on the physical timer); result stays
-   fullscreen until reset or the close button. */
-let fsStopping = false, fsMode = "", fsSwallow = null;
-function fsEl() { return document.getElementById("fs-timer"); }
-function fsShown() { const f = fsEl(); return !!(f && f.classList.contains("show")); }
-function fsSyncScramble() {
-  const e = document.getElementById("fs-scramble");
-  if (e && fsShown()) e.textContent = scr || "";
-}
-function fsSet(txt, cls, hint) {
-  if (!fsShown()) return;
-  const t = document.getElementById("fs-time");
-  t.textContent = txt; t.className = cls || "";
-  if (hint !== undefined) document.getElementById("fs-hint").textContent = hint;
-}
-function fsShow(mode) {
-  const f = fsEl(); if (!f) return;
-  if (fsSwallow) { removeEventListener("click", fsSwallow, { capture: true }); fsSwallow = null; }
-  fsStopping = false; fsMode = mode || "running";
-  f.classList.add("show"); fsSyncScramble();
-  if (fsMode === "inspect")
-    fsSet("15", "inspect", "Inspection \u2014 press and hold anywhere, release to start");
-  else if (fsMode === "gan-inspect")
-    fsSet("15", "inspect", "Inspection \u2014 hands on the GAN timer when ready");
-  else if (fsMode === "gan-running")
-    fsSet("0.000", "", "GAN timer running");
-  else
-    fsSet("0.000", "", "Press anywhere to stop");
-}
-function fsStop(txt, hint) {
-  const f = fsEl(); if (!f) return;
-  fsStopping = true; fsMode = "stopped";
-  f.classList.add("show");
-  fsSet(txt, "", hint === undefined ? "" : hint);
-}
-function fsHide() {
-  const f = fsEl(); if (f) f.classList.remove("show");
-  fsStopping = false; fsMode = "";
-}
-/* Close button / Esc: leave fullscreen. Normal inspection is cancelled;
-   GAN inspection keeps running on the device, only the overlay goes. */
-function fsClose() {
-  if (state === "running") return;
-  const gan = fsMode.indexOf("gan") === 0;
-  fsHide();
-  if (!gan && (state === "inspect" || state === "holding" || state === "ready")) {
-    cancelAnimationFrame(raf); clearTimeout(holdTimer);
-    state = "idle"; inspStart = 0; inspPen = 0; show("0.000");
-  }
-}
-
-function tick() {
-  if (state === "running") { const ft = fmt(performance.now() - t0); show(ft); const fe = document.getElementById("fs-time"); if (fe) fe.textContent = ft; raf = requestAnimationFrame(tick); }
-  else if (state === "inspect" || ((state === "holding" || state === "gan-hands") && inspStart)) {
-    const el = (performance.now() - inspStart) / 1000;
-    const inspTxt = el <= 15 ? Math.ceil(15 - el) : (el <= 17 ? "+2" : "DNF");
-    show(inspTxt, "inspect"); fsSet(inspTxt, "inspect");
-    raf = requestAnimationFrame(tick);
-  }
-}
-function isControl(e) { return e.target.closest && e.target.closest("button,select,a,summary,#site-nav,.site-header"); }
-function down(e) {
-  if (isControl(e)) return;
-  if (e.pointerId !== undefined) {
-    if (activePointer !== null && state !== "running") return;  // ignore extra fingers
-    activePointer = e.pointerId;
-  }
-  const now = performance.now();
-  if (state === "running" && now - t0 < 300) return;
-  if ((state === "idle" || state === "stopped") && now - lastStopAt < 150) return;
-  e.preventDefault();
-  downAt = now;
-  const prev = state;
-  state = nextState(state, "down");
-  if (prev === "running" && state === "stopped") {
-    cancelAnimationFrame(raf);
-    const t = performance.now() - t0, a = solves();
-    a.push({ t: Math.round(t), pen: inspPen }); save(a);
-    if(window.cpMarkTimerUser)cpMarkTimerUser();
-    if(window.cpTrack)cpTrack("timer_solve_complete",{puzzle:ev,solve_time_bucket:solveBucket(t),penalty:inspPen==="dnf"?"dnf":(inspPen?"+2":"none"),solve_count:a.length});
-    const finalTxt = inspPen === "dnf" ? "DNF" : fmt(t + (inspPen || 0)) + (inspPen ? "+" : ""); show(finalTxt); fsStop(finalTxt);
-    inspPen = 0; inspStart = 0; lastStopAt = performance.now(); render(); newScr(); return;
-  }
-  if (state === "inspect" && prev !== "inspect") { inspStart = performance.now(); inspPen = 0; fsShow("inspect"); tick();
-    if(window.cpTrack)cpTrack("timer_inspection_start",{puzzle:ev}); }
-  if (state === "holding") {
-    holdTimer = setTimeout(() => {
-      state = nextState(state, "holdReady");
-      if (state === "ready") { show("0.000", "ready"); fsSet("0.000", "ready", "Release to start"); }
-    }, 300);
-  }
-}
-function up(e) {
-  if (e.pointerId !== undefined && activePointer !== null && e.pointerId !== activePointer) return;
-  activePointer = null;
-  if (isControl(e)) {
-    clearTimeout(holdTimer);
-    if (state === "holding" || state === "ready") { state = "inspect"; tick(); }
-    return;
-  }
-  clearTimeout(holdTimer);
-  if ((state === "holding" || state === "ready") &&
-      performance.now() - downAt < MIN_PRESS_MS) {
-    state = "inspect"; tick(); return;  // tap too short: do not start
-  }
-  const prev = state;
-  state = nextState(state, "up");
-  if (state === "running") {
-    if (inspStart) {
-      const el = (performance.now() - inspStart) / 1000;
-      inspPen = el > 17 ? "dnf" : (el > 15 ? 2000 : 0);
-    }
-    t0 = performance.now(); show("0.000"); fsShow(); tick();
-    if(window.cpTrack)cpTrack("timer_start",{puzzle:ev});
-  }
-}
-$("pad").addEventListener("pointerdown", down);
-(function () {
-  /* The overlay div is injected after this script, so binding to it
-     directly finds nothing. Listen on document (capture) instead:
-     while running, ANY press anywhere stops, whatever it lands on. */
-  document.addEventListener("pointerdown", e => {
-    if (e.target.closest && e.target.closest("#fs-close")) return;
-    if (state === "inspect" && fsMode === "inspect") {
-      e.preventDefault(); e.stopPropagation();
-      down({ target: document.body, pointerId: e.pointerId, preventDefault(){} });
-      return;
-    }
-    if (state !== "running") return;
-    e.preventDefault(); e.stopPropagation();
-    down({ target: document.body, pointerId: e.pointerId, preventDefault(){} });
-  }, true);
-  document.addEventListener("click", e => {
-    if (e.target.closest && e.target.closest("#fs-close")) { e.preventDefault(); fsClose(); }
-  }, true);
-  addEventListener("keydown", e => { if (e.key === "Escape") fsClose(); }, true);
-  document.addEventListener("contextmenu", e => {
-    if (state === "running" || state === "inspect") e.preventDefault();
-  });
-  addEventListener("pointerup", () => {
-    if (!fsStopping) return;
-    fsHide();
-    fsSwallow = ev => { ev.preventDefault(); ev.stopPropagation(); fsSwallow = null; };
-    addEventListener("click", fsSwallow, { capture: true, once: true });
-    setTimeout(() => { if (fsSwallow) { removeEventListener("click", fsSwallow, { capture: true }); fsSwallow = null; } }, 400);
-  });
-  // Space stop also leaves fullscreen (no pointer release coming).
-  addEventListener("keyup", () => { if (fsStopping) fsHide(); }, true);
-})();
-addEventListener("pointerup", up);
-addEventListener("pointercancel", e => {
-  if (e.pointerId !== undefined && activePointer !== null && e.pointerId !== activePointer) return;
-  activePointer = null; clearTimeout(holdTimer);
-  if (state === "holding" || state === "ready") { state = "inspect"; tick(); }
-});
-/* Space is the timer key: its default action (button activation,
-   select opening, page scroll) is disabled globally, in every mode.
-   Only real text entry keeps it. Capture phase so no focused
-   button/select/link can claim it first. */
-function isTextEntry(el) {
-  if (!el) return false;
-  if (el.isContentEditable) return true;
-  if (el.tagName === "TEXTAREA") return true;
-  return el.tagName === "INPUT" && /^(text|search|email|url|tel|password|number|)$/i.test(el.type || "");
-}
-function isSpace(e) { return e.code === "Space" || e.key === " " || e.key === "Spacebar"; }
-addEventListener("keydown", e => {
-  if (!isSpace(e) || isTextEntry(document.activeElement)) return;
-  e.preventDefault();
-  if (!isCsp() && !e.repeat) down({ target: document.body, preventDefault(){} });
-}, true);
-addEventListener("keyup", e => {
-  if (!isSpace(e) || isTextEntry(document.activeElement)) return;
-  e.preventDefault();
-  if (!isCsp()) up({ target: document.body });
-}, true);
-sel.onchange = () => {
-  if (sel.value.indexOf("trainer:") === 0) { sel.blur(); return; }
-  ev = sel.value; try { localStorage.setItem("cp-timer-ev", ev); } catch(e) {}
-  cancelAnimationFrame(raf); clearTimeout(holdTimer);
-  state = "idle"; inspStart = 0; inspPen = 0; show("0.000"); fsHide();
-  applyMode();
-  if (!isCsp()) { newScr(); render(); }
-  sel.blur();
-};
-$("newScr").onclick = () => { if (state !== "running") { state = "idle"; inspStart = 0; inspPen = 0; show("0.000"); } newScr(); };
-$("plus2").onclick = () => { const a = solves(); if (a.length && a[a.length-1].pen !== 2000) { a[a.length-1].pen = 2000; save(a); render(); } };
-$("dnf").onclick = () => { const a = solves(); if (a.length) { a[a.length-1].pen = "dnf"; save(a); render(); } };
-$("del").onclick = () => deleteSolveAt(solves().length-1);
-$("clear").onclick = () => {
-  const btn=$("clear"), a=solves(); if(!a.length) return;
-  if(!btn.classList.contains("armed")){
-    btn.classList.add("armed"); btn.textContent="Tap again to clear "+a.length;
-    clearTimeout(clearArmTimer);
-    clearArmTimer=setTimeout(()=>{btn.classList.remove("armed");btn.textContent=T.clear;},3000);
-    return;
-  }
-  clearTimeout(clearArmTimer); btn.classList.remove("armed"); btn.textContent=T.clear;
-  const backup=a.slice(); save([]); render();
-  showUndo("Cleared "+backup.length+" solves", ()=>{save(backup); render();});
-};
-$("undoBtn").onclick=()=>{ if(undoState){const r=undoState;undoState=null;$("undoToast").classList.remove("show");r();} };
-document.addEventListener("click", e => {
-  const b = e.target.closest && e.target.closest("button");
-  if (b) b.blur();
-});
-const toggle = $("nav-toggle"), navEl = $("site-nav");
-if (toggle && navEl) toggle.addEventListener("click", () => {
-  const open = navEl.classList.toggle("open");
-  toggle.setAttribute("aria-expanded", open ? "true" : "false");
-});
-if (navEl) navEl.addEventListener("click", e => { if (e.target.closest("a")) navEl.classList.remove("open"); });
-
-/* --- GAN Smart Timer hooks --- */
-/* Flow: press reset on the timer -> inspection countdown starts.
-   Hands on -> ready (green) -> release: RUNNING, screen time updates
-   continuously in sync. Hands on to stop: exact recordedTime from the
-   device is saved (with inspection +2/DNF). Scramble does NOT advance
-   on stop; pressing reset then goes to the next scramble and starts
-   its inspection. */
-window.__cpGan = {
-  reset() {
-    if (state === "running") return;
-    cancelAnimationFrame(raf);
-    if (state === "stopped") newScr();
-    state = "inspect"; inspStart = performance.now(); inspPen = 0;
-    fsShow("gan-inspect"); tick();
-    if (window.cpTrack) cpTrack("timer_inspection_start", { puzzle: ev, input: "gan_bluetooth" });
-  },
-  handsOn() {
-    if (state === "running") return;
-    const inspecting = state === "inspect" || !!inspStart;
-    state = "gan-hands";
-    if (inspecting) tick(); else show("0.000");
-  },
-  handsOff() {
-    if (state !== "gan-hands") return;
-    if (inspStart) { state = "inspect"; tick(); }
-    else { state = "idle"; show("0.000"); }
-  },
-  getSet() {
-    if (state === "running") return;
-    cancelAnimationFrame(raf);
-    state = "gan-ready"; show("0.000", "ready"); fsSet("0.000", "ready", "Release to start");
-  },
-  running() {
-    if (state === "running") return;
-    if (inspStart) {
-      const el = (performance.now() - inspStart) / 1000;
-      inspPen = el > 17 ? "dnf" : (el > 15 ? 2000 : 0);
-    }
-    state = "running"; t0 = performance.now(); inspStart = 0;
-    show("0.000"); fsShow("gan-running");
-    tick();
-    if (window.cpTrack) cpTrack("timer_start", { puzzle: ev, input: "gan_bluetooth" });
-  },
-  stopped(ms) {
-    cancelAnimationFrame(raf);
-    state = "stopped"; lastStopAt = performance.now();
-    const t = Math.round(ms), a = solves(), pen = inspPen;
-    a.push({ t: t, pen: pen }); save(a);
-    if (window.cpMarkTimerUser) cpMarkTimerUser();
-    if (window.cpTrack) cpTrack("timer_solve_complete", { puzzle: ev, input: "gan_bluetooth", solve_time_bucket: solveBucket(t), penalty: pen === "dnf" ? "dnf" : (pen ? "+2" : "none"), solve_count: a.length });
-    const finalTxt = pen === "dnf" ? "DNF" : fmt(t + (pen || 0)) + (pen ? "+" : "");
-    show(finalTxt);
-    fsStop(finalTxt, "Press reset on the timer for the next scramble + inspection");
-    fsStopping = false;  // stays until reset / close, no pointer release coming
-    inspPen = 0; inspStart = 0;
-    render();
-    /* next scramble only when user presses reset on the timer */
-  },
-  finished() { /* hands off after stop: keep result, wait for reset */ },
-  exit() { fsClose(); },
-  idle() { this.reset(); },
-  getState() { return state; }
-};
-applyMode();
-if (!isCsp()) { newScr(); render(); }
-}
-
-</script><script>
-var CSP_PAIR_DATA = [{"name": "Kite / Kite", "diagram": "CcECcEECcECcECcECcCcECcE", "diagramF": "ECcECcCcECcECcECcEECcECc", "Even": "0,6 /", "Odd": "-3,3 / -2,-1 / 2,-2 / -2,2 / -1,-2 / -3,-3 /"}, {"name": "Left Fist / Right Fist", "diagram": "CcECcECcEECcECcECcCcEECc", "diagramF": "CcEECcCcECcECcEECcECcECc", "Even": "0,3 / 0,3 /", "Odd": "-2,-4 / 2,-2 / -2,2 / -4,1 / 3,0 /"}, {"name": "Barrel / Barrel", "diagram": "CcEECcCcEECcCcEECcCcEECc", "diagramF": "CcEECcCcEECcCcEECcCcEECc", "Even": "-3,0 / -3,-3 /", "Odd": "-2,2 / 2,-2 / -2,2 / -1,-2 / -3,-3 /"}, {"name": "Scallop / Kite", "diagram": "EECcCcCcCcEEECcECcCcECcE", "diagramF": "ECcECcCcECcEEECcCcCcCcEE", "Even": "/ -1,-2 / -3,0 /", "Odd": "2,0 / 2,-2 / 2,0 / -2,-1 / -3,0 / -1,1"}, {"name": "Scallop / Scallop", "diagram": "EECcCcCcCcEEEECcCcCcCcEE", "diagramF": "EECcCcCcCcEEEECcCcCcCcEE", "Even": "/ -1,-2 / -3,-3 /", "Odd": "2,-2 / -2,2 / -1,-2 / -3,-3 /"}, {"name": "Shield / Shield", "diagram": "EECcCcCcEECcEECcCcCcEECc", "diagramF": "CcEECcCcCcEECcEECcCcCcEE", "Even": "4,-2 / -4,2 / -1,0 / -3,-3 /", "Odd": "/ -1,0 / -3,-3 /"}, {"name": "Left Pawn / Right Pawn", "diagram": "ECcECcCcCcEEEECcCcCcECcE", "diagramF": "ECcECcCcCcEEEECcCcCcECcE", "Even": "/ -4,1 / 3,0 /", "Odd": "2,-2 / -2,2 / -4,1 / 3,0 /"}, {"name": "Kite / Barrel", "diagram": "CcECcEECcECcCcEECcCcEECc", "diagramF": "CcEECcCcEECcCcECcEECcECc", "Even": "/ 0,3 / 0,3 /", "Odd": "/ 4,2 / -2,2 / -2,2 / 4,-1 / 0,-3 / -1,1"}, {"name": "Shield / Square", "diagram": "EECcCcCcEECcCcECcECcECcE", "diagramF": "ECcECcECcECcCcEECcCcCcEE", "Even": "0,1 / -1,0 / -3,0 /", "Odd": "0,1 / 0,-4 / -2,2 / -2,2 / 4,-1 / 0,-3 / -1,1"}, {"name": "Muffin / Muffin", "diagram": "CcCcEEECcCcEECcCcECcCcEE", "diagramF": "EECcCcECcCcEECcCcEEECcCc", "Even": "6,0 / 1,0 / 2,-2 / -2,2 / -1,-2 / -3,-3 /", "Odd": "6,0 / 0,-2 / -3,-3 /"}, {"name": "Muffin / Square", "diagram": "CcCcEEECcCcECcECcECcECcE", "diagramF": "ECcECcECcECcECcCcEEECcCc", "Even": "1,1 / 5,0 / -2,2 / 2,-2 / 4,-1 / -3,0 / -1,1", "Odd": "/ -2,0 / -3,0 / -1,1"}, {"name": "Left 4-2 / Paired Edges", "diagram": "EEEECcEECcCcEECcCcCcCcCc", "diagramF": "CcCcCcCcCcEECcCcEECcEEEE", "Even": "0,-2 / -2,0 / -1,-2 / -3,-3 /", "Odd": "-2,-4 / 2,-2 / 0,-1 / 3,3 /"}, {"name": "Right 4-2 / Paired Edges", "diagram": "CcEEEECcCcEEEECcCcCcCcCc", "diagramF": "CcCcCcCcCcEEEECcCcEEEECc", "Even": "2,-4 / -2,2 / 0,1 / 3,3 /", "Odd": "0,6 / 2,0 / -2,-1 / 3,3 /"}, {"name": "4-1-1 / Paired Edges", "diagram": "ECcEEEECcECcCcCcCcCcCcEE", "diagramF": "EECcCcCcCcCcCcECcEEEECcE", "Even": "2,2 / 0,4 / 4,-1 / -3,0 / -1,1", "Odd": "/ -4,0 / -1,4 / -3,0 /"}, {"name": "6 / Paired Edges", "diagram": "CcEEEEEECcCcEECcCcCcCcCc", "diagramF": "CcCcCcCcCcEECcCcEEEEEECc", "Even": "2,0 / 0,4 / -2,-1 / 3,3 /", "Odd": "0,-2 / -4,0 / -1,-2 / -3,-3 /"}, {"name": "Left 5-1 / Paired Edges", "diagram": "CcEEEEECcECcEECcCcCcCcCc", "diagramF": "CcCcCcCcCcEECcECcEEEEECc", "Even": "3,2 / 3,-2 / 2,1 / 0,3 /", "Odd": "3,2 / 3,0 / 2,-2 / 0,2 / -2,-1 / 0,-3 / -1,1"}, {"name": "Right 5-1 / Paired Edges", "diagram": "CcECcEEEEECcEECcCcCcCcCc", "diagramF": "CcCcCcCcCcEECcEEEEECcECc", "Even": "3,2 / -3,0 / -2,2 / 0,-2 / 2,1 / 0,3 /", "Odd": "3,2 / -3,2 / -2,-1 / 0,-3 / -1,1"}, {"name": "4-1-1 / Perpendicular Edges", "diagram": "ECcEEEECcECcECcECcCcCcCc", "diagramF": "CcCcCcCcECcECcECcEEEECcE", "Even": "3,2 / 0,-2 / 2,1 / 0,3 /", "Odd": "5,0 / 0,2 / -2,-1 / 0,-3 / -1,1"}, {"name": "Left 5-1 / Perpendicular Edges", "diagram": "CcEEEEECcECcECcECcCcCcCc", "diagramF": "CcCcCcCcECcECcECcEEEEECc", "Even": "0,2 / -2,-4 / -2,0 / -1,-2 / -3,0 /", "Odd": "0,-4 / -4,0 / -1,-2 / -3,0 /"}, {"name": "Right 5-1 / Perpendicular Edges", "diagram": "CcECcEEEEECcECcECcCcCcCc", "diagramF": "CcCcCcCcECcECcEEEEECcECc", "Even": "/ 0,4 / -2,-1 / 0,-3 / -1,1", "Odd": "6,0 / 2,4 / 2,0 / -2,-1 / -3,0 / -1,1"}, {"name": "3-3 / Perpendicular Edges", "diagram": "EECcCcEEECcEECcECcCcCcCc", "diagramF": "CcCcCcCcECcEECcEEECcCcEE", "Even": "0,2 / 0,-2 / -1,4 / -3,0 /", "Odd": "-2,0 / 0,2 / 4,-1 / 0,-3 / -1,1"}, {"name": "3-1-2 / Perpendicular Edges", "diagram": "CcEECcEEECcEECcECcCcCcCc", "diagramF": "CcCcCcCcECcEECcEEECcEECc", "Even": "4,0 / 0,2 / 0,-1 / 0,-3 / -1,1", "Odd": "-2,2 / 0,-4 / -2,0 / 0,1 / 3,0 /"}, {"name": "3-2-1 / Perpendicular Edges", "diagram": "EEECcEECcECcECcECcCcCcCc", "diagramF": "CcCcCcCcECcECcECcEECcEEE", "Even": "-1,0 / 0,4 / 2,0 / 0,-1 / -3,0 / -1,1", "Odd": "-1,-4 / -2,0 / 0,1 / 3,0 /"}, {"name": "Scallop / Barrel", "diagram": "CcCcEEEECcCcCcEECcCcEECc", "diagramF": "CcEECcCcEECcCcCcEEEECcCc", "Even": "/ 4,0 / -1,0 / -3,-3 /", "Odd": "4,2 / -4,0 / 2,0 / -1,-2 / -3,-3 /"}, {"name": "Right Pawn / Left Fist", "diagram": "EECcCcCcECcECcEECcCcECcE", "diagramF": "ECcECcCcEECcECcECcCcCcEE", "Even": "/ 0,1 / -1,0 / -3,0 /", "Odd": "-2,-2 / 4,0 / -4,0 / 4,-1 / -3,0 / -1,1"}, {"name": "Left Pawn / Right Fist", "diagram": "ECcECcCcCcEEECcECcCcEECc", "diagramF": "CcEECcCcECcEEECcCcCcECcE", "Even": "/ -1,0 / 1,0 / 0,3 / -1,1", "Odd": "2,2 / 0,-4 / 4,0 / 4,-1 / 0,-3 / -1,1"}, {"name": "Shield / Muffin", "diagram": "EECcCcCcEECcECcCcECcCcEE", "diagramF": "EECcCcECcCcECcEECcCcCcEE", "Even": "0,6 / 0,-3 / -1,-2 / -3,0 /", "Odd": "-2,1 / 4,0 / 2,0 / 0,-3 / -1,-2 / -3,0 /"}, {"name": "Left 4-2 / Parallel Edges", "diagram": "EEEECcEECcCcECcCcECcCcCc", "diagramF": "CcCcCcECcCcECcCcEECcEEEE", "Even": "/ 0,-4 / -2,3 / -1,-2 / -3,0 /", "Odd": "-4,0 / 3,2 / -2,-1 / 0,-3 / -1,1"}, {"name": "Right 4-2 / Parallel Edges", "diagram": "CcEEEECcCcEEECcCcECcCcCc", "diagramF": "CcCcCcECcCcEEECcCcEEEECc", "Even": "4,0 / -3,-2 / 2,1 / 0,3 /", "Odd": "/ 0,4 / 2,-3 / -2,-1 / -3,0 / -1,1"}, {"name": "3-2-1 / Parallel Edges", "diagram": "EEECcEECcECcECcCcECcCcCc", "diagramF": "CcCcCcECcCcECcECcEECcEEE", "Even": "6,0 / 0,-2 / -1,0 / 3,1 / 0,3 /", "Odd": "3,0 / -1,4 / 2,0 / -2,-1 / 3,3 /"}, {"name": "2-2-2 / Paired Edges", "diagram": "EECcEECcEECcEECcCcCcCcCc", "diagramF": "CcCcCcCcCcEECcEECcEECcEE", "Even": "-2,0 / 0,2 / 0,-1 / 3,3 /", "Odd": "0,-2 / -2,0 / 0,1 / 3,3 /"}, {"name": "8 / Star", "diagram": "CcEEEEEEEECcCcCcCcCcCcCc", "diagramF": "CcCcCcCcCcCcCcEEEEEEEECc", "Even": "/ 2,4 / -2,-1 / 3,3 /", "Odd": "0,2 / 2,4 / -2,-1 / 3,3 /"}, {"name": "6-2 / Star", "diagram": "ECcEEEEEECcECcCcCcCcCcCc", "diagramF": "CcCcCcCcCcCcECcEEEEEECcE", "Even": "/ 2,4 / 4,-1 / -3,0 / -1,1", "Odd": "0,2 / 2,4 / 4,-1 / -3,0 / -1,1"}, {"name": "4-4 / Star", "diagram": "EECcEEEECcEECcCcCcCcCcCc", "diagramF": "CcCcCcCcCcCcEECcEEEECcEE", "Even": "/ -2,-2 / 0,1 / 3,3 /", "Odd": "0,2 / -2,-2 / 0,1 / 3,3 /"}, {"name": "3-3 / Paired Edges", "diagram": "EECcCcEEECcEEECcCcCcCcCc", "diagramF": "CcCcCcCcCcEEECcEEECcCcEE", "Even": "-1,0 / 0,-2 / 3,0 / 2,1 / 0,3 /", "Odd": "-1,4 / 0,2 / -3,0 / -2,-1 / 0,-3 / -1,1"}, {"name": "3-1-2 / Paired Edges", "diagram": "CcEECcEEECcEEECcCcCcCcCc", "diagramF": "CcCcCcCcCcEEECcEEECcEECc", "Even": "0,-2 / 0,-5 / 3,-2 / -2,-1 / 0,-3 / -1,1", "Odd": "-3,2 / 2,0 / 0,-2 / 0,1 / 0,3 /"}, {"name": "3-2-1 / Paired Edges", "diagram": "EEECcEECcECcEECcCcCcCcCc", "diagramF": "CcCcCcCcCcEECcECcEECcEEE", "Even": "0,2 / -2,0 / 0,2 / 0,-1 / 0,-3 / -1,1", "Odd": "3,0 / 5,0 / -3,2 / -2,-1 / 0,-3 / -1,1"}, {"name": "Scallop / Shield", "diagram": "EECcCcCcCcEEEECcCcCcEECc", "diagramF": "CcEECcCcCcEEEECcCcCcCcEE", "Even": "2,0 / 0,2 / -2,0 / -1,-2 / -3,-3 /", "Odd": "4,-4 / 0,-2 / 2,0 / -2,-1 / 3,3 /"}, {"name": "Scallop / Left Fist", "diagram": "EECcCcCcCcEECcEECcCcECcE", "diagramF": "ECcECcCcEECcEECcCcCcCcEE", "Even": "-2,-2 / 2,-3 / -2,3 / -2,-1 / -3,0 / -1,1", "Odd": "-4,0 / 0,3 / 2,-3 / -1,-2 / -3,0 /"}, {"name": "Scallop / Right Fist", "diagram": "EECcCcCcCcEEECcECcCcEECc", "diagramF": "CcEECcCcECcEEECcCcCcCcEE", "Even": "2,2 / 3,-2 / 2,-3 / -2,-1 / -3,0 / -1,1", "Odd": "4,0 / -3,0 / -2,3 / -1,-2 / -3,0 /"}, {"name": "Shield / Left Fist", "diagram": "EECcCcCcEECcCcEECcCcECcE", "diagramF": "ECcECcCcEECcCcEECcCcCcEE", "Even": "-2,3 / -2,-1 / 2,0 / -1,4 / -3,0 /", "Odd": "-2,3 / 0,1 / -2,0 / 4,-1 / 0,-3 / -1,1"}, {"name": "Shield / Right Fist", "diagram": "EECcCcCcEECcECcECcCcEECc", "diagramF": "CcEECcCcECcECcEECcCcCcEE", "Even": "-2,3 / 0,-1 / 2,0 / -1,4 / -3,0 /", "Odd": "-2,3 / 2,1 / -2,0 / 4,-1 / 0,-3 / -1,1"}, {"name": "Left 4-2 / Perpendicular Edges", "diagram": "EEEECcEECcCcECcECcCcCcCc", "diagramF": "CcCcCcCcECcECcCcEECcEEEE", "Even": "2,0 / 3,0 / 3,-2 / 2,1 / 0,3 /", "Odd": "0,2 / -3,2 / -3,2 / -2,-1 / 0,-3 / -1,1"}, {"name": "Right 4-2 / Perpendicular Edges", "diagram": "CcEEEECcCcEEECcECcCcCcCc", "diagramF": "CcCcCcCcECcEEECcCcEEEECc", "Even": "/ 3,-2 / 3,-2 / 2,1 / 0,3 /", "Odd": "-2,2 / -3,0 / -3,2 / -2,-1 / 0,-3 / -1,1"}, {"name": "6 / Perpendicular Edges", "diagram": "CcEEEEEECcCcECcECcCcCcCc", "diagramF": "CcCcCcCcECcECcCcEEEEEECc", "Even": "/ 3,2 / 3,-2 / 2,1 / 0,3 /", "Odd": "2,-4 / -2,-3 / -3,2 / 2,1 / 0,3 /"}, {"name": "Scallop / Right Pawn", "diagram": "EECcCcCcCcEEEECcCcCcECcE", "diagramF": "ECcECcCcCcEEEECcCcCcCcEE", "Even": "0,4 / -1,-2 / -3,2 / -2,-1 / 0,-3 / -1,1", "Odd": "-4,0 / 2,3 / 2,-3 / -1,-2 / -3,0 /"}, {"name": "Scallop / Left Pawn", "diagram": "EECcCcCcCcEEECcECcCcCcEE", "diagramF": "EECcCcCcECcEEECcCcCcCcEE", "Even": "0,-4 / 2,1 / 3,-2 / -2,-1 / 0,-3 / -1,1", "Odd": "4,0 / -3,-2 / -2,3 / -1,-2 / -3,0 /"}, {"name": "Scallop / Muffin", "diagram": "EECcCcCcCcEEECcCcECcCcEE", "diagramF": "EECcCcECcCcEEECcCcCcCcEE", "Even": "2,0 / 0,-2 / -2,3 / -1,-2 / -3,0 /", "Odd": "-2,1 / 2,0 / 2,-3 / -1,-2 / -3,0 /"}, {"name": "Left Pawn / Shield", "diagram": "ECcECcCcCcEEEECcCcCcEECc", "diagramF": "CcEECcCcCcEEEECcCcCcECcE", "Even": "2,-2 / 0,-2 / 1,0 / -2,3 / -1,-2 / -3,0 /", "Odd": "2,-4 / 1,0 / -2,3 / -1,-2 / -3,0 /"}, {"name": "Right Pawn / Shield", "diagram": "EECcCcCcECcEEECcCcCcEECc", "diagramF": "CcEECcCcCcEEECcECcCcCcEE", "Even": "4,0 / -1,0 / 2,-3 / -2,-1 / -3,0 / -1,1", "Odd": "4,-2 / 0,2 / -1,0 / 2,-3 / -2,-1 / -3,0 / -1,1"}, {"name": "Right Pawn / Right Fist", "diagram": "EECcCcCcECcEECcECcCcEECc", "diagramF": "CcEECcCcECcEECcECcCcCcEE", "Even": "-2,2 / 0,2 / -2,0 / 4,-1 / 0,-3 / -1,1", "Odd": "-2,2 / -2,0 / 2,0 / -1,4 / -3,0 /"}, {"name": "Left Pawn / Left Fist", "diagram": "ECcECcCcCcEECcEECcCcECcE", "diagramF": "ECcECcCcEECcEECcCcCcECcE", "Even": "2,-2 / -2,0 / 2,0 / 4,-1 / -3,0 / -1,1", "Odd": "2,-2 / 0,2 / -2,0 / -4,1 / 3,0 /"}, {"name": "Shield / Kite", "diagram": "EECcCcCcEECcECcECcCcECcE", "diagramF": "ECcECcCcECcECcEECcCcCcEE", "Even": "-2,0 / 2,0 / -2,0 / 1,0 / 3,0 / -1,1", "Odd": "4,0 / 0,-2 / 2,0 / 0,-1 / -3,0 / -1,1"}, {"name": "Shield / Barrel", "diagram": "EECcCcCcEECcCcEECcCcEECc", "diagramF": "CcEECcCcEECcCcEECcCcCcEE", "Even": "-2,2 / 0,2 / -2,0 / -2,-1 / 3,3 /", "Odd": "-2,-2 / 0,-2 / 2,0 / -1,-2 / -3,-3 /"}, {"name": "4-1-1 / Parallel Edges", "diagram": "ECcEEEECcECcECcCcECcCcCc", "diagramF": "CcCcCcECcCcECcECcEEEECcE", "Even": "-1,0 / 3,-2 / 0,4 / -2,-1 / 0,-3 / -1,1", "Odd": "-3,0 / -3,2 / 0,-4 / 2,1 / 0,3 /"}, {"name": "Right Pawn / Muffin", "diagram": "EECcCcCcECcEECcCcECcCcEE", "diagramF": "EECcCcECcCcEECcECcCcCcEE", "Even": "-2,1 / 2,1 / -2,2 / 1,0 / -3,-3 /", "Odd": "-2,1 / 0,-1 / 2,0 / -1,-2 / -3,-3 /"}, {"name": "Left Pawn / Muffin", "diagram": "ECcECcCcCcEEECcCcECcCcEE", "diagramF": "EECcCcECcCcEEECcCcCcECcE", "Even": "2,0 / 1,0 / -2,0 / -1,-2 / -3,-3 /", "Odd": "2,0 / -1,-2 / 2,-2 / 0,-1 / 3,3 /"}, {"name": "Right Pawn / Kite", "diagram": "EECcCcCcECcEECcECcCcECcE", "diagramF": "ECcECcCcECcEECcECcCcCcEE", "Even": "4,0 / -1,-2 / 2,0 / -2,-1 / -3,0 / -1,1", "Odd": "-2,0 / 0,1 / 2,0 / -1,0 / -3,0 /"}, {"name": "Left Pawn / Kite", "diagram": "ECcECcCcCcEEECcECcCcECcE", "diagramF": "ECcECcCcECcEEECcCcCcECcE", "Even": "-4,0 / 2,1 / -2,0 / -2,-1 / -3,0 / -1,1", "Odd": "2,0 / -1,0 / -2,0 / 0,1 / 3,0 /"}, {"name": "Right Pawn / Barrel", "diagram": "EECcCcCcECcECcEECcCcEECc", "diagramF": "CcEECcCcEECcECcECcCcCcEE", "Even": "0,2 / 2,0 / 3,-2 / 2,-3 / -2,-1 / -3,0 / -1,1", "Odd": "-2,-2 / 2,-1 / 2,-3 / -1,-2 / -3,0 /"}, {"name": "Left Pawn / Barrel", "diagram": "ECcECcCcCcEECcEECcCcEECc", "diagramF": "CcEECcCcEECcEECcCcCcECcE", "Even": "0,-2 / 0,-2 / -3,2 / 3,-2 / 2,1 / 0,3 /", "Odd": "2,2 / 1,-2 / -2,3 / -1,-2 / -3,0 /"}, {"name": "6 / Parallel Edges", "diagram": "CcEEEEEECcCcECcCcECcCcCc", "diagramF": "CcCcCcECcCcECcCcEEEEEECc", "Even": "-4,0 / 0,4 / -2,3 / -1,-2 / -3,0 /", "Odd": "/ 0,-4 / 2,-3 / -2,-1 / -3,0 / -1,1"}, {"name": "Left 5-1 / Parallel Edges", "diagram": "CcEEEEECcECcECcCcECcCcCc", "diagramF": "CcCcCcECcCcECcECcEEEEECc", "Even": "/ 3,0 / 0,4 / -2,-1 / 0,-3 / -1,1", "Odd": "-4,0 / -1,4 / 2,-2 / 0,-1 / 3,3 /"}, {"name": "Right 5-1 / Parallel Edges", "diagram": "CcECcEEEEECcECcCcECcCcCc", "diagramF": "CcCcCcECcCcECcEEEEECcECc", "Even": "-2,0 / 1,-4 / -2,2 / 0,1 / 3,3 /", "Odd": "6,0 / -3,0 / 0,-4 / 2,1 / 0,3 /"}, {"name": "3-3 / Parallel Edges", "diagram": "EECcCcEEECcEECcCcECcCcCc", "diagramF": "CcCcCcECcCcEECcEEECcCcEE", "Even": "-2,0 / 1,0 / -1,0 / 0,2 / -2,-1 / 3,3 /", "Odd": "/ -1,0 / 1,0 / 0,-2 / -1,-2 / -3,-3 /"}, {"name": "3-1-2 / Parallel Edges", "diagram": "CcEECcEEECcEECcCcECcCcCc", "diagramF": "CcCcCcECcCcEECcEEECcEECc", "Even": "6,0 / 1,-4 / -2,0 / -1,-2 / -3,-3 /", "Odd": "3,0 / 0,2 / 1,0 / -3,-1 / 0,-3 / -1,1"}, {"name": "Scallop / Square", "diagram": "EECcCcCcCcEECcECcECcECcE", "diagramF": "ECcECcECcECcEECcCcCcCcEE", "Even": "-2,0 / -2,0 / 2,0 / -1,-2 / -3,0 /", "Odd": "2,1 / 0,2 / -2,0 / -1,-2 / -3,0 /"}, {"name": "Right Pawn / Right Pawn", "diagram": "EECcCcCcECcEEECcCcCcECcE", "diagramF": "ECcECcCcCcEEECcECcCcCcEE", "Even": "-2,-2 / 0,1 / 2,2 / -1,0 / -3,-3 /", "Odd": "-2,-2 / 0,-1 / 2,2 / -1,-2 / -3,-3 /"}, {"name": "Left Pawn / Left Pawn", "diagram": "ECcECcCcCcEEECcECcCcCcEE", "diagramF": "EECcCcCcECcEEECcCcCcECcE", "Even": "2,2 / -1,0 / -2,-2 / 0,1 / 3,3 /", "Odd": "2,2 / 1,0 / -2,-2 / -1,-2 / -3,-3 /"}, {"name": "Right Pawn / Square", "diagram": "EECcCcCcECcECcECcECcECcE", "diagramF": "ECcECcECcECcECcECcCcCcEE", "Even": "-2,1 / 2,-3 / -2,0 / -2,-1 / -3,0 / -1,1", "Odd": "-2,1 / 0,-1 / 2,0 / -1,-2 / -3,0 /"}, {"name": "Left Pawn / Square", "diagram": "ECcECcCcCcEECcECcECcECcE", "diagramF": "ECcECcECcECcEECcCcCcECcE", "Even": "2,0 / 1,0 / -2,0 / -1,-2 / -3,0 /", "Odd": "2,0 / 3,-2 / 2,0 / -2,-1 / -3,0 / -1,1"}, {"name": "Muffin / Right Fist", "diagram": "CcCcEEECcCcEECcECcCcEECc", "diagramF": "CcEECcCcECcEECcCcEEECcCc", "Even": "1,0 / 0,4 / 1,2 / 0,-2 / -1,4 / -3,0 /", "Odd": "1,0 / 0,4 / -1,0 / 0,2 / 4,-1 / 0,-3 / -1,1"}, {"name": "Muffin / Left Fist", "diagram": "CcCcEEECcCcECcEECcCcECcE", "diagramF": "ECcECcCcEECcECcCcEEECcCc", "Even": "/ -4,0 / 1,0 / -2,0 / -4,1 / 3,0 /", "Odd": "/ -4,0 / -1,-2 / 2,0 / 4,-1 / -3,0 / -1,1"}, {"name": "Kite / Right Fist", "diagram": "CcECcEECcECcECcECcCcEECc", "diagramF": "CcEECcCcECcECcECcEECcECc", "Even": "0,2 / 0,2 / 3,-2 / 0,2 / -2,-1 / 0,-3 / -1,1", "Odd": "0,2 / 0,2 / 1,0 / 0,-2 / 2,1 / 0,3 /"}, {"name": "Kite / Left Fist", "diagram": "CcECcEECcECcCcEECcCcECcE", "diagramF": "ECcECcCcEECcCcECcEECcECc", "Even": "0,-2 / -2,0 / -3,2 / -2,0 / -1,-2 / -3,0 /", "Odd": "0,-2 / -2,0 / -1,0 / 2,0 / -2,-1 / -3,0 / -1,1"}, {"name": "Barrel / Right Fist", "diagram": "CcEECcCcEECcECcECcCcEECc", "diagramF": "CcEECcCcECcECcEECcCcEECc", "Even": "2,-3 / 0,2 / -2,-1 / -2,2 / -1,0 / -3,-3 /", "Odd": "2,-3 / 0,2 / 0,1 / 0,-2 / -2,-1 / 3,3 /"}, {"name": "Barrel / Left Fist", "diagram": "CcEECcCcEECcCcEECcCcECcE", "diagramF": "ECcECcCcEECcCcEECcCcEECc", "Even": "-2,-3 / 0,-2 / 2,1 / 2,-2 / 1,0 / -3,-3 /", "Odd": "-2,-3 / 0,-2 / 0,-1 / 0,2 / -1,-2 / -3,-3 /"}, {"name": "Right Fist / Right Fist", "diagram": "CcEECcECcECcECcECcCcEECc", "diagramF": "CcEECcCcECcECcECcECcEECc", "Even": "0,-4 / -4,0 / 2,0 / -2,0 / 1,0 / 3,0 / -1,1", "Odd": "2,6 / 2,0 / -2,0 / 2,0 / -1,0 / -3,0 /"}, {"name": "Left Fist / Left Fist", "diagram": "CcECcECcEECcCcEECcCcECcE", "diagramF": "ECcECcCcEECcCcEECcECcECc", "Even": "6,-2 / 4,0 / -2,0 / 2,0 / -1,0 / -3,0 /", "Odd": "4,0 / -2,0 / 2,0 / -2,0 / 1,0 / 3,0 / -1,1"}, {"name": "Muffin / Kite", "diagram": "CcCcEEECcCcEECcECcCcECcE", "diagramF": "ECcECcCcECcEECcCcEEECcCc", "Even": "0,3 / 2,1 / 0,-2 / 2,0 / -1,-2 / -3,-3 /", "Odd": "0,3 / 2,-1 / 0,2 / -2,0 / -2,-1 / 3,3 /"}, {"name": "Muffin / Barrel", "diagram": "CcCcEEECcCcECcEECcCcEECc", "diagramF": "CcEECcCcEECcECcCcEEECcCc", "Even": "0,-2 / 2,-1 / -2,0 / -2,3 / -2,-1 / -3,0 / -1,1", "Odd": "0,-2 / -2,0 / 0,2 / 2,-3 / -2,-1 / -3,0 / -1,1"}, {"name": "Left Fist / Square", "diagram": "CcECcECcEECcCcECcECcECcE", "diagramF": "ECcECcECcECcCcEECcECcECc", "Even": "-2,0 / 0,-2 / 0,1 / 0,2 / -1,0 / 0,-3 /", "Odd": "-2,0 / 0,4 / -1,-2 / 0,2 / -2,-1 / 0,-3 / -1,1"}, {"name": "Right Fist / Square", "diagram": "CcEECcECcECcCcECcECcECcE", "diagramF": "ECcECcECcECcCcECcECcEECc", "Even": "2,1 / -4,0 / 1,2 / -2,0 / -1,-2 / -3,0 /", "Odd": "2,1 / 2,0 / 0,-1 / -2,0 / 1,0 / 3,0 / -1,1"}, {"name": "7-1 / Star", "diagram": "ECcEEEEEEECcCcCcCcCcCcCc", "diagramF": "CcCcCcCcCcCcCcEEEEEEECcE", "Even": "/ 0,-2 / -1,-2 / 2,-3 / -2,-1 / -3,0 / -1,1", "Odd": "0,2 / 0,-2 / -1,-2 / 2,-3 / -2,-1 / -3,0 / -1,1"}, {"name": "5-3 / Star", "diagram": "ECcEEEEECcEECcCcCcCcCcCc", "diagramF": "CcCcCcCcCcCcEECcEEEEECcE", "Even": "-4,2 / 2,-2 / -3,-2 / -2,3 / -1,-2 / -3,0 /", "Odd": "1,2 / 4,0 / 1,0 / 3,-2 / 2,1 / 0,3 /"}, {"name": "2-2-2 / Perpendicular Edges", "diagram": "EECcEECcEECcECcECcCcCcCc", "diagramF": "CcCcCcCcECcECcEECcEECcEE", "Even": "0,2 / 1,0 / -2,0 / 0,2 / 0,-1 / 0,-3 / -1,1", "Odd": "/ -1,0 / 2,0 / 0,-2 / 0,1 / 0,3 /"}, {"name": "2-2-2 / Parallel Edges", "diagram": "EECcEECcEECcECcCcECcCcCc", "diagramF": "CcCcCcECcCcECcEECcEECcEE", "Even": "-2,0 / -3,0 / 0,-2 / 0,2 / 0,-1 / 0,-3 / -1,1", "Odd": "-2,0 / 3,0 / 0,2 / 0,-2 / 0,1 / 0,3 /"}, {"name": "Kite / Square", "diagram": "CcECcEECcECcCcECcECcECcE", "diagramF": "ECcECcECcECcCcECcEECcECc", "Even": "3,1 / -1,0 / 2,0 / -2,0 / 2,0 / -1,0 / -3,0 /", "Odd": "3,0 / 1,0 / -2,0 / 2,0 / -2,0 / 1,0 / 3,0 / -1,1"}, {"name": "Barrel / Square", "diagram": "CcEECcCcEECcCcECcECcECcE", "diagramF": "ECcECcECcECcCcEECcCcEECc", "Even": "0,1 / 2,0 / 2,0 / -2,0 / 2,0 / -1,0 / -3,0 /", "Odd": "/ -2,0 / -2,0 / 2,0 / -2,0 / 1,0 / 3,0 / -1,1"}, {"name": "Square / Square", "diagram": "CcECcECcECcEECcECcECcECc", "diagramF": "CcECcECcECcEECcECcECcECc", "Even": null, "Odd": "/ 3,3 / 1,2 / 2,-2 / -2,2 / -1,-2 / -3,-3 /"}, {"name": "Right Fist / Left Fist", "diagram": "cEECcECcECcCECcEECcCcECc", "diagramF": "CcECcCcEECcEcCcECcECcEEC", "Even": "-3,-3 / -2,2 / 2,-2 / 4,-1 / -3,0 / 5,-5", "Odd": "-5,2 / 0,-3 / 5,-5"}, {"name": "Right Pawn / Left Pawn", "diagram": "ECcCcCcECcEEEECcECcCcCcE", "diagramF": "ECcCcCcECcEEEECcECcCcCcE", "Even": "-5,5 / 4,-1 / -3,0 / 5,-5", "Odd": "5,-5 / 2,-2 / 4,-1 / -3,0 / 5,-5"}];
-var CSP_FAMILIES = [{"label": "Square family", "names": ["Barrel / Square", "Kite / Square", "Left Fist / Square", "Left Pawn / Square", "Muffin / Square", "Right Fist / Square", "Right Pawn / Square", "Scallop / Square", "Shield / Square", "Square / Square"]}, {"label": "Star family (6-star)", "names": ["4-4 / Star", "5-3 / Star", "6-2 / Star", "7-1 / Star", "8 / Star"]}, {"label": "Paired Edges", "names": ["2-2-2 / Paired Edges", "3-1-2 / Paired Edges", "3-2-1 / Paired Edges", "3-3 / Paired Edges", "4-1-1 / Paired Edges", "6 / Paired Edges", "Left 4-2 / Paired Edges", "Left 5-1 / Paired Edges", "Right 4-2 / Paired Edges", "Right 5-1 / Paired Edges"]}, {"label": "Perpendicular Edges", "names": ["2-2-2 / Perpendicular Edges", "3-1-2 / Perpendicular Edges", "3-2-1 / Perpendicular Edges", "3-3 / Perpendicular Edges", "4-1-1 / Perpendicular Edges", "6 / Perpendicular Edges", "Left 4-2 / Perpendicular Edges", "Left 5-1 / Perpendicular Edges", "Right 4-2 / Perpendicular Edges", "Right 5-1 / Perpendicular Edges"]}, {"label": "Parallel Edges", "names": ["2-2-2 / Parallel Edges", "3-1-2 / Parallel Edges", "3-2-1 / Parallel Edges", "3-3 / Parallel Edges", "4-1-1 / Parallel Edges", "6 / Parallel Edges", "Left 4-2 / Parallel Edges", "Left 5-1 / Parallel Edges", "Right 4-2 / Parallel Edges", "Right 5-1 / Parallel Edges"]}, {"label": "Scallop family", "names": ["Scallop / Barrel", "Scallop / Kite", "Scallop / Left Fist", "Scallop / Left Pawn", "Scallop / Muffin", "Scallop / Right Fist", "Scallop / Right Pawn", "Scallop / Scallop", "Scallop / Shield"]}, {"label": "Shield family", "names": ["Shield / Barrel", "Shield / Kite", "Shield / Left Fist", "Shield / Muffin", "Shield / Right Fist", "Shield / Shield"]}, {"label": "Pawn family", "names": ["Left Pawn / Barrel", "Left Pawn / Kite", "Left Pawn / Left Fist", "Left Pawn / Left Pawn", "Left Pawn / Muffin", "Left Pawn / Right Fist", "Left Pawn / Right Pawn", "Left Pawn / Shield", "Right Pawn / Barrel", "Right Pawn / Kite", "Right Pawn / Left Fist", "Right Pawn / Left Pawn", "Right Pawn / Muffin", "Right Pawn / Right Fist", "Right Pawn / Right Pawn", "Right Pawn / Shield"]}, {"label": "Fist family", "names": ["Left Fist / Left Fist", "Left Fist / Right Fist", "Right Fist / Left Fist", "Right Fist / Right Fist"]}, {"label": "Kite family", "names": ["Kite / Barrel", "Kite / Kite", "Kite / Left Fist", "Kite / Right Fist"]}, {"label": "Barrel family", "names": ["Barrel / Barrel", "Barrel / Left Fist", "Barrel / Right Fist"]}, {"label": "Muffin family", "names": ["Muffin / Barrel", "Muffin / Kite", "Muffin / Left Fist", "Muffin / Muffin", "Muffin / Right Fist"]}];
-
-/*CORE-BEGIN*/
-/* Square-1 CSP core logic, ported faithfully from the verified Python:
-   cubingpro-main/hello/sq1/jaap.py (FullPosition), sq1_sim.py (parse/apply),
-   sq1_cale_verify.py (seq16/count_parts/pattern/flip/can_twist/is_cube),
-   sq1_csp_exercises_gen.py (gen_scramble/align/six_counts/alg handling).
-   Internal piece letters are counting keys only; never shown in the UI. */
-'use strict';
-var SOLVED_POS = [0,0,8,1,1,9,2,2,10,3,3,11,12,4,4,13,5,5,14,6,6,15,7,7];
-
-function FullPosition() { this.pos = SOLVED_POS.slice(); this.middle = 1; }
-FullPosition.prototype.doTop = function (m) {
-  m = ((m % 12) + 12) % 12;
-  while (m-- > 0) { var c = this.pos[11]; for (var i = 11; i > 0; i--) this.pos[i] = this.pos[i-1]; this.pos[0] = c; }
-};
-FullPosition.prototype.doBot = function (m) {
-  m = ((m % 12) + 12) % 12;
-  while (m-- > 0) { var c = this.pos[23]; for (var i = 23; i > 12; i--) this.pos[i] = this.pos[i-1]; this.pos[12] = c; }
-};
-FullPosition.prototype.isTwistable = function () {
-  var p = this.pos;
-  return p[0] !== p[11] && p[5] !== p[6] && p[12] !== p[23] && p[17] !== p[18];
-};
-FullPosition.prototype.doTwist = function () {
-  if (!this.isTwistable()) return false;
-  for (var i = 6; i < 12; i++) { var c = this.pos[i]; this.pos[i] = this.pos[i+6]; this.pos[i+6] = c; }
-  this.middle = -this.middle;
-  return true;
-};
-FullPosition.prototype.getShape = function () {
-  var s = 0;
-  for (var i = 0; i < 24; i++) if (this.pos[i] >= 8) s |= (1 << (23 - i));
-  return s;
-};
-FullPosition.prototype.getParityOdd = function () {
-  var p = false, i = 0;
-  while (i < 24) {
-    var j = i;
-    while (j < 24) {
-      if (this.pos[j] < this.pos[i]) p = !p;
-      if (this.pos[j] < 8) j++;
-      j++;
-    }
-    if (this.pos[i] < 8) i++;
-    i++;
-  }
-  return p;
-};
-var SOLVED_SHAPE = new FullPosition().getShape();
-function isCube(p) { return p.getShape() === SOLVED_SHAPE; }
-function clone(p) { var q = new FullPosition(); q.pos = p.pos.slice(); q.middle = p.middle; return q; }
-function flipState(p) {
-  var q = new FullPosition();
-  q.pos = p.pos.slice().reverse();
-  q.middle = 2 - p.middle;
-  return q;
-}
-function canTwist(pos) {
-  return pos[5] !== pos[6] && pos[11] !== pos[0] && pos[17] !== pos[18] && pos[23] !== pos[12];
-}
-
-/* --- notation parser (a,b) / format, as in sq1_sim.parse --- */
-function parseAlg(alg) {
-  var ops = [], re = /\/|\([^)]*\)|[^\s/()]+/g, m;
-  var s = alg.replace(/\*/g, '');
-  while ((m = re.exec(s)) !== null) {
-    var tok = m[0];
-    if (tok === '/') ops.push({ slice: true });
-    else {
-      var inner = tok.replace(/[()]/g, '');
-      if (inner.indexOf(',') >= 0) {
-        var ab = inner.split(',');
-        ops.push({ a: parseInt(ab[0], 10), b: parseInt(ab[1], 10) });
-      } else throw new Error('unparseable token ' + tok);
-    }
-  }
-  return ops.filter(function (o) { return o.slice || o.a !== 0 || o.b !== 0; });
-}
-function applyOps(p, ops) {
-  for (var i = 0; i < ops.length; i++) {
-    var op = ops[i];
-    if (op.slice) { if (!p.doTwist()) return false; }
-    else { if (op.a) p.doTop(op.a); if (op.b) p.doBot(op.b); }
-  }
-  return true;
-}
-
-/* --- counting (sq1_cale_verify + sq1_csp_exercises_gen) --- */
-var CLET = 'ABCDUVWZ', ELET = 'ABCDUVWZ';
-var YELLOW = { A:1, B:1, C:1, D:1 }, WHITE = { U:1, V:1, W:1, Z:1 };
-var OPP = { A:'C', C:'A', B:'D', D:'B', U:'W', W:'U', V:'Z', Z:'V' };
-var GOOD = { AB:1, BA:1, CD:1, DC:1, UV:1, VU:1, WZ:1, ZW:1 };
-var PP = {};
-[['A','C'],['B','A'],['D','A'],['C','B'],['D','B'],['D','C'],
- ['U','W'],['V','U'],['Z','U'],['W','V'],['Z','V'],['Z','W']].forEach(function (pr) {
-  PP[pr[0] + pr[1]] = 1;
-});
-function pp(x, y) { return PP[x + y] ? 1 : 0; }
-function qp(q) { return (pp(q[0], q[1]) + pp(q[2], q[3])) % 2; }
-function quad(q) {
-  var nw = q.filter(function (c) { return YELLOW[c]; }).length; /* Python WHITE=ABCD here */
-  if (nw === 0 || nw === 4) return [qp(q), false];
-  if (nw === 2) {
-    var pat = q.map(function (c) { return YELLOW[c] ? 'W' : 'Y'; }).join('');
-    if (pat === 'WWYY' || pat === 'YYWW') return [qp(q), false];
-    if (pat === 'WYYW' || pat === 'YWWY') return [(pp(q[1], q[2]) + pp(q[0], q[3])) % 2, false];
-    return [(pp(q[0], q[2]) + pp(q[1], q[3]) + 1) % 2, false];
-  }
-  return [null, true];
-}
-function cale(L) {
-  var q1 = L.slice(0, 4), q2 = L.slice(4);
-  var r1 = quad(q1), r2 = quad(q2);
-  if (r1[1] || r2[1]) {
-    function fix(q) {
-      var ws = q.filter(function (c) { return YELLOW[c]; });
-      if (ws.length === 3) {
-        var m = 'ABCD'.split('').filter(function (c) { return ws.indexOf(c) < 0; })[0];
-        return q.map(function (c) { return WHITE[c] ? m : c; });
-      }
-      var ys = q.filter(function (c) { return WHITE[c]; });
-      var m2 = 'UVWZ'.split('').filter(function (c) { return ys.indexOf(c) < 0; })[0];
-      return q.map(function (c) { return YELLOW[c] ? m2 : c; });
-    }
-    return (qp(fix(q1)) + qp(fix(q2)) + 1) % 2;
-  }
-  return (r1[0] + r2[0]) % 2;
-}
-function seq16(pos) {
-  var seen = {}, out = [];
-  for (var s = 0; s < 24; s++) {
-    var pc = pos[s];
-    if (!seen[pc]) { seen[pc] = 1; out.push(pc); }
-  }
-  return out;
-}
-function layerK(pieces) {
-  var e = 0, tot = 0;
-  pieces.forEach(function (pc) { if (pc >= 8) e++; else tot += e; });
-  return tot % 2;
-}
-function countParts(p) {
-  var s16 = seq16(p.pos), seen = {}, uPieces = [], s, pc;
-  for (s = 0; s < 12; s++) {
-    pc = p.pos[s];
-    if (!seen[pc]) { seen[pc] = 1; uPieces.push(pc); }
-  }
-  var dPieces = s16.slice(uPieces.length);
-  var corners = s16.filter(function (x) { return x < 8; }).map(function (x) { return CLET[x]; });
-  var edges = s16.filter(function (x) { return x >= 8; }).map(function (x) { return ELET[x - 8]; });
-  var K = (layerK(uPieces) + layerK(dPieces)) % 2;
-  var total = (cale(corners) + cale(edges) + K) % 2;
-  return { corners: corners, edges: edges, K: K, total: total };
-}
-function countParity(p) { return countParts(p).total; }
-function pattern(pos) {
-  var out = '';
-  for (var s = 0; s < 24; s++) {
-    var pc = pos[s];
-    if (pc >= 8) out += 'E';
-    else {
-      var prev = (s % 12 !== 0) ? pos[s - 1] : pos[s + 11];
-      out += (prev !== pc) ? 'C' : 'c';
-    }
-  }
-  return out;
-}
-function scanDetail(seq, color) {
-  var sub = seq.filter(function (c) { return color[c]; }).slice(0, 3);
-  var pair = null;
-  for (var i = 0; i < 3; i++) for (var j = i + 1; j < 3; j++)
-    if (OPP[sub[i]] === sub[j]) pair = [i, j];
-  var drop = { '0,1': 1, '0,2': 0, '1,2': 2 }[pair.join(',')];
-  var rem = sub.filter(function (_, k) { return k !== drop; });
-  return { sub: sub, pair: pair, cross: sub[drop], rem: rem,
-           score: GOOD[rem.join('')] ? 1 : 0 };
-}
-function colorDetail(seq) {
-  var yi = [];
-  seq.forEach(function (c, i) { if (YELLOW[c]) yi.push(i); });
-  var ys = yi.map(function (i) { return seq[i]; });
-  var g1 = seq.slice(yi[0] + 1, yi[1]).filter(function (c) { return WHITE[c]; });
-  var g2 = seq.slice(yi[2] + 1, yi[3]).filter(function (c) { return WHITE[c]; });
-  return { yellows: ys, gap1: g1, gap2: g2, score: (g1.length + g2.length) % 2 };
-}
-function sixCounts(corners, edges) {
-  return {
-    ye: scanDetail(edges, YELLOW), we: scanDetail(edges, WHITE), ce: colorDetail(edges),
-    yc: scanDetail(corners, YELLOW), wc: scanDetail(corners, WHITE), cc: colorDetail(corners)
-  };
-}
-
-/* --- pair table (embedded verified data) --- */
-var PAIRS = {};       /* name -> {diagram, diagramF, Even, Odd} */
-var DIAGRAMS = {};    /* pattern -> [{name, mirrored}] */
-CSP_PAIR_DATA.forEach(function (d) {
-  PAIRS[d.name] = d;
-  (DIAGRAMS[d.diagram] = DIAGRAMS[d.diagram] || []).push({ name: d.name, mirrored: false });
-  (DIAGRAMS[d.diagramF] = DIAGRAMS[d.diagramF] || []).push({ name: d.name, mirrored: true });
-});
-
-/* --- scramble generation (gen_scramble port) --- */
-function randint(rng, lo, hi) { return lo + Math.floor(rng() * (hi - lo + 1)); }
-function normTurn(x) { return ((x + 5) % 12 + 12) % 12 - 5; }
-function genScramble(rng, slices) {
-  slices = slices || 14;
-  var p = new FullPosition(), ops = [], done = 0, guard = 0, pa = 0, pb = 0;
-  while (done < slices && guard < 2000) {
-    guard++;
-    var a = randint(rng, -6, 6), b = randint(rng, -6, 6);
-    if (a) p.doTop(a);
-    if (b) p.doBot(b);
-    pa += a; pb += b;
-    var na = normTurn(pa), nb = normTurn(pb);
-    if (canTwist(p.pos) && (na !== 0 || nb !== 0)) {
-      ops.push([na, nb]); p.doTwist(); done++; pa = 0; pb = 0;
-    }
-  }
-  return { state: p, ops: ops };
-}
-function scrambleStr(ops) {
-  return ops.map(function (o) { return '(' + normTurn(o[0]) + ', ' + normTurn(o[1]) + ') /'; }).join(' ');
-}
-function align(p) {
-  /* Same search order and result as rotating the state through all
-     (a, b) in sq1_csp_exercises_gen.align, but the boundary-aware
-     pattern of a rotated layer is exactly the rotated pattern string
-     (prev-slot relation is cyclic within a layer), so test strings
-     first and build the aligned state once. */
-  var pat = pattern(p.pos), top = pat.slice(0, 12), bot = pat.slice(12);
-  function rotRight(s, k) { return k === 0 ? s : s.slice(12 - k) + s.slice(0, 12 - k); }
-  for (var a = 0; a < 12; a++) {
-    var rt = rotRight(top, a);
-    for (var b = 0; b < 12; b++) {
-      var hit = DIAGRAMS[rt + rotRight(bot, b)];
-      if (hit) {
-        var q = clone(p);
-        if (a) q.doTop(a);
-        if (b) q.doBot(b);
-        return { state: q, a: a, b: b, name: hit[0].name, mirrored: hit[0].mirrored };
-      }
-    }
-  }
-  return null;
-}
-
-/* Generate one trainer case by rejection sampling.
-   opts: {selected: {name:true}, parity: 'Even'|'Odd'|'Random', fixedName: name|null,
-          rng, maxAttempts}
-   Returns case object or null if attempts exhausted. */
-function generateCase(opts) {
-  var rng = opts.rng || Math.random;
-  var maxAttempts = opts.maxAttempts || 20000;
-  for (var attempt = 1; attempt <= maxAttempts; attempt++) {
-    var g = genScramble(rng, 14);
-    var al = align(g.state);
-    if (!al) continue;
-    if (opts.fixedName && al.name !== opts.fixedName) continue;
-    if (!opts.fixedName && opts.selected && !opts.selected[al.name]) continue;
-    /* Counting state: if the shape matched the flipped diagram, the page
-       procedure is to flip the puzzle over, then count and execute the
-       row algorithm. */
-    var counting = al.mirrored ? flipState(al.state) : al.state;
-    var parts = countParts(counting);
-    var parity = parts.total ? 'Odd' : 'Even';
-    if (opts.parity && opts.parity !== 'Random' && parity !== opts.parity) continue;
-    var alg = PAIRS[al.name][parity]; /* may be null: Square/Square Even */
-    if (alg) {
-      var r = clone(counting);
-      if (!applyOps(r, parseAlg(alg)) || !isCube(r) || r.getParityOdd()) continue;
-    }
-    var six = sixCounts(parts.corners, parts.edges);
-    return {
-      scramble: scrambleStr(g.ops),
-      alignA: normTurn(al.a), alignB: normTurn(al.b),
-      name: al.name, mirrored: al.mirrored,
-      parity: parity, total: parts.total, K: parts.K,
-      corners: parts.corners, edges: parts.edges, six: six,
-      alg: alg, pos: counting.pos.slice(), middle: counting.middle,
-      attempts: attempt
-    };
-  }
-  return null;
-}
-
-/* ===== SQ-1 CSP quiz UI (Duolingo style) =====
-   Core above (CSP_PAIR_DATA / simulator / six-count counting /
-   generateCase) is lifted verbatim from sq1/csp_trainer. */
-(function () {
-  'use strict';
-  var SIDES = {
-    c: { A:'go', B:'ob', C:'br', D:'rg', U:'gr', V:'rb', W:'bo', Z:'og' },
-    e: { A:'o', B:'b', C:'r', D:'g', U:'g', V:'r', W:'b', Z:'o' }
-  };
-  /* standard 3x3 scheme: white/yellow, green/blue, orange/red */
-  var SIDE_HEX = { g:'#009b48', b:'#0051ba', o:'#ff5800', r:'#c41e3a' };
-  var SIDE_ZH = { g:'green', o:'orange', b:'blue', r:'red' };
-  var FACE_Y = '#ffd500', FACE_W = '#ffffff', INK = '#111827';
-  var FAMILIES = CSP_FAMILIES;
-
-  var $ = function (id) { return document.getElementById(id); };
-
-  /* --- settings --- */
-  var famOn = FAMILIES.map(function (f) {
-    return /^(Square|Kite|Star)/.test(f.label); /* his learned set, 2026-12-28 */
-  });
-  var parityChoice = 'Random', roundLen = 6, showName = true, showNum = false;
-
-  function selectedNames() {
-    var sel = {};
-    FAMILIES.forEach(function (f, i) {
-      if (famOn[i]) f.names.forEach(function (n) { sel[n] = true; });
-    });
-    return sel;
-  }
-  function selCount() { return Object.keys(selectedNames()).length; }
-
-  /* --- lifetime stats (own key, separate from standalone trainer) --- */
-  var life = { rounds: 0, attempts: 0, correct: 0, bestStreak: 0, totalTime: 0 };
-  try {
-    var saved = JSON.parse(localStorage.getItem('csp-quiz-stats') || 'null');
-    if (saved && typeof saved.attempts === 'number') life = saved;
-  } catch (e) { /* in-memory only */ }
-  function saveLife() {
-    try { localStorage.setItem('csp-quiz-stats', JSON.stringify(life)); } catch (e) {}
-  }
-  function renderLife() {
-    $('cspq-lifetime').textContent = life.attempts
-      ? 'Lifetime: ' + life.rounds + ' rounds · ' + life.attempts + ' questions · accuracy ' +
-        Math.round(100 * life.correct / life.attempts) + '% · Best streak ' + life.bestStreak
-      : '';
-  }
-
-  /* --- diagram: real SQ1 layers, side colours as thick outer bands ---
-     Slot->angle mapping identical to the old trainer (top sign -1 viewed
-     from above, bottom sign +1 viewed from below, slot 0 at the front
-     cut, bottom of the drawing). Corner band order [a0 side, a1 side]
-     verified piece-by-piece against the 2026-12-29 redesign drawing. */
-  function layerPieces(pos, layer) {
-    var base = layer * 12, pieces = [], seen = {};
-    for (var s = 0; s < 12; s++) {
-      var pc = pos[base + s];
-      if (seen[pc]) continue;
-      seen[pc] = 1;
-      pieces.push({ pc: pc, start: s, width: pc < 8 ? 2 : 1 });
-    }
-    return pieces;
-  }
-  var clipSeq = 0;
-  function layerSvg(pos, layer, cx, cy, r, sign, labels) {
-    function pt(a, rr) {
-      return [cx + sign * rr * Math.sin(a), cy + rr * Math.cos(a)];
-    }
-    function P(p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }
-    var out = '';
-    layerPieces(pos, layer).forEach(function (piece) {
-      var a0 = piece.start * Math.PI / 6;
-      var a1 = (piece.start + piece.width) * Math.PI / 6;
-      var am = (a0 + a1) / 2;
-      var isCorner = piece.pc < 8;
-      var letter = 'ABCDUVWZ'[piece.pc % 8];
-      var sides = SIDES[isCorner ? 'c' : 'e'][letter].split('');
-      var fill = (piece.pc % 8) < 4 ? FACE_Y : FACE_W;
-      var inner0 = pt(a0, r * 0.13), inner1 = pt(a1, r * 0.13);
-      var outer = [], bands = [];
-      if (isCorner) {
-        var o0 = pt(a0, r * 0.94), apex = pt(am, r * 1.16), o1 = pt(a1, r * 0.94);
-        outer = [o0, apex, o1];
-        bands = [
-          { pts: [o0, apex], color: SIDE_HEX[sides[0]] },
-          { pts: [apex, o1], color: SIDE_HEX[sides[1]] }
-        ];
-      } else {
-        for (var i = 0; i <= 6; i++) outer.push(pt(a0 + (a1 - a0) * i / 6, r * 0.94));
-        bands = [{ pts: outer, color: SIDE_HEX[sides[0]] }];
-      }
-      var poly = [inner0].concat(outer, [inner1]).map(P).join(' ');
-      var clipId = 'cspq-clip-' + (++clipSeq);
-      out += '<clipPath id="' + clipId + '"><polygon points="' + poly + '"/></clipPath>';
-      out += '<polygon points="' + poly + '" fill="' + fill + '"/>';
-      bands.forEach(function (b) {
-        out += '<polyline points="' + b.pts.map(P).join(' ') + '" fill="none" stroke="' +
-          b.color + '" stroke-width="' + (r * 0.17).toFixed(1) +
-          '" stroke-linejoin="round" clip-path="url(#' + clipId + ')"/>';
-      });
-      out += '<polygon points="' + poly + '" fill="none" stroke="' + INK +
-        '" stroke-width="3.5" stroke-linejoin="round"/>';
-      if (labels && labels[piece.pc]) {
-        var lp = pt(am, r * 0.52);
-        out += '<circle cx="' + lp[0].toFixed(1) + '" cy="' + lp[1].toFixed(1) +
-          '" r="17" fill="' + INK + '" stroke="#fff" stroke-width="2.5"/>' +
-          '<text x="' + lp[0].toFixed(1) + '" y="' + (lp[1] + 6).toFixed(1) +
-          '" font-size="15" font-weight="800" fill="#fff" text-anchor="middle">' +
-          labels[piece.pc] + '</text>';
-      }
-    });
-    out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r * 0.13).toFixed(1) +
-      '" fill="' + INK + '"/>';
-    /* front cut line */
-    out += '<line x1="' + cx + '" y1="' + (cy + r * 1.24) + '" x2="' + cx + '" y2="' +
-      (cy + r * 1.38) + '" stroke="#c41e3a" stroke-width="5" stroke-linecap="round"/>' +
-      '<text x="' + cx + '" y="' + (cy + r * 1.55) + '" font-size="16" font-weight="800" ' +
-      'fill="#c41e3a" text-anchor="middle">Front · slice</text>';
-    return out;
-  }
-  function diagramSvg(pos, numbered) {
-    var labels = null;
-    if (numbered) {
-      labels = {};
-      var ci = 0, ei = 0;
-      seq16(pos).forEach(function (pc) {
-        labels[pc] = pc < 8 ? 'C' + (++ci) : 'E' + (++ei);
-      });
-    }
-    return '<svg viewBox="0 0 760 480" role="img" aria-label="Square-1 top and bottom layer diagram">' +
-      layerSvg(pos, 0, 190, 200, 148, -1, labels) +
-      layerSvg(pos, 1, 570, 200, 148, 1, labels) +
-      '<text x="190" y="468" font-size="19" font-weight="700" text-anchor="middle">Top layer (from above)</text>' +
-      '<text x="570" y="468" font-size="19" font-weight="700" text-anchor="middle">Bottom layer (from below)</text>' +
-      '</svg>';
-  }
-
-  /* --- reveal (six counts), chips drawn as face+side-band tiles --- */
-  function isYellow(letter) { return 'ABCD'.indexOf(letter) >= 0; }
-  function chip(letter, kind) {
-    var sides = SIDES[kind][letter].split('');
-    var face = isYellow(letter) ? FACE_Y : FACE_W;
-    var band = sides.length === 2
-      ? 'linear-gradient(90deg,' + SIDE_HEX[sides[0]] + ' 50%,' + SIDE_HEX[sides[1]] + ' 50%)'
-      : SIDE_HEX[sides[0]];
-    var name = (isYellow(letter) ? 'yellow' : 'white') +
-      sides.map(function (c) { return SIDE_ZH[c]; }).join('');
-    return '<span class="cspq-chip" title="' + name + '" style="background:' +
-      band + ' bottom/100% 42% no-repeat,' + face + '"></span>';
-  }
-  function chips(seq, kind) {
-    return seq.map(function (c) { return chip(c, kind); }).join('');
-  }
-  function permWalk(seq, kind, detail, colorWord) {
-    var row = kind === 'e' ? 'edge row' : 'corner row';
-    var same = detail.score === 1;
-    return row + ': ' + chips(seq, kind) + '<br>First 3 ' + colorWord + ': ' +
-      chips(detail.sub, kind) + '. Opposite pair ' + chip(detail.sub[detail.pair[0]], kind) + '–' +
-      chip(detail.sub[detail.pair[1]], kind) + ' at positions ' + (detail.pair[0] + 1) + ' and ' +
-      (detail.pair[1] + 1) + ' → cross out ' + chip(detail.cross, kind) + '. Left: ' +
-      chips(detail.rem, kind) + ', ' + (same ? 'same group' : 'different groups') +
-      ' → <b>' + detail.score + '</b>';
-  }
-  function colorWalk(seq, kind, detail) {
-    var row = kind === 'e' ? 'edge row' : 'corner row';
-    var ys = detail.yellows, s = detail.gap1.length + detail.gap2.length;
-    return row + ': ' + chips(seq, kind) + '<br>Yellow in order: ' + chips(ys, kind) + '. ' +
-      chip(ys[0], kind) + ' and ' + chip(ys[1], kind) + ': ' + detail.gap1.length + ' white between, ' +
-      (detail.gap1.length ? '(' + chips(detail.gap1, kind) + ')' : '') + '; ' +
-      chip(ys[2], kind) + ' and ' + chip(ys[3], kind) + ': ' + detail.gap2.length + ' white between, ' +
-      (detail.gap2.length ? '(' + chips(detail.gap2, kind) + ')' : '') +
-      '. Total ' + s + ' (middle gap not counted), ' + (s % 2 ? 'odd' : 'even') +
-      ' → <b>' + detail.score + '</b>';
-  }
-  function sixSummary(c) {
-    var six = c.six;
-    var es = six.ye.score + six.we.score + six.ce.score;
-    var cs = six.yc.score + six.wc.score + six.cc.score;
-    return { es: es, cs: cs, sum: es + cs, total: es + cs + c.K };
-  }
-  function revealHtml(c) {
-    var six = c.six, s = sixSummary(c);
-    var stages = [
-      ['Yellow edge permutation', permWalk(c.edges, 'e', six.ye, 'yellow')],
-      ['Edge colour parity', colorWalk(c.edges, 'e', six.ce)],
-      ['White edge permutation', permWalk(c.edges, 'e', six.we, 'white')],
-      ['Yellow corner permutation', permWalk(c.corners, 'c', six.yc, 'yellow')],
-      ['Corner colour parity', colorWalk(c.corners, 'c', six.cc)],
-      ['White corner permutation', permWalk(c.corners, 'c', six.wc, 'white')]
-    ];
-    var html = '<div class="cspq-reveal-title">' + c.name +
-      (c.K ? ' <span class="cspq-flip-badge">flip +1</span>' : '') + '</div>';
-    stages.forEach(function (st) {
-      html += '<div class="cspq-stage"><span class="cspq-stage-name">' + st[0] +
-        '</span><br>' + st[1] + '</div>';
-    });
-    html += '<div class="cspq-total-line">Edge row ' + s.es + ' + corner row ' + s.cs + ' = ' + s.sum +
-      (c.K ? ', flip marker +1' : ', no flip marker') + '. Total ' + s.total + ', ' +
-      (s.total % 2 ? 'odd' : 'even') + ' → <b>' + c.parity + '</b></div>';
-    if (c.alg) {
-      html += '<div class="cspq-alg-label">' + c.parity + ' algorithm</div>' +
-        '<div class="cspq-alg">' + c.alg + '</div>' +
-        '<div class="cspq-alg-note">Ends in cube shape with parity fixed.</div>';
-    } else {
-      html += '<div class="cspq-alg-note">Already cube shape and Even — no algorithm needed.</div>';
-    }
-    return html;
-  }
-
-  /* --- round state --- */
-  var queue = [];        /* specs: {name, parity} retries; null = fresh random */
-  var done = 0, totalQ = 0, streak = 0, bestStreak = 0;
-  var xp = 0, rightCount = 0, answeredCount = 0, timeSum = 0;
-  var current = null, answered = false;
-  var timerStart = 0, timerInt = null, elapsed = 0, panelActive = false;
-
-  function stopClock() { if (timerInt) { clearInterval(timerInt); timerInt = null; } }
-  function startClock() {
-    stopClock();
-    timerStart = performance.now() - elapsed * 1000;
-    timerInt = setInterval(function () {
-      elapsed = (performance.now() - timerStart) / 1000;
-      $('cspq-clock').textContent = elapsed.toFixed(1) + 's';
-    }, 50);
-  }
-  function show(screen) {
-    ['start', 'quiz', 'victory'].forEach(function (s) {
-      $('cspq-' + s).style.display = s === screen ? '' : 'none';
-    });
-    if (screen !== 'quiz') hideFeedback();
-  }
-  function hideFeedback() { $('cspq-feedback').className = 'cspq-feedback'; }
-  function renderProgress() {
-    $('cspq-progress-fill').style.width =
-      (totalQ ? Math.round(100 * done / totalQ) : 0) + '%';
-    $('cspq-streak').textContent = streak;
-  }
-
-  function nextQuestion() {
-    if (done >= totalQ) { finishRound(); return; }
-    var spec = queue.length ? queue.shift() : null;
-    var c = generateCase(spec
-      ? { fixedName: spec.name, parity: spec.parity, maxAttempts: 60000 }
-      : { selected: selectedNames(), parity: parityChoice, maxAttempts: 60000 });
-    if (!c && spec) { /* retry generation failed: fall back to any selected */
-      c = generateCase({ selected: selectedNames(), parity: parityChoice, maxAttempts: 60000 });
-    }
-    if (!c) {
-      show('start');
-      $('cspq-selcount').textContent = 'No match in 60000 tries — the selected families are too narrow. Widen the selection.';
-      return;
-    }
-    current = c; answered = false; elapsed = 0;
-    $('cspq-shape-tag').textContent = showName ? c.name : 'This shape';
-    $('cspq-scramble').textContent = c.scramble;
-    var alignText = 'Align: turn (' + c.alignA + ', ' + c.alignB + ')';
-    if (c.mirrored) alignText += ', shape is upside down — flip it over';
-    alignText += '. The red line is the front slice.';
-    $('cspq-align').textContent = alignText;
-    $('cspq-diagram').innerHTML = diagramSvg(c.pos, showNum);
-    $('cspq-reveal').style.display = 'none';
-    $('cspq-reveal').innerHTML = '';
-    ['even', 'odd'].forEach(function (k) {
-      var b = $('cspq-ans-' + k);
-      b.disabled = false;
-      b.className = 'cspq-answer';
-    });
-    hideFeedback();
-    renderProgress();
-    $('cspq-clock').textContent = '0.0s';
-    if (panelActive) startClock();
-  }
-
-  function answer(parity) {
-    if (!current || answered) return;
-    answered = true;
-    stopClock();
-    elapsed = timerStart ? (performance.now() - timerStart) / 1000 : elapsed;
-    $('cspq-clock').textContent = elapsed.toFixed(1) + 's';
-    var right = parity === current.parity;
-    answeredCount++;
-    timeSum += elapsed;
-    life.attempts++;
-    life.totalTime += elapsed;
-    var gained = 0;
-    if (right) {
-      rightCount++;
-      streak++;
-      if (streak > bestStreak) bestStreak = streak;
-      if (streak > life.bestStreak) life.bestStreak = streak;
-      gained = 10 + Math.max(0, 10 - Math.floor(elapsed / 3));
-      xp += gained;
-      life.correct++;
-    } else {
-      streak = 0;
-      queue.push({ name: current.name, parity: current.parity });
-      totalQ++; /* wrong shape returns at the end of the round */
-    }
-    saveLife();
-    done++;
-    renderProgress();
-    var rightBtn = $('cspq-ans-' + (current.parity === 'Even' ? 'even' : 'odd'));
-    var wrongBtn = $('cspq-ans-' + (current.parity === 'Even' ? 'odd' : 'even'));
-    rightBtn.className = 'cspq-answer cspq-right';
-    if (!right) wrongBtn.className = 'cspq-answer cspq-wrong';
-    rightBtn.disabled = true; wrongBtn.disabled = true;
-
-    var s = sixSummary(current);
-    var counts = 'Edge row ' + s.es + ' + corner row ' + s.cs +
-      (current.K ? ' + flip 1' : '') + ' = ' + s.total + ' → ' + current.parity;
-    $('cspq-fb-icon').textContent = right ? '✓' : '✕';
-    $('cspq-fb-msg').innerHTML =
-      '<b>' + (right ? 'Correct! ' : 'It is ' + current.parity + '. ') + '</b> ' +
-      current.name + ' · ' + counts + ' · ' + elapsed.toFixed(1) + 's' +
-      (right ? ' · +' + gained + ' XP' + (streak >= 3 ? ' · 🔥 ' + streak + ' streak' : '')
-             : ' · this shape returns at the end of the round') +
-      '<br><button class="cspq-detail-btn" id="cspq-detail-btn">Show the six counts</button>';
-    $('cspq-feedback').className = 'cspq-feedback show ' + (right ? 'good' : 'bad');
-    $('cspq-detail-btn').addEventListener('click', function () {
-      var r = $('cspq-reveal');
-      if (r.style.display === 'none') {
-        r.innerHTML = revealHtml(current);
-        r.style.display = '';
-        if (r.scrollIntoView) r.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      } else {
-        r.style.display = 'none';
-      }
-    });
-    $('cspq-next').textContent = done >= totalQ ? 'See results' : 'Continue';
-  }
-
-  function finishRound() {
-    stopClock();
-    life.rounds++;
-    saveLife();
-    renderLife();
-    var acc = answeredCount ? Math.round(100 * rightCount / answeredCount) : 0;
-    var avg = answeredCount ? timeSum / answeredCount : 0;
-    $('cspq-vsub').textContent = 'SQ-1 CSP · ' + answeredCount + ' questions (incl. retries)';
-    $('cspq-v-xp').textContent = xp;
-    $('cspq-v-acc').textContent = acc + '%';
-    $('cspq-v-avg').textContent = avg.toFixed(1) + 's';
-    $('cspq-v-streak').textContent = bestStreak;
-    show('victory');
-    var host = $('cspq-victory');
-    host.querySelectorAll('.cspq-confetti').forEach(function (n) { n.remove(); });
-    var colors = ['#58cc02', '#1cb0f6', '#ffd500', '#ff9600', '#ff4b4b'];
-    for (var i = 0; i < 42; i++) {
-      var p = document.createElement('span');
-      p.className = 'cspq-confetti';
-      p.style.left = (Math.random() * 100) + '%';
-      p.style.background = colors[i % colors.length];
-      p.style.animationDelay = (Math.random() * 0.7) + 's';
-      host.appendChild(p);
-    }
-  }
-
-  function startRound() {
-    if (selCount() === 0) return;
-    queue = []; done = 0; totalQ = roundLen;
-    streak = 0; bestStreak = 0; xp = 0;
-    rightCount = 0; answeredCount = 0; timeSum = 0;
-    show('quiz');
-    nextQuestion();
-  }
-
-  /* --- start-screen wiring --- */
-  function buildFamilies() {
-    var host = $('cspq-families');
-    FAMILIES.forEach(function (fam, i) {
-      var b = document.createElement('button');
-      b.className = 'cspq-chip-fam' + (famOn[i] ? ' on' : '');
-      b.innerHTML = fam.label + '<small>' + fam.names.length + '</small>';
-      b.addEventListener('click', function () {
-        famOn[i] = !famOn[i];
-        b.className = 'cspq-chip-fam' + (famOn[i] ? ' on' : '');
-        updateSel();
-      });
-      host.appendChild(b);
-    });
-    updateSel();
-  }
-  function refreshFamilyChips() {
-    Array.prototype.forEach.call($('cspq-families').children, function (b, i) {
-      b.className = 'cspq-chip-fam' + (famOn[i] ? ' on' : '');
-    });
-    updateSel();
-  }
-  function updateSel() {
-    var n = selCount();
-    $('cspq-selcount').textContent = 'Selected ' + n + ' / ' + Object.keys(PAIRS).length + ' shape pairs';
-    $('cspq-start-btn').disabled = n === 0;
-  }
-  function wireSeg(id, fn) {
-    Array.prototype.forEach.call($(id).children, function (b) {
-      b.addEventListener('click', function () {
-        Array.prototype.forEach.call($(id).children, function (x) {
-          x.classList.remove('on');
-        });
-        b.classList.add('on');
-        fn(b.getAttribute('data-v'));
-      });
-    });
-  }
-
-  var inited = false;
-  function init() {
-    if (inited) return;
-    inited = true;
-    buildFamilies();
-    renderLife();
-    $('cspq-preset-learned').addEventListener('click', function () {
-      famOn = FAMILIES.map(function (f) { return /^(Square|Kite|Star)/.test(f.label); });
-      refreshFamilyChips();
-    });
-    $('cspq-preset-all').addEventListener('click', function () {
-      famOn = FAMILIES.map(function () { return true; });
-      refreshFamilyChips();
-    });
-    $('cspq-preset-none').addEventListener('click', function () {
-      famOn = FAMILIES.map(function () { return false; });
-      refreshFamilyChips();
-    });
-    wireSeg('cspq-parity-seg', function (v) { parityChoice = v; });
-    wireSeg('cspq-len-seg', function (v) { roundLen = parseInt(v, 10); });
-    wireSeg('cspq-hint-seg', function (v) { showName = v === 'name'; });
-    wireSeg('cspq-num-seg', function (v) { showNum = v === 'on'; });
-    $('cspq-start-btn').addEventListener('click', startRound);
-    $('cspq-ans-even').addEventListener('click', function () { answer('Even'); });
-    $('cspq-ans-odd').addEventListener('click', function () { answer('Odd'); });
-    $('cspq-next').addEventListener('click', nextQuestion);
-    $('cspq-quit').addEventListener('click', function () {
-      stopClock(); current = null; show('start');
-    });
-    $('cspq-again').addEventListener('click', startRound);
-    $('cspq-change').addEventListener('click', function () { show('start'); });
-    document.addEventListener('keydown', function (e) {
-      if (!panelActive || $('cspq-quiz').style.display === 'none') return;
-      if (!answered && (e.key === 'e' || e.key === 'E')) answer('Even');
-      else if (!answered && (e.key === 'o' || e.key === 'O')) answer('Odd');
-      else if (answered && e.key === 'Enter') nextQuestion();
-    });
-  }
-
-  window.__cspPanel = {
-    activate: function () {
-      panelActive = true;
-      init();
-      if (current && !answered && $('cspq-quiz').style.display !== 'none') startClock();
-    },
-    deactivate: function () {
-      panelActive = false;
-      if (timerInt && timerStart) elapsed = (performance.now() - timerStart) / 1000;
-      stopClock();
-      hideFeedback();
-    }
-  };
-})();
-
-if (document.body.classList.contains("csp-mode") && window.__cspPanel) window.__cspPanel.activate();
-</script>
-<style>
-#cp-menu-btn{position:fixed;top:10px;left:10px;z-index:60;width:44px;height:44px;border-radius:10px;border:1px solid #ccc;background:#fff;font-size:20px;cursor:pointer}
-#cp-drawer{position:fixed;top:0;left:0;bottom:0;width:min(320px,86vw);background:#fff;z-index:61;box-shadow:2px 0 18px rgba(0,0,0,.25);transform:translateX(-105%);transition:transform .22s;overflow:auto;padding:18px}
-#cp-drawer.open{transform:none}
-#cp-drawer h2{font-size:15px;margin:18px 0 6px;color:#555;text-transform:uppercase;letter-spacing:.06em}
-#cp-drawer a{display:block;padding:9px 6px;color:#111;text-decoration:none;border-radius:8px;font-weight:600}
-#cp-drawer a:hover{background:#eef4ff}
-#cp-drawer .sub{font-weight:400;color:#666;font-size:13px}
-#cp-scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:60;display:none}
-#trainer-panel{display:none;max-width:980px;margin:10px auto;padding:0 10px}
-#trainer-panel iframe{width:100%;height:78vh;border:1px solid #ddd;border-radius:12px;background:#fff}
-
-/* fullscreen running timer: press anywhere to stop */
-#fs-timer{position:fixed;inset:0;z-index:90;background:#eef1f6;display:none;
- flex-direction:column;align-items:center;justify-content:center;
- touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
-#fs-timer.show{display:flex}
-#fs-time{font-size:clamp(90px,26vw,240px);font-weight:800;
- font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1}
-#fs-hint{color:#999;font-size:15px;margin-top:18px;text-align:center;padding:0 16px}
-#fs-scramble{position:absolute;top:calc(env(safe-area-inset-top,0px) + 18px);
- left:16px;right:70px;text-align:center;font-size:clamp(17px,4.5vw,26px);
- font-weight:700;line-height:1.45;color:#334155;word-break:break-word}
-#fs-close{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;
- width:48px;height:48px;border-radius:12px;border:1px solid #cbd5e1;background:#fff;
- font-size:20px;cursor:pointer;z-index:2}
-#fs-time.inspect{color:#d97706}#fs-time.ready{color:#16a34a}#fs-time.hold{color:#dc2626}
-#cp-drawer{width:min(340px,88vw)}
-#cp-drawer a{padding:7px 6px}
-#trainer-panel .bar2{display:flex;justify-content:space-between;align-items:center;padding:8px 2px;font-weight:700}
-</style>
-<div id="fs-timer" aria-label="Timer. Press anywhere.">
-<button id="fs-close" aria-label="Exit fullscreen">&#10005;</button>
-<div id="fs-scramble"></div>
-<div id="fs-time">0.000</div><div id="fs-hint">Press anywhere to stop</div></div>
-<button id="cp-menu-btn" aria-label="Menu" aria-expanded="false">&#9776;</button>
-<div id="cp-scrim"></div>
-<nav id="cp-drawer" aria-label="Site menu">
-  <div style="font-size:20px;font-weight:800">Cubing Pro</div>
-  <h2>Timer</h2>
-  <a href="/">Cube Timer <span class="sub">3x3 / 2x2 / Square-1 / FTO</span></a>
-  <a href="/trainers/">All Trainers</a>
-  <h2>Beginner Tutorials</h2>
-  <a href="/3x3x3/beginner">Learn 3x3 <span class="sub">beginner tutorial</span></a>
-  <a href="/2x2x2/beginner">Learn 2x2 <span class="sub">Ortega</span></a>
-  <a href="/4x4x4/beginner">Learn 4x4 <span class="sub">reduction</span></a>
-  <a href="/sq1/beginner">Learn Square-1</a>
-  <a href="/fto/tutorial/">Learn FTO <span class="sub">Bencisco</span></a>
-  <a href="/3x3x3/2look">2-Look OLL &amp; PLL Cheat Sheet</a>
-  <a href="/progression/">Progression Advisor</a>
-  <h2>3x3</h2>
-  <a href="/3x3x3/roadmap">Roadmap <span class="sub">beginner to ZBLL</span></a>
-  <a href="/3x3x3/cfop_basics">CFOP Basics</a>
-  <a href="/3x3x3/cfop">CFOP Guide</a>
-  <a href="/3x3x3/cross">Cross</a>
-  <a href="/3x3x3/f2l">F2L Algorithms</a>
-  <a href="/3x3x3/oll">OLL Algorithms</a>
-  <a href="/3x3x3/pll">PLL Algorithms</a>
-  <a href="/3x3x3/coll">COLL Tutorial</a>
-  <a href="/3x3x3/coll_algs">COLL Algorithms</a>
-  <a href="/3x3x3/vhls">VHLS Algorithms</a>
-  <a href="/3x3x3/zb_stepping_stone">VHLS + COLL <span class="sub">ZB stepping stone</span></a>
-  <a href="/3x3x3/cll_vs_cmll">CLL vs CMLL</a>
-  <a href="/3x3x3/oh_cmll">One-Handed CMLL</a>
-  <a href="/3x3x3/oh_pll">One-Handed PLL</a>
-  <h2>Roux</h2>
-  <a href="/3x3x3/roux">Roux Method</a>
-  <a href="/3x3x3/roux_sb">Second Block</a>
-  <a href="/3x3x3/eolr">EOLR <span class="sub">MUM method</span></a>
-  <h2>2x2</h2>
-  <a href="/2x2x2/eg_intro">EG Introduction</a>
-  <a href="/2x2x2/eg_alg">EG Algorithms</a>
-  <a href="/2x2x2/eg_trainer">EG Trainer</a>
-  <h2>Big Cubes</h2>
-  <a href="/big_cube/yau.html">Yau Method</a>
-  <a href="/big_cube/l2c_6x6.html">6x6 Last Two Centers</a>
-  <h2>Square-1</h2>
-  <a href="/sq1/beginner">Beginner Tutorial</a>
-  <a href="/sq1/advanced">Advanced Tutorial</a>
-  <a href="/sq1/cube_shape">Cube Shape</a>
-  <a href="/sq1/csp">CSP <span class="sub">Cube Shape Parity</span></a>
-  <a href="/sq1/eo">EO</a>
-  <a href="/sq1/ep">EP Algorithms</a>
-  <a href="/sq1/ep_sarah">EP Algorithms <span class="sub">Sarah</span></a>
-  <a href="/sq1/obl">OBL Algorithms</a>
-  <a href="/sq1/trainer">Square-1 Trainer</a>
-  <a href="/sq1/csp_trainer">CSP Trainer <span class="sub">standalone</span></a>
-  <h2>FTO</h2>
-  <a href="/fto/algorithms">FTO Algorithms <span class="sub">PF / TCP / 1L3T</span></a>
-  <a href="/fto/notation">FTO Notation</a>
-  <a href="/fto/tutorial/">Bencisco Tutorial</a>
-  <a href="/fto/bencisco.html">Bencisco Method <span class="sub">full guide</span></a>
-  <a href="/fto/hardware.html">FTO Hardware</a>
-  <a href="/fto/1l3t-x-trainer/">1L3T X Trainer</a>
-  <h2>Clock</h2>
-  <a href="/clock/7simul_intro.html">7-Simul Introduction</a>
-  <a href="/clock/7simul_simplified.html">7-Simul Simplified</a>
-  <a href="/clock/7simul_flip_intro.html">7-Simul Flip Introduction</a>
-  <a href="/clock/7simul_flip_2letter.html">7-Simul Flip <span class="sub">2-letter</span></a>
-  <a href="/clock/7simul_flip_improved.html">7-Simul Flip Improved</a>
-  <a href="/clock/7simul_flip_theory.html">Why Tommy Is Optimal</a>
-  <a href="/clock/7simul_flip_tool.html">7-Simul Flip Tool</a>
-  <h2>Pyraminx &amp; Skewb</h2>
-  <a href="/pyraminx/corner_first_intro.html">Pyraminx Corner First</a>
-  <a href="/pyraminx/corner_first_alg.html">Pyraminx Corner First Algorithms</a>
-  <a href="/pyraminx/v_first_alg.html">Pyraminx V-First Algorithms</a>
-  <a href="/skewb/sarah_beginner.html">Skewb Beginner <span class="sub">Sarah</span></a>
-  <a href="/skewb/sarah_intermediate.html">Skewb Intermediate <span class="sub">Sarah</span></a>
-  <a href="/skewb/sarah_advanced.html">Skewb Advanced <span class="sub">Sarah</span></a>
-  <h2>Blindfolded</h2>
-  <a href="/3bld/progression.html">3BLD Progression</a>
-  <a href="/3bld/memo.html">3BLD Memorization</a>
-  <a href="/3bld/m2op.html">M2 / Old Pochmann</a>
-  <a href="/3bld/orozco.html">Orozco</a>
-  <a href="/3bld/exec_trainer.html">3BLD Execution Trainer</a>
-  <a href="/4bld/u2r2.html">4BLD U2 / r2</a>
-  <a href="/5bld/u2r2.html">5BLD U2 / r2</a>
-  <a href="/5bld/trainer.html">5BLD Trainer</a>
-  <h2>FMC</h2>
-  <a href="/fmc/theory.html">FMC Theory</a>
-  <a href="/fmc/dr.html">DR Guide</a>
-  <a href="/fmc/dr_htr_trainer">DR / HTR Trainer</a>
-  <a href="/fmc/recon.html">Reconstructions</a>
-  <h2>Trainers in Timer</h2>
-  <a href="#" data-trainer="sq1csp">SQ-1 CSP Trainer</a>
-  <a href="#" data-trainer="cspquiz">SQ-1 CSP Quiz</a>
-  <a href="#" data-trainer="csptrainer">SQ-1 CSP Case Trainer</a>
-  <a href="#" data-trainer="ftotcp">FTO TCP Trainer</a>
-  <a href="#" data-trainer="fto1l3tfull">FTO 1L3T Trainer</a>
-  <a href="#" data-trainer="fto1l3t">FTO 1L3T X Trainer</a>
-  <h2>More</h2>
-  <a href="/comp_visualization.html">Competition Visualization</a>
-  <a href="/game/flag_trainer.html">Flag Trainer</a>
-  <a href="/game/geoguesser.html">GeoGuesser Guide</a>
-  <a href="/game/turtle_soup.html">Turtle Soup Puzzles</a>
-  <a href="/contact">Contact <span class="sub">2009deng01@gmail.com</span></a>
-  <a href="/privacy.html">Privacy</a>
-</nav>
-<section id="trainer-panel" aria-label="Trainer">
-  <div class="bar2"><span id="trainer-title"></span><a id="trainer-open" href="#" target="_blank" rel="noopener">Open full page</a></div>
-  <iframe id="trainer-frame" title="Trainer"></iframe>
-</section>
 <script>
 (function(){
-  var TRAINERS = {
-    cspquiz:{label:"SQ-1 CSP Quiz", url:"/trainers/#csp"},
-    csptrainer:{label:"SQ-1 CSP Case Trainer", url:"/trainers/#csp-trainer"},
-    ftotcp:{label:"FTO TCP Trainer", url:"/trainers/#tcp"},
-    fto1l3tfull:{label:"FTO 1L3T Trainer", url:"/trainers/#l3t"},
-    fto1l3t:{label:"FTO 1L3T X Trainer", url:"/fto/1l3t-x-trainer/"}
-  };
-  var sel=document.getElementById("event");
-  // group existing options: Timer events / Trainers (csTimer-style)
-  var timerGroup=document.createElement("optgroup"); timerGroup.label="Timer";
-  var trainerGroup=document.createElement("optgroup"); trainerGroup.label="Trainers";
-  var curVal=sel.value;
-  var opts=[].slice.call(sel.options);
-  opts.forEach(function(o){ (o.value==="sq1csp"?trainerGroup:timerGroup).appendChild(o); });
-  Object.keys(TRAINERS).forEach(function(k){
-    var o=document.createElement("option"); o.value="trainer:"+k;
-    o.textContent=TRAINERS[k].label; trainerGroup.appendChild(o);
-  });
-  sel.appendChild(timerGroup); sel.appendChild(trainerGroup);
-  sel.value=curVal;  // moving options into optgroups resets selection
-  var panel=document.getElementById("trainer-panel"),
-      frame=document.getElementById("trainer-frame"),
-      pad=document.getElementById("pad");
-  function showTrainer(k){
-    if(!k){ panel.style.display="none"; frame.removeAttribute("src"); return; }
-    var t=TRAINERS[k];
-    document.getElementById("trainer-title").textContent=t.label;
-    document.getElementById("trainer-open").href=t.url;
-    if(frame.getAttribute("src")!==t.url) frame.src=t.url;  // lazy load
-    panel.style.display="block";
-  }
-  sel.addEventListener("change",function(){
-    var v=sel.value;
-    if(v.indexOf("trainer:")===0){
-      showTrainer(v.slice(8));
-      if(pad) pad.style.display="none";
-    } else {
-      showTrainer("");
-      if(pad && v!=="sq1csp") pad.style.display="";
-    }
-  });
-  var btn=document.getElementById("cp-menu-btn"), drawer=document.getElementById("cp-drawer"),
-      scrim=document.getElementById("cp-scrim");
-  function setOpen(open){
-    drawer.classList.toggle("open",open);
-    scrim.style.display=open?"block":"none";
-    btn.setAttribute("aria-expanded",open?"true":"false");
-  }
-  btn.addEventListener("click",function(){ setOpen(!drawer.classList.contains("open")); });
-  scrim.addEventListener("click",function(){ setOpen(false); });
-  drawer.addEventListener("click",function(e){
-    var a=e.target.closest("[data-trainer]"); if(!a) return;
-    e.preventDefault(); setOpen(false);
-    var k=a.getAttribute("data-trainer");
-    sel.value = k==="" ? "333" : (k==="sq1csp" ? "sq1csp" : "trainer:"+k);
-    sel.dispatchEvent(new Event("change"));
-  });
+"use strict";
+var TUT={"3x3": "/3x3x3/beginner/", "2x2": "/2x2x2/beginner/", "4x4": "/4x4x4/beginner/", "clock": "/clock/beginner/", "sq1": "/sq1/beginner/", "skewb": "/skewb/sarah_beginner.html", "pyra": "/pyraminx/corner_first_intro.html", "fto": "/fto/tutorial/"};
+var TITLES={"3x3":{"zh-cn":"三阶新手教程","zh-tw":"三階新手教學",en:"3x3 Beginner",ja:"3x3初心者",de:"3x3 Anfänger",fr:"3x3 débutant",it:"3x3 principianti",ko:"3x3 초보"},
+"2x2":{"zh-cn":"二阶新手教程","zh-tw":"二階新手教學",en:"2x2 Beginner",ja:"2x2初心者",de:"2x2 Anfänger",fr:"2x2 débutant",it:"2x2 principianti",ko:"2x2 초보"},
+"4x4":{"zh-cn":"四阶新手教程","zh-tw":"四階新手教學",en:"4x4 Beginner",ja:"4x4初心者",de:"4x4 Anfänger",fr:"4x4 débutant",it:"4x4 principianti",ko:"4x4 초보"},
+"clock":{"zh-cn":"魔表新手教程","zh-tw":"魔表新手教學",en:"Clock Beginner",ja:"クロック初心者",de:"Clock Anfänger",fr:"Clock débutant",it:"Clock principianti",ko:"클락 초보"},
+"sq1":{"zh-cn":"Square-1 新手教程","zh-tw":"Square-1 新手教學",en:"Square-1 Beginner",ja:"Square-1初心者",de:"Square-1 Anfänger",fr:"Square-1 débutant",it:"Square-1 principianti",ko:"Square-1 초보"},
+"skewb":{"zh-cn":"斜转新手教程","zh-tw":"斜轉新手教學",en:"Skewb Beginner",ja:"スキューブ初心者",de:"Skewb Anfänger",fr:"Skewb débutant",it:"Skewb principianti",ko:"스큐브 초보"},
+"pyra":{"zh-cn":"金字塔新手教程","zh-tw":"金字塔新手教學",en:"Pyraminx Beginner",ja:"ピラミンクス初心者",de:"Pyraminx Anfänger",fr:"Pyraminx débutant",it:"Pyraminx principianti",ko:"피라밍크스 초보"},
+"fto":{"zh-cn":"FTO 新手教程","zh-tw":"FTO 新手教學",en:"FTO Beginner",ja:"FTO初心者",de:"FTO Anfänger",fr:"FTO débutant",it:"FTO principianti",ko:"FTO 초보"}};
+var DOCTITLE={"zh-cn":"Cubing Pro — 魔方新手教程 · 魔方计时 · 魔方进阶教程","zh-tw":"Cubing Pro — 魔方新手教學 · 魔方計時 · 魔方進階教學",en:"Cubing Pro — Beginner Tutorials · Cube Timer · Advanced Tutorials",ja:"Cubing Pro — 初心者チュートリアル · キューブタイマー · 上級チュートリアル",de:"Cubing Pro — Anfänger-Tutorials · Cube-Timer · Fortgeschrittenen-Tutorials",fr:"Cubing Pro — Tutoriels débutant · Chronomètre cube · Tutoriels avancés",it:"Cubing Pro — Tutorial per principianti · Timer cubo · Tutorial avanzati",ko:"Cubing Pro — 초보 튜토리얼 · 큐브 타이머 · 고급 튜토리얼"};
+var loaded={}, current=null;
+var overlay=document.getElementById('cp-overlay'), frame=document.getElementById('cp-frame');
+var LANGS=['en','zh-cn','zh-tw','ja','de','fr','it','ko'];
+var currentLang=(function(){
+  var stored=''; try{stored=localStorage.getItem('cubingpro-lang')||'';}catch(e){}
+  if(LANGS.indexOf(stored)>=0)return stored;
+  var tz=''; try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
+  var guess=/Asia\/(Shanghai|Chongqing|Harbin|Urumqi|Kashgar)/.test(tz)||tz==='PRC'?'zh-cn':
+            /Asia\/(Taipei|Hong_Kong|Macau)/.test(tz)?'zh-tw':'en';
+  try{localStorage.setItem('cubingpro-lang',guess);}catch(e){}
+  return guess;
 })();
-</script>
-<footer style="text-align:center;padding:18px;color:#666;font-size:14px"><a href="/contact" style="color:#2563eb">Contact</a></footer>
-<script>/*cp-i18n-zh*/window.__cpI18nZh="/static/js/i18n-zh/index.js";</script>
-<script>/*cp-i18n-multi*/window.__cpI18nPage={"ja": "/static/js/i18n-ja/index.js", "de": "/static/js/i18n-de/index.js", "fr": "/static/js/i18n-fr/index.js", "it": "/static/js/i18n-it/index.js", "ko": "/static/js/i18n-ko/index.js"};</script>
-<script src="/static/js/global-lang.js" defer></script>
-<script src="/static/js/tutorials-nav.js" defer></script>
-
-<script>
-(function () {
-  var btn = document.getElementById("gan-connect"),
-      dis = document.getElementById("gan-disconnect"),
-      badge = document.getElementById("gan-state"),
-      msg = document.getElementById("gan-msg"),
-      conn = null, sub = null, connectedAt = 0;
-  function setBadge(txt, bg, fg) { badge.textContent = txt; badge.style.background = bg; badge.style.color = fg; }
-  if (!navigator.bluetooth) {
-    btn.disabled = true; btn.style.opacity = ".5";
-    setBadge("Bluetooth not available", "#fee2e2", "#991b1b");
-    msg.textContent = "This browser has no Web Bluetooth (iOS Safari does not support it). Use Chrome on Android or desktop.";
-    return;
-  }
-  if (!window.isSecureContext) {
-    msg.textContent = "Web Bluetooth needs HTTPS (or localhost). Open this page over HTTPS in Chrome on Android.";
-  }
-  function toMs(rt) {
-    if (rt == null) return null;
-    if (typeof rt === "number") return rt;
-    if (typeof rt === "object") {
-      var m = rt.minutes != null ? rt.minutes : (rt.min || 0),
-          s = rt.seconds != null ? rt.seconds : (rt.sec || 0),
-          ms = rt.milliseconds != null ? rt.milliseconds : (rt.msec != null ? rt.msec : (rt.ms || 0));
-      if (m || s || ms) return m * 60000 + s * 1000 + ms;
-      if (typeof rt.asTimestamp === "function") return rt.asTimestamp();
-      if (typeof rt.toTimestamp === "function") return rt.toTimestamp();
+function lang(){return currentLang;}
+function isZh(){return currentLang.indexOf('zh')===0;}
+function tutBucket(){return isZh()?'zh':'en';}
+function applyLang(){
+  document.querySelectorAll('[data-en]').forEach(function(el){
+    var t=el.getAttribute('data-'+currentLang);
+    if(!t&&currentLang==='zh-cn')t=el.getAttribute('data-zh');
+    if(!t)t=el.getAttribute('data-en');
+    if(t)el.textContent=t;});
+  document.documentElement.lang=currentLang;
+  document.title=DOCTITLE[currentLang]||DOCTITLE.en;
+  var sel=document.getElementById('lang'); if(sel)sel.value=currentLang;
+  if(current)document.getElementById('cp-overlay-title').textContent=
+    TITLES[current][currentLang]||TITLES[current].en;
+  refreshProgress();
+}
+function pushLangToTut(){
+  try{if(frame.contentWindow)frame.contentWindow.postMessage(
+    {type:'cp-lang',lang:tutBucket()},'*');}catch(e){}
+}
+var STEPS=['hold','daisy','bottom-cross','bottom-corners','middle','top-cross','top-face','position-corners','position-edges'];
+var NAMES={'zh-cn':['怎么拿','小花','白十字','底层角','中层棱','黄十字','翻黄','角归位','棱归位'],
+           'zh-tw':['怎麼拿','小花','白十字','底層角','中層棱','黃十字','翻黃','角歸位','棱歸位'],
+           en:['How to hold it','Daisy','White cross','Bottom corners','Middle edges','Yellow cross','Yellow face','Position corners','Position edges'],
+           ja:['持ち方','デイジー','白クロス','下段コーナー','中段エッジ','黄クロス','黄面','コーナー位置','エッジ位置'],
+           de:['Haltung','Gänseblümchen','Weißes Kreuz','Untere Ecken','Mittlere Kanten','Gelbes Kreuz','Gelbe Fläche','Ecken positionieren','Kanten positionieren'],
+           fr:['Tenue','Marguerite','Croix blanche','Coins du bas','Arêtes du milieu','Croix jaune','Face jaune','Placer les coins','Placer les arêtes'],
+           it:['Come tenerlo','Margherita','Croce bianca','Angoli inferiori','Spigoli centrali','Croce gialla','Faccia gialla','Posiziona angoli','Posiziona spigoli'],
+           ko:['잡는 법','데이지','흰색 십자','아래 코너','중간 엣지','노란 십자','노란 면','코너 위치','엣지 위치']};
+var PROG={done:{'zh-cn':'✓ 三阶已学完 · 点开复习','zh-tw':'✓ 三階已學完 · 點開複習',en:'✓ 3x3 finished · tap to review',ja:'✓ 3x3完了 · タップで復習',de:'✓ 3x3 fertig · zum Wiederholen tippen',fr:'✓ 3x3 terminé · touchez pour revoir',it:'✓ 3x3 finito · tocca per ripassare',ko:'✓ 3x3 완료 · 눌러서 복습'},
+          cont:{'zh-cn':function(i,n){return '▶ 三阶继续学：第 '+(i+1)+' / 9 步 · '+n;},
+                'zh-tw':function(i,n){return '▶ 三階繼續學：第 '+(i+1)+' / 9 步 · '+n;},
+                en:function(i,n){return '▶ Continue 3x3: step '+(i+1)+' of 9 · '+n;},
+                ja:function(i,n){return '▶ 3x3を続ける：第'+(i+1)+' / 9ステップ · '+n;},
+                de:function(i,n){return '▶ 3x3 weiter: Schritt '+(i+1)+' von 9 · '+n;},
+                fr:function(i,n){return '▶ Continuer le 3x3 : étape '+(i+1)+' sur 9 · '+n;},
+                it:function(i,n){return '▶ Continua 3x3: passo '+(i+1)+' di 9 · '+n;},
+                ko:function(i,n){return '▶ 3x3 이어서: '+(i+1)+' / 9단계 · '+n;}}};
+function refreshProgress(){
+  var step=null,done={};
+  try{step=localStorage.getItem('cubingpro-3x3-step');
+      done=JSON.parse(localStorage.getItem('cubingpro-3x3-done')||'{}');}catch(e){}
+  var i=STEPS.indexOf(step),n=Object.keys(done).length,txt='';
+  var names=NAMES[currentLang]||NAMES.en;
+  if(n>=9)txt=PROG.done[currentLang]||PROG.done.en;
+  else if(i>0||n>0)txt=(PROG.cont[currentLang]||PROG.cont.en)(i,names[Math.max(i,0)]);
+  ['prog-home','prog-3x3'].forEach(function(id){
+    var el=document.getElementById(id); if(!el)return;
+    el.hidden=!txt; el.textContent=txt;});
+}
+function show(view){
+  ['home','beginner','advanced'].forEach(function(v){
+    document.getElementById('view-'+v).hidden=(v!==view);});
+  window.scrollTo(0,0);
+}
+function route(){
+  var h=(location.hash||'#home').replace('#','');
+  if(h==='beginner'||h==='advanced')show(h); else show('home');
+  refreshProgress();
+}
+function openTut(id){
+  current=id;
+  frame.removeAttribute('srcdoc');
+  if(loaded[id]!==id){ frame.src=TUT[id]+'?embed=1'; loaded[id]=id; }
+  document.getElementById('cp-overlay-title').textContent=TITLES[id][currentLang]||TITLES[id].en;
+  overlay.hidden=false;
+  document.documentElement.style.overflow='hidden';
+}
+function openUrl(url,title){
+  current=null;
+  frame.removeAttribute('srcdoc');
+  frame.src=url+(url.indexOf('?')>=0?'&':'?')+'embed=1'; loaded={};
+  document.getElementById('cp-overlay-title').textContent=title;
+  overlay.hidden=false;
+  document.documentElement.style.overflow='hidden';
+}
+function closeTut(){
+  overlay.hidden=true; current=null;
+  document.documentElement.style.overflow='';
+  refreshProgress();
+}
+document.querySelectorAll('[data-embed]').forEach(function(card){
+  card.addEventListener('click',function(e){e.preventDefault();openTut(card.getAttribute('data-embed'));});
+});
+document.querySelectorAll('[data-url]').forEach(function(chip){
+  chip.addEventListener('click',function(e){e.preventDefault();
+    openUrl(chip.getAttribute('data-url'),chip.textContent);});
+});
+document.getElementById('cp-start').addEventListener('click',function(){
+  window.location.href='/timer/';});
+document.getElementById('cp-close').addEventListener('click',closeTut);
+document.getElementById('cp-home').addEventListener('click',function(){closeTut();location.hash='#home';});
+frame.addEventListener('load',function(){
+  try{
+    var d=frame.contentDocument;
+    if(d&&!d.getElementById('cp-embed-css')){
+      var st=d.createElement('style'); st.id='cp-embed-css';
+      st.textContent='.site-header,#site-nav,#cp-top-banner,#cp-tut-btn,#cp-tut-ov,.lang-toggle,header.topbar,.topbar{display:none!important}'
+        +'.layout{display:block!important}main{max-width:920px;margin:0 auto}'
+        +'body{padding-top:0!important}';
+      d.head.appendChild(st);
     }
-    var str = String(rt), mm = str.match(/(?:(\d+):)?(\d+)[.:](\d{1,3})/);
-    if (mm) return (+(mm[1] || 0)) * 60000 + (+mm[2]) * 1000 + (+(mm[3] + "000").slice(0, 3));
-    return null;
-  }
-  var LABELS = { IDLE: ["Idle", "#e2e8f0", "#334155"], HANDS_ON: ["Hands on", "#fef9c3", "#854d0e"],
-    HANDS_OFF: ["Hands off", "#e2e8f0", "#334155"], GET_SET: ["Ready", "#bbf7d0", "#166534"],
-    RUNNING: ["Running", "#bfdbfe", "#1e40af"], STOPPED: ["Stopped", "#e9d5ff", "#6b21a8"],
-    FINISHED: ["Finished", "#e2e8f0", "#334155"], DISCONNECT: ["Disconnected", "#fee2e2", "#991b1b"] };
-  function onEvent(GanTimerState, e) {
-    var name = GanTimerState[e.state] || String(e.state);
-    var L = LABELS[name] || [name, "#e2e8f0", "#334155"];
-    setBadge(L[0], L[1], L[2]);
-    var g = window.__cpGan; if (!g) return;
-    if (name === "HANDS_ON") g.handsOn();
-    else if (name === "HANDS_OFF") g.handsOff();
-    else if (name === "GET_SET") g.getSet();
-    else if (name === "RUNNING") g.running();
-    else if (name === "STOPPED") {
-      var ms = toMs(e.recordedTime);
-      if (ms != null && ms > 0) { g.stopped(ms); msg.textContent = "Recorded " + (ms / 1000).toFixed(3) + "s from the timer, saved. Press reset for next scramble + inspection."; }
-      else msg.textContent = "Stopped, but no recorded time in the event.";
-    }
-    else if (name === "FINISHED") { if (g.finished) g.finished(); msg.textContent = "Saved. Press reset on the timer for the next scramble + inspection."; }
-    else if (name === "IDLE") {
-      if (Date.now() - connectedAt < 800) { setBadge("Idle", "#e2e8f0", "#334155"); msg.textContent = "Connected. Press reset on the timer to start inspection."; }
-      else { setBadge("Inspection", "#fef9c3", "#854d0e"); g.reset(); msg.textContent = "Inspection running \u2014 hands on when ready, release to start."; }
-    }
-    else if (name === "DISCONNECT") cleanup("Timer disconnected.");
-  }
-  function cleanup(note) {
-    if (window.__cpGan && window.__cpGan.exit) window.__cpGan.exit();
-    try { if (sub && sub.unsubscribe) sub.unsubscribe(); } catch (e) {}
-    sub = null; conn = null;
-    btn.style.display = ""; dis.style.display = "none";
-    setBadge("Not connected", "#e2e8f0", "#334155");
-    if (note) msg.textContent = note;
-  }
-  btn.addEventListener("click", function () {
-    btn.disabled = true; msg.textContent = "Loading Bluetooth support\u2026";
-    import("https://cdn.jsdelivr.net/npm/gan-web-bluetooth@3/+esm")
-      .then(function (m) {
-        msg.textContent = "Pick your GAN timer in the browser dialog\u2026";
-        return m.connectGanTimer().then(function (c) {
-          conn = c; connectedAt = Date.now();
-          sub = conn.events$.subscribe(function (e) { onEvent(m.GanTimerState, e); });
-          btn.style.display = "none"; dis.style.display = "";
-          setBadge("Connected", "#bbf7d0", "#166534");
-          msg.textContent = "Connected. Press reset on the timer to start inspection, then hands on, wait for Ready, release to start.";
-        });
-      })
-      .catch(function (err) {
-        msg.textContent = "Connect failed: " + (err && err.message ? err.message : err) +
-          ". Make sure the timer is on, Bluetooth is on, and no other app (CubeStation) is connected to it.";
-      })
-      .then(function () { btn.disabled = false; });
-  });
-  dis.addEventListener("click", function () {
-    try { if (conn && conn.disconnect) conn.disconnect(); } catch (e) {}
-    cleanup("Disconnected.");
-  });
+  }catch(e){}
+  pushLangToTut();
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!overlay.hidden)closeTut();});
+window.addEventListener('hashchange',route);
+window.addEventListener('message',function(e){
+  if(e.data&&e.data.type==='cp-start-timer'){
+    closeTut();
+    window.location.href='/timer/';
+  }});
+var sel=document.getElementById('lang');
+sel.addEventListener('change',function(){
+  currentLang=sel.value;
+  try{localStorage.setItem('cubingpro-lang',currentLang);}catch(e){}
+  applyLang(); pushLangToTut();
+});
+applyLang(); route();
 })();
 </script>
 </body></html>

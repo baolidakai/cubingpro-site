@@ -49,7 +49,7 @@ a{text-decoration:none}
 }
 /* timer main */
 .timer-main{flex:1;min-width:0;display:flex;flex-direction:column;min-height:calc(100dvh - 57px);user-select:none;-webkit-user-select:none}
-.timer-top{display:flex;align-items:center;gap:10px;padding:12px 16px 0}
+.timer-top{display:flex;align-items:center;gap:10px;padding:12px 16px 0;flex-wrap:wrap}
 select{font-size:17px;font-weight:700;padding:8px 12px;border:0;border-radius:12px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.08)}
 #pad{flex:1;display:flex;flex-direction:column;align-items:center;padding:0 16px;cursor:pointer}
 #scramble{margin-top:5vh;font-size:clamp(17px,4.6vw,26px);font-weight:600;text-align:center;line-height:1.55;max-width:900px;min-height:2.6em;word-spacing:.15em}
@@ -244,13 +244,7 @@ body.csp-mode .timer-top h1{color:#1d4ed8}
 <div class="layout">
 
 <main class="timer-main">
-<div class="timer-top"><h1 data-i18n="h1">Cube Timer</h1><select id="event" aria-label="Event"></select></div>
-<div id="gan-panel" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0;padding:10px 12px;border:1px solid #d7dce5;border-radius:12px;background:#f7f9fc">
-  <button id="gan-connect" style="min-height:44px;padding:0 16px;border-radius:10px;border:0;background:#2563eb;color:#fff;font-weight:700;cursor:pointer">Connect GAN Timer</button>
-  <button id="gan-disconnect" style="display:none;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;font-weight:700;cursor:pointer">Disconnect</button>
-  <span id="gan-state" style="font-weight:800;padding:4px 10px;border-radius:999px;background:#e2e8f0;color:#334155">Not connected</span>
-  <span id="gan-msg" style="color:#475569;font-size:14px">Chrome on Android / desktop, over HTTPS. Press <b>reset</b> on the timer to start inspection (fullscreen) &rarr; hands on &rarr; ready (green) &rarr; release to start &rarr; hands on to stop. Screen updates live in sync; final time comes from the timer. Press reset again for the next scramble + inspection.</span>
-</div>
+<div class="timer-top"><h1 data-i18n="h1">Cube Timer</h1><select id="event" aria-label="Event"></select><button id="gan-connect" title="Connect GAN Timer" aria-label="Connect GAN Timer" style="min-height:40px;padding:8px 12px;border-radius:999px;border:1px solid #2563eb;background:#fff;color:#1d4ed8;font-size:14px;font-weight:700;cursor:pointer;touch-action:manipulation;white-space:nowrap">&#5842; GAN</button><button id="gan-disconnect" style="display:none;min-height:40px;padding:8px 12px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;font-size:14px;font-weight:700;cursor:pointer;touch-action:manipulation;white-space:nowrap">Disconnect</button><span id="gan-state" style="display:none;font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px;background:#e2e8f0;color:#334155;white-space:nowrap"></span></div><div id="gan-msg" style="padding:6px 16px 0;color:#475569;font-size:13px"></div><style>#gan-msg:empty{display:none}#gan-connect:disabled{background:#e5e7eb!important;border-color:#d1d5db!important;color:#9ca3af!important;cursor:not-allowed}</style>
 
 <section id="csp-panel" style="display:none" aria-label="SQ-1 CSP trainer"><div class="cspq-hero"><div class="cspq-hero-badge">SQ-1 CSP TRAINER</div>
 <h1>SQ-1 CSP</h1>
@@ -459,30 +453,11 @@ function applyLang(l) {
   });
 }
 function defaultLang() {
-  /* Verbatim logic of the site's existing LANG_JS defaultLang(). */
   try {
-    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-    if (/Asia\/(Shanghai|Chongqing|Urumqi)/.test(tz)) return "zh-cn";
+    var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    if (/Asia\/(Shanghai|Chongqing|Harbin|Urumqi|Kashgar)/.test(tz) || tz === "PRC") return "zh-cn";
     if (/Asia\/(Taipei|Hong_Kong|Macau)/.test(tz)) return "zh-tw";
-    if (tz === "Asia/Seoul") return "ko";
-    if (tz === "Asia/Tokyo") return "ja";
-    if (/Europe\/(Berlin|Vienna|Zurich)/.test(tz)) return "de";
-    if (/Europe\/(Paris|Brussels|Monaco|Luxembourg)/.test(tz)) return "fr";
-    if (/Europe\/(Rome|Vatican|San_Marino)/.test(tz)) return "it";
   } catch (e) {}
-  try {
-    const nav = (navigator.language || navigator.userLanguage || "").toLowerCase();
-    if (nav.indexOf("ko") === 0) return "ko";
-    if (nav.indexOf("ja") === 0) return "ja";
-    if (nav.indexOf("zh-tw") === 0 || nav.indexOf("zh-hk") === 0 || nav.indexOf("zh-mo") === 0) return "zh-tw";
-    if (nav.indexOf("zh") === 0) return "zh-cn";
-    if (nav.indexOf("de") === 0) return "de";
-    if (nav.indexOf("fr") === 0) return "fr";
-    if (nav.indexOf("it") === 0) return "it";
-  } catch (e) {}
-  const off = new Date().getTimezoneOffset();
-  if (off / 60 === -8) return "zh-cn";
-  if (off / 60 === -9) return "ja";
   return "en";
 }
 (function initLang() {
@@ -2254,15 +2229,13 @@ if (document.body.classList.contains("csp-mode") && window.__cspPanel) window.__
       badge = document.getElementById("gan-state"),
       msg = document.getElementById("gan-msg"),
       conn = null, sub = null, connectedAt = 0;
-  function setBadge(txt, bg, fg) { badge.textContent = txt; badge.style.background = bg; badge.style.color = fg; }
-  if (!navigator.bluetooth) {
-    btn.disabled = true; btn.style.opacity = ".5";
-    setBadge("Bluetooth not available", "#fee2e2", "#991b1b");
-    msg.textContent = "This browser has no Web Bluetooth (iOS Safari does not support it). Use Chrome on Android or desktop.";
+  function setBadge(txt, bg, fg) { badge.textContent = txt; badge.style.background = bg; badge.style.color = fg; badge.style.display = txt ? "" : "none"; }
+  if (!navigator.bluetooth || !window.isSecureContext) {
+    btn.disabled = true;
+    btn.title = !navigator.bluetooth
+      ? "GAN timer needs Web Bluetooth \u2014 use Chrome on Android or desktop (or Bluefy on iOS)"
+      : "GAN timer needs HTTPS \u2014 open this page over HTTPS in Chrome on Android";
     return;
-  }
-  if (!window.isSecureContext) {
-    msg.textContent = "Web Bluetooth needs HTTPS (or localhost). Open this page over HTTPS in Chrome on Android.";
   }
   function toMs(rt) {
     if (rt == null) return null;
@@ -2309,7 +2282,7 @@ if (document.body.classList.contains("csp-mode") && window.__cspPanel) window.__
     try { if (sub && sub.unsubscribe) sub.unsubscribe(); } catch (e) {}
     sub = null; conn = null;
     btn.style.display = ""; dis.style.display = "none";
-    setBadge("Not connected", "#e2e8f0", "#334155");
+    setBadge("", "#e2e8f0", "#334155");
     if (note) msg.textContent = note;
   }
   btn.addEventListener("click", function () {
