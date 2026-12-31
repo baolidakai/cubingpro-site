@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-cp-own-i18n="1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,7 +12,6 @@ body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-ser
 .wrap{max-width:640px;margin:0 auto;padding:16px 14px 48px}
 header{display:flex;justify-content:space-between;align-items:center;margin:6px 0 4px}
 h1{font-size:21px;margin:0}
-.langbtn{border:1px solid #c9ced6;background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer;touch-action:manipulation}
 .sub{color:#5b6470;font-size:13px;line-height:1.55;margin:6px 0 14px}
 .bar{height:6px;background:#e3e7ec;border-radius:3px;overflow:hidden;margin:10px 0 16px}
 .bar i{display:block;height:100%;background:#2f6fed;border-radius:3px;transition:width .25s}
@@ -80,7 +79,7 @@ a{color:#2f6fed;text-decoration:none}
 </head>
 <body><nav style="max-width:900px;margin:0 auto;padding:10px 20px 0;font-size:14px"><a href="../">Cubing Pro</a> · · <a href="../3bld/progression.html">3BLD Progression</a></nav>
 <div class="wrap">
-<header><h1 id="title"></h1><button class="langbtn" id="langbtn"></button></header>
+<header><h1 id="title"></h1></header>
 <p class="sub" id="subtitle"></p>
 <div class="bar"><i id="prog" style="width:8%"></i></div>
 <div class="card" id="app"></div>
@@ -438,7 +437,8 @@ function visibleQuestions(ev,st){
 /*ENGINE_END*/
 </script>
 <script>
-var lang=0; // 0 zh 1 en
+var lang=1; // 0 zh 1 en, from top-banner global language
+try{var __cpLang=localStorage.getItem('cubingpro-lang');if(__cpLang&&__cpLang.indexOf('zh')===0)lang=0;}catch(e){}
 var UI={
  title:["进步顾问 Progression Advisor","Progression Advisor"],
  sub:["选项目、报水平、选方法，回答几个追问，给你下一步练什么。规则写死、基于社区 progression 调研，不是 AI 聊天；收益是典型区间，不是承诺。","Pick an event, level and method, answer a few follow-ups, get your next step. Hardcoded rules from community progression research — not AI chat. Gains are typical ranges, not promises."],
@@ -476,7 +476,6 @@ function renderChrome(){
  document.getElementById("title").textContent=t(UI.title);
  document.getElementById("subtitle").textContent=t(UI.sub);
  document.getElementById("foot").textContent=t(UI.foot);
- document.getElementById("langbtn").textContent=lang===0?"EN":"中文";
  var total=5+qList.length;
  var cur=step<4?step+1:(step===4?5+qIdx:total);
  document.getElementById("prog").style.width=Math.round(100*cur/Math.max(total,1))+"%";
@@ -575,7 +574,6 @@ function renderResult(){
  document.getElementById("restartBtn").onclick=function(){st={event:null,avg:null,goal:null,method:null,answers:{}};step=0;qList=[];qIdx=0;render();};
  bindBack();
 }
-document.getElementById("langbtn").onclick=function(){lang=lang===0?1:0;render();};
 render();
 </script>
 <script src="/static/js/global-lang.js" defer></script>
