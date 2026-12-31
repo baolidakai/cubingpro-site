@@ -72,6 +72,15 @@
     var t = s.trim(); if (!t) return s;
     var lead = s.slice(0, s.length - s.trimStart().length);
     var trail = s.slice(s.trimEnd().length);
+    /* per-page long-form dictionary: zh file holds {cn,tw},
+       ja/de/fr/it/ko files (apply_i18n_multi.py) hold a flat {en:tr} */
+    var page = window.__cpPagePhrases;
+    if (page && (window.__cpPagePhrasesLang === lang ||
+        ((lang==='zh-cn'||lang==='zh-tw') && /^zh-/.test(window.__cpPagePhrasesLang||'')))) {
+      var pd = (lang === 'zh-cn' || lang === 'zh-tw')
+        ? (page[lang === 'zh-tw' ? 'tw' : 'cn'] || page.cn || {}) : page;
+      if (pd[t]) return lead + pd[t] + trail;
+    }
     var dict = PHRASES[lang] || {};
     if (dict[t]) return lead + dict[t] + trail;
     for (var i = 0; i < PATTERNS.length; i++) {
@@ -145,10 +154,36 @@
       sel.setAttribute('aria-label', (PHRASES[lang] && PHRASES[lang]['Language']) || 'Language'); }
   }
 
+  /* lazy per-page long-form dictionary, loaded only for the selected
+     language: zh via __cpI18nZh, others via __cpI18nPage[lang] */
+  var pagePhrasesLoading = false;
+  function pagePhrasesSrc(){
+    if (lang === 'zh-cn' || lang === 'zh-tw') return window.__cpI18nZh || null;
+    return (window.__cpI18nPage && window.__cpI18nPage[lang]) || null;
+  }
+  function loadPagePhrases(done){
+    var src = pagePhrasesSrc();
+    if (!src || window.__cpPagePhrasesLang === lang ||
+        ((lang==='zh-cn'||lang==='zh-tw') && /^zh-/.test(window.__cpPagePhrasesLang||''))) { if (done) done(); return; }
+    if (pagePhrasesLoading) return;
+    pagePhrasesLoading = true;
+    var want = lang;
+    var sc = document.createElement('script');
+    sc.src = src;
+    sc.onload = sc.onerror = function(){
+      pagePhrasesLoading = false;
+      window.__cpPagePhrasesLang = want;
+      if (lang === want) applyAll(); else loadPagePhrases();
+      if (done) done();
+    };
+    document.head.appendChild(sc);
+  }
+
   function setLang(next, opts){
     next = norm(next) || 'en';
     var changed = next !== lang;
     lang = next;
+    loadPagePhrases();
     try { localStorage.setItem(KEY, lang); } catch(e){}
     /* timer page switches live through its own applyLang */
     if (typeof window.applyLang === 'function' && document.getElementById('pad')) {
@@ -189,6 +224,7 @@
     document.body.insertBefore(banner, document.body.firstChild);
   }
   function init(){
+    loadPagePhrases();
     buildSelector();
     if (typeof window.applyLang === 'function' && document.getElementById('pad')) {
       try { window.applyLang(lang); } catch(e){}

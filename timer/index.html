@@ -249,7 +249,7 @@ body.csp-mode .timer-top h1{color:#1d4ed8}
   <button id="gan-connect" style="min-height:44px;padding:0 16px;border-radius:10px;border:0;background:#2563eb;color:#fff;font-weight:700;cursor:pointer">Connect GAN Timer</button>
   <button id="gan-disconnect" style="display:none;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;font-weight:700;cursor:pointer">Disconnect</button>
   <span id="gan-state" style="font-weight:800;padding:4px 10px;border-radius:999px;background:#e2e8f0;color:#334155">Not connected</span>
-  <span id="gan-msg" style="color:#475569;font-size:14px">Chrome on Android / desktop, over HTTPS. Hands on &rarr; ready (green) &rarr; release to start &rarr; hands on to stop; the recorded time goes into history below.</span>
+  <span id="gan-msg" style="color:#475569;font-size:14px">Chrome on Android / desktop, over HTTPS. Press <b>reset</b> on the timer to start inspection (fullscreen) &rarr; hands on &rarr; ready (green) &rarr; release to start &rarr; hands on to stop. Screen updates live in sync; final time comes from the timer. Press reset again for the next scramble + inspection.</span>
 </div>
 
 <section id="csp-panel" style="display:none" aria-label="SQ-1 CSP trainer"><div class="cspq-hero"><div class="cspq-hero-badge">SQ-1 CSP TRAINER</div>
@@ -964,7 +964,7 @@ async function newScr() {
   const e = ev, token = ++scrToken;
   // show a fallback scramble immediately; random-state replaces it async
   scr = scramble(e);
-  $("scramble").textContent = scr;
+  $("scramble").textContent = scr; fsSyncScramble();
   $("note").textContent = "Random-move scramble (loading random-state\u2026)" + (e === "fto" ? " \u00b7 White U, green F" : "");
   $("net").innerHTML = scrambleVizSVG(e, scr);
   prefetchScr(e);
@@ -974,7 +974,7 @@ async function newScr() {
   const randomState = !!next;
   scr = next || scramble(e);  // fallback: random-move, labelled in note
   if (window.cpTrack) cpTrack("scramble_generated", { puzzle: e, random_state: randomState });
-  $("scramble").textContent = scr;
+  $("scramble").textContent = scr; fsSyncScramble();
   $("note").textContent = noteFor(e, randomState);
   $("net").innerHTML = scrambleVizSVG(e, scr);
   prefetchScr(e);  // generate the next one in the background
@@ -1004,32 +1004,68 @@ function render() {
   $("list").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>deleteSolveAt(+b.dataset.del));
 }
 function show(txt, cls) { const t = $("time"); t.textContent = txt; t.className = cls || ""; }
-/* Fullscreen while running: overlay covers everything, any press
-   stops. On stop the overlay stays until release so the click
-   cannot land on a button underneath. */
-let fsStopping = false;
+/* Fullscreen from inspection start: overlay covers everything so the
+   whole screen is the tap target (hold anywhere, release to start,
+   press anywhere to stop). Scramble stays at the top while inspecting.
+   On normal stop the overlay stays until release so the click cannot
+   land on a button underneath. GAN mode: screen taps ignored during
+   inspection/running (hands on the physical timer); result stays
+   fullscreen until reset or the close button. */
+let fsStopping = false, fsMode = "", fsSwallow = null;
 function fsEl() { return document.getElementById("fs-timer"); }
-function fsShow() {
-  const f = fsEl(); if (!f) return;
-  fsStopping = false;
-  document.getElementById("fs-time").textContent = "0.000";
-  document.getElementById("fs-hint").textContent = "Press anywhere to stop";
-  f.classList.add("show");
+function fsShown() { const f = fsEl(); return !!(f && f.classList.contains("show")); }
+function fsSyncScramble() {
+  const e = document.getElementById("fs-scramble");
+  if (e && fsShown()) e.textContent = scr || "";
 }
-function fsStop(txt) {
-  const f = fsEl(); if (!f) return;
-  fsStopping = true;
-  document.getElementById("fs-time").textContent = txt;
-  document.getElementById("fs-hint").textContent = "";
-  f.classList.add("show");
+function fsSet(txt, cls, hint) {
+  if (!fsShown()) return;
+  const t = document.getElementById("fs-time");
+  t.textContent = txt; t.className = cls || "";
+  if (hint !== undefined) document.getElementById("fs-hint").textContent = hint;
 }
-function fsHide() { const f = fsEl(); if (f) f.classList.remove("show"); fsStopping = false; }
+function fsShow(mode) {
+  const f = fsEl(); if (!f) return;
+  if (fsSwallow) { removeEventListener("click", fsSwallow, { capture: true }); fsSwallow = null; }
+  fsStopping = false; fsMode = mode || "running";
+  f.classList.add("show"); fsSyncScramble();
+  if (fsMode === "inspect")
+    fsSet("15", "inspect", "Inspection \u2014 press and hold anywhere, release to start");
+  else if (fsMode === "gan-inspect")
+    fsSet("15", "inspect", "Inspection \u2014 hands on the GAN timer when ready");
+  else if (fsMode === "gan-running")
+    fsSet("0.000", "", "GAN timer running");
+  else
+    fsSet("0.000", "", "Press anywhere to stop");
+}
+function fsStop(txt, hint) {
+  const f = fsEl(); if (!f) return;
+  fsStopping = true; fsMode = "stopped";
+  f.classList.add("show");
+  fsSet(txt, "", hint === undefined ? "" : hint);
+}
+function fsHide() {
+  const f = fsEl(); if (f) f.classList.remove("show");
+  fsStopping = false; fsMode = "";
+}
+/* Close button / Esc: leave fullscreen. Normal inspection is cancelled;
+   GAN inspection keeps running on the device, only the overlay goes. */
+function fsClose() {
+  if (state === "running") return;
+  const gan = fsMode.indexOf("gan") === 0;
+  fsHide();
+  if (!gan && (state === "inspect" || state === "holding" || state === "ready")) {
+    cancelAnimationFrame(raf); clearTimeout(holdTimer);
+    state = "idle"; inspStart = 0; inspPen = 0; show("0.000");
+  }
+}
 
 function tick() {
   if (state === "running") { const ft = fmt(performance.now() - t0); show(ft); const fe = document.getElementById("fs-time"); if (fe) fe.textContent = ft; raf = requestAnimationFrame(tick); }
-  else if (state === "inspect" || (state === "holding" && inspStart)) {
+  else if (state === "inspect" || ((state === "holding" || state === "gan-hands") && inspStart)) {
     const el = (performance.now() - inspStart) / 1000;
-    show(el <= 15 ? Math.ceil(15 - el) : (el <= 17 ? "+2" : "DNF"), "inspect");
+    const inspTxt = el <= 15 ? Math.ceil(15 - el) : (el <= 17 ? "+2" : "DNF");
+    show(inspTxt, "inspect"); fsSet(inspTxt, "inspect");
     raf = requestAnimationFrame(tick);
   }
 }
@@ -1056,12 +1092,12 @@ function down(e) {
     const finalTxt = inspPen === "dnf" ? "DNF" : fmt(t + (inspPen || 0)) + (inspPen ? "+" : ""); show(finalTxt); fsStop(finalTxt);
     inspPen = 0; inspStart = 0; lastStopAt = performance.now(); render(); newScr(); return;
   }
-  if (state === "inspect" && prev !== "inspect") { inspStart = performance.now(); inspPen = 0; tick();
+  if (state === "inspect" && prev !== "inspect") { inspStart = performance.now(); inspPen = 0; fsShow("inspect"); tick();
     if(window.cpTrack)cpTrack("timer_inspection_start",{puzzle:ev}); }
   if (state === "holding") {
     holdTimer = setTimeout(() => {
       state = nextState(state, "holdReady");
-      if (state === "ready") show("0.000", "ready");
+      if (state === "ready") { show("0.000", "ready"); fsSet("0.000", "ready", "Release to start"); }
     }, 300);
   }
 }
@@ -1095,17 +1131,29 @@ $("pad").addEventListener("pointerdown", down);
      directly finds nothing. Listen on document (capture) instead:
      while running, ANY press anywhere stops, whatever it lands on. */
   document.addEventListener("pointerdown", e => {
+    if (e.target.closest && e.target.closest("#fs-close")) return;
+    if (state === "inspect" && fsMode === "inspect") {
+      e.preventDefault(); e.stopPropagation();
+      down({ target: document.body, pointerId: e.pointerId, preventDefault(){} });
+      return;
+    }
     if (state !== "running") return;
     e.preventDefault(); e.stopPropagation();
     down({ target: document.body, pointerId: e.pointerId, preventDefault(){} });
   }, true);
-  document.addEventListener("contextmenu", e => { if (state === "running") e.preventDefault(); });
+  document.addEventListener("click", e => {
+    if (e.target.closest && e.target.closest("#fs-close")) { e.preventDefault(); fsClose(); }
+  }, true);
+  addEventListener("keydown", e => { if (e.key === "Escape") fsClose(); }, true);
+  document.addEventListener("contextmenu", e => {
+    if (state === "running" || state === "inspect") e.preventDefault();
+  });
   addEventListener("pointerup", () => {
     if (!fsStopping) return;
     fsHide();
-    const swallow = ev => { ev.preventDefault(); ev.stopPropagation(); };
-    addEventListener("click", swallow, { capture: true, once: true });
-    setTimeout(() => removeEventListener("click", swallow, { capture: true }), 400);
+    fsSwallow = ev => { ev.preventDefault(); ev.stopPropagation(); fsSwallow = null; };
+    addEventListener("click", fsSwallow, { capture: true, once: true });
+    setTimeout(() => { if (fsSwallow) { removeEventListener("click", fsSwallow, { capture: true }); fsSwallow = null; } }, 400);
   });
   // Space stop also leaves fullscreen (no pointer release coming).
   addEventListener("keyup", () => { if (fsStopping) fsHide(); }, true);
@@ -1141,7 +1189,7 @@ sel.onchange = () => {
   if (sel.value.indexOf("trainer:") === 0) { sel.blur(); return; }
   ev = sel.value; try { localStorage.setItem("cp-timer-ev", ev); } catch(e) {}
   cancelAnimationFrame(raf); clearTimeout(holdTimer);
-  state = "idle"; inspStart = 0; inspPen = 0; show("0.000");
+  state = "idle"; inspStart = 0; inspPen = 0; show("0.000"); fsHide();
   applyMode();
   if (!isCsp()) { newScr(); render(); }
   sel.blur();
@@ -1174,29 +1222,67 @@ if (toggle && navEl) toggle.addEventListener("click", () => {
 });
 if (navEl) navEl.addEventListener("click", e => { if (e.target.closest("a")) navEl.classList.remove("open"); });
 
-/* --- GAN Smart Timer hooks (preview) --- */
+/* --- GAN Smart Timer hooks --- */
+/* Flow: press reset on the timer -> inspection countdown starts.
+   Hands on -> ready (green) -> release: RUNNING, screen time updates
+   continuously in sync. Hands on to stop: exact recordedTime from the
+   device is saved (with inspection +2/DNF). Scramble does NOT advance
+   on stop; pressing reset then goes to the next scramble and starts
+   its inspection. */
 window.__cpGan = {
-  handsOn() { if (state === "running") return; cancelAnimationFrame(raf); state = "gan-hands"; inspStart = 0; inspPen = 0; show("0.000"); },
-  handsOff() { if (state === "gan-hands") { state = "idle"; show("0.000"); } },
-  getSet() { if (state === "running") return; state = "gan-ready"; show("0.000", "ready"); },
+  reset() {
+    if (state === "running") return;
+    cancelAnimationFrame(raf);
+    if (state === "stopped") newScr();
+    state = "inspect"; inspStart = performance.now(); inspPen = 0;
+    fsShow("gan-inspect"); tick();
+    if (window.cpTrack) cpTrack("timer_inspection_start", { puzzle: ev, input: "gan_bluetooth" });
+  },
+  handsOn() {
+    if (state === "running") return;
+    const inspecting = state === "inspect" || !!inspStart;
+    state = "gan-hands";
+    if (inspecting) tick(); else show("0.000");
+  },
+  handsOff() {
+    if (state !== "gan-hands") return;
+    if (inspStart) { state = "inspect"; tick(); }
+    else { state = "idle"; show("0.000"); }
+  },
+  getSet() {
+    if (state === "running") return;
+    cancelAnimationFrame(raf);
+    state = "gan-ready"; show("0.000", "ready"); fsSet("0.000", "ready", "Release to start");
+  },
   running() {
     if (state === "running") return;
-    state = "running"; t0 = performance.now(); inspStart = 0; inspPen = 0;
-    show("0.000"); fsShow();
-    const h = document.getElementById("fs-hint"); if (h) h.textContent = "GAN timer running";
+    if (inspStart) {
+      const el = (performance.now() - inspStart) / 1000;
+      inspPen = el > 17 ? "dnf" : (el > 15 ? 2000 : 0);
+    }
+    state = "running"; t0 = performance.now(); inspStart = 0;
+    show("0.000"); fsShow("gan-running");
     tick();
     if (window.cpTrack) cpTrack("timer_start", { puzzle: ev, input: "gan_bluetooth" });
   },
   stopped(ms) {
-    cancelAnimationFrame(raf); fsHide();
+    cancelAnimationFrame(raf);
     state = "stopped"; lastStopAt = performance.now();
-    const t = Math.round(ms), a = solves();
-    a.push({ t: t, pen: 0 }); save(a);
+    const t = Math.round(ms), a = solves(), pen = inspPen;
+    a.push({ t: t, pen: pen }); save(a);
     if (window.cpMarkTimerUser) cpMarkTimerUser();
-    if (window.cpTrack) cpTrack("timer_solve_complete", { puzzle: ev, input: "gan_bluetooth", solve_time_bucket: solveBucket(t), penalty: "none", solve_count: a.length });
-    show(fmt(t)); render(); newScr();
+    if (window.cpTrack) cpTrack("timer_solve_complete", { puzzle: ev, input: "gan_bluetooth", solve_time_bucket: solveBucket(t), penalty: pen === "dnf" ? "dnf" : (pen ? "+2" : "none"), solve_count: a.length });
+    const finalTxt = pen === "dnf" ? "DNF" : fmt(t + (pen || 0)) + (pen ? "+" : "");
+    show(finalTxt);
+    fsStop(finalTxt, "Press reset on the timer for the next scramble + inspection");
+    fsStopping = false;  // stays until reset / close, no pointer release coming
+    inspPen = 0; inspStart = 0;
+    render();
+    /* next scramble only when user presses reset on the timer */
   },
-  idle() { if (state !== "running" && state !== "stopped") { state = "idle"; } },
+  finished() { /* hands off after stop: keep result, wait for reset */ },
+  exit() { fsClose(); },
+  idle() { this.reset(); },
   getState() { return state; }
 };
 applyMode();
@@ -1971,12 +2057,21 @@ if (document.body.classList.contains("csp-mode") && window.__cspPanel) window.__
 #fs-timer.show{display:flex}
 #fs-time{font-size:clamp(90px,26vw,240px);font-weight:800;
  font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1}
-#fs-hint{color:#999;font-size:15px;margin-top:18px}
+#fs-hint{color:#999;font-size:15px;margin-top:18px;text-align:center;padding:0 16px}
+#fs-scramble{position:absolute;top:calc(env(safe-area-inset-top,0px) + 18px);
+ left:16px;right:70px;text-align:center;font-size:clamp(17px,4.5vw,26px);
+ font-weight:700;line-height:1.45;color:#334155;word-break:break-word}
+#fs-close{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;
+ width:48px;height:48px;border-radius:12px;border:1px solid #cbd5e1;background:#fff;
+ font-size:20px;cursor:pointer;z-index:2}
+#fs-time.inspect{color:#d97706}#fs-time.ready{color:#16a34a}#fs-time.hold{color:#dc2626}
 #cp-drawer{width:min(340px,88vw)}
 #cp-drawer a{padding:7px 6px}
 #trainer-panel .bar2{display:flex;justify-content:space-between;align-items:center;padding:8px 2px;font-weight:700}
 </style>
-<div id="fs-timer" aria-label="Timer running. Press anywhere to stop.">
+<div id="fs-timer" aria-label="Timer. Press anywhere.">
+<button id="fs-close" aria-label="Exit fullscreen">&#10005;</button>
+<div id="fs-scramble"></div>
 <div id="fs-time">0.000</div><div id="fs-hint">Press anywhere to stop</div></div>
 <button id="cp-menu-btn" aria-label="Menu" aria-expanded="false">&#9776;</button>
 <div id="cp-scrim"></div>
@@ -2147,6 +2242,8 @@ if (document.body.classList.contains("csp-mode") && window.__cspPanel) window.__
 })();
 </script>
 <footer style="text-align:center;padding:18px;color:#666;font-size:14px"><a href="/contact" style="color:#2563eb">Contact</a></footer>
+<script>/*cp-i18n-zh*/window.__cpI18nZh="/static/js/i18n-zh/timer_index.js";</script>
+<script>/*cp-i18n-multi*/window.__cpI18nPage={"ja": "/static/js/i18n-ja/timer_index.js", "de": "/static/js/i18n-de/timer_index.js", "fr": "/static/js/i18n-fr/timer_index.js", "it": "/static/js/i18n-it/timer_index.js", "ko": "/static/js/i18n-ko/timer_index.js"};</script>
 <script src="/static/js/global-lang.js" defer></script>
 <script src="/static/js/tutorials-nav.js" defer></script>
 
@@ -2156,7 +2253,7 @@ if (document.body.classList.contains("csp-mode") && window.__cspPanel) window.__
       dis = document.getElementById("gan-disconnect"),
       badge = document.getElementById("gan-state"),
       msg = document.getElementById("gan-msg"),
-      conn = null, sub = null;
+      conn = null, sub = null, connectedAt = 0;
   function setBadge(txt, bg, fg) { badge.textContent = txt; badge.style.background = bg; badge.style.color = fg; }
   if (!navigator.bluetooth) {
     btn.disabled = true; btn.style.opacity = ".5";
@@ -2197,13 +2294,18 @@ if (document.body.classList.contains("csp-mode") && window.__cspPanel) window.__
     else if (name === "RUNNING") g.running();
     else if (name === "STOPPED") {
       var ms = toMs(e.recordedTime);
-      if (ms != null && ms > 0) { g.stopped(ms); msg.textContent = "Recorded " + (ms / 1000).toFixed(3) + "s from the timer, saved to history."; }
+      if (ms != null && ms > 0) { g.stopped(ms); msg.textContent = "Recorded " + (ms / 1000).toFixed(3) + "s from the timer, saved. Press reset for next scramble + inspection."; }
       else msg.textContent = "Stopped, but no recorded time in the event.";
     }
-    else if (name === "IDLE" || name === "FINISHED") g.idle();
+    else if (name === "FINISHED") { if (g.finished) g.finished(); msg.textContent = "Saved. Press reset on the timer for the next scramble + inspection."; }
+    else if (name === "IDLE") {
+      if (Date.now() - connectedAt < 800) { setBadge("Idle", "#e2e8f0", "#334155"); msg.textContent = "Connected. Press reset on the timer to start inspection."; }
+      else { setBadge("Inspection", "#fef9c3", "#854d0e"); g.reset(); msg.textContent = "Inspection running \u2014 hands on when ready, release to start."; }
+    }
     else if (name === "DISCONNECT") cleanup("Timer disconnected.");
   }
   function cleanup(note) {
+    if (window.__cpGan && window.__cpGan.exit) window.__cpGan.exit();
     try { if (sub && sub.unsubscribe) sub.unsubscribe(); } catch (e) {}
     sub = null; conn = null;
     btn.style.display = ""; dis.style.display = "none";
@@ -2216,11 +2318,11 @@ if (document.body.classList.contains("csp-mode") && window.__cspPanel) window.__
       .then(function (m) {
         msg.textContent = "Pick your GAN timer in the browser dialog\u2026";
         return m.connectGanTimer().then(function (c) {
-          conn = c;
+          conn = c; connectedAt = Date.now();
           sub = conn.events$.subscribe(function (e) { onEvent(m.GanTimerState, e); });
           btn.style.display = "none"; dis.style.display = "";
           setBadge("Connected", "#bbf7d0", "#166534");
-          msg.textContent = "Connected. Reset the timer, put both hands on, wait for Ready, release to start.";
+          msg.textContent = "Connected. Press reset on the timer to start inspection, then hands on, wait for Ready, release to start.";
         });
       })
       .catch(function (err) {
