@@ -199,6 +199,7 @@ body.csp-mode .timer-top h1{color:#1d4ed8}
 #clear.armed{background:#dc2626!important;color:#fff!important}
 .bar button{min-height:48px;touch-action:manipulation}
 
+</style>
 <style>
 /* FTO TCP native timer mode: advanced options hidden by default */
 #tcp-adv-btn{display:none;min-height:40px;padding:8px 14px;border-radius:999px;
@@ -239,6 +240,89 @@ label.tcp-toggle input{width:22px;height:22px;accent-color:#58cc02}
 #net canvas.tcp-case{display:block;width:min(100%,320px);height:auto;margin:0 auto}
 </style>
 </style>
+
+<style>
+/* 选择 subset: button only in FTO TCP / FTO 1L3T modes; the panel is a
+   modal popup shown only after clicking it, closed only via ❌ */
+body.l3t-mode #tcp-adv-btn{display:inline-block}
+body.l3t-mode #tcp-algo-btn{display:inline-flex}
+body.tcp-adv-open{overflow:hidden}
+body.tcp-mode.tcp-adv-open #tcp-adv,body.l3t-mode.tcp-adv-open #tcp-adv{
+ display:flex;position:fixed;inset:0;z-index:9999;max-width:none;width:auto;
+ margin:0;padding:16px;box-sizing:border-box;background:rgba(15,23,42,.55);
+ align-items:center;justify-content:center}
+.subset-card{position:relative;background:#fff;border-radius:18px;width:100%;
+ max-width:760px;max-height:90vh;max-height:90dvh;overflow:auto;
+ padding:20px;box-sizing:border-box;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+.subset-card h2{padding-right:48px}
+#subset-close{position:absolute;top:8px;right:8px;width:44px;height:44px;
+ border:0;border-radius:50%;background:transparent;font-size:20px;
+ cursor:pointer;touch-action:manipulation;z-index:2;line-height:1}
+#subset-close:active{background:#fee2e2}
+/* Reveal alg: timer-screen option (TCP / 1L3T), not in subset settings */
+#reveal-alg-btn{display:none;min-height:40px;padding:8px 14px;border-radius:999px;
+ border:1px solid #cbd5e1;background:#fff;color:#1899d6;font-size:14px;
+ font-weight:800;cursor:pointer;touch-action:manipulation;white-space:nowrap}
+body.tcp-mode #reveal-alg-btn,body.l3t-mode #reveal-alg-btn{display:inline-block}
+#reveal-alg-box{max-width:760px;margin:10px auto 0;width:calc(100% - 32px);
+ box-sizing:border-box;background:#fff;border-radius:14px;
+ box-shadow:0 1px 5px rgba(0,0,0,.06);padding:14px 16px;line-height:1.6;
+ text-align:left}
+#reveal-alg-box .rt{font-size:19px;font-weight:900}
+#reveal-alg-box .alg{font-family:ui-monospace,Menlo,monospace;font-size:17px;
+ font-weight:800;background:#f7f7f7;border-radius:10px;padding:10px 12px;
+ margin-top:8px;line-height:1.6;word-spacing:.1em}
+#subset-tcp,#subset-l3t{display:none}
+body.tcp-mode #subset-tcp{display:block}
+body.l3t-mode #subset-l3t{display:block}
+.tcp-chip small{display:block;font-size:11px;font-weight:700;color:#999}
+.tcp-chip.on small{color:#1899d6}
+#l3t-selcount{color:#777;font-size:13.5px;margin-top:10px}
+#l3t-reveal{margin-top:14px;border:2px solid #ddd;background:#fff;color:#1899d6;
+ border-radius:12px;padding:12px 18px;font-size:15px;font-weight:800;cursor:pointer}
+#l3t-answer{margin-top:12px;line-height:1.6}
+#l3t-answer .rt{font-size:19px;font-weight:900}
+#l3t-answer .alg{font-family:ui-monospace,Menlo,monospace;font-size:17px;
+ font-weight:800;background:#f7f7f7;border-radius:10px;padding:10px 12px;
+ margin-top:8px;line-height:1.6;word-spacing:.1em}
+</style>
+
+<style>
+/* Compact one-page timer (2026-12-31): whole timer UI fits one phone
+   screen without scrolling; beginner/SEO stay below the fold. */
+.site-header{padding:.35em 1em}
+.site-title{font-size:16px}
+.timer-main{min-height:0}
+.timer-top{gap:6px;padding:6px 10px 0}
+.timer-top h1{font-size:16px}
+.timer-top select{font-size:15px;padding:5px 8px;border-radius:10px}
+#tcp-adv-btn,#tcp-algo-btn,#reveal-alg-btn{min-height:34px;padding:5px 10px;font-size:13px}
+#gan-connect,#gan-disconnect{min-height:34px!important;padding:5px 10px!important;font-size:13px!important}
+#gan-hint{display:none;min-height:34px;padding:5px 8px;border-radius:999px;
+ border:1px solid #fde68a;background:#fffbeb;font-size:15px;line-height:1;
+ cursor:pointer;touch-action:manipulation}
+#gan-msg{padding:4px 10px 0!important;font-size:12.5px!important;line-height:1.45}
+#pad{flex:none;padding:0 10px}
+#scramble{margin-top:6px;font-size:clamp(15px,4.2vw,21px);line-height:1.35;min-height:1.35em}
+#note{font-size:11px;margin-top:2px}
+#time{margin:0 auto;font-size:clamp(54px,15vw,104px);line-height:1.08}
+#hint{font-size:11.5px;margin-bottom:4px;line-height:1.35}
+#reveal-alg-box{margin-top:6px;padding:10px 12px}
+.cards{gap:8px;padding:0 10px}
+.card{min-height:0;padding:8px;border-radius:14px}
+#net svg{max-height:118px;width:auto;margin:0 auto}
+#net canvas.tcp-case{width:min(100%,132px)}
+.stats{gap:2px 12px}
+.stats b{font-size:clamp(16px,4.6vw,22px)}
+.stats span{font-size:10px}
+#list{padding:5px 10px 0;gap:5px}
+.solve-chip{min-height:32px;padding:1px 2px 1px 10px;font-size:13.5px}
+.solve-chip button{width:32px;height:32px;font-size:16px}
+.bar{gap:6px;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+.bar button{min-height:38px;padding:6px 12px;font-size:13.5px}
+@media(max-width:520px){.timer-top h1{display:none}}
+</style>
+
 <!-- Analytics: GA4 + notrack opt-out (?notrack=1 excludes this browser,
      ?track=1 undoes). cpTrack(name, params) sends custom events;
      cpMarkTimerUser() tags this visitor as a timer user (user property
@@ -284,11 +368,13 @@ label.tcp-toggle input{width:22px;height:22px;accent-color:#58cc02}
 <div class="layout">
 
 <main class="timer-main">
-<div class="timer-top"><h1 data-i18n="h1">Cube Timer</h1><select id="event" aria-label="Event"></select><button id="tcp-adv-btn" aria-expanded="false" aria-controls="tcp-adv">&#9881; Advanced</button><a id="tcp-algo-btn" href="/fto/algorithms/" target="_blank" rel="noopener">TCP Algorithms &#8599;</a><button id="gan-connect" title="Connect GAN Timer" aria-label="Connect GAN Timer" style="min-height:40px;padding:8px 12px;border-radius:999px;border:1px solid #2563eb;background:#fff;color:#1d4ed8;font-size:14px;font-weight:700;cursor:pointer;touch-action:manipulation;white-space:nowrap">&#5842; GAN</button><button id="gan-disconnect" style="display:none;min-height:40px;padding:8px 12px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;font-size:14px;font-weight:700;cursor:pointer;touch-action:manipulation;white-space:nowrap">Disconnect</button><span id="gan-state" style="display:none;font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px;background:#e2e8f0;color:#334155;white-space:nowrap"></span></div><div id="gan-msg" style="padding:6px 16px 0;color:#475569;font-size:13px"></div><style>#gan-msg:empty{display:none}#gan-connect:disabled{background:#e5e7eb!important;border-color:#d1d5db!important;color:#9ca3af!important;cursor:not-allowed}</style>
+<div class="timer-top"><h1 data-i18n="h1">Cube Timer</h1><select id="event" aria-label="Event"></select><button id="tcp-adv-btn" aria-expanded="false" aria-controls="tcp-adv">选择 subset</button><button id="reveal-alg-btn">Reveal alg</button><a id="tcp-algo-btn" href="/fto/algorithms/" target="_blank" rel="noopener">TCP Algorithms &#8599;</a><button id="gan-connect" title="Connect GAN Timer" aria-label="Connect GAN Timer" style="min-height:40px;padding:8px 12px;border-radius:999px;border:1px solid #2563eb;background:#fff;color:#1d4ed8;font-size:14px;font-weight:700;cursor:pointer;touch-action:manipulation;white-space:nowrap">&#5842; GAN</button><button id="gan-hint" aria-label="Why is GAN greyed out?" title="Why is GAN greyed out?">&#128161;</button><button id="gan-disconnect" style="display:none;min-height:40px;padding:8px 12px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;font-size:14px;font-weight:700;cursor:pointer;touch-action:manipulation;white-space:nowrap">Disconnect</button><span id="gan-state" style="display:none;font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px;background:#e2e8f0;color:#334155;white-space:nowrap"></span></div><div id="gan-msg" style="padding:6px 16px 0;color:#475569;font-size:13px"></div><style>#gan-msg:empty{display:none}#gan-connect:disabled{background:#e5e7eb!important;border-color:#d1d5db!important;color:#9ca3af!important;cursor:not-allowed}</style>
 
 
-<section id="tcp-adv" aria-label="FTO TCP advanced options">
- <h2>Select cases</h2>
+<section id="tcp-adv" aria-label="Select subset" role="dialog" aria-modal="true">
+<div class="subset-card"><button id="subset-close" aria-label="Close">&#10060;</button>
+<div id="subset-tcp">
+ <h2>Select subset · TCP cases</h2>
  <div class="tcp-presets">
   <button class="tcp-preset" data-tcp-preset="all">All 18</button>
   <button class="tcp-preset" data-tcp-preset="A">A only</button>
@@ -302,15 +388,37 @@ label.tcp-toggle input{width:22px;height:22px;accent-color:#58cc02}
   Random AUF (U / U′ before the case)</label>
  <label class="tcp-toggle"><input type="checkbox" id="tcp-diagram" checked>
   Show case diagram</label>
- <button id="tcp-reveal">Reveal alg</button>
- <div id="tcp-answer" hidden></div>
  <p class="tcp-note">Hold it in the normal orientation, same as a WCA scramble,
   except with <b>yellow on top</b> instead of white (corner in front, purple in
   front). <b>U</b> turns the yellow top face — that's your AUF.<br>
   Scrambles use only <b>S</b>, <b>H</b> and <b>U</b>, where S = R′ L R L′,
   S′ = L R′ L′ R, H = R B′ R′ B, H′ = B′ R B R′.
   Every scramble lands exactly on a selected case.</p>
-</section>
+</div>
+
+<div id="subset-l3t">
+ <h2>Select subset · 1L3T sets</h2>
+ <div class="tcp-presets">
+  <button class="tcp-preset" data-l3t-preset="xy">X + Y</button>
+  <button class="tcp-preset" data-l3t-preset="all">All available</button>
+  <button class="tcp-preset" data-l3t-preset="none">Clear</button>
+ </div>
+ <div id="l3t-sets" class="tcp-chips" style="margin-top:10px"></div>
+ <div id="l3t-selcount"></div>
+ <p class="tcp-note" id="l3t-coverage"></p>
+ <label class="tcp-toggle"><input type="checkbox" id="l3t-auf" checked>
+  Random AUF (U / U′ before the case)</label>
+ <label class="tcp-toggle"><input type="checkbox" id="l3t-diagram" checked>
+  Show case diagram</label>
+ <p class="tcp-note">Hold it in the normal orientation, same as a WCA scramble,
+  except with <b>yellow on top</b> instead of white (corner in front, purple in
+  front). <b>U</b> turns the yellow top face — that's your AUF.<br>
+  Scrambles use only <b>S</b>, <b>H</b> and <b>U</b>, where S = R′ L R L′,
+  S′ = L R′ L′ R, H = R B′ R′ B, H′ = B′ R B R′.
+  Every scramble lands exactly on a case from the selected sets.
+  Reveal algs are CIF; <b>{A,B}</b> means re-grip with A on top, B in front.</p>
+</div>
+</div></section>
 
 <section id="csp-panel" style="display:none" aria-label="SQ-1 CSP trainer"><div class="cspq-hero"><div class="cspq-hero-badge">SQ-1 CSP TRAINER</div>
 <h1>SQ-1 CSP</h1>
@@ -396,6 +504,7 @@ label.tcp-toggle input{width:22px;height:22px;accent-color:#58cc02}
 <div id="scramble">Loading scramble\u2026</div><div id="note" data-i18n="note">Random-state scramble</div>
 <div id="time">0.000</div><div id="hint" data-i18n="hint">Press to start the 15s inspection; press again and release to start (tap or hold); press to stop</div>
 </div>
+<div id="reveal-alg-box" hidden></div>
 <div class="cards"><div class="card" id="net"></div>
 <div class="card"><div class="stats">
 <div><span>AO5</span><b id="ao5">–</b></div><div><span>AO12</span><b id="ao12">–</b></div>
@@ -1309,20 +1418,22 @@ $('tcp-diagram').onchange=function(){diagramOn=$('tcp-diagram').checked;
 
 var cur=null,revealed=false;
 function renderAnswer(){
-  var box=$('tcp-answer');
-  if(!cur||!revealed){box.hidden=true;$('tcp-reveal').textContent='Reveal alg';return}
+  var box=$('reveal-alg-box'),btn=$('reveal-alg-btn');
+  if(!box||!btn)return;
+  if(!document.body.classList.contains('tcp-mode'))return;
+  if(!cur||!revealed){box.hidden=true;btn.textContent='Reveal alg';return}
   var alg=[cur.pre?(cur.pre==='F'?"U'":'U'):'',cur.c.alg].filter(Boolean).join(' ');
   box.innerHTML='<div class="rt">TCP '+esc(cur.c.name)+'</div>'+
     '<div class="tcp-note">'+(cur.pre
       ?'The scramble put a '+(cur.pre==='F'?'U':'U′')+' AUF on the case, so the alg starts by undoing it.'
       :'No AUF on this one.')+'</div>'+
     '<div class="alg">'+esc(alg)+'</div>';
-  box.hidden=false;$('tcp-reveal').textContent='Hide alg';
+  box.hidden=false;btn.textContent='Hide alg';
 }
-$('tcp-reveal').onclick=function(){revealed=!revealed;renderAnswer();$('tcp-reveal').blur()};
+window.__tcpRevealToggle=function(){revealed=!revealed;renderAnswer()};
 function drawDiagram(){
   var net=$('net'); if(!net||!cur)return;
-  if(!diagramOn){net.innerHTML='<div style="padding:28px 8px;text-align:center;color:#888">TCP case diagram off (Advanced)</div>';return}
+  if(!diagramOn){net.innerHTML='<div style="padding:28px 8px;text-align:center;color:#888">TCP case diagram off (选择 subset)</div>';return}
   net.innerHTML='<canvas class="tcp-case" width="720" height="720" role="img" aria-label="FTO TCP case diagram"></canvas>';
   var R=sim.newState();
   sim.applyText(R,cur.seq.join(' '),'eif');
@@ -1336,7 +1447,7 @@ window.__tcpNewScr=function(){
   var d=drawCase(pool(),aufOn);
   cur=d;revealed=false;renderAnswer();
   if(!d){
-    $('scramble').textContent='Pick at least one case (Advanced, top).';
+    $('scramble').textContent='Pick at least one case (选择 subset, top).';
     $('note').textContent='FTO TCP · no case selected';
     $('net').innerHTML='<div style="padding:28px 8px;text-align:center;color:#888">No TCP case selected</div>';
     return '';
@@ -1347,14 +1458,144 @@ window.__tcpNewScr=function(){
   return d.scramble;
 };
 var advBtn=$('tcp-adv-btn');
-advBtn.onclick=function(){
-  var open=document.body.classList.toggle('tcp-adv-open');
+function subsetSetOpen(open){
+  document.body.classList.toggle('tcp-adv-open',open);
   advBtn.classList.toggle('on',open);
   advBtn.setAttribute('aria-expanded',open?'true':'false');
-  advBtn.blur();
+}
+advBtn.onclick=function(){subsetSetOpen(true);advBtn.blur()};
+var subsetClose=$('subset-close');
+if(subsetClose)subsetClose.onclick=function(){subsetSetOpen(false);subsetClose.blur()};
+var revealBtn=$('reveal-alg-btn');
+if(revealBtn)revealBtn.onclick=function(){
+  if(document.body.classList.contains('l3t-mode')){
+    if(window.__l3tRevealToggle)window.__l3tRevealToggle();
+  }else if(window.__tcpRevealToggle)window.__tcpRevealToggle();
+  revealBtn.blur();
 };
+/* Force-close via ❌ only: while the modal is open, backdrop presses,
+   Esc and space must not close it or drive the timer behind it. */
+window.addEventListener('pointerdown',function(e){
+  if(!document.body.classList.contains('tcp-adv-open'))return;
+  if(e.target.closest&&e.target.closest('.subset-card'))return;
+  e.preventDefault();e.stopImmediatePropagation();
+},true);
+window.addEventListener('keydown',function(e){
+  if(!document.body.classList.contains('tcp-adv-open'))return;
+  if(e.key==='Escape'||e.key===' '||e.code==='Space'){
+    if(e.target&&e.target.id==='subset-close'&&e.key!=='Escape')return;
+    e.preventDefault();e.stopImmediatePropagation();
+  }
+},true);
+window.addEventListener('keyup',function(e){
+  if(!document.body.classList.contains('tcp-adv-open'))return;
+  if(e.key===' '||e.code==='Space'){
+    if(e.target&&e.target.id==='subset-close')return;
+    e.preventDefault();e.stopImmediatePropagation();
+  }
+},true);
 renderCases();
 window.__tcp={get cur(){return cur},pool:pool,drawCase:drawCase};
+window.__ftoCaseEngine={drawCase:drawCase,sim:sim};
+})();
+</script>
+
+<script>
+const L3TDATA = {"l3t":[{"name":"1.E.2","code":"Os+","group":"OLP 1: Even","alg":"{F,BR} R' B R' F' R B' R' F R' {BR,U}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,1,0,1,0,1,1],"set":"O"},{"name":"1.E.3","code":"Os-","group":"OLP 1: Even","alg":"{F,BR} R F' R B R' F R B' R {BR,U}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,2,0,0,2,0,2,0,2,2],"set":"O"},{"name":"1.E.4","code":"Oc0","group":"OLP 1: Even","alg":"{F,BR} B' Rs' B' R' B Rs B' R B' {BR,U}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"set":"O"},{"name":"1.E.5","code":"Oc+","group":"OLP 1: Even","alg":"L R' L' R' B' R' B","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,1,0,1,0,0,1,0,1,0,1,1],"set":"O"},{"name":"1.E.6","code":"Oc-","group":"OLP 1: Even","alg":"R B' R' B' {BL,F} R F' R B' R' F R' {BR,F}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,2,0,2,0,0,2,0,2,0,2,2],"set":"O"},{"name":"1.E.8","code":"Oa+","group":"OLP 1: Even","alg":"L' B L B R' F R' B R F' R","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,2,0,0,0,0,2,0,0,0,0,0,1,0,1,0,0,1,0,1,0,1,1],"set":"O"},{"name":"1.E.9","code":"Oa-","group":"OLP 1: Even","alg":"B' R B R L R L'","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,2,0,0,0,0,2,0,0,0,0,0,2,0,2,0,0,2,0,2,0,2,2],"set":"O"},{"name":"2.E.2","code":"Vs+","group":"OLP 2: Even","alg":"U S U S U S U S","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,0,1,4,1,1,0,1,2,1,0,7],"set":"V"},{"name":"2.E.3","code":"Vs-","group":"OLP 2: Even","alg":"U' S' U' S' U' S' U' S'","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,0,2,1,2,2,0,2,3,2,0,6],"set":"V"},{"name":"2.E.4","code":"Vc0","group":"OLP 2: Even","alg":"U S' U S U' S U S'","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,1,2,2,2,2,2,0,2,4,2,2,0,2,2,2,0,7],"set":"V"},{"name":"2.E.6","code":"Vc-","group":"OLP 2: Even","alg":"U B' BLw U S U S U L BLw'","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,1,1,1,1,1,1,1,1,17,1,1,1,1,15,1,1,0],"set":"V"},{"name":"2.E.7","code":"Va0","group":"OLP 2: Even","alg":"U' S U' S' U S' U' S","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,2,0,0,0,0,2,1,1,1,1,1,0,1,1,1,1,0,1,3,1,0,6],"set":"V"},{"name":"2.E.8","code":"Va+","group":"OLP 2: Even","alg":"BLw L' U' S' U' S' U' BLw' B","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,2,0,0,0,0,2,0,0,0,0,0,0,0,1,0,0,0,0,3,0,0,6],"set":"V"},{"name":"2.O.2","code":"Vb+","group":"OLP 2: Odd","alg":"U' BLw L' U H' U' BLw' B","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,1,0,0,0,0,0,2,2,2,2,2,2,2,17,2,2,1,2,15,2,0,0],"set":"V"},{"name":"2.O.3","code":"Vb-","group":"OLP 2: Odd","alg":"B' BLw U H U' L BLw'","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,2,0,2,0,1,7],"set":"V"},{"name":"3.E.2","code":"Qs+","group":"OLP 3: Even","alg":"U' {U,BR} H U' S' {U,BL}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,1,1,1,1,1,8,1,2,1,1,0,1,2,1,2,2],"set":"Q"},{"name":"3.E.3","code":"Qs-","group":"OLP 3: Even","alg":"U {U,BR} S U H' {U,BL}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,2,2,2,2,2,0,2,1,2,2,5,2,1,2,1,1],"set":"Q"},{"name":"3.E.4","code":"Qc0","group":"OLP 3: Even","alg":"U H' U S'","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0,0,0,0,0,0,0,1,0,0,0,0,1,2,2,2,2,2,2,2,2,2,2,1,2,2,2,16,2],"set":"Q"},{"name":"3.E.5","code":"Qc+","group":"OLP 3: Even","alg":"U' B' R' F R' B R F' R B' R B R'","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0,0,0,0,0,0,0,1,0,0,0,0,1,2,2,2,2,2,0,2,0,2,2,5,2,0,2,1,0],"set":"Q"},{"name":"3.E.6","code":"Qc-","group":"OLP 3: Even","alg":"U' {U,BR} S U' S {U,BL}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0,0,0,0,0,0,0,1,0,0,0,0,1,1,1,1,1,1,0,1,0,1,1,5,1,0,1,1,0],"set":"Q"},{"name":"3.E.7","code":"Qa0","group":"OLP 3: Even","alg":"U' {U,BR} S U' H {U,BL}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,5,0,0,0,0,2,1,1,1,1,1,2,1,1,1,1,1,1,1,1,16,1],"set":"Q"},{"name":"3.E.8","code":"Qa+","group":"OLP 3: Even","alg":"U {U,BL} S' U S' {U,BR}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,5,0,0,0,0,2,2,2,2,2,2,8,2,0,2,2,0,2,0,2,2,0],"set":"Q"},{"name":"3.E.9","code":"Qa-","group":"OLP 3: Even","alg":"U {U,BR} R B' R' B R' F R' B' R F' R B {U,BL}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,5,0,0,0,0,2,1,1,1,1,1,8,1,0,1,1,0,1,0,1,2,0],"set":"Q"},{"name":"3.O.1","code":"Qb0","group":"OLP 3: Odd","alg":"U {U,BL} B' R BR' B R' B' R BR' B R' B' R BR' B R' {U,BR}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,1,0,0,0,0,16,1,1,1,1,1,2,1,1,1,1,5,1,1,1,2,1],"set":"Q"},{"name":"3.O.4","code":"Qr0","group":"OLP 3: Odd","alg":"U {U,BL} B R Rw' B' R B R' Rw B' R' {U,BR}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,0,0,0,0,1,1,1,1,1,1,8,1,1,1,1,1,1,1,1,1,1],"set":"Q"},{"name":"3.O.5","code":"Qr+","group":"OLP 3: Odd","alg":"{U,BL} S U S' U S {U,BR}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,0,0,0,0,1,2,2,2,2,2,2,2,0,2,2,5,2,0,2,2,0],"set":"Q"},{"name":"3.O.7","code":"Ql0","group":"OLP 3: Odd","alg":"U' {U,BR} R B Rw' R B' R' B Rw R' B' {U,BL}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,2,2,2,5,2,2,2,2,2],"set":"Q"},{"name":"3.O.9","code":"Ql-","group":"OLP 3: Odd","alg":"{U,BR} S' U' S U' S' {U,BL}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0,0,0,0,0,0,0,0,0,0,0,0,2,1,1,1,1,1,8,1,0,1,1,1,1,0,1,1,0],"set":"Q"},{"name":"4a.E.3","code":"Js-","group":"OLP 4a: Even","alg":"U {U,BR} R' F' R B' R' F R B {U,BL}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,1,1,1,1,1,0,1,0,1,1,5,1,15,1,1,16],"set":"J"},{"name":"4a.E.5","code":"Jc+","group":"OLP 4a: Even","alg":"U {BL,F} B R' U R' L R L' U' B' R {BR,F}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0,0,0,0,0,0,0,1,0,0,0,0,1,1,1,1,1,1,0,1,4,1,1,5,1,5,1,1,2],"set":"J"},{"name":"4a.E.6","code":"Jc-","group":"OLP 4a: Even","alg":"{U,BR} S' U' S' U' H' {U,BL}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0,0,0,0,0,0,0,1,0,0,0,0,1,1,1,1,1,1,2,1,0,1,1,1,1,15,1,16,16],"set":"J"},{"name":"4a.E.8","code":"Ja+","group":"OLP 4a: Even","alg":"U' {U,BL} H U S U S {U,BR}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,5,0,0,0,0,2,1,1,1,1,1,0,1,4,1,1,5,1,5,1,1,2],"set":"J"},{"name":"4a.E.9","code":"Ja-","group":"OLP 4a: Even","alg":"U {F,BR} R' B U L R' L' R U' R B' {BR,U}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,5,0,0,0,0,2,1,1,1,1,1,2,1,0,1,1,1,1,15,1,16,16],"set":"J"},{"name":"4a.O.1","code":"Jb0","group":"OLP 4a: Odd","alg":"R' U R B' R B R' L R' L' U' R","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,1,0,0,0,0,16,0,0,0,0,0,0,0,0,0,0,0,0,15,0,16,16],"set":"J"},{"name":"4a.O.2","code":"Jb+","group":"OLP 4a: Odd","alg":"U {U,BR} S' U H {U,BL}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,1,0,0,0,0,16,2,2,2,2,2,2,2,0,2,2,5,2,15,2,2,16],"set":"J"},{"name":"4a.O.4","code":"Jr0","group":"OLP 4a: Odd","alg":"U S U S'","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,0,0,0,0,1,2,2,2,2,2,8,2,4,2,2,1,2,5,2,1,2],"set":"J"},{"name":"4a.O.5","code":"Jr+","group":"OLP 4a: Odd","alg":"U {BL,BR} B R' F R B R' F' R B {BL,BR}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,0,0,0,0,1,1,1,1,1,1,8,1,4,1,1,1,1,5,1,1,2],"set":"J"},{"name":"4a.O.6","code":"Jr-","group":"OLP 4a: Odd","alg":"U' B' R BR' B R' B' R BR B R'","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,0,0,0,0,1,2,2,2,2,2,8,2,8,2,2,1,2,1,2,1,6],"set":"J"},{"name":"4a.O.8","code":"Jl+","group":"OLP 4a: Odd","alg":"U' {U,BL} R B' BR' R' B R B' BR R' B {U,BR}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,0,2,0,2,2,0,2,15,2,16,16],"set":"J"},{"name":"4a.O.9","code":"Jl-","group":"OLP 4a: Odd","alg":"U {U,BL} H' U S {U,BR}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,0,2,8,2,2,0,2,1,2,16,6],"set":"J"},{"name":"4b.E.2","code":"Ls+","group":"OLP 4b: Even","alg":"U' {U,BR} B' R' F' R B R' F R {U,BL}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,2,2,2,2,2,8,2,17,2,2,0,2,0,2,2,16],"set":"L"},{"name":"4b.E.3","code":"Ls-","group":"OLP 4b: Even","alg":"{U,BL} S U H U H {U,BR}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,2,2,2,2,2,8,2,8,2,2,0,2,3,2,2,1],"set":"L"},{"name":"4b.E.5","code":"Lc+","group":"OLP 4b: Even","alg":"U' {U,BL} BLw L' U' H' U BLw' B {U,BR}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0,0,0,0,0,0,0,1,0,0,0,0,1,2,2,2,2,2,2,2,17,2,2,1,2,0,2,16,16],"set":"L"},{"name":"4b.E.6","code":"Lc-","group":"OLP 4b: Even","alg":"U S U' H U' H","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0,0,0,0,0,0,0,1,0,0,0,0,1,2,2,2,2,2,8,2,8,2,2,0,2,3,2,2,1],"set":"L"},{"name":"4b.E.9","code":"La-","group":"OLP 4b: Even","alg":"U' B' BLw U' H U L BLw'","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,5,0,0,0,0,2,2,2,2,2,2,8,2,8,2,2,0,2,3,2,2,1],"set":"L"},{"name":"4b.O.1","code":"Lb0","group":"OLP 4b: Odd","alg":"{U,BL} R U' R' L R' L' R B' R B U R' {U,BR}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,1,0,0,0,0,16,0,0,0,0,0,0,0,17,0,0,0,0,0,0,16,16],"set":"L"},{"name":"4b.O.3","code":"Lb-","group":"OLP 4b: Odd","alg":"U' {U,BR} H' U' S {U,BL}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,1,0,0,0,0,16,1,1,1,1,1,8,1,17,1,1,1,1,0,1,1,16],"set":"L"},{"name":"4b.O.5","code":"Lr+","group":"OLP 4b: Odd","alg":"U' S' U' H","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,0,0,0,0,1,1,1,1,1,1,0,1,2,1,1,0,1,5,1,16,7],"set":"L"},{"name":"4b.O.6","code":"Lr-","group":"OLP 4b: Odd","alg":"U {U,BL} B' R BR B R' B' R BR' B R' {U,BR}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,0,0,0,0,1,1,1,1,1,1,0,1,17,1,1,0,1,0,1,16,16],"set":"L"},{"name":"4b.O.7","code":"Ll0","group":"OLP 4b: Odd","alg":"U' S' U' S","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0,0,0,0,0,0,0,0,0,0,0,0,2,1,1,1,1,1,2,1,8,1,1,5,1,3,1,2,1],"set":"L"},{"name":"4b.O.8","code":"Ll+","group":"OLP 4b: Odd","alg":"U {U,BR} R B' BR R' B R B' BR' R' B {U,BL}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0,0,0,0,0,0,0,0,0,0,0,0,2,1,1,1,1,1,2,1,2,1,1,5,1,5,1,2,7],"set":"L"},{"name":"4b.O.9","code":"Ll-","group":"OLP 4b: Odd","alg":"U' {F,BL} B' R F' R' B' R F R' B' {BL,U}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,8,2,2,5,2,3,2,2,1],"set":"L"},{"name":"4c.E.1","code":"Ws0","group":"OLP 4c: Even","alg":"U S' U H U' {U,BL} S' {U,BR}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,1,1,1,1,1,8,1,1,1,1,0,1,3,1,2,6],"set":"W"},{"name":"4c.E.4","code":"Wc0","group":"OLP 4c: Even","alg":"U' R B' R' B R B' BR' R' B R B' BR R' B","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0,0,0,0,0,0,0,1,0,0,0,0,1,2,2,2,2,2,2,2,4,2,2,1,2,2,2,16,7],"set":"W"},{"name":"4c.E.5","code":"Wc+","group":"OLP 4c: Even","alg":"U' S U' S' U S","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0,0,0,0,0,0,0,1,0,0,0,0,1,2,2,2,2,2,2,2,17,2,2,1,2,15,2,16,0],"set":"W"},{"name":"4c.E.7","code":"Wa0","group":"OLP 4c: Even","alg":"U {U,BL} R B' R' B R B' BR R' B R B' BR' R' B {U,BR}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,5,0,0,0,0,2,1,1,1,1,1,2,1,1,1,1,1,1,3,1,16,6],"set":"W"},{"name":"4c.E.9","code":"Wa-","group":"OLP 4c: Even","alg":"U S' U S U' S'","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,5,0,0,0,0,2,1,1,1,1,1,2,1,17,1,1,1,1,15,1,16,0],"set":"W"},{"name":"4c.O.1","code":"Wb0","group":"OLP 4c: Odd","alg":"U' H' U S U S","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,1,0,0,0,0,16,1,1,1,1,1,0,1,1,1,1,0,1,3,1,16,6],"set":"W"},{"name":"4c.O.6","code":"Wr-","group":"OLP 4c: Odd","alg":"U {U,BR} S U' S' U' S' {U,BL}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,0,0,0,0,1,2,2,2,2,2,2,2,1,2,2,5,2,3,2,2,6],"set":"W"},{"name":"4c.O.7","code":"Wl0","group":"OLP 4c: Odd","alg":"U Rs' L R' L' Rw U' Rw' L R L' Rs","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,8,0,17,0,0,1,0,15,0,1,0],"set":"W"},{"name":"4c.O.8","code":"Wl+","group":"OLP 4c: Odd","alg":"U' {U,BL} S' U S U S {U,BR}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,0,0,0,0,0,0,0,0,0,0,0,0,2,1,1,1,1,1,8,1,4,1,1,1,1,2,1,1,7],"set":"W"},{"name":"5.E.1","code":"Bs0","group":"OLP 5: Even","alg":"U H U H U' S U' S","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,0,0,0,0,0,0,0,15,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,3,0,0,0,6,0],"set":"B"},{"name":"5.E.2","code":"Bs+","group":"OLP 5: Even","alg":"U {U,BL} S U S U H {U,BR}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,0,0,0,0,0,0,0,15,0,0,0,0,0,0,0,0,0,0,4,0,1,0,0,2,0,1,0,7,1],"set":"B"},{"name":"5.E.3","code":"Bs-","group":"OLP 5: Even","alg":"U' H U' H U' S","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,0,0,0,0,0,0,0,15,0,0,0,0,0,0,0,0,0,0,1,0,2,0,0,3,0,2,0,6,2],"set":"B"},{"name":"5.E.4","code":"Bc0","group":"OLP 5: Even","alg":"U' {U,BR} S' U' S' U' S' {U,BL}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,3,0,0,0,0,6,0,0,0,0,0,4,0,0,0,0,2,0,0,0,7,0],"set":"B"},{"name":"5.E.5","code":"Bc+","group":"OLP 5: Even","alg":"U {F,U} U' BLw' U' R L R' L' U BLw U {F,U}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,3,0,0,0,0,6,1,1,1,1,1,4,1,2,1,1,2,1,2,1,7,2],"set":"B"},{"name":"5.E.6","code":"Bc-","group":"OLP 5: Even","alg":"U {U,BL} S U H U S' {U,BR}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,3,0,0,0,0,6,0,0,0,0,0,17,0,2,0,0,15,0,2,0,0,2],"set":"B"},{"name":"5.E.7","code":"Ba0","group":"OLP 5: Even","alg":"U {U,BL} S U S U S {U,BR}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,2,0,0,0,0,7,0,0,0,0,0,1,0,0,0,0,3,0,0,0,6,0],"set":"B"},{"name":"5.E.9","code":"Ba-","group":"OLP 5: Even","alg":"U {BR,U} U' BLw' U' L R L' R' U BLw U {F,BR}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,2,0,0,0,0,7,1,1,1,1,1,17,1,0,1,1,15,1,0,1,0,0],"set":"B"},{"name":"5.O.1","code":"Bb0","group":"OLP 5: Odd","alg":"S' U' H U S'","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,15,0,0,0,7,0],"set":"B"},{"name":"5.O.4","code":"Br0","group":"OLP 5: Odd","alg":"U' BLw L' U B L' B' L U' BLw' B","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,0,0,0,0,0,0,0,2,0,0,0,0,6,2,2,2,2,2,17,2,2,2,2,2,2,2,2,6,2],"set":"B"},{"name":"5.O.5","code":"Br+","group":"OLP 5: Odd","alg":"{U,BL} B' BLw U S' U' BLw' B {U,BR}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,0,0,0,0,0,0,0,2,0,0,0,0,6,0,0,0,0,0,1,0,1,0,0,15,0,1,0,7,1],"set":"B"},{"name":"5.O.6","code":"Br-","group":"OLP 5: Odd","alg":"U {U,BR} S' U' S' U S {U,BL}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,0,0,0,0,0,0,0,2,0,0,0,0,6,1,1,1,1,1,17,1,0,1,1,2,1,0,1,6,0],"set":"B"},{"name":"5.O.7","code":"Bl0","group":"OLP 5: Odd","alg":"BLw' B U S U' BLw L'","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,15,0,0,0,0,7,0,0,0,0,0,4,0,0,0,0,3,0,0,0,0,0],"set":"B"},{"name":"5.O.8","code":"Bl+","group":"OLP 5: Odd","alg":"S' U' S U S","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,15,0,0,0,0,7,0,0,0,0,0,17,0,1,0,0,2,0,1,0,6,1],"set":"B"},{"name":"5.O.9","code":"Bl-","group":"OLP 5: Odd","alg":"U' {U,BR} B' BLw U S U' BLw' B {U,BL}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,15,0,0,0,0,7,2,2,2,2,2,1,2,1,2,2,15,2,1,2,7,1],"set":"B"},{"name":"6a.E.1","code":"Zs0","group":"OLP 6a: Even","alg":"U' {U,BR} B' R B R F' R B' R' F R B {U,BL}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,0,0,0,0,0,0,0,15,0,0,0,0,0,2,2,2,2,2,17,2,4,2,2,15,2,5,2,0,2],"set":"Z"},{"name":"6a.E.3","code":"Zs-","group":"OLP 6a: Even","alg":"U {U,BR} H U' S' U S {U,BL}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,0,0,0,0,0,0,0,15,0,0,0,0,0,1,1,1,1,1,1,1,0,1,1,3,1,15,1,6,16],"set":"Z"},{"name":"6a.E.6","code":"Zc-","group":"OLP 6a: Even","alg":"U' R B' BR R' B R B' BR' B R'","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,3,0,0,0,0,6,2,2,2,2,2,17,2,8,2,2,15,2,1,2,0,6],"set":"Z"},{"name":"6a.E.7","code":"Za0","group":"OLP 6a: Even","alg":"U L BLw' U' S' U B' BLw","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,2,0,0,0,0,7,1,1,1,1,1,17,1,8,1,1,15,1,1,1,0,6],"set":"Z"},{"name":"6a.E.8","code":"Za+","group":"OLP 6a: Even","alg":"U' {B,L} U' R' BR Rw' U' R' U' Rw BR R' U {R,D}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,2,0,0,0,0,7,2,2,2,2,2,1,2,0,2,2,3,2,15,2,6,16],"set":"Z"},{"name":"6a.E.9","code":"Za-","group":"OLP 6a: Even","alg":"U' {U,BR} R B' BR' R' BR B R' U R {U,BL}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,2,0,0,0,0,7,0,0,0,0,0,17,0,4,0,0,15,0,5,0,0,2],"set":"Z"},{"name":"6a.O.1","code":"Zb0","group":"OLP 6a: Odd","alg":"{U,BL} B' R BR' R' B R B' BR B R' {U,BR}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,15,0,15,0,7,16],"set":"Z"},{"name":"6a.O.3","code":"Zb-","group":"OLP 6a: Odd","alg":"U' S U S","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,1,0,4,0,0,15,0,5,0,7,2],"set":"Z"},{"name":"6a.O.4","code":"Zr0","group":"OLP 6a: Odd","alg":"U' {U,BR} S U S U' S {U,BL}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,0,0,0,0,0,0,0,2,0,0,0,0,6,2,2,2,2,2,17,2,4,2,2,2,2,5,2,6,2],"set":"Z"},{"name":"6a.O.5","code":"Zr+","group":"OLP 6a: Odd","alg":"U' H U S'","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,0,0,0,0,0,0,0,2,0,0,0,0,6,0,0,0,0,0,4,0,8,0,0,3,0,1,0,0,6],"set":"Z"},{"name":"6a.O.7","code":"Zl0","group":"OLP 6a: Odd","alg":"U' S U H","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,15,0,0,0,0,7,0,0,0,0,0,17,0,0,0,0,2,0,15,0,6,16],"set":"Z"},{"name":"6a.O.8","code":"Zl+","group":"OLP 6a: Odd","alg":"{U,BL} L BLw' U' S' U BLw L' {U,BR}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,15,0,0,0,0,7,0,0,0,0,0,17,0,8,0,0,2,0,1,0,6,6],"set":"Z"},{"name":"6b.E.1","code":"Ss0","group":"OLP 6b: Even","alg":"U {BR,BL} B R' B' R' F R' B R F' R' B' {BR,BL}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,0,0,0,0,0,0,0,15,0,0,0,0,0,1,1,1,1,1,17,1,8,1,1,15,1,3,1,0,1],"set":"S"},{"name":"6b.E.2","code":"Ss+","group":"OLP 6b: Even","alg":"U' H' U S' U' S","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,0,0,0,0,0,0,0,15,0,0,0,0,0,2,2,2,2,2,4,2,17,2,2,2,2,0,2,7,16],"set":"S"},{"name":"6b.E.4","code":"Sc0","group":"OLP 6b: Even","alg":"U {U,BL} BLw' B U' S U BLw L' {U,BR}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,3,0,0,0,0,6,1,1,1,1,1,4,1,8,1,1,2,1,3,1,7,1],"set":"S"},{"name":"6b.E.8","code":"Sa+","group":"OLP 6b: Even","alg":"U {U,BR} B' R BR' B R' B' R BR R' B {U,BL}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,2,0,0,0,0,7,1,1,1,1,1,17,1,2,1,1,15,1,5,1,0,7],"set":"S"},{"name":"6b.O.1","code":"Sb0","group":"OLP 6b: Odd","alg":"{U,BL} BLw L' U S' U' BLw' B {U,BR}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,17,0,17,0,0,2,0,0,0,6,16],"set":"S"},{"name":"6b.O.2","code":"Sb+","group":"OLP 6b: Odd","alg":"U S' U' S'","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,17,0,8,0,0,2,0,3,0,6,1],"set":"S"},{"name":"6b.O.4","code":"Sr0","group":"OLP 6b: Odd","alg":"{U,BR} H' U' S' {U,BL}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,2,0,0,0,0,16,2,2,2,2,2,0,2,4,2,2,15,2,2,2,7,7],"set":"S"},{"name":"6b.O.6","code":"Sr-","group":"OLP 6b: Odd","alg":"B' BLw U H' U' BLw' B","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,0,0,0,0,0,0,0,2,0,0,0,0,6,0,0,0,0,0,1,0,2,0,0,15,0,5,0,7,7],"set":"S"},{"name":"6b.O.7","code":"Sl0","group":"OLP 6b: Odd","alg":"U {U,BL} S' U' S' U S' {U,BR}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,15,0,0,0,0,7,1,1,1,1,1,1,1,8,1,1,15,1,3,1,7,1],"set":"S"},{"name":"6b.O.9","code":"Sl-","group":"OLP 6b: Odd","alg":"U {U,BL} S U' H' {U,BR}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,15,0,0,0,0,7,0,0,0,0,0,4,0,2,0,0,3,0,5,0,0,7],"set":"S"},{"name":"6c.E.1","code":"Ts0","group":"OLP 6c: Even","alg":"H S","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,0,0,0,0,0,0,0,15,0,0,0,0,0,0,0,0,0,0,17,0,17,0,0,15,0,15,0,0,0],"set":"T"},{"name":"6c.E.2","code":"Ts+","group":"OLP 6c: Even","alg":"{BR,BL} R' B' Rw' R B' R B Rw R' B {BR,BL}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,0,0,0,0,0,0,0,15,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,3,0,3,0,6,6],"set":"T"},{"name":"6c.E.3","code":"Ts-","group":"OLP 6c: Even","alg":"{U,BR} R B Rw R' B R' B' Rw' R B' {U,BL}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,0,0,0,0,0,0,0,15,0,0,0,0,0,0,0,0,0,0,4,0,4,0,0,2,0,2,0,7,7],"set":"T"},{"name":"6c.E.4","code":"Tc0","group":"OLP 6c: Even","alg":"B' R' F R' B R F' R","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,3,0,0,0,0,6,0,0,0,0,0,17,0,17,0,0,15,0,15,0,0,0],"set":"T"},{"name":"6c.E.5","code":"Tc+","group":"OLP 6c: Even","alg":"H'","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,3,0,0,0,0,6,0,0,0,0,0,1,0,1,0,0,3,0,3,0,6,6],"set":"T"},{"name":"6c.E.6","code":"Tc-","group":"OLP 6c: Even","alg":"B' R B R F R' B' R F' R' B R'","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,3,0,0,0,0,6,0,0,0,0,0,4,0,4,0,0,2,0,2,0,7,7],"set":"T"},{"name":"6c.E.7","code":"Ta0","group":"OLP 6c: Even","alg":"{BL,F} B R F' R B' R' F R' {BR,F}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,2,0,0,0,0,7,0,0,0,0,0,17,0,17,0,0,15,0,15,0,0,0],"set":"T"},{"name":"6c.E.8","code":"Ta+","group":"OLP 6c: Even","alg":"{BL,F} B R' B' R' F' R B R' F R B' R {BR,F}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,2,0,0,0,0,7,0,0,0,0,0,1,0,1,0,0,3,0,3,0,6,6],"set":"T"},{"name":"6c.E.9","code":"Ta-","group":"OLP 6c: Even","alg":"{U,BL} S' {U,BR}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,2,0,0,0,0,7,0,0,0,0,0,4,0,4,0,0,2,0,2,0,7,7],"set":"T"},{"name":"6c.O.4","code":"Tr0","group":"OLP 6c: Odd","alg":"U {BL,F} R F R' B R F' R B' R {BR,F}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,0,0,0,0,0,0,0,2,0,0,0,0,6,1,1,1,1,1,1,1,1,1,1,15,1,3,1,7,6],"set":"T"},{"name":"6c.O.5","code":"Tr+","group":"OLP 6c: Odd","alg":"U {BL,F} R F R' B R F R B' R' F R2 {BR,F}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,0,0,0,0,0,0,0,2,0,0,0,0,6,1,1,1,1,1,17,1,4,1,1,2,1,2,1,6,7],"set":"T"},{"name":"6c.O.6","code":"Tr-","group":"OLP 6c: Odd","alg":"U L BLw' U' S U BLw L'","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,0,0,0,0,0,0,0,2,0,0,0,0,6,1,1,1,1,1,17,1,17,1,1,2,1,15,1,6,0],"set":"T"},{"name":"6c.O.7","code":"Tl0","group":"OLP 6c: Odd","alg":"U' R' F' R B' R' F R2 B R'","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,15,0,0,0,0,7,2,2,2,2,2,17,2,4,2,2,2,2,2,2,6,7],"set":"T"},{"name":"6c.O.8","code":"Tl+","group":"OLP 6c: Odd","alg":"U' {U,BL} L BLw' U S' U' BLw L' {U,BR}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,15,0,0,0,0,7,2,2,2,2,2,1,2,17,2,2,15,2,15,2,7,0],"set":"T"},{"name":"6c.O.9","code":"Tl-","group":"OLP 6c: Odd","alg":"U' R' F' R B' R' F' R' B R F' R","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,15,0,0,0,0,7,2,2,2,2,2,1,2,1,2,2,15,2,3,2,7,6],"set":"T"},{"name":"7.E.1","code":"Xs0","group":"OLP 7: Even","alg":"S U S U S' U' H","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,0,0,0,0,0,0,0,15,0,0,0,0,16,1,1,1,1,1,4,1,1,1,1,3,1,1,1,16,1],"set":"X"},{"name":"7.E.2","code":"Xs+","group":"OLP 7: Even","alg":"U' S' U' S' U' S U S'","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,0,0,0,0,0,0,0,15,0,0,0,0,16,1,1,1,1,1,8,1,2,1,1,15,1,2,1,7,2],"set":"X"},{"name":"7.E.3","code":"Xs-","group":"OLP 7: Even","alg":"U S U S U S' U' S","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,0,0,0,0,0,0,0,15,0,0,0,0,16,2,2,2,2,2,17,2,1,2,2,5,2,1,2,6,1],"set":"X"},{"name":"7.O.1","code":"Xb0","group":"OLP 7: Odd","alg":"H' U S U' S' U' S'","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,3,0,0,0,0,16,2,2,2,2,2,17,2,2,2,2,15,2,2,2,16,2],"set":"X"},{"name":"7.O.2","code":"Xb+","group":"OLP 7: Odd","alg":"U' S' U S U' S' U' S'","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,3,0,0,0,0,16,1,1,1,1,1,8,1,2,1,1,3,1,2,1,6,2],"set":"X"},{"name":"7.O.3","code":"Xb-","group":"OLP 7: Odd","alg":"U S U' S' U S U S","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,3,0,0,0,0,16,2,2,2,2,2,4,2,1,2,2,5,2,1,2,7,1],"set":"X"},{"name":"8.E.1","code":"Ys0","group":"OLP 8: Even","alg":"U' S' U H U H","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,0,0,0,0,0,0,0,15,0,0,0,0,16,1,1,1,1,1,8,1,1,1,1,15,1,3,1,7,6],"set":"Y"},{"name":"8.E.2","code":"Ys+","group":"OLP 8: Even","alg":"{U,BL} S' U' S U' S {U,BR}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,0,0,0,0,0,0,0,15,0,0,0,0,16,1,1,1,1,1,8,1,4,1,1,15,1,2,1,7,7],"set":"Y"},{"name":"8.E.3","code":"Ys-","group":"OLP 8: Even","alg":"{U,BR} S U S' U S' {U,BL}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,0,0,0,0,0,0,0,15,0,0,0,0,16,2,2,2,2,2,17,2,1,2,2,5,2,3,2,6,6],"set":"Y"},{"name":"8.O.1","code":"Yb0","group":"OLP 8: Odd","alg":"U' {U,BL} S' U S' U H {U,BR}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,3,0,0,0,0,16,1,1,1,1,1,8,1,1,1,1,3,1,3,1,6,6],"set":"Y"},{"name":"8.O.2","code":"Yb+","group":"OLP 8: Odd","alg":"{U,BL} S U' S U' S' {U,BR}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,3,0,0,0,0,16,1,1,1,1,1,17,1,4,1,1,15,1,2,1,16,7],"set":"Y"},{"name":"8.O.3","code":"Yb-","group":"OLP 8: Odd","alg":"{U,BR} S' U S' U S {U,BL}","state":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,3,0,0,0,0,16,2,2,2,2,2,17,2,1,2,2,15,2,3,2,16,6],"set":"Y"}],"setOrder":["T","X","Y","O","V","Q","W","B","J","L","Z","S"],"setCounts":{"T":[15,18],"X":[6,6],"Y":[6,6],"O":[7,11],"V":[8,12],"Q":[13,18],"W":[9,18],"B":[15,18],"J":[12,18],"L":[12,18],"Z":[12,18],"S":[10,18]},"l3tTotal":180};
+</script>
+
+<script>
+/* FTO 1L3T native mode: subset = whole sets (T/X/Y/O/V/Q/W/B/J/L/Z/S),
+   same case engine as TCP (window.__ftoCaseEngine). Selection/config
+   persist in their own keys. */
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')};
+var eng=window.__ftoCaseEngine;
+var setOn={X:true,Y:true};
+try{var saved=JSON.parse(localStorage.getItem('l3t-selected-sets')||'null');
+  if(saved&&typeof saved==='object')setOn=saved;}catch(e){}
+var aufOn=true,diagramOn=true;
+try{aufOn=localStorage.getItem('l3t-auf')!=='0';
+  diagramOn=localStorage.getItem('l3t-diagram')!=='0'}catch(e){}
+function pool(){return L3TDATA.l3t.filter(function(c){return setOn[c.set]})}
+function saveSel(){try{localStorage.setItem('l3t-selected-sets',
+  JSON.stringify(setOn))}catch(e){}}
+function renderSets(){
+  $('l3t-sets').innerHTML=L3TDATA.setOrder.map(function(s){
+    var cov=L3TDATA.setCounts[s][0],tot=L3TDATA.setCounts[s][1];
+    return '<button class="tcp-chip'+(setOn[s]?' on':'')+'" data-set="'+s+'">'+
+      s+' set<small>'+cov+'/'+tot+'</small></button>'}).join('');
+  Array.prototype.forEach.call($('l3t-sets').querySelectorAll('button[data-set]'),
+    function(b){b.onclick=function(){setOn[b.dataset.set]=!setOn[b.dataset.set];
+      saveSel();renderSets();b.blur()}});
+  var n=pool().length;
+  $('l3t-selcount').textContent=n?n+' case'+(n===1?'':'s')+' selected'
+    :'Nothing selected — pick at least one set.';
+}
+$('l3t-coverage').textContent=L3TDATA.l3t.length+' of the '+L3TDATA.l3tTotal+
+  ' 1L3T cases can be scrambled to right now (the counts on each set show '+
+  'how many of that set are in). The rest aren\'t available yet.';
+function preset(sets){setOn={};sets.forEach(function(s){setOn[s]=true});
+  saveSel();renderSets();
+  if(document.body.classList.contains('l3t-mode'))window.newScr()}
+Array.prototype.forEach.call(document.querySelectorAll('[data-l3t-preset]'),
+  function(b){b.onclick=function(){var p=b.getAttribute('data-l3t-preset');
+    preset(p==='xy'?['X','Y']:p==='all'?L3TDATA.setOrder.slice():[]);
+    b.blur()}});
+$('l3t-auf').checked=aufOn;
+$('l3t-auf').onchange=function(){aufOn=$('l3t-auf').checked;
+  try{localStorage.setItem('l3t-auf',aufOn?'1':'0')}catch(e){}
+  if(document.body.classList.contains('l3t-mode'))window.newScr()};
+$('l3t-diagram').checked=diagramOn;
+$('l3t-diagram').onchange=function(){diagramOn=$('l3t-diagram').checked;
+  try{localStorage.setItem('l3t-diagram',diagramOn?'1':'0')}catch(e){}
+  if(cur)drawDiagram()};
+
+var cur=null,revealed=false;
+function renderAnswer(){
+  var box=$('reveal-alg-box'),btn=$('reveal-alg-btn');
+  if(!box||!btn)return;
+  if(!document.body.classList.contains('l3t-mode'))return;
+  if(!cur||!revealed){box.hidden=true;btn.textContent='Reveal alg';return}
+  var alg=[cur.pre?(cur.pre==='F'?"U'":'U'):'',cur.c.alg].filter(Boolean).join(' ');
+  box.innerHTML='<div class="rt">'+esc(cur.c.code)+' · '+esc(cur.c.name)+
+    ' ('+esc(cur.c.group)+')</div>'+
+    '<div class="tcp-note">'+(cur.pre
+      ?'The scramble put a '+(cur.pre==='F'?'U':'U′')+' AUF on the case, so the alg starts by undoing it.'
+      :'No AUF on this one.')+'</div>'+
+    '<div class="alg">'+esc(alg)+'</div>';
+  box.hidden=false;btn.textContent='Hide alg';
+}
+window.__l3tRevealToggle=function(){revealed=!revealed;renderAnswer()};
+function drawDiagram(){
+  var net=$('net');if(!net||!cur)return;
+  if(!diagramOn){net.innerHTML='<div style="padding:28px 8px;text-align:center;color:#888">1L3T case diagram off (选择 subset)</div>';return}
+  net.innerHTML='<canvas class="tcp-case" width="720" height="720" role="img" aria-label="FTO 1L3T case diagram"></canvas>';
+  var R=eng.sim.newState();
+  eng.sim.applyText(R,cur.seq.join(' '),'eif');
+  var cv=net.querySelector('canvas'),ctx=cv.getContext('2d');
+  ctx.clearRect(0,0,cv.width,cv.height);
+  FTOCore.draw(ctx,TCPDATA.fto,R,cv.width,cv.height,{dark:false});
+}
+/* Called by the timer's newScr() when ev === 'ftol3t'. */
+window.__l3tNewScr=function(){
+  var d=eng.drawCase(pool(),aufOn);
+  cur=d;revealed=false;renderAnswer();
+  if(!d){
+    $('scramble').textContent='Pick at least one set (选择 subset, top).';
+    $('note').textContent='FTO 1L3T · no set selected';
+    $('net').innerHTML='<div style="padding:28px 8px;text-align:center;color:#888">No 1L3T set selected</div>';
+    return '';
+  }
+  $('scramble').textContent=d.scramble;
+  $('note').textContent='FTO 1L3T · yellow on top · S / H / U only';
+  drawDiagram();
+  return d.scramble;
+};
+renderSets();
+window.__l3t={get cur(){return cur},pool:pool,setOn:function(){return setOn}};
 })();
 </script>
 
@@ -1367,7 +1608,8 @@ const EVENTS = {
   "222": { label: "2x2", n: 2, len: 11 },
   "sq1": { label: "Square-1", n: 0, len: 0 },
   "fto": { label: "FTO", n: 0, len: 30 },
-  "ftotcp": { label: "FTO TCP", n: 0, len: 0 }
+  "ftotcp": { label: "FTO TCP", n: 0, len: 0 },
+  "ftol3t": { label: "FTO 1L3T", n: 0, len: 0 }
 };
 function rnd(a) { return a[Math.floor(Math.random() * a.length)]; }
 function sq1Scramble() {
@@ -1744,9 +1986,9 @@ if (typeof module !== "undefined")
 if (typeof document !== "undefined") {
 const $ = id => document.getElementById(id);
 let ev = "333"; try { ev = localStorage.getItem("cp-timer-ev") || "333"; } catch(e) {}
-if (new URLSearchParams(location.search).get("csp")) ev = "sq1csp";
 if (new URLSearchParams(location.search).get("tcp") || location.hash === "#tcp") ev = "ftotcp";
-if (!EVENTS[ev] && ev !== "sq1csp") ev = "333";
+if (new URLSearchParams(location.search).get("l3t") || location.hash === "#l3t") ev = "ftol3t";
+if (!EVENTS[ev]) ev = "333";
 let state = "idle", scr = "", t0 = 0, raf = 0, holdTimer = 0, inspStart = 0, inspPen = 0;
 /* Anti-mistouch: a press must be held at least MIN_PRESS_MS before
    releasing starts the timer; a shorter tap is ignored (back to
@@ -1758,18 +2000,24 @@ for (const k in EVENTS) {
   const o = document.createElement("option");
   o.value = k; o.textContent = EVENTS[k].label; sel.appendChild(o);
 }
-{ const o = document.createElement("option");
-  o.value = "sq1csp"; o.textContent = "SQ-1 CSP"; sel.appendChild(o); }
 sel.value = ev;
 const isCsp = () => ev === "sq1csp";
 function applyMode() {
   const csp = isCsp();
   const tcp = ev === "ftotcp";
+  const l3t = ev === "ftol3t";
   document.body.classList.toggle("tcp-mode", tcp);
+  document.body.classList.toggle("l3t-mode", l3t);
+  const algoBtn = $("tcp-algo-btn");
+  if (algoBtn) { algoBtn.href = l3t ? "/fto/algorithms/#1l3t" : "/fto/algorithms/";
+    algoBtn.innerHTML = (l3t ? "1L3T Algorithms" : "TCP Algorithms") + " &#8599;"; }
+  const rBox = $("reveal-alg-box"), rBtn = $("reveal-alg-btn");
+  if (rBox) rBox.hidden = true;
+  if (rBtn) rBtn.textContent = "Reveal alg";
   const noteEl = $("note");
-  if (noteEl) { if (tcp) noteEl.removeAttribute("data-i18n");
+  if (noteEl) { if (tcp || l3t) noteEl.removeAttribute("data-i18n");
     else noteEl.setAttribute("data-i18n", "note"); }
-  if (!tcp) { document.body.classList.remove("tcp-adv-open");
+  if (!tcp && !l3t) { document.body.classList.remove("tcp-adv-open");
     const ab = $("tcp-adv-btn"); if (ab) { ab.classList.remove("on");
       ab.setAttribute("aria-expanded", "false"); } }
   document.body.classList.toggle("csp-mode", csp);
@@ -1778,13 +2026,21 @@ function applyMode() {
   (document.querySelector(".cards")||{style:{}}).style.display = csp ? "none" : "";
   $("list").style.display = csp ? "none" : "";
   (document.querySelector(".bar")||{style:{}}).style.display = csp ? "none" : "";
-  (document.querySelector(".beginner")||{style:{}}).style.display = (csp || tcp) ? "none" : "";
-  (document.querySelector(".seo")||{style:{}}).style.display = (csp || tcp) ? "none" : "";
+  (document.querySelector(".beginner")||{style:{}}).style.display = (csp || tcp || l3t) ? "none" : "";
+  (document.querySelector(".seo")||{style:{}}).style.display = (csp || tcp || l3t) ? "none" : "";
   if (csp) { if (window.__cspPanel) window.__cspPanel.activate(); }
   else if (window.__cspPanel) window.__cspPanel.deactivate();
 }
-function solves() { try { return JSON.parse(localStorage.getItem("cp-timer-" + ev) || "[]"); } catch(e) { return []; } }
-function save(a) { try { localStorage.setItem("cp-timer-" + ev, JSON.stringify(a.slice(-500))); } catch(e) {} }
+const memSolves = {};
+function solves() {
+  if (memSolves[ev]) return memSolves[ev].slice();
+  try { const a = JSON.parse(localStorage.getItem("cp-timer-" + ev) || "[]");
+    memSolves[ev] = a; return a.slice(); } catch(e) { return []; }
+}
+function save(a) {
+  memSolves[ev] = a.slice(-500);
+  try { localStorage.setItem("cp-timer-" + ev, JSON.stringify(memSolves[ev])); } catch(e) {}
+}
 function solveBucket(ms){return ms<10000?"sub10":ms<20000?"10-20":ms<30000?"20-30":ms<60000?"30-60":"60+"}
 /* random-state scrambles: lazy dynamic import (worker+WASM
    load on first use, not in the page bundle), one scramble prefetched
@@ -1816,6 +2072,8 @@ let scrToken = 0;
 async function newScr() {
   const e = ev, token = ++scrToken;
   if (e === "ftotcp") { scr = window.__tcpNewScr ? window.__tcpNewScr() : "";
+    fsSyncScramble(); return; }
+  if (e === "ftol3t") { scr = window.__l3tNewScr ? window.__l3tNewScr() : "";
     fsSyncScramble(); return; }
   // show a fallback scramble immediately; random-state replaces it async
   scr = scramble(e);
@@ -3018,12 +3276,12 @@ if (document.body.classList.contains("csp-mode") && window.__cspPanel) window.__
   <a href="/fmc/dr_htr_trainer">DR / HTR Trainer</a>
   <a href="/fmc/recon.html">Reconstructions</a>
   <h2>Trainers in Timer</h2>
-  <a href="#" data-trainer="sq1csp">SQ-1 CSP Trainer</a>
-  <a href="#" data-trainer="cspquiz">SQ-1 CSP Quiz</a>
-  <a href="#" data-trainer="csptrainer">SQ-1 CSP Case Trainer</a>
   <a href="#" data-trainer="ftotcp">FTO TCP Trainer</a>
-  <a href="#" data-trainer="fto1l3tfull">FTO 1L3T Trainer</a>
-  <a href="#" data-trainer="fto1l3t">FTO 1L3T X Trainer</a>
+  <a href="#" data-trainer="ftol3t">FTO 1L3T Trainer</a>
+  <h2>More Trainers</h2>
+  <a href="/trainers/csp-trainer/">SQ-1 CSP Case Trainer</a>
+  <a href="/trainers/#csp">SQ-1 CSP Quiz</a>
+  <a href="/fto/1l3t-x-trainer/">FTO 1L3T X Trainer</a>
   <h2>More</h2>
   <a href="/comp_visualization.html">Competition Visualization</a>
   <a href="/game/flag_trainer.html">Flag Trainer</a>
@@ -3038,19 +3296,14 @@ if (document.body.classList.contains("csp-mode") && window.__cspPanel) window.__
 </section>
 <script>
 (function(){
-  var TRAINERS = {
-    cspquiz:{label:"SQ-1 CSP Quiz", url:"/trainers/#csp"},
-    csptrainer:{label:"SQ-1 CSP Case Trainer", url:"/trainers/#csp-trainer"},
-    fto1l3tfull:{label:"FTO 1L3T Trainer", url:"/trainers/#l3t"},
-    fto1l3t:{label:"FTO 1L3T X Trainer", url:"/fto/1l3t-x-trainer/"}
-  };
+  var TRAINERS = {};  /* trainers are native modes or landing pages now */
   var sel=document.getElementById("event");
   // group existing options: Timer events / Trainers (csTimer-style)
   var timerGroup=document.createElement("optgroup"); timerGroup.label="Timer";
   var trainerGroup=document.createElement("optgroup"); trainerGroup.label="Trainers";
   var curVal=sel.value;
   var opts=[].slice.call(sel.options);
-  opts.forEach(function(o){ ((o.value==="sq1csp"||o.value==="ftotcp")?trainerGroup:timerGroup).appendChild(o); });
+  opts.forEach(function(o){ ((o.value==="ftotcp"||o.value==="ftol3t")?trainerGroup:timerGroup).appendChild(o); });
   Object.keys(TRAINERS).forEach(function(k){
     var o=document.createElement("option"); o.value="trainer:"+k;
     o.textContent=TRAINERS[k].label; trainerGroup.appendChild(o);
@@ -3091,7 +3344,7 @@ if (document.body.classList.contains("csp-mode") && window.__cspPanel) window.__
     var a=e.target.closest("[data-trainer]"); if(!a) return;
     e.preventDefault(); setOpen(false);
     var k=a.getAttribute("data-trainer");
-    sel.value = k==="" ? "333" : (k==="sq1csp" ? "sq1csp" : k==="ftotcp" ? "ftotcp" : "trainer:"+k);
+    sel.value = k==="" ? "333" : (k==="ftotcp" ? "ftotcp" : k==="ftol3t" ? "ftol3t" : "trainer:"+k);
     sel.dispatchEvent(new Event("change"));
   });
 })();
@@ -3110,8 +3363,20 @@ if (document.body.classList.contains("csp-mode") && window.__cspPanel) window.__
       msg = document.getElementById("gan-msg"),
       conn = null, sub = null, connectedAt = 0;
   function setBadge(txt, bg, fg) { badge.textContent = txt; badge.style.background = bg; badge.style.color = fg; badge.style.display = txt ? "" : "none"; }
+  var hintBtn = document.getElementById("gan-hint");
   if (!navigator.bluetooth || !window.isSecureContext) {
     btn.disabled = true;
+    if (hintBtn) {
+      hintBtn.style.display = "inline-block";
+      hintBtn.addEventListener("click", function () {
+        msg.textContent = msg.textContent ? "" :
+          "\uD83D\uDCA1 On iPhone/iPad, Safari and Chrome have no Web Bluetooth, " +
+          "so GAN is greyed out. Open cubingpro.com/timer/ in the Bluefy " +
+          "browser to connect your GAN timer. On Android or desktop, use " +
+          "Chrome. （iOS 请用 Bluefy 浏览器打开）";
+        hintBtn.blur();
+      });
+    }
     btn.title = !navigator.bluetooth
       ? "GAN timer needs Web Bluetooth \u2014 use Chrome on Android or desktop (or Bluefy on iOS)"
       : "GAN timer needs HTTPS \u2014 open this page over HTTPS in Chrome on Android";
