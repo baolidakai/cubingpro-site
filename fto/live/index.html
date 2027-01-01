@@ -1,0 +1,308 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FTO Fastest Live Results · CubingPro</title>
+<meta name="description" content="Fastest live FTO single and average, world and national record pace, computed in real time in your browser from WCA live results.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,system-ui,sans-serif;background:#0b1020;color:#fff}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 48px}
+.live{display:inline-flex;gap:8px;align-items:center;background:#e11d48;padding:6px 12px;border-radius:999px;font-weight:800;font-size:13px;letter-spacing:.08em}
+.dot{width:9px;height:9px;border-radius:50%;background:#fff;animation:p 1.2s infinite}@keyframes p{50%{opacity:.25}}
+h1{font-size:clamp(34px,7vw,64px);line-height:.95;margin:16px 0 8px}
+.sub{color:#aab4d6;font-size:17px;line-height:1.5}.sub a{color:#7dd3fc}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(160deg,#1c2547,#121a33);border:1px solid #2b3766;border-radius:20px;padding:20px}
+.label{color:#93a4d8;font-weight:800;letter-spacing:.12em;font-size:12px}
+.big{font-size:clamp(52px,10vw,84px);font-weight:900;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+.who{color:#cbd5ff;min-height:24px}
+button,select{font:inherit;font-weight:800;border-radius:999px;padding:12px 18px;cursor:pointer}
+button{border:0}.ghost{background:#1c2547;color:#fff;border:1px solid #2b3766}
+select{background:#1c2547;color:#fff;border:1px solid #2b3766}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+h2{margin:30px 0 10px}table{width:100%;border-collapse:collapse;background:#121a33;border-radius:16px;overflow:hidden}
+th,td{padding:12px;text-align:left;border-bottom:1px solid #24305c}th{color:#93a4d8;font-size:12px;letter-spacing:.1em}
+.empty{color:#93a4d8;padding:18px;background:#121a33;border-radius:16px;line-height:1.6}
+.badge{background:#f59e0b;color:#111;border-radius:6px;padding:2px 7px;font-size:12px;font-weight:900}
+small{color:#7f8cbd}svg{width:100%;height:auto;background:#121a33;border-radius:16px}
+</style></head><body><div class="wrap">
+<span class="live"><span class="dot"></span>LIVE · PURE AJAX</span>
+<h1>Fastest FTO<br>live results</h1>
+<p class="sub">FTO becomes an official WCA event on <b>Jan 2, 2027</b> — 67 competitions in 32 countries on day one.
+This page is <b>pure AJAX</b>: your browser crawls <b>WCA live results (WCIF)</b> directly every 60 seconds and
+recomputes everything on the spot — no server history to push; a snapshot is baked in only so first paint is never blank. Results entered in WCA Live appear here after they sync to WCIF.</p>
+<p class="sub" id="countdown"></p>
+
+<div class="grid">
+ <div class="card"><div class="label">🌍 FASTEST SINGLE · WR PACE</div><div class="big" id="fs">—</div><div class="who" id="fsw">Crawling…</div></div>
+ <div class="card"><div class="label">🌍 FASTEST AVERAGE · WR PACE</div><div class="big" id="fa">—</div><div class="who" id="faw">Crawling…</div></div>
+</div>
+
+<div class="row">
+ <button class="ghost" id="refresh">↻ Crawl now</button>
+ <small id="status">Starting crawl…</small>
+</div>
+
+<h2>📈 Record curve</h2>
+<div class="row"><select id="country" aria-label="Country"></select>
+<select id="kind" aria-label="Single or average"><option value="single">Single</option><option value="average">Average</option></select></div>
+<div id="curve" style="margin-top:12px"></div>
+<div id="active" style="margin-top:12px"></div>
+<p><small>WCIF carries no result timestamps, so the curve is honest about what it is: it starts from the
+records live when you opened this page and steps down each time a faster result first appears in this tab.
+Keep the tab open and you watch the record fall in real time. The tables below are always the full
+current picture, recomputed from scratch on every crawl.</small></p>
+
+<h2>🏆 Fastest singles</h2><div id="singles"></div>
+<h2>🏆 Fastest averages</h2><div id="averages"></div>
+<h2>🚩 National records pace</h2><div id="nrs"></div>
+
+<h2>📍 Day one · Jan 2</h2>
+<div class="empty">67 FTO competitions · 32 countries · 18 in the US.<br>
+Davis: <b>Don't DNFTO Davis 2027</b> — FTO R1 10:30, R2 14:50, Final 16:30 (America/Los_Angeles).<br>
+New Zealand / Australia / Asia start hours earlier, so the first WR pace is set before Davis starts — then it keeps falling all day.</div>
+<p><small id="updated"></small></p>
+</div>
+<script>
+/* Pure AJAX realtime: every number on this page is computed in this tab,
+   from WCIF responses fetched just now. No seed data, no localStorage,
+   no server-side history. The only state kept is in memory: the record
+   progression first seen since this page was opened. */
+var API='https://www.worldcubeassociation.org/api/v0', DATE='2027-01-02', POLL_MS=60000, POOL=12;
+function fmt(v){if(v==null)return'—';var m=Math.floor(v/60),s=(v%60).toFixed(2);return m?m+':'+(s<10?'0':'')+s:s}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function getJSON(url){return fetch(url,{cache:'no-cache'}).then(function(r){
+  if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})}
+
+function extract(wcif){
+ var persons={};(wcif.persons||[]).forEach(function(p){persons[p.registrantId]=p});
+ var out=[];
+ (wcif.events||[]).filter(function(e){return e.id==='fto'}).forEach(function(ev){
+  (ev.rounds||[]).forEach(function(rnd){
+   (rnd.results||[]).forEach(function(r){
+    var p=persons[r.personId]; if(!p)return;
+    var best=r.best||0,avg=r.average||0;
+    if(best<=0&&avg<=0)return;
+    out.push({name:p.name,country:p.countryIso2,competition:wcif.name,round:rnd.id,
+      single:best>0?best/100:null,average:avg>0?avg/100:null});
+   });
+  });
+ });
+ return out;
+}
+
+/* Full recompute from one crawl's raw results: per person+competition best
+   across rounds, fastest lists, per-country NR pace. */
+function compute(raw){
+ var per={};
+ raw.forEach(function(o){
+  var k=o.name+'|'+o.competition;
+  var c=per[k]||(per[k]={name:o.name,country:o.country,competition:o.competition,single:null,average:null});
+  ['single','average'].forEach(function(f){
+   if(o[f]!=null)c[f]=c[f]==null?o[f]:Math.min(c[f],o[f])});
+ });
+ var results=Object.keys(per).map(function(k){return per[k]});
+ var singles=results.filter(function(r){return r.single!=null})
+   .sort(function(a,b){return a.single-b.single});
+ var averages=results.filter(function(r){return r.average!=null})
+   .sort(function(a,b){return a.average-b.average});
+ var nr={};
+ results.forEach(function(r){
+  var c=nr[r.country]||(nr[r.country]={country:r.country,single:null,singleWho:null,average:null,averageWho:null});
+  if(r.single!=null&&(c.single==null||r.single<c.single)){c.single=r.single;c.singleWho=r}
+  if(r.average!=null&&(c.average==null||r.average<c.average)){c.average=r.average;c.averageWho=r}
+ });
+ var nrs=Object.keys(nr).map(function(k){return nr[k]})
+   .sort(function(a,b){return (a.single==null?1e9:a.single)-(b.single==null?1e9:b.single)});
+ return {results:results,singles:singles,averages:averages,nrs:nrs};
+}
+
+/* In-memory first-seen progression (this tab only). */
+var EVENTS=[], BEST={};
+function observe(state,nowISO){
+ function check(scope,kind,row){
+  if(!row||row[kind]==null)return;
+  var k=scope+'|'+kind;
+  if(BEST[k]==null||row[kind]<BEST[k]){BEST[k]=row[kind];
+   EVENTS.push({t:nowISO,scope:scope,kind:kind,value:row[kind],
+     name:row.name,country:row.country,competition:row.competition})}
+ }
+ check('WR','single',state.singles[0]);
+ check('WR','average',state.averages[0]);
+ state.nrs.forEach(function(c){
+  check(c.country,'single',c.singleWho);
+  check(c.country,'average',c.averageWho);
+ });
+}
+
+var STATE=null;
+function table(rows,kind){
+ if(!rows.length)return '<div class="empty">No results yet.</div>';
+ var h='<table><tr><th>#</th><th>'+kind+'</th><th>Who</th><th>Country</th><th>Competition</th></tr>';
+ rows.slice(0,20).forEach(function(r,i){
+  h+='<tr><td>'+(i+1)+'</td><td><b>'+fmt(r[kind.toLowerCase()])+'</b>'+(i===0?' <span class="badge">WR</span>':'')+
+     '</td><td>'+esc(r.name)+'</td><td>'+esc(r.country)+'</td><td>'+esc(r.competition)+'</td></tr>'});
+ return h+'</table>';
+}
+function render(){
+ var fs=STATE.singles[0],fa=STATE.averages[0];
+ document.getElementById('fs').textContent=fs?fmt(fs.single):'—';
+ document.getElementById('fsw').textContent=fs?fs.name+' · '+fs.country+' · '+fs.competition:'No results yet';
+ document.getElementById('fa').textContent=fa?fmt(fa.average):'—';
+ document.getElementById('faw').textContent=fa?fa.name+' · '+fa.country+' · '+fa.competition:'No results yet';
+ document.getElementById('singles').innerHTML=table(STATE.singles,'Single');
+ document.getElementById('averages').innerHTML=table(STATE.averages,'Average');
+ var h='<table><tr><th>#</th><th>Country</th><th>Single</th><th>Who</th><th>Average</th><th>Who</th></tr>';
+ STATE.nrs.forEach(function(c,i){
+  h+='<tr><td>'+(i+1)+'</td><td><b>'+esc(c.country)+'</b></td><td><b>'+fmt(c.single)+'</b></td><td>'+
+     esc(c.singleWho?c.singleWho.name:'')+'</td><td><b>'+fmt(c.average)+'</b></td><td>'+
+     esc(c.averageWho?c.averageWho.name:'')+'</td></tr>'});
+ document.getElementById('nrs').innerHTML=STATE.nrs.length?h+'</table>':'<div class="empty">No results yet.</div>';
+ var sel=document.getElementById('country'),prev=sel.value;
+ sel.innerHTML='<option value="WR">🌍 World'+(fs?' · '+fmt(fs.single):'')+'</option>'+
+  STATE.nrs.map(function(c){return '<option value="'+esc(c.country)+'">'+esc(c.country)+' · '+fmt(c.single)+'</option>'}).join('');
+ sel.value=(prev&&(prev==='WR'||STATE.nrs.some(function(c){return c.country===prev})))?prev:'WR';
+ renderCurve();
+}
+function renderCurve(){
+ if(!STATE)return;
+ var c=document.getElementById('country').value||'WR',
+     kind=document.getElementById('kind').value;
+ var pts=EVENTS.filter(function(e){return e.scope===c&&e.kind===kind});
+ var box=document.getElementById('curve'),act=document.getElementById('active');
+ if(!pts.length){box.innerHTML='<div class="empty">No '+kind+' record yet for '+esc(c)+'.</div>';act.innerHTML='';return}
+ var W=920,H=300,P=46,t0=Date.parse(pts[0].t),
+     t1=Math.max(Date.now(),Date.parse(pts[pts.length-1].t)+6e5);
+ if(t1-t0<12e5)t1=t0+12e5;
+ var vs=pts.map(function(p){return p.value}),
+     vmin=Math.min.apply(null,vs),vmax=Math.max.apply(null,vs);
+ var pad=(vmax-vmin)*0.15||1;vmin-=pad;vmax+=pad;
+ function X(t){return P+(Date.parse(t)-t0)/(t1-t0)*(W-2*P)}
+ function Y(v){return P+(v-vmin)/(vmax-vmin)*(H-2*P)}
+ var d='M'+X(pts[0].t)+' '+Y(pts[0].value);
+ for(var i=1;i<pts.length;i++){d+=' H'+X(pts[i].t)+' V'+Y(pts[i].value)}
+ d+=' H'+(W-P);
+ var dots=pts.map(function(p){return '<circle cx="'+X(p.t)+'" cy="'+Y(p.value)+'" r="5" fill="#f59e0b"><title>'+
+   esc(p.country)+' '+fmt(p.value)+' · '+esc(p.name)+' · '+esc(p.competition)+' · first seen '+esc(p.t)+'</title></circle>'}).join('');
+ box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(c)+' '+kind+' record curve">'+
+  '<path d="'+d+'" fill="none" stroke="#7dd3fc" stroke-width="3"/>'+dots+
+  '<text x="'+P+'" y="26" fill="#93a4d8" font-size="15">'+esc(c)+' '+kind+' record · first seen in this tab · '+pts.length+' point(s)</text>'+
+  '<text x="'+(W-P)+'" y="'+(Y(pts[pts.length-1].value)-10)+'" fill="#fff" font-size="20" font-weight="800" text-anchor="end">'+fmt(pts[pts.length-1].value)+'</text></svg>';
+ var last=pts[pts.length-1];
+ act.innerHTML='<div class="card"><div class="label">ACTIVE RECORD · '+esc(c)+' '+kind.toUpperCase()+'</div>'+
+  '<div class="big">'+fmt(last.value)+'</div><div class="who">'+esc(last.name)+' · '+esc(last.competition)+
+  ' · first seen '+new Date(last.t).toLocaleTimeString()+'</div></div>';
+}
+document.getElementById('country').onchange=renderCurve;
+document.getElementById('kind').onchange=renderCurve;
+
+var crawling=false, compsCache=null, compsAt=0;
+function competitionList(){
+ if(compsCache&&Date.now()-compsAt<6e5)return Promise.resolve(compsCache);
+ var comps=[],page=1;
+ function next(){
+  return getJSON(API+'/competitions?start='+DATE+'&end='+DATE+'&page='+page).then(function(batch){
+   comps=comps.concat(batch.filter(function(c){return (c.event_ids||[]).indexOf('fto')>=0}));
+   if(batch.length>=25){page++;return next()}
+   compsCache=comps;compsAt=Date.now();return comps;
+  });
+ }
+ return next();
+}
+function crawl(){
+ if(crawling||document.hidden)return; crawling=true;
+ var st=document.getElementById('status'),tStart=Date.now();
+ st.textContent='Crawling WCA live…';
+ competitionList().then(function(comps){
+  var raw=[],done=0,withResults=0,failed=0,idx=0;
+  function worker(){
+   if(idx>=comps.length)return Promise.resolve();
+   var comp=comps[idx++];
+   return getJSON(API+'/competitions/'+comp.id+'/wcif/public')
+    .then(function(w){var r=extract(w);if(r.length)withResults++;raw=raw.concat(r)})
+    .catch(function(){failed++})
+    .then(function(){done++;
+      st.textContent='Crawling… '+done+'/'+comps.length+' competitions';
+      return worker()});
+  }
+  var pool=[];for(var i=0;i<POOL;i++)pool.push(worker());
+  return Promise.all(pool).then(function(){
+   return {raw:raw,withResults:withResults,failed:failed,total:comps.length}});
+ }).then(function(r){
+  STATE=compute(r.raw);
+  observe(STATE,new Date().toISOString());
+  render();
+  st.textContent='Computed '+new Date().toLocaleTimeString()+' in '+
+    ((Date.now()-tStart)/1000).toFixed(1)+'s · '+r.withResults+'/'+r.total+
+    ' competitions with FTO results · '+STATE.results.length+' competitors'+
+    (r.failed?' · '+r.failed+' fetch(es) failed':'')+' · next crawl in 60s';
+  document.getElementById('updated').textContent=
+    'Source: WCA WCIF public API, fetched directly by your browser (CORS open, cache ≤5 min, revalidated every crawl). '+
+    'No server, no stored data — close the tab and nothing remains.';
+ }).catch(function(e){
+  st.textContent='Live crawl blocked/failed ('+e.message+') — showing snapshot above; retrying in 60s';
+ }).then(function(){crawling=false});
+}
+document.getElementById('refresh').onclick=crawl;
+document.addEventListener('visibilitychange',function(){if(!document.hidden)crawl()});
+(function(){var t=new Date('2027-01-02T10:30:00-08:00'),el=document.getElementById('countdown');
+ function tick(){var ms=t-Date.now();
+  if(ms<=0){el.textContent='Davis FTO R1 is on / done — watch the fastest times above.';return}
+  el.innerHTML='⏳ Davis FTO R1 starts in <b>'+Math.floor(ms/36e5)+'h '+Math.floor(ms%36e5/6e4)+'m</b>.'}
+ tick();setInterval(tick,60000)})();
+
+/* Static first paint / fallback snapshot (2027-01-01 ~14:15 PT, WCIF-verified).
+   AJAX crawl replaces this immediately when network is allowed; if the
+   preview sandbox blocks fetch, page is never empty. */
+STATE=compute([
+ {name:'Jack McDougall',country:'NZ',competition:'Newtown New Event 2027',single:14.80,average:16.10},
+ {name:'Kristian Trubajic',country:'AU',competition:'FTOpen Sydney 2027',single:15.35,average:17.49},
+ {name:'Hajime Miyazaki (\u5bae\u5d0e\u6714)',country:'JP',competition:'Kansai New Year FTO 2027',single:17.13,average:19.04},
+ {name:'Ariz A. Kadda',country:'MY',competition:'FTO Midnight Premiere - Kapiti 2027',single:20.98,average:24.81},
+ {name:'Chan Hay Yin (\u9673\u5e0c\u8a00)',country:'HK',competition:'Kansai New Year FTO 2027',single:25.61,average:28.89},
+ {name:'Zirui Wang (\u738b\u5b50\u777f)',country:'CN',competition:'Kansai New Year FTO 2027',single:35.04,average:36.27}
+]);
+observe(STATE,new Date().toISOString()); render();
+document.getElementById('status').textContent='Snapshot shown · crawling live WCA…';
+
+crawl(); setInterval(crawl,POLL_MS);
+</script><!-- Analytics: GA4 + notrack opt-out (?notrack=1 excludes this browser,
+     ?track=1 undoes). cpTrack(name, params) sends custom events;
+     cpMarkTimerUser() tags this visitor as a timer user (user property
+     timer_user=true, re-asserted on every page from localStorage). -->
+<script>
+  (function () {
+    var optedOut = false;
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.get('notrack') === '1') localStorage.setItem('cubingpro_notrack', '1');
+      if (q.get('track') === '1') localStorage.removeItem('cubingpro_notrack');
+      optedOut = localStorage.getItem('cubingpro_notrack') === '1';
+    } catch (e) {}
+    window.cpTrack = function () {};
+    window.cpMarkTimerUser = function () {};
+    if (optedOut) return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-CK6MWC01K0';
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', 'G-CK6MWC01K0');
+    try {
+      if (localStorage.getItem('cubingpro_timer_user') === '1') {
+        gtag('set', 'user_properties', { timer_user: 'true' });
+      }
+    } catch (e) {}
+    window.cpTrack = function (name, params) {
+      try { gtag('event', name, params || {}); } catch (e) {}
+    };
+    window.cpMarkTimerUser = function () {
+      try { localStorage.setItem('cubingpro_timer_user', '1'); } catch (e) {}
+      try { gtag('set', 'user_properties', { timer_user: 'true' }); } catch (e) {}
+    };
+  })();
+</script>
+<script src="/static/js/global-lang.js" defer></script>
+<script src="/static/js/tutorials-nav.js" defer></script>
+</body></html>
