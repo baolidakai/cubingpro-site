@@ -23,8 +23,18 @@ h2{margin:30px 0 10px}table{width:100%;border-collapse:collapse;background:#121a
 th,td{padding:12px;text-align:left;border-bottom:1px solid #24305c}th{color:#93a4d8;font-size:12px;letter-spacing:.1em}
 .empty{color:#93a4d8;padding:18px;background:#121a33;border-radius:16px;line-height:1.6}
 .badge{background:#f59e0b;color:#111;border-radius:6px;padding:2px 7px;font-size:12px;font-weight:900}
+.records-btn{position:fixed;right:12px;top:42%;z-index:60;background:#f59e0b;color:#111;border:0;border-radius:999px;padding:10px 12px;font-weight:900;box-shadow:0 8px 24px rgba(0,0,0,.45);writing-mode:vertical-rl;letter-spacing:.08em}
+.records-panel{position:fixed;right:12px;top:12px;z-index:61;width:min(380px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;background:#121a33;border:1px solid #2b3766;border-radius:18px;padding:16px;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.records-panel[hidden]{display:none}.records-panel h2{margin:14px 0 6px;font-size:16px}.records-panel table{font-size:13px}.records-panel th,.records-panel td{padding:7px}
+.records-head{display:flex;justify-content:space-between;align-items:center}.records-head b{font-size:18px}
 small{color:#7f8cbd}svg{width:100%;height:auto;background:#121a33;border-radius:16px}
-</style></head><body><div class="wrap">
+</style></head><body><button class="records-btn" id="recordsBtn" aria-haspopup="dialog" aria-expanded="false">🏆 WR·CR·NR</button>
+<div class="records-panel" id="recordsPanel" role="dialog" aria-label="World, continental and national records" hidden>
+ <div class="records-head"><b>Records pace</b><button class="ghost" id="recordsClose" aria-label="Close">✕</button></div>
+ <div id="recordsBody"><div class="empty">Crawling…</div></div>
+ <p><small>Computed live from the same WCIF crawl. CR uses WCA continent for each competitor's country.</small></p>
+</div>
+<div class="wrap">
 <span class="live"><span class="dot"></span>LIVE · PURE AJAX</span>
 <h1>Fastest FTO<br>live results</h1>
 <p class="sub">FTO becomes an official WCA event on <b>Jan 2, 2027</b> — 67 competitions in 32 countries on day one.
@@ -161,7 +171,7 @@ function render(){
  sel.innerHTML='<option value="WR">🌍 World'+(fs?' · '+fmt(fs.single):'')+'</option>'+
   STATE.nrs.map(function(c){return '<option value="'+esc(c.country)+'">'+esc(c.country)+' · '+fmt(c.single)+'</option>'}).join('');
  sel.value=(prev&&(prev==='WR'||STATE.nrs.some(function(c){return c.country===prev})))?prev:'WR';
- renderCurve();
+ renderCurve(); if(typeof renderRecords==='function')renderRecords();
 }
 function renderCurve(){
  if(!STATE)return;
@@ -263,6 +273,44 @@ STATE=compute([
 ]);
 observe(STATE,new Date().toISOString()); render();
 document.getElementById('status').textContent='Snapshot shown · crawling live WCA…';
+
+
+/* WR / CR / NR popover (right-side button) */
+var COUNTRIES=null;
+function loadCountries(){
+ if(COUNTRIES)return Promise.resolve(COUNTRIES);
+ return getJSON(API+'/countries').then(function(list){
+  COUNTRIES={};list.forEach(function(c){COUNTRIES[c.iso2]={name:c.name,continent:(c.continent_id||'').replace(/^_/,'')}});
+  return COUNTRIES}).catch(function(){COUNTRIES={};return COUNTRIES});
+}
+function recRow(label,row,kind){
+ return '<tr><td><b>'+esc(label)+'</b></td><td><b>'+fmt(row?row[kind]:null)+'</b></td><td>'+esc(row?row.name:'')+'</td><td>'+esc(row?row.country:'')+'</td></tr>'}
+function renderRecords(){
+ var body=document.getElementById('recordsBody'); if(!body||!STATE)return;
+ var cr={};
+ STATE.results.forEach(function(r){
+  var cont=(COUNTRIES&&COUNTRIES[r.country]&&COUNTRIES[r.country].continent)||'Unknown';
+  var c=cr[cont]||(cr[cont]={continent:cont,singleWho:null,averageWho:null});
+  if(r.single!=null&&(!c.singleWho||r.single<c.singleWho.single))c.singleWho=r;
+  if(r.average!=null&&(!c.averageWho||r.average<c.averageWho.average))c.averageWho=r;
+ });
+ var crs=Object.keys(cr).map(function(k){return cr[k]})
+   .sort(function(a,b){return (a.singleWho?a.singleWho.single:1e9)-(b.singleWho?b.singleWho.single:1e9)});
+ function tbl(title,rows){return '<h2>'+title+'</h2><table><tr><th></th><th>Single</th><th>Who</th><th></th></tr>'+rows+'</table>'}
+ var h=tbl('🌍 WR',recRow('WR',STATE.singles[0],'single')+recRow('WR avg',STATE.averages[0],'average'));
+ h+=tbl('🌐 CR · Continental',crs.map(function(c){return recRow(c.continent,c.singleWho,'single')+recRow(c.continent+' avg',c.averageWho,'average')}).join('')||'<tr><td>No results yet</td></tr>');
+ h+=tbl('🚩 NR · National',STATE.nrs.map(function(c){return recRow(c.country,c.singleWho,'single')+recRow(c.country+' avg',c.averageWho,'average')}).join('')||'<tr><td>No results yet</td></tr>');
+ body.innerHTML=h;
+}
+(function(){
+ var btn=document.getElementById('recordsBtn'),panel=document.getElementById('recordsPanel');
+ function toggle(open){panel.hidden=!open;btn.setAttribute('aria-expanded',open?'true':'false');
+  if(open){renderRecords();loadCountries().then(renderRecords)}}
+ btn.onclick=function(){toggle(panel.hidden)};
+ document.getElementById('recordsClose').onclick=function(){toggle(false)};
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')toggle(false)});
+ loadCountries().then(renderRecords);
+})();
 
 crawl(); setInterval(crawl,POLL_MS);
 </script><!-- Analytics: GA4 + notrack opt-out (?notrack=1 excludes this browser,
