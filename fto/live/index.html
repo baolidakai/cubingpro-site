@@ -41,8 +41,8 @@ body.embed-records .records-panel{position:static;width:auto;max-height:none;bor
 <span class="live"><span class="dot"></span>LIVE · PURE AJAX</span>
 <h1>Fastest FTO<br>live results</h1>
 <p class="sub">FTO becomes an official WCA event on <b>Jan 2, 2027</b> — 67 competitions in 32 countries on day one.
-This page is <b>pure AJAX</b>: your browser crawls <b>WCA live results (WCIF)</b> directly every 60 seconds and
-recomputes everything on the spot — no server history to push; a snapshot is baked in only so first paint is never blank. Results entered in WCA Live appear here after they sync to WCIF.</p>
+This page is <b>pure AJAX</b>: your browser crawls <b>WCA live results (WCIF)</b> directly and
+recomputes everything on the spot — no server history to push; a snapshot is baked in only so first paint is never blank. It checks every minute, gently (tabs share one crawl, and it backs off if WCA rate-limits); WCA's own cache can lag up to 5 minutes. Results entered in WCA Live appear here after they sync to WCIF.</p>
 <p class="sub" id="countdown"></p>
 
 <div class="grid">
@@ -80,11 +80,27 @@ New Zealand / Australia / Asia start hours earlier, so the first WR pace is set 
    from WCIF responses fetched just now. No seed data, no localStorage,
    no server-side history. The only state kept is in memory: the record
    progression first seen since this page was opened. */
-var API='https://www.worldcubeassociation.org/api/v0', DATE='2027-01-02', POLL_MS=60000, POOL=12;
+var API='https://www.worldcubeassociation.org/api/v0', DATE='2027-01-02', POLL_MS=60000, POOL=4;
 function fmt(v){if(v==null)return'—';var m=Math.floor(v/60),s=(v%60).toFixed(2);return m?m+':'+(s<10?'0':'')+s:s}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function getJSON(url){return fetch(url,{cache:'no-cache'}).then(function(r){
-  if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})}
+/* Gentle fetching, after a real HTTP 429 from WCA (2027-01-01): the old
+   version burst 67 WCIF requests at concurrency 12 with cache:'no-cache'
+   every 60s, and the timer drawer + this page each crawled separately,
+   doubling it. Now: concurrency 4 with a small stagger, the browser HTTP
+   cache is honoured (WCA sends max-age=300, so repeat polls inside that
+   window cost no network), all tabs/iframes on this origin share one
+   crawl via localStorage, the first 429 stops the rest of the crawl, and
+   retries back off exponentially. "Crawl now" is the only forced
+   revalidation, and even it respects an active backoff. */
+function getJSON(url,force){return fetch(url,{cache:force?'no-cache':'default'}).then(function(r){
+  if(!r.ok){var e=new Error('HTTP '+r.status);e.status=r.status;throw e}return r.json()})}
+var TAB_ID='t'+Math.random().toString(36).slice(2)+Date.now();
+var RAW_KEY='cp-fto-live-raw-v1', LOCK_KEY='cp-fto-live-lock-v1',
+    COMPS_KEY='cp-fto-live-comps-v1', COUNTRIES_KEY='cp-fto-live-countries-v1';
+function storeGet(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}}
+function storeSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function storeDel(k){try{localStorage.removeItem(k)}catch(e){}}
+function sleep(ms){return new Promise(function(res){setTimeout(res,ms)})}
 
 function extract(wcif){
  var persons={};(wcif.persons||[]).forEach(function(p){persons[p.registrantId]=p});
@@ -209,82 +225,187 @@ document.getElementById('country').onchange=renderCurve;
 document.getElementById('kind').onchange=renderCurve;
 
 var crawling=false, compsCache=null, compsAt=0;
+var HAS_LIVE=false, FAIL_STREAK=0, BACKOFF_UNTIL=0, crawlTimer=null;
+var PERCOMP={}, LAST_SHARED_T=0;
 function competitionList(){
  if(compsCache&&Date.now()-compsAt<6e5)return Promise.resolve(compsCache);
+ var stored=storeGet(COMPS_KEY);
+ if(stored&&stored.comps&&stored.comps.length&&Date.now()-stored.t<216e5){
+  compsCache=stored.comps;compsAt=stored.t;return Promise.resolve(compsCache)}
  var comps=[],page=1;
  function next(){
   return getJSON(API+'/competitions?start='+DATE+'&end='+DATE+'&page='+page).then(function(batch){
    comps=comps.concat(batch.filter(function(c){return (c.event_ids||[]).indexOf('fto')>=0}));
    if(batch.length>=25){page++;return next()}
-   compsCache=comps;compsAt=Date.now();return comps;
+   compsCache=comps;compsAt=Date.now();
+   storeSet(COMPS_KEY,{t:compsAt,comps:comps});return comps;
   });
  }
- return next();
+ return next().catch(function(e){
+  if(stored&&stored.comps&&stored.comps.length)return stored.comps;
+  throw e});
 }
-function crawl(){
- if(crawling||document.hidden)return; crawling=true;
- var st=document.getElementById('status'),tStart=Date.now();
+function fmtDelay(ms){var s=Math.ceil(ms/1000);
+ return s<90?s+'s':Math.ceil(s/60)+' min'}
+function scheduleNext(delay){
+ if(crawlTimer)clearTimeout(crawlTimer);
+ crawlTimer=setTimeout(function(){crawl(false)},delay);
+}
+function applyRaw(raw,meta){
+ STATE=compute(raw);
+ observe(STATE,new Date(meta&&meta.t?meta.t:Date.now()).toISOString());
+ render(); HAS_LIVE=true;
+ if(meta&&meta.t)LAST_SHARED_T=Math.max(LAST_SHARED_T,meta.t);
+}
+function statusComputed(r,tStart,shared){
+ var st=document.getElementById('status');
+ st.textContent='Computed '+new Date().toLocaleTimeString()+
+  (shared?' (shared crawl from another tab)':' in '+((Date.now()-tStart)/1000).toFixed(1)+'s')+
+  ' · '+r.withResults+'/'+r.total+' competitions with FTO results · '+
+  STATE.results.length+' competitors'+
+  (r.failed?' · '+r.failed+' fetch(es) failed, kept last good data for those':'')+
+  ' · next check in 60s';
+ document.getElementById('updated').textContent=
+  'Source: WCA WCIF public API, fetched directly by your browser. '+
+  'WCA caches WCIF for up to 5 minutes, so a result can take that long to appear here. '+
+  'No server history — the only stored data is a short-lived crawl cache shared between your tabs.';
+}
+function crawl(force){
+ var st=document.getElementById('status');
+ if(crawling)return;
+ if(document.hidden){scheduleNext(POLL_MS);return}
+ var now=Date.now();
+ if(now<BACKOFF_UNTIL){
+  st.textContent='WCA rate-limited us (HTTP 429) — showing '+(HAS_LIVE?'last good data':'snapshot')+
+   '; retrying in '+fmtDelay(BACKOFF_UNTIL-now)+'. Not hammering them.';
+  scheduleNext(BACKOFF_UNTIL-now);return}
+ /* Another tab/iframe crawled moments ago: reuse it, zero network. */
+ var shared=storeGet(RAW_KEY);
+ if(!force&&shared&&shared.raw&&now-shared.t<45000){
+  applyRaw(shared.raw,shared);statusComputed(shared,now,true);
+  scheduleNext(POLL_MS);return}
+ var lock=storeGet(LOCK_KEY);
+ if(lock&&lock.id!==TAB_ID&&now-lock.t<30000){
+  if(shared&&shared.raw){applyRaw(shared.raw,shared);statusComputed(shared,now,true)}
+  scheduleNext(15000);return}
+ crawling=true;
+ storeSet(LOCK_KEY,{t:now,id:TAB_ID});
+ var tStart=Date.now(), rateLimited=false;
  st.textContent='Crawling WCA live…';
  competitionList().then(function(comps){
   var raw=[],done=0,withResults=0,failed=0,idx=0;
+  function reuse(comp){var old=PERCOMP[comp.id];
+   if(old&&old.length){withResults++;raw=raw.concat(old)}}
   function worker(){
    if(idx>=comps.length)return Promise.resolve();
    var comp=comps[idx++];
-   return getJSON(API+'/competitions/'+comp.id+'/wcif/public')
-    .then(function(w){var r=extract(w);if(r.length)withResults++;raw=raw.concat(r)})
-    .catch(function(){failed++})
+   if(rateLimited){failed++;reuse(comp);done++;return worker()}
+   return sleep(120).then(function(){
+    if(rateLimited){var e=new Error('HTTP 429');e.status=429;e.skipped=true;throw e}
+    return getJSON(API+'/competitions/'+comp.id+'/wcif/public',force)})
+    .then(function(w){var r=extract(w);PERCOMP[comp.id]=r;
+      if(r.length)withResults++;raw=raw.concat(r)})
+    .catch(function(e){failed++;
+      if(e&&e.status===429)rateLimited=true;
+      reuse(comp)})
     .then(function(){done++;
-      st.textContent='Crawling… '+done+'/'+comps.length+' competitions';
+      if(!rateLimited)st.textContent='Crawling… '+done+'/'+comps.length+' competitions';
       return worker()});
   }
   var pool=[];for(var i=0;i<POOL;i++)pool.push(worker());
   return Promise.all(pool).then(function(){
-   return {raw:raw,withResults:withResults,failed:failed,total:comps.length}});
+   return {raw:raw,withResults:withResults,failed:failed,total:comps.length,
+           rateLimited:rateLimited,t:Date.now()}});
  }).then(function(r){
-  STATE=compute(r.raw);
-  observe(STATE,new Date().toISOString());
-  render();
-  st.textContent='Computed '+new Date().toLocaleTimeString()+' in '+
-    ((Date.now()-tStart)/1000).toFixed(1)+'s · '+r.withResults+'/'+r.total+
-    ' competitions with FTO results · '+STATE.results.length+' competitors'+
-    (r.failed?' · '+r.failed+' fetch(es) failed':'')+' · next crawl in 60s';
-  document.getElementById('updated').textContent=
-    'Source: WCA WCIF public API, fetched directly by your browser (CORS open, cache ≤5 min, revalidated every crawl). '+
-    'No server, no stored data — close the tab and nothing remains.';
+  if(r.rateLimited){
+   FAIL_STREAK++;
+   var delay=Math.min(480000,60000*Math.pow(2,FAIL_STREAK-1))+Math.random()*15000;
+   BACKOFF_UNTIL=Date.now()+delay;
+   if(r.raw.length)applyRaw(r.raw,r);
+   st.textContent='WCA rate-limited us (HTTP 429) — showing '+
+    (HAS_LIVE?'last good data':'snapshot')+'; retrying in '+fmtDelay(delay)+
+    '. Not hammering them.';
+   scheduleNext(delay);return}
+  FAIL_STREAK=0;
+  applyRaw(r.raw,r);
+  storeSet(RAW_KEY,r);
+  statusComputed(r,tStart,false);
+  scheduleNext(POLL_MS);
  }).catch(function(e){
-  st.textContent='Live crawl blocked/failed ('+e.message+') — showing snapshot above; retrying in 60s';
- }).then(function(){crawling=false});
+  if(e&&e.status===429){
+   FAIL_STREAK++;
+   var delay=Math.min(480000,60000*Math.pow(2,FAIL_STREAK-1))+Math.random()*15000;
+   BACKOFF_UNTIL=Date.now()+delay;
+   st.textContent='WCA rate-limited us (HTTP 429) — showing '+
+    (HAS_LIVE?'last good data':'snapshot')+'; retrying in '+fmtDelay(delay)+
+    '. Not hammering them.';
+   scheduleNext(delay);return}
+  st.textContent='Live crawl failed ('+e.message+') — showing '+
+   (HAS_LIVE?'last good data':'snapshot')+'; retrying in 60s';
+  scheduleNext(POLL_MS);
+ }).then(function(){
+  crawling=false;
+  var lk=storeGet(LOCK_KEY);
+  if(lk&&lk.id===TAB_ID)storeDel(LOCK_KEY);
+ });
 }
-document.getElementById('refresh').onclick=crawl;
-document.addEventListener('visibilitychange',function(){if(!document.hidden)crawl()});
+document.getElementById('refresh').onclick=function(){crawl(true)};
+document.addEventListener('visibilitychange',function(){if(!document.hidden)crawl(false)});
+window.addEventListener('storage',function(e){
+ if(e.key!==RAW_KEY||!e.newValue)return;
+ try{var shared=JSON.parse(e.newValue)}catch(err){return}
+ if(shared&&shared.raw&&shared.t>LAST_SHARED_T){
+  applyRaw(shared.raw,shared);statusComputed(shared,Date.now(),true);
+  scheduleNext(POLL_MS)}
+});
 (function(){var t=new Date('2027-01-02T10:30:00-08:00'),el=document.getElementById('countdown');
  function tick(){var ms=t-Date.now();
   if(ms<=0){el.textContent='Davis FTO R1 is on / done — watch the fastest times above.';return}
   el.innerHTML='⏳ Davis FTO R1 starts in <b>'+Math.floor(ms/36e5)+'h '+Math.floor(ms%36e5/6e4)+'m</b>.'}
  tick();setInterval(tick,60000)})();
 
-/* Static first paint / fallback snapshot (2027-01-01 ~14:15 PT, WCIF-verified).
-   AJAX crawl replaces this immediately when network is allowed; if the
-   preview sandbox blocks fetch, page is never empty. */
+/* Static first paint / fallback snapshot (2027-01-01 ~19:00 PT, from the
+   live results aggregator; WCIF sync can lag it). AJAX crawl replaces this
+   immediately when network is allowed; if fetch is blocked or WCA
+   rate-limits us, the page is never empty and never stale-by-hours. */
 STATE=compute([
+ {name:'\u5218\u70e8\u5b81',country:'CN',competition:'Quanzhou Double FMC 2027',single:12.79,average:null},
+ {name:'Kang Chen (\u9648\u5eb7)',country:'CN',competition:'Canton New Year 2027',single:14.18,average:15.57},
+ {name:'\u6e6f\u6fa4\u4eae\u592a',country:'JP',competition:'Tokyo FTO 2027',single:13.52,average:16.25},
+ {name:'Brandon Harris',country:'NZ',competition:'Face Turning Auckland 2027',single:14.58,average:17.16},
  {name:'Jack McDougall',country:'NZ',competition:'Newtown New Event 2027',single:14.80,average:16.10},
  {name:'Kristian Trubajic',country:'AU',competition:'FTOpen Sydney 2027',single:15.35,average:17.49},
+ {name:'Chan Sai Chong (\u9673\u4e16\u8070)',country:'MO',competition:'Canton New Year 2027',single:16.41,average:20.57},
+ {name:'Christian Naguio',country:'PH',competition:'',single:17.12,average:20.08},
  {name:'Hajime Miyazaki (\u5bae\u5d0e\u6714)',country:'JP',competition:'Kansai New Year FTO 2027',single:17.13,average:19.04},
+ {name:'\u9ec3\u4e8e\u502b',country:'TW',competition:'',single:19.20,average:21.95},
  {name:'Ariz A. Kadda',country:'MY',competition:'FTO Midnight Premiere - Kapiti 2027',single:20.98,average:24.81},
- {name:'Chan Hay Yin (\u9673\u5e0c\u8a00)',country:'HK',competition:'Kansai New Year FTO 2027',single:25.61,average:28.89},
- {name:'Zirui Wang (\u738b\u5b50\u777f)',country:'CN',competition:'Kansai New Year FTO 2027',single:35.04,average:36.27}
+ {name:'Rufus Prabhu-Desai',country:'GB',competition:'FTOpen Sydney 2027',single:21.44,average:23.53},
+ {name:'\u77f3\u704f\u8ed2',country:'HK',competition:'Canton New Year 2027',single:21.72,average:null},
+ {name:'Lui Chi Fung (\u96f7\u667a\u92d2)',country:'HK',competition:'Canton New Year 2027',single:22.29,average:24.37},
+ {name:'Paul Mahvi',country:'US',competition:'FTOpen Sydney 2027',single:29.64,average:34.95},
+ {name:'Yannick Richter',country:'DE',competition:'Face Turning Auckland 2027',single:44.75,average:62.85},
+ {name:'Sangyoon Park',country:'KR',competition:'Face Turning Auckland 2027',single:59.39,average:70.20},
+ {name:'Rhodri Mativo',country:'CA',competition:'',single:70.73,average:76.53},
+ {name:'Methuka Sasiru Wijenayaka',country:'LK',competition:'FTOpen Sydney 2027',single:74.64,average:92.55}
 ]);
 observe(STATE,new Date().toISOString()); render();
 document.getElementById('status').textContent='Snapshot shown · crawling live WCA…';
 
 
 /* WR / CR / NR popover (right-side button) */
-var COUNTRIES=null;
+var COUNTRIES=null, COUNTRIES_TRIED=0;
 function loadCountries(){
  if(COUNTRIES)return Promise.resolve(COUNTRIES);
+ var stored=storeGet(COUNTRIES_KEY);
+ if(stored&&stored.map&&Date.now()-stored.t<6048e5){
+  COUNTRIES=stored.map;return Promise.resolve(COUNTRIES)}
+ if(Date.now()-COUNTRIES_TRIED<300000)return Promise.resolve(COUNTRIES);
+ COUNTRIES_TRIED=Date.now();
  return getJSON(API+'/countries').then(function(list){
   COUNTRIES={};list.forEach(function(c){COUNTRIES[c.iso2]={name:c.name,continent:(c.continent_id||'').replace(/^_/,'')}});
-  return COUNTRIES}).catch(function(){COUNTRIES={};return COUNTRIES});
+  storeSet(COUNTRIES_KEY,{t:Date.now(),map:COUNTRIES});
+  return COUNTRIES}).catch(function(){return COUNTRIES});
 }
 function recRow(label,row,kind){
  return '<tr><td><b>'+esc(label)+'</b></td><td><b>'+fmt(row?row[kind]:null)+'</b></td><td>'+esc(row?row.name:'')+'</td><td>'+esc(row?row.country:'')+'</td></tr>'}
@@ -312,12 +433,11 @@ function renderRecords(){
  btn.onclick=function(){toggle(panel.hidden)};
  document.getElementById('recordsClose').onclick=function(){toggle(false)};
  document.addEventListener('keydown',function(e){if(e.key==='Escape')toggle(false)});
- loadCountries().then(renderRecords);
  if(new URLSearchParams(location.search).get('embed')==='records'){
-  document.body.classList.add('embed-records');panel.hidden=false;renderRecords();}
+  document.body.classList.add('embed-records');panel.hidden=false;renderRecords();loadCountries().then(renderRecords);}
 })();
 
-crawl(); setInterval(crawl,POLL_MS);
+crawl(false);
 </script><!-- Analytics: GA4 + notrack opt-out (?notrack=1 excludes this browser,
      ?track=1 undoes). cpTrack(name, params) sends custom events;
      cpMarkTimerUser() tags this visitor as a timer user (user property

@@ -3506,6 +3506,9 @@ if (document.body.classList.contains("csp-mode") && window.__cspPanel) window.__
   function close() {
     if (!panel.classList.contains("open")) return;
     panel.classList.remove("open");
+    /* Unload the embed so it stops crawling WCA while you time; reopening
+       reuses the shared crawl cache, so it comes back instantly. */
+    frame.removeAttribute("src");
     btn.setAttribute("aria-expanded", "false");
     document.body.style.overflow = "";
   }
