@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FTO Rankings — Live World Records, Top 100 by Country | CubingPro</title>
+<title>WCA FTO Rankings — Live World Records, Top 100 by Country | CubingPro</title>
 <meta name="description" content="Live FTO rankings: fastest single and average, world record (WR), continental (CR) and national record (NR) pace, and Top 100 by country. Updated every 5 minutes from WCA live results. FTO 排名 · FTO 世界纪录 · FTO 排行榜">
-<meta name="keywords" content="FTO rankings,FTO ranking,FTO world record,FTO WR,FTO live results,FTO fastest,FTO top 100,FTO national record,face-turning octahedron rankings,WCA FTO,FTO排名,FTO排行榜,FTO世界纪录,FTO纪录,FTO成绩,FTO最快,面转八面体排名,FTO排名榜,FTO世界紀錄,FTOランキング,FTO世界記録,FTO Rangliste,FTO Weltrekord,classement FTO,record du monde FTO,classifica FTO,record mondiale FTO,FTO 순위,FTO 세계 기록">
+<meta name="keywords" content="WCA FTO ranking,WCA FTO rankings,FTO rankings,FTO ranking,FTO world record,FTO WR,FTO live results,FTO fastest,FTO top 100,FTO national record,face-turning octahedron rankings,WCA FTO,FTO排名,FTO排行榜,FTO世界纪录,FTO纪录,FTO成绩,FTO最快,面转八面体排名,FTO排名榜,FTO世界紀錄,FTOランキング,FTO世界記録,FTO Rangliste,FTO Weltrekord,classement FTO,record du monde FTO,classifica FTO,record mondiale FTO,FTO 순위,FTO 세계 기록">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <link rel="canonical" href="https://cubingpro.com/fto/live/">
 <link rel="alternate" hreflang="en" href="https://cubingpro.com/fto/live/">
@@ -16,14 +16,14 @@
 <link rel="alternate" hreflang="x-default" href="https://cubingpro.com/fto/live/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CubingPro">
-<meta property="og:title" content="FTO Rankings — Live World Records, Top 100 by Country | CubingPro">
+<meta property="og:title" content="WCA FTO Rankings — Live World Records, Top 100 by Country | CubingPro">
 <meta property="og:description" content="Live FTO rankings: fastest single and average, world record (WR), continental (CR) and national record (NR) pace, and Top 100 by country. Updated every 5 minutes from WCA live results. FTO 排名 · FTO 世界纪录 · FTO 排行榜">
 <meta property="og:url" content="https://cubingpro.com/fto/live/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="FTO Rankings — Live World Records, Top 100 by Country | CubingPro">
+<meta name="twitter:title" content="WCA FTO Rankings — Live World Records, Top 100 by Country | CubingPro">
 <meta name="twitter:description" content="Live FTO rankings: fastest single and average, world record (WR), continental (CR) and national record (NR) pace, and Top 100 by country. Updated every 5 minutes from WCA live results. FTO 排名 · FTO 世界纪录 · FTO 排行榜">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","name":"FTO Rankings — Live World Records and Top 100 by Country",
+{"@context":"https://schema.org","@type":"WebPage","name":"WCA FTO Rankings — Live World Records and Top 100 by Country",
 "alternateName":["FTO排名","FTO排行榜","FTO世界纪录","FTO世界紀錄","FTOランキング","FTO 순위","FTO Rangliste","Classement FTO","Classifica FTO"],
 "url":"https://cubingpro.com/fto/live/","inLanguage":["en","zh-CN","zh-TW","ja","ko","de","fr","it"],
 "description":"Live FTO rankings: fastest single and average, world record (WR), continental (CR) and national record (NR) pace, and Top 100 by country. Updated every 5 minutes from WCA live results. FTO 排名 · FTO 世界纪录 · FTO 排行榜",
@@ -60,20 +60,37 @@ select{font:inherit;font-weight:800;background:#1c2547;color:#fff;border:1px sol
 .toggle.on{background:#f59e0b;color:#111}
 body.embed-records .wrap,body.embed-records .records-btn,body.embed-records .records-head{display:none}
 body.embed-records .records-panel{position:static;width:auto;max-height:none;border:0;border-radius:0;box-shadow:none}
+.rank-modal{position:fixed;inset:0;z-index:80;background:rgba(3,6,18,.78);display:flex;align-items:center;justify-content:center;padding:12px}
+.rank-modal[hidden]{display:none}
+.rank-box{width:min(1100px,100%);height:min(92vh,100%);background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.rank-head{display:flex;gap:8px;align-items:center;padding:10px 12px;background:#121a33;color:#fff;flex-wrap:wrap}
+.rank-head b{font-size:17px;margin-right:auto}
+.rank-head button{padding:8px 14px}
+.rank-head .on{background:#f59e0b;color:#111}
+.rank-box iframe{flex:1;width:100%;border:0;background:#fff}
 </style></head><body><button class="records-btn" id="recordsBtn" aria-haspopup="dialog" aria-expanded="false">🏆 WR·CR·NR</button>
 <div class="records-panel" id="recordsPanel" role="dialog" aria-label="World, continental and national records" hidden>
  <div class="records-head"><b>Records pace</b><button class="ghost" id="recordsClose" aria-label="Close">✕</button></div>
  <div id="recordsBody"><div class="empty">Loading…</div></div>
 </div>
+<div class="rank-modal" id="rankModal" role="dialog" aria-modal="true" aria-label="WCA FTO ranking" hidden>
+ <div class="rank-box">
+  <div class="rank-head"><b>🌐 WCA FTO Ranking</b>
+   <button class="ghost on" id="rankAvg">Average</button>
+   <button class="ghost" id="rankSingle">Single</button>
+   <button class="ghost" id="rankClose" aria-label="Close">✕</button></div>
+  <iframe id="rankFrame" title="WCA FTO ranking — live" loading="lazy"></iframe>
+ </div>
+</div>
 <div class="wrap">
 <span class="live"><span class="dot"></span>LIVE</span>
-<h1>FTO rankings<br>live results</h1>
+<h1>WCA FTO rankings<br>live results</h1>
 <p class="sub">Fastest single &amp; average · WR / CR / NR pace · Top 100 by country · checked every 5 minutes.</p>
 <div class="grid">
  <div class="card"><div class="label">🌍 FASTEST SINGLE</div><div class="big" id="fs">—</div><div class="who" id="fsw"></div></div>
  <div class="card"><div class="label">🌍 FASTEST AVERAGE</div><div class="big" id="fa">—</div><div class="who" id="faw"></div></div>
 </div>
-<div class="row"><button class="ghost" id="refresh">↻ Refresh</button><small id="status">Snapshot · checking…</small></div>
+<div class="row"><button class="ghost" id="rankOpen">🌐 WCA FTO Ranking</button><button class="ghost" id="refresh">↻ Refresh</button><small id="status">Snapshot · checking…</small></div>
 <h2>🏆 Top singles</h2><div id="singles"></div>
 <h2>🏆 Top averages</h2><div id="averages"></div>
 <h2>🚩 National records</h2><div id="nrs"></div>
@@ -84,7 +101,7 @@ body.embed-records .records-panel{position:static;width:auto;max-height:none;bor
 <div id="top100" style="margin-top:12px"></div>
 <nav aria-label="FTO rankings in other languages" style="margin-top:28px;color:#7f8cbd;font-size:13px;line-height:1.9">
 <a href="/fto/live/" style="color:#aab4d6">FTO rankings</a> · <a href="/fto/live/?lang=zh-cn" style="color:#aab4d6">FTO排名</a> · <a href="/fto/live/?lang=zh-tw" style="color:#aab4d6">FTO排名榜</a> · <a href="/fto/live/?lang=ja" style="color:#aab4d6">FTOランキング</a> · <a href="/fto/live/?lang=ko" style="color:#aab4d6">FTO 순위</a> · <a href="/fto/live/?lang=de" style="color:#aab4d6">FTO Rangliste</a> · <a href="/fto/live/?lang=fr" style="color:#aab4d6">Classement FTO</a> · <a href="/fto/live/?lang=it" style="color:#aab4d6">Classifica FTO</a>
-<p style="margin:6px 0 0">Live FTO (face-turning octahedron) rankings: world record, continental and national record pace, fastest single and average, Top 100 by country. FTO 实时排名：世界纪录、各国纪录与前100名。FTO 世界紀錄與各國前100名。FTOの世界記録と国別トップ100。FTO 세계 기록과 국가별 Top 100.</p>
+<p style="margin:6px 0 0">Live WCA FTO (face-turning octahedron) rankings: world record, continental and national record pace, fastest single and average, Top 100 by country. FTO 实时排名：世界纪录、各国纪录与前100名。FTO 世界紀錄與各國前100名。FTOの世界記録と国別トップ100。FTO 세계 기록과 국가별 Top 100.</p>
 </nav>
 <!-- /fto-live-seo-footer -->
 <p><small id="sourceNote">Source: WCA live results.</small></p>
@@ -510,7 +527,7 @@ check();
 <script>
 /* fto-live-seo-lang: title follows the site global language */
 (function(){try{
-var L={en:["FTO Rankings — Live World Records, Top 100 by Country | CubingPro","Live FTO rankings: fastest single and average, WR/CR/NR pace, Top 100 by country."],
+var L={en:["WCA FTO Rankings — Live World Records, Top 100 by Country | CubingPro","Live FTO rankings: fastest single and average, WR/CR/NR pace, Top 100 by country."],
 "zh-cn":["FTO排名 — 实时世界纪录与各国前100 | CubingPro","FTO实时排名：最快单次与平均、世界纪录/洲纪录/国家纪录、各国前100名，每5分钟更新。"],
 "zh-tw":["FTO排名榜 — 即時世界紀錄與各國前100 | CubingPro","FTO即時排名：最快單次與平均、世界紀錄/洲紀錄/國家紀錄、各國前100名，每5分鐘更新。"],
 ja:["FTOランキング — 世界記録と国別トップ100 | CubingPro","FTOライブランキング：最速シングルと平均、世界記録・大陸記録・国内記録、国別トップ100。"],
@@ -525,6 +542,25 @@ var t=L[lang]; if(!t) return;
 document.title=t[0]; document.documentElement.lang=lang==="zh-cn"?"zh-CN":lang==="zh-tw"?"zh-TW":lang;
 var m=document.querySelector('meta[name="description"]'); if(m) m.setAttribute("content",t[1]);
 }catch(e){}})();
+</script>
+<script>
+/* WCA FTO ranking big iframe modal (cubingnow live rankings; lazy,
+   only loads when opened, so no extra traffic on page view). */
+(function(){
+var modal=document.getElementById('rankModal'),frame=document.getElementById('rankFrame');
+var avg=document.getElementById('rankAvg'),single=document.getElementById('rankSingle');
+if(!modal||!frame) return;
+function src(kind){return 'https://cubingnow.com/rankings/live/?event_id=fto&kind='+kind;}
+function set(kind){frame.src=src(kind);avg.classList.toggle('on',kind==='average');single.classList.toggle('on',kind==='single');}
+function open(){modal.hidden=false;document.body.style.overflow='hidden';if(!frame.src)set('average');}
+function close(){modal.hidden=true;document.body.style.overflow='';}
+document.getElementById('rankOpen').addEventListener('click',open);
+document.getElementById('rankClose').addEventListener('click',close);
+avg.addEventListener('click',function(){set('average')});
+single.addEventListener('click',function(){set('single')});
+modal.addEventListener('click',function(e){if(e.target===modal)close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)close()});
+})();
 </script>
 <script src="/static/js/global-lang.js" defer></script>
 <script src="/static/js/tutorials-nav.js" defer></script>
