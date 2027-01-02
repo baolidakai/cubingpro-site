@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-cp-own-i18n="1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -352,7 +352,7 @@ document.querySelectorAll('.player').forEach(function(pl){
       idx++;
       if(idx>=moves.length){idx=moves.length;stop();}
       show();
-    },800);
+    },1300);
     show();
   }
   playBtn.addEventListener('click',play);
@@ -530,5 +530,6 @@ document.getElementById('lang').addEventListener('change',function(){
       try { gtag('set', 'user_properties', { timer_user: 'true' }); } catch (e) {}
     };
   })();
-</script></body>
+</script><script src="/static/js/global-lang.js?v=20270102a" defer></script>
+</body>
 </html>
