@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-cp-own-i18n="1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -317,7 +317,7 @@ document.querySelectorAll('.mini').forEach(function(card){
       h.setAttribute('y2',(y-33*Math.cos(a)).toFixed(1));}
   }
   function play(){if(anim)cancelAnimationFrame(anim);
-    var t0=null,dur=Math.max(900,Math.abs(d.k)*420);
+    var t0=null,dur=Math.max(1600,Math.abs(d.k)*750);
     btn.textContent='⏸';
     function frame(ts){if(!t0)t0=ts;var t=Math.min(1,(ts-t0)/dur);
       draw(t*t*(3-2*t));
@@ -393,5 +393,6 @@ show(init);
       try { gtag('set', 'user_properties', { timer_user: 'true' }); } catch (e) {}
     };
   })();
-</script></body>
+</script><script src="/static/js/global-lang.js?v=20270102a" defer></script>
+</body>
 </html>
