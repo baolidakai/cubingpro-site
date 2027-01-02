@@ -1,7 +1,36 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FTO Fastest Live Results · CubingPro</title>
-<meta name="description" content="Fastest live FTO single and average, world and national record pace.">
+<title>FTO Rankings — Live World Records, Top 100 by Country | CubingPro</title>
+<meta name="description" content="Live FTO rankings: fastest single and average, world record (WR), continental (CR) and national record (NR) pace, and Top 100 by country. Updated every 5 minutes from WCA live results. FTO 排名 · FTO 世界纪录 · FTO 排行榜">
+<meta name="keywords" content="FTO rankings,FTO ranking,FTO world record,FTO WR,FTO live results,FTO fastest,FTO top 100,FTO national record,face-turning octahedron rankings,WCA FTO,FTO排名,FTO排行榜,FTO世界纪录,FTO纪录,FTO成绩,FTO最快,面转八面体排名,FTO排名榜,FTO世界紀錄,FTOランキング,FTO世界記録,FTO Rangliste,FTO Weltrekord,classement FTO,record du monde FTO,classifica FTO,record mondiale FTO,FTO 순위,FTO 세계 기록">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://cubingpro.com/fto/live/">
+<link rel="alternate" hreflang="en" href="https://cubingpro.com/fto/live/">
+<link rel="alternate" hreflang="zh-CN" href="https://cubingpro.com/fto/live/?lang=zh-cn">
+<link rel="alternate" hreflang="zh-TW" href="https://cubingpro.com/fto/live/?lang=zh-tw">
+<link rel="alternate" hreflang="ja" href="https://cubingpro.com/fto/live/?lang=ja">
+<link rel="alternate" hreflang="ko" href="https://cubingpro.com/fto/live/?lang=ko">
+<link rel="alternate" hreflang="de" href="https://cubingpro.com/fto/live/?lang=de">
+<link rel="alternate" hreflang="fr" href="https://cubingpro.com/fto/live/?lang=fr">
+<link rel="alternate" hreflang="it" href="https://cubingpro.com/fto/live/?lang=it">
+<link rel="alternate" hreflang="x-default" href="https://cubingpro.com/fto/live/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CubingPro">
+<meta property="og:title" content="FTO Rankings — Live World Records, Top 100 by Country | CubingPro">
+<meta property="og:description" content="Live FTO rankings: fastest single and average, world record (WR), continental (CR) and national record (NR) pace, and Top 100 by country. Updated every 5 minutes from WCA live results. FTO 排名 · FTO 世界纪录 · FTO 排行榜">
+<meta property="og:url" content="https://cubingpro.com/fto/live/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="FTO Rankings — Live World Records, Top 100 by Country | CubingPro">
+<meta name="twitter:description" content="Live FTO rankings: fastest single and average, world record (WR), continental (CR) and national record (NR) pace, and Top 100 by country. Updated every 5 minutes from WCA live results. FTO 排名 · FTO 世界纪录 · FTO 排行榜">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"FTO Rankings — Live World Records and Top 100 by Country",
+"alternateName":["FTO排名","FTO排行榜","FTO世界纪录","FTO世界紀錄","FTOランキング","FTO 순위","FTO Rangliste","Classement FTO","Classifica FTO"],
+"url":"https://cubingpro.com/fto/live/","inLanguage":["en","zh-CN","zh-TW","ja","ko","de","fr","it"],
+"description":"Live FTO rankings: fastest single and average, world record (WR), continental (CR) and national record (NR) pace, and Top 100 by country. Updated every 5 minutes from WCA live results. FTO 排名 · FTO 世界纪录 · FTO 排行榜",
+"about":{"@type":"Thing","name":"Face-Turning Octahedron (FTO) speedcubing rankings"},
+"isPartOf":{"@type":"WebSite","name":"CubingPro","url":"https://cubingpro.com/"}}
+</script>
+<!-- fto-live-seo -->
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,system-ui,sans-serif;background:#0b1020;color:#fff}
 .wrap{max-width:960px;margin:0 auto;padding:20px 16px 48px}
@@ -38,8 +67,8 @@ body.embed-records .records-panel{position:static;width:auto;max-height:none;bor
 </div>
 <div class="wrap">
 <span class="live"><span class="dot"></span>LIVE</span>
-<h1>Fastest FTO<br>live results</h1>
-<p class="sub">Top results only · checked every 5 minutes.</p>
+<h1>FTO rankings<br>live results</h1>
+<p class="sub">Fastest single &amp; average · WR / CR / NR pace · Top 100 by country · checked every 5 minutes.</p>
 <div class="grid">
  <div class="card"><div class="label">🌍 FASTEST SINGLE</div><div class="big" id="fs">—</div><div class="who" id="fsw"></div></div>
  <div class="card"><div class="label">🌍 FASTEST AVERAGE</div><div class="big" id="fa">—</div><div class="who" id="faw"></div></div>
@@ -53,6 +82,11 @@ body.embed-records .records-panel{position:static;width:auto;max-height:none;bor
 <button class="ghost toggle on" id="kindSingle">Single</button>
 <button class="ghost toggle" id="kindAverage">Average</button></div>
 <div id="top100" style="margin-top:12px"></div>
+<nav aria-label="FTO rankings in other languages" style="margin-top:28px;color:#7f8cbd;font-size:13px;line-height:1.9">
+<a href="/fto/live/" style="color:#aab4d6">FTO rankings</a> · <a href="/fto/live/?lang=zh-cn" style="color:#aab4d6">FTO排名</a> · <a href="/fto/live/?lang=zh-tw" style="color:#aab4d6">FTO排名榜</a> · <a href="/fto/live/?lang=ja" style="color:#aab4d6">FTOランキング</a> · <a href="/fto/live/?lang=ko" style="color:#aab4d6">FTO 순위</a> · <a href="/fto/live/?lang=de" style="color:#aab4d6">FTO Rangliste</a> · <a href="/fto/live/?lang=fr" style="color:#aab4d6">Classement FTO</a> · <a href="/fto/live/?lang=it" style="color:#aab4d6">Classifica FTO</a>
+<p style="margin:6px 0 0">Live FTO (face-turning octahedron) rankings: world record, continental and national record pace, fastest single and average, Top 100 by country. FTO 实时排名：世界纪录、各国纪录与前100名。FTO 世界紀錄與各國前100名。FTOの世界記録と国別トップ100。FTO 세계 기록과 국가별 Top 100.</p>
+</nav>
+<!-- /fto-live-seo-footer -->
 <p><small id="sourceNote">Source: WCA live results.</small></p>
 </div>
 <script>
@@ -472,6 +506,25 @@ check();
       try { gtag('set', 'user_properties', { timer_user: 'true' }); } catch (e) {}
     };
   })();
+</script>
+<script>
+/* fto-live-seo-lang: title follows the site global language */
+(function(){try{
+var L={en:["FTO Rankings — Live World Records, Top 100 by Country | CubingPro","Live FTO rankings: fastest single and average, WR/CR/NR pace, Top 100 by country."],
+"zh-cn":["FTO排名 — 实时世界纪录与各国前100 | CubingPro","FTO实时排名：最快单次与平均、世界纪录/洲纪录/国家纪录、各国前100名，每5分钟更新。"],
+"zh-tw":["FTO排名榜 — 即時世界紀錄與各國前100 | CubingPro","FTO即時排名：最快單次與平均、世界紀錄/洲紀錄/國家紀錄、各國前100名，每5分鐘更新。"],
+ja:["FTOランキング — 世界記録と国別トップ100 | CubingPro","FTOライブランキング：最速シングルと平均、世界記録・大陸記録・国内記録、国別トップ100。"],
+ko:["FTO 순위 — 세계 기록과 국가별 Top 100 | CubingPro","FTO 실시간 순위: 최고 싱글과 평균, 세계/대륙/국가 기록, 국가별 Top 100."],
+de:["FTO Rangliste — Weltrekorde und Top 100 pro Land | CubingPro","Live-FTO-Rangliste: schnellste Single und Average, WR/CR/NR, Top 100 pro Land."],
+fr:["Classement FTO — Records du monde et Top 100 par pays | CubingPro","Classement FTO en direct : meilleur single et average, records WR/CR/NR, Top 100 par pays."],
+it:["Classifica FTO — Record mondiali e Top 100 per paese | CubingPro","Classifica FTO live: miglior single e average, record WR/CR/NR, Top 100 per paese."]};
+var q=new URLSearchParams(location.search).get("lang");
+var lang=(q||localStorage.getItem("cubingpro-lang")||"en").toLowerCase();
+if(q){try{localStorage.setItem("cubingpro-lang",lang)}catch(e){}}
+var t=L[lang]; if(!t) return;
+document.title=t[0]; document.documentElement.lang=lang==="zh-cn"?"zh-CN":lang==="zh-tw"?"zh-TW":lang;
+var m=document.querySelector('meta[name="description"]'); if(m) m.setAttribute("content",t[1]);
+}catch(e){}})();
 </script>
 <script src="/static/js/global-lang.js" defer></script>
 <script src="/static/js/tutorials-nav.js" defer></script>

@@ -51,6 +51,7 @@ const EVENTS=[
 ["fto","FTO","面转八面体","Bencisco · 1L3T","Bencisco · 1L3T",[
  ["Learn","教程",[["Bencisco Tutorial","","/fto/tutorial/"],["Notation","","/fto/notation"],["Hardware","","/fto/hardware"]]],
  ["Algorithms","公式",[["FTO Algorithms","PF / TCP / 1L3T","/fto/algorithms"]]],
+ ["Rankings","排名",[["FTO Live Rankings","WR · NR · Top 100","/fto/live/"]]],
  ["Trainer","训练器",[["TCP Trainer","","/trainers/#tcp"],["1L3T Trainer","","/trainers/#l3t"],["1L3T X Trainer","","/fto/1l3t-x-trainer/"]]]]],
 ["trainer","Trainers","训练器","CSP · TCP · 1L3T","CSP · TCP · 1L3T",[
  ["All","全部",[["All Trainers","","/trainers/"],["SQ-1 CSP Trainer","","/trainers/csp-trainer/"],["FTO TCP Trainer","","/trainers/#tcp"],["FTO 1L3T Trainer","","/trainers/#l3t"]]]]],
@@ -218,7 +219,7 @@ function placeButton(){
   btn.innerHTML="📖 <span></span>";
   btn.querySelector("span").textContent=UI[lang()].tutorials;
   btn.addEventListener("click",open);
-  var header=document.querySelector("header.site-header")||document.getElementById("cp-top-banner");
+  var header=document.querySelector("header.site-header, #cp-top-banner, header.topbar, .topbar, body > header, body > nav");
   if(header){ header.insertBefore(btn,header.firstChild); }
   else{
     var banner=document.createElement("div"); banner.id="cp-top-banner";
