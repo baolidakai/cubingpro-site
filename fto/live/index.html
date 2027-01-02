@@ -1,126 +1,115 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FTO Fastest Live Results · CubingPro</title>
-<meta name="description" content="Fastest live FTO single and average, world and national record pace, computed in real time in your browser from WCA live results.">
+<meta name="description" content="Fastest live FTO single and average, world and national record pace.">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,system-ui,sans-serif;background:#0b1020;color:#fff}
 .wrap{max-width:960px;margin:0 auto;padding:20px 16px 48px}
 .live{display:inline-flex;gap:8px;align-items:center;background:#e11d48;padding:6px 12px;border-radius:999px;font-weight:800;font-size:13px;letter-spacing:.08em}
 .dot{width:9px;height:9px;border-radius:50%;background:#fff;animation:p 1.2s infinite}@keyframes p{50%{opacity:.25}}
 h1{font-size:clamp(34px,7vw,64px);line-height:.95;margin:16px 0 8px}
-.sub{color:#aab4d6;font-size:17px;line-height:1.5}.sub a{color:#7dd3fc}
+.sub{color:#aab4d6;font-size:16px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
 @media(max-width:640px){.grid{grid-template-columns:1fr}}
 .card{background:linear-gradient(160deg,#1c2547,#121a33);border:1px solid #2b3766;border-radius:20px;padding:20px}
 .label{color:#93a4d8;font-weight:800;letter-spacing:.12em;font-size:12px}
 .big{font-size:clamp(52px,10vw,84px);font-weight:900;margin:8px 0 2px;font-variant-numeric:tabular-nums}
 .who{color:#cbd5ff;min-height:24px}
-button,select{font:inherit;font-weight:800;border-radius:999px;padding:12px 18px;cursor:pointer}
-button{border:0}.ghost{background:#1c2547;color:#fff;border:1px solid #2b3766}
-select{background:#1c2547;color:#fff;border:1px solid #2b3766}
+button{font:inherit;font-weight:800;border-radius:999px;padding:12px 18px;cursor:pointer;border:0}
+.ghost{background:#1c2547;color:#fff;border:1px solid #2b3766}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 h2{margin:30px 0 10px}table{width:100%;border-collapse:collapse;background:#121a33;border-radius:16px;overflow:hidden}
 th,td{padding:12px;text-align:left;border-bottom:1px solid #24305c}th{color:#93a4d8;font-size:12px;letter-spacing:.1em}
-.empty{color:#93a4d8;padding:18px;background:#121a33;border-radius:16px;line-height:1.6}
+.empty{color:#93a4d8;padding:18px;background:#121a33;border-radius:16px}
 .badge{background:#f59e0b;color:#111;border-radius:6px;padding:2px 7px;font-size:12px;font-weight:900}
-.records-btn{position:fixed;right:12px;top:42%;z-index:60;background:#f59e0b;color:#111;border:0;border-radius:999px;padding:10px 12px;font-weight:900;box-shadow:0 8px 24px rgba(0,0,0,.45);writing-mode:vertical-rl;letter-spacing:.08em}
+.records-btn{position:fixed;right:12px;top:42%;z-index:60;background:#f59e0b;color:#111;border-radius:999px;padding:10px 12px;font-weight:900;box-shadow:0 8px 24px rgba(0,0,0,.45);writing-mode:vertical-rl;letter-spacing:.08em}
 .records-panel{position:fixed;right:12px;top:12px;z-index:61;width:min(380px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;background:#121a33;border:1px solid #2b3766;border-radius:18px;padding:16px;box-shadow:0 18px 50px rgba(0,0,0,.55)}
 .records-panel[hidden]{display:none}.records-panel h2{margin:14px 0 6px;font-size:16px}.records-panel table{font-size:13px}.records-panel th,.records-panel td{padding:7px}
 .records-head{display:flex;justify-content:space-between;align-items:center}.records-head b{font-size:18px}
-small{color:#7f8cbd}svg{width:100%;height:auto;background:#121a33;border-radius:16px}
-/* embed=records: only current WR/CR/NR, for the timer drawer */
+small{color:#7f8cbd}
 body.embed-records .wrap,body.embed-records .records-btn,body.embed-records .records-head{display:none}
 body.embed-records .records-panel{position:static;width:auto;max-height:none;border:0;border-radius:0;box-shadow:none}
 </style></head><body><button class="records-btn" id="recordsBtn" aria-haspopup="dialog" aria-expanded="false">🏆 WR·CR·NR</button>
 <div class="records-panel" id="recordsPanel" role="dialog" aria-label="World, continental and national records" hidden>
  <div class="records-head"><b>Records pace</b><button class="ghost" id="recordsClose" aria-label="Close">✕</button></div>
- <div id="recordsBody"><div class="empty">Crawling…</div></div>
- <p><small>Computed live from the same WCIF crawl. CR uses WCA continent for each competitor's country.</small></p>
+ <div id="recordsBody"><div class="empty">Loading…</div></div>
 </div>
 <div class="wrap">
-<span class="live"><span class="dot"></span>LIVE · PURE AJAX</span>
+<span class="live"><span class="dot"></span>LIVE</span>
 <h1>Fastest FTO<br>live results</h1>
-<p class="sub">FTO becomes an official WCA event on <b>Jan 2, 2027</b> — 67 competitions in 32 countries on day one.
-This page is <b>pure AJAX</b>: your browser crawls <b>WCA live results (WCIF)</b> directly and
-recomputes everything on the spot — no server history to push; a snapshot is baked in only so first paint is never blank. It checks every minute, gently (tabs share one crawl, and it backs off if WCA rate-limits); WCA's own cache can lag up to 5 minutes. Results entered in WCA Live appear here after they sync to WCIF.</p>
-<p class="sub" id="countdown"></p>
-
+<p class="sub">Top results only · checked every 5 minutes.</p>
 <div class="grid">
- <div class="card"><div class="label">🌍 FASTEST SINGLE · WR PACE</div><div class="big" id="fs">—</div><div class="who" id="fsw">Crawling…</div></div>
- <div class="card"><div class="label">🌍 FASTEST AVERAGE · WR PACE</div><div class="big" id="fa">—</div><div class="who" id="faw">Crawling…</div></div>
+ <div class="card"><div class="label">🌍 FASTEST SINGLE</div><div class="big" id="fs">—</div><div class="who" id="fsw"></div></div>
+ <div class="card"><div class="label">🌍 FASTEST AVERAGE</div><div class="big" id="fa">—</div><div class="who" id="faw"></div></div>
 </div>
-
-<div class="row">
- <button class="ghost" id="refresh">↻ Crawl now</button>
- <small id="status">Starting crawl…</small>
-</div>
-
-<h2>📈 Record curve</h2>
-<div class="row"><select id="country" aria-label="Country"></select>
-<select id="kind" aria-label="Single or average"><option value="single">Single</option><option value="average">Average</option></select></div>
-<div id="curve" style="margin-top:12px"></div>
-<div id="active" style="margin-top:12px"></div>
-<p><small>WCIF carries no result timestamps, so the curve is honest about what it is: it starts from the
-records live when you opened this page and steps down each time a faster result first appears in this tab.
-Keep the tab open and you watch the record fall in real time. The tables below are always the full
-current picture, recomputed from scratch on every crawl.</small></p>
-
-<h2>🏆 Fastest singles</h2><div id="singles"></div>
-<h2>🏆 Fastest averages</h2><div id="averages"></div>
-<h2>🚩 National records pace</h2><div id="nrs"></div>
-
-<h2>📍 Day one · Jan 2</h2>
-<div class="empty">67 FTO competitions · 32 countries · 18 in the US.<br>
-Davis: <b>Don't DNFTO Davis 2027</b> — FTO R1 10:30, R2 14:50, Final 16:30 (America/Los_Angeles).<br>
-New Zealand / Australia / Asia start hours earlier, so the first WR pace is set before Davis starts — then it keeps falling all day.</div>
-<p><small id="updated"></small></p>
+<div class="row"><button class="ghost" id="refresh">↻ Refresh</button><small id="status">Snapshot · checking…</small></div>
+<h2>🏆 Top singles</h2><div id="singles"></div>
+<h2>🏆 Top averages</h2><div id="averages"></div>
+<h2>🚩 National records</h2><div id="nrs"></div>
+<p><small>Source: WCA live results (WCIF). Only competitions in their FTO window are checked, at most 10 per check.</small></p>
 </div>
 <script>
-/* Pure AJAX realtime: every number on this page is computed in this tab,
-   from WCIF responses fetched just now. No seed data, no localStorage,
-   no server-side history. The only state kept is in memory: the record
-   progression first seen since this page was opened. */
-var API='https://www.worldcubeassociation.org/api/v0', DATE='2027-01-02', POLL_MS=60000, POOL=4;
+/* Top results only, no history. Anti-spam by design (a real HTTP 429
+   happened with the old all-competitions crawl):
+   - check every 5 min (WCA caches WCIF that long anyway)
+   - only competitions inside an FTO schedule window (-15m..+60m)
+   - at most 10 fetches per check, round-robin, concurrency 2
+   - tabs/iframes share one cache; Refresh inside 5 min fetches nothing
+   - first 429 stops the check and backs off exponentially
+   Schedule windows (epoch minutes) are baked in, so no competition-list
+   requests either. Finished competitions keep their top candidates in
+   the shared cache; a baked snapshot covers first paint. */
+var API='https://www.worldcubeassociation.org/api/v0';
+var POLL_MS=300000, MAX_FETCH=10, POOL=2;
+var COMPS=[["AirdrieFTODayOne2027",[29981415,29981535],[29981735,29981850],[29981875,29981925]],["BienvenidoFTOenAtalaya2027",[29981665,29981715],[29981880,29981930],[29982010,29982030]],["CheltenhamFTODayOne2027",[29981340,29981415],[29981565,29981640],[29981785,29981860]],["ChennaiFTOMayhem2027",[29981670,29981730],[29981730,29981760],[29981760,29981775]],["DCHydSideEventsOpenJan2027",[29981070,29981145],[29981385,29981445],[29981475,29981520]],["DFWTO2027",[29982050,29982105],[29982105,29982160],[29982160,29982180]],["DontDNFTODavis2027",[29981910,29981960],[29982160,29982205],[29982250,29982270]],["EarlySunsetsMonroeville2027",[29981685,29981735],[29981920,29981970],[29982160,29982210]],["EdmontonWinter2027",[29981765,29981855],[29982165,29982210]],["EightTurnsKreuzlingen2027",[29981280,29981330],[29981390,29981440],[29981780,29981830]],["EretumIWelcomeFTO2027",[29981345,29981410],[29981690,29981735],[29981835,29981865]],["FTODebutinRichmond2027",[29981910,29981970],[29982285,29982310]],["FTOIceBreakerMinnesota2027",[29981770,29981840],[29982050,29982110],[29982225,29982260]],["FTOKorea2027",[29981085,29981145],[29981150,29981210],[29981220,29981270]],["FTOMexicoCDMX2027",[29982000,29982090],[29982090,29982130],[29982000,29982090],[29982090,29982130]],["FTOMexicoTijuana2027",[29982000,29982045],[29982225,29982270]],["FTOOpenBogota2027",[29981645,29981695],[29981975,29982025],[29982145,29982185]],["FTOPremiereKapiti2027",[29980025,29980065]],["FTOTourKatowice2027",[29981350,29981420],[29981680,29981730],[29981780,29981820]],["FTOaandenRijnA2027",[29981505,29981570],[29981750,29981820]],["FTOenMontevideo2027",[29980980,29981030],[29981100,29981150]],["FTOinAlmaty2027",[29981200,29981260],[29981380,29981440],[29981470,29981510]],["FTOintheMadisonNewYear2027",[29981745,29981815],[29981950,29982015],[29982205,29982240],[29981745,29981815],[29981950,29982015],[29982205,29982240]],["FTOntario2027",[29981700,29981790],[29981790,29981880],[29981940,29982015],[29982015,29982075],[29981700,29981790],[29981790,29981880],[29981940,29982015],[29982015,29982075]],["FTOpenCranbourne2027",[29980950,29981010],[29981010,29981070],[29981085,29981115]],["FTOpenSydney2027",[29980650,29980740],[29980740,29980825],[29981210,29981240]],["FTOpenUtah2027",[29981730,29981805],[29981985,29982060],[29982270,29982295]],["FTOregon2027",[29981920,29981980],[29982200,29982260],[29982340,29982360],[29981920,29981980],[29982200,29982260],[29982340,29982360]],["FTOslo2027",[29981340,29981400],[29981580,29981630],[29981715,29981760]],["FaceTurningAuckland2027",[29980515,29980560],[29980945,29980985]],["FaceTurningOtautahi2027",[29980545,29980605],[29980825,29980875],[29981040,29981070]],["FederalWayFTO2027",[29981925,29981985],[29982200,29982260],[29982295,29982315]],["FirstTimeOutinLA2027",[29981755,29981815],[29981875,29981915],[29982160,29982190]],["FirstTryOtun2027",[29981835,29981895],[29982135,29982195]],["FirstTurnsSveio2027",[29981560,29981610],[29981805,29981845]],["FixtheOrientationIsrael2027",[29981250,29981340],[29981790,29981850],[29981870,29981900]],["ForcaTotalaoOctaedroSBC2027",[29981590,29981670],[29981890,29981970],[29982010,29982060]],["GuildfordFTODayOne2027",[29981390,29981470],[29981630,29981710],[29981755,29981795]],["HappyCubeYearPucallpa2027",[29981625,29981650]],["HoradoFTOBrasilia2027",[29981835,29981925],[29981925,29982015]],["HoustonWeHaveaNewEvent2027",[29981775,29981830],[29982050,29982105],[29982215,29982240],[29981775,29981830],[29982050,29982105]],["ImaginationStationA2027",[29981910,29981960],[29982000,29982045]],["IvarsOpen2027",[29981340,29981400],[29981775,29981820]],["JoyeuxFTOLesignySamedi2027",[29981430,29981490],[29981710,29981770],[29981830,29981850]],["KansaiNewYearFTO2027",[29980320,29980370],[29980270,29980320]],["KublordagJonkopingXIV2027",[29981445,29981500],[29981775,29981795]],["LohjaRockBottom2027",[29981355,29981380],[29981605,29981630]],["NewYearFTOinMaine2027",[29981745,29981805],[29982085,29982115],[29981955,29982015]],["NewYearNewCubeNewbridge2027",[29981385,29981445],[29981660,29981720],[29981850,29981870]],["NewYearNewEventGA2027",[29981640,29981715],[29982000,29982050],[29982135,29982160],[29981640,29981715],[29982000,29982050],[29982135,29982160]],["NewtownNewEvent2027",[29980530,29980585],[29981045,29981100]],["NoRushinProspect2027",[29981760,29981820],[29982030,29982060]],["NoidaEightFaces2027",[29981010,29981115],[29981325,29981370],[29981520,29981550]],["NorthIdahoFTOLaunch2027",[29981805,29981865],[29982100,29982145],[29982300,29982330]],["OdivelasFTORumble2027",[29981355,29981440],[29981715,29981800],[29981865,29981910]],["PlatonicPuzzlingColorado2027",[29981880,29981940],[29982075,29982115],[29982230,29982250]],["PretoriaClocktahedron2027",[29981360,29981430],[29981630,29981690]],["RaleighOctahedrathon2027",[29981625,29981715],[29982065,29982110],[29982150,29982170]],["STEMKLCubeNewYear2027",[29981040,29981115],[29981460,29981480]],["ShaastraCubeOpen2027",[29981085,29981175],[29981280,29981340],[29981475,29981505]],["SikatngTaonBlitzII2027",[29980900,29980940],[29981510,29981545]],["TemeculaValleyNewYear2027",[29981920,29981990],[29982185,29982255],[29982330,29982360],[29981920,29981990],[29982185,29982255],[29982330,29982360]],["ThailandFTONewYear2027",[29981055,29981100],[29981100,29981145],[29981460,29981480]],["TokyoFTO2027",[29980900,29980980],[29981070,29981100]],["UppsalaFTOpen2027",[29981335,29981395],[29981620,29981675],[29981860,29981880]],["UrteBerriFTOn2027",[29981325,29981385],[29981550,29981610],[29981795,29981825]],["WelcomeFTOLP2027",[29981610,29981655],[29981910,29981940]]];
 function fmt(v){if(v==null)return'—';var m=Math.floor(v/60),s=(v%60).toFixed(2);return m?m+':'+(s<10?'0':'')+s:s}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-/* Gentle fetching, after a real HTTP 429 from WCA (2027-01-01): the old
-   version burst 67 WCIF requests at concurrency 12 with cache:'no-cache'
-   every 60s, and the timer drawer + this page each crawled separately,
-   doubling it. Now: concurrency 4 with a small stagger, the browser HTTP
-   cache is honoured (WCA sends max-age=300, so repeat polls inside that
-   window cost no network), all tabs/iframes on this origin share one
-   crawl via localStorage, the first 429 stops the rest of the crawl, and
-   retries back off exponentially. "Crawl now" is the only forced
-   revalidation, and even it respects an active backoff. */
-function getJSON(url,force){return fetch(url,{cache:force?'no-cache':'default'}).then(function(r){
+function getJSON(url){return fetch(url).then(function(r){
   if(!r.ok){var e=new Error('HTTP '+r.status);e.status=r.status;throw e}return r.json()})}
-var TAB_ID='t'+Math.random().toString(36).slice(2)+Date.now();
-var RAW_KEY='cp-fto-live-raw-v1', LOCK_KEY='cp-fto-live-lock-v1',
-    COMPS_KEY='cp-fto-live-comps-v1', COUNTRIES_KEY='cp-fto-live-countries-v1';
+var CACHE_KEY='cp-fto-top-v2', COUNTRIES_KEY='cp-fto-live-countries-v1';
 function storeGet(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}}
 function storeSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-function storeDel(k){try{localStorage.removeItem(k)}catch(e){}}
 function sleep(ms){return new Promise(function(res){setTimeout(res,ms)})}
 
+/* Keep only top candidates from a competition: top 5 singles, top 5
+   averages, and each country's best single/average (for NR/CR). */
 function extract(wcif){
  var persons={};(wcif.persons||[]).forEach(function(p){persons[p.registrantId]=p});
- var out=[];
+ var per={};
  (wcif.events||[]).filter(function(e){return e.id==='fto'}).forEach(function(ev){
   (ev.rounds||[]).forEach(function(rnd){
    (rnd.results||[]).forEach(function(r){
     var p=persons[r.personId]; if(!p)return;
     var best=r.best||0,avg=r.average||0;
     if(best<=0&&avg<=0)return;
-    out.push({name:p.name,country:p.countryIso2,competition:wcif.name,round:rnd.id,
-      single:best>0?best/100:null,average:avg>0?avg/100:null});
+    var c=per[p.name]||(per[p.name]={name:p.name,country:p.countryIso2,
+      competition:wcif.name,single:null,average:null});
+    if(best>0)c.single=c.single==null?best/100:Math.min(c.single,best/100);
+    if(avg>0)c.average=c.average==null?avg/100:Math.min(c.average,avg/100);
    });
   });
  });
- return out;
+ var rows=Object.keys(per).map(function(k){return per[k]}), keep={};
+ function keepTop(kind,n){
+  rows.filter(function(r){return r[kind]!=null})
+      .sort(function(a,b){return a[kind]-b[kind]})
+      .slice(0,n).forEach(function(r){keep[r.name]=r});
+ }
+ keepTop('single',5); keepTop('average',5);
+ var byCountry={};
+ rows.forEach(function(r){
+  var c=byCountry[r.country]||(byCountry[r.country]={});
+  ['single','average'].forEach(function(kind){
+   if(r[kind]!=null&&(!c[kind]||r[kind]<c[kind][kind]))c[kind]=r});
+ });
+ Object.keys(byCountry).forEach(function(k){
+  var c=byCountry[k];
+  if(c.single)keep[c.single.name]=c.single;
+  if(c.average)keep[c.average.name]=c.average;
+ });
+ return Object.keys(keep).map(function(k){return keep[k]});
 }
 
-/* Full recompute from one crawl's raw results: per person+competition best
-   across rounds, fastest lists, per-country NR pace. */
 function compute(raw){
  var per={};
  raw.forEach(function(o){
@@ -130,10 +119,8 @@ function compute(raw){
    if(o[f]!=null)c[f]=c[f]==null?o[f]:Math.min(c[f],o[f])});
  });
  var results=Object.keys(per).map(function(k){return per[k]});
- var singles=results.filter(function(r){return r.single!=null})
-   .sort(function(a,b){return a.single-b.single});
- var averages=results.filter(function(r){return r.average!=null})
-   .sort(function(a,b){return a.average-b.average});
+ var singles=results.filter(function(r){return r.single!=null}).sort(function(a,b){return a.single-b.single});
+ var averages=results.filter(function(r){return r.average!=null}).sort(function(a,b){return a.average-b.average});
  var nr={};
  results.forEach(function(r){
   var c=nr[r.country]||(nr[r.country]={country:r.country,single:null,singleWho:null,average:null,averageWho:null});
@@ -145,230 +132,8 @@ function compute(raw){
  return {results:results,singles:singles,averages:averages,nrs:nrs};
 }
 
-/* In-memory first-seen progression (this tab only). */
-var EVENTS=[], BEST={};
-function observe(state,nowISO){
- function check(scope,kind,row){
-  if(!row||row[kind]==null)return;
-  var k=scope+'|'+kind;
-  if(BEST[k]==null||row[kind]<BEST[k]){BEST[k]=row[kind];
-   EVENTS.push({t:nowISO,scope:scope,kind:kind,value:row[kind],
-     name:row.name,country:row.country,competition:row.competition})}
- }
- check('WR','single',state.singles[0]);
- check('WR','average',state.averages[0]);
- state.nrs.forEach(function(c){
-  check(c.country,'single',c.singleWho);
-  check(c.country,'average',c.averageWho);
- });
-}
-
-var STATE=null;
-function table(rows,kind){
- if(!rows.length)return '<div class="empty">No results yet.</div>';
- var h='<table><tr><th>#</th><th>'+kind+'</th><th>Who</th><th>Country</th><th>Competition</th></tr>';
- rows.slice(0,20).forEach(function(r,i){
-  h+='<tr><td>'+(i+1)+'</td><td><b>'+fmt(r[kind.toLowerCase()])+'</b>'+(i===0?' <span class="badge">WR</span>':'')+
-     '</td><td>'+esc(r.name)+'</td><td>'+esc(r.country)+'</td><td>'+esc(r.competition)+'</td></tr>'});
- return h+'</table>';
-}
-function render(){
- var fs=STATE.singles[0],fa=STATE.averages[0];
- document.getElementById('fs').textContent=fs?fmt(fs.single):'—';
- document.getElementById('fsw').textContent=fs?fs.name+' · '+fs.country+' · '+fs.competition:'No results yet';
- document.getElementById('fa').textContent=fa?fmt(fa.average):'—';
- document.getElementById('faw').textContent=fa?fa.name+' · '+fa.country+' · '+fa.competition:'No results yet';
- document.getElementById('singles').innerHTML=table(STATE.singles,'Single');
- document.getElementById('averages').innerHTML=table(STATE.averages,'Average');
- var h='<table><tr><th>#</th><th>Country</th><th>Single</th><th>Who</th><th>Average</th><th>Who</th></tr>';
- STATE.nrs.forEach(function(c,i){
-  h+='<tr><td>'+(i+1)+'</td><td><b>'+esc(c.country)+'</b></td><td><b>'+fmt(c.single)+'</b></td><td>'+
-     esc(c.singleWho?c.singleWho.name:'')+'</td><td><b>'+fmt(c.average)+'</b></td><td>'+
-     esc(c.averageWho?c.averageWho.name:'')+'</td></tr>'});
- document.getElementById('nrs').innerHTML=STATE.nrs.length?h+'</table>':'<div class="empty">No results yet.</div>';
- var sel=document.getElementById('country'),prev=sel.value;
- sel.innerHTML='<option value="WR">🌍 World'+(fs?' · '+fmt(fs.single):'')+'</option>'+
-  STATE.nrs.map(function(c){return '<option value="'+esc(c.country)+'">'+esc(c.country)+' · '+fmt(c.single)+'</option>'}).join('');
- sel.value=(prev&&(prev==='WR'||STATE.nrs.some(function(c){return c.country===prev})))?prev:'WR';
- renderCurve(); if(typeof renderRecords==='function')renderRecords();
-}
-function renderCurve(){
- if(!STATE)return;
- var c=document.getElementById('country').value||'WR',
-     kind=document.getElementById('kind').value;
- var pts=EVENTS.filter(function(e){return e.scope===c&&e.kind===kind});
- var box=document.getElementById('curve'),act=document.getElementById('active');
- if(!pts.length){box.innerHTML='<div class="empty">No '+kind+' record yet for '+esc(c)+'.</div>';act.innerHTML='';return}
- var W=920,H=300,P=46,t0=Date.parse(pts[0].t),
-     t1=Math.max(Date.now(),Date.parse(pts[pts.length-1].t)+6e5);
- if(t1-t0<12e5)t1=t0+12e5;
- var vs=pts.map(function(p){return p.value}),
-     vmin=Math.min.apply(null,vs),vmax=Math.max.apply(null,vs);
- var pad=(vmax-vmin)*0.15||1;vmin-=pad;vmax+=pad;
- function X(t){return P+(Date.parse(t)-t0)/(t1-t0)*(W-2*P)}
- function Y(v){return P+(v-vmin)/(vmax-vmin)*(H-2*P)}
- var d='M'+X(pts[0].t)+' '+Y(pts[0].value);
- for(var i=1;i<pts.length;i++){d+=' H'+X(pts[i].t)+' V'+Y(pts[i].value)}
- d+=' H'+(W-P);
- var dots=pts.map(function(p){return '<circle cx="'+X(p.t)+'" cy="'+Y(p.value)+'" r="5" fill="#f59e0b"><title>'+
-   esc(p.country)+' '+fmt(p.value)+' · '+esc(p.name)+' · '+esc(p.competition)+' · first seen '+esc(p.t)+'</title></circle>'}).join('');
- box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(c)+' '+kind+' record curve">'+
-  '<path d="'+d+'" fill="none" stroke="#7dd3fc" stroke-width="3"/>'+dots+
-  '<text x="'+P+'" y="26" fill="#93a4d8" font-size="15">'+esc(c)+' '+kind+' record · first seen in this tab · '+pts.length+' point(s)</text>'+
-  '<text x="'+(W-P)+'" y="'+(Y(pts[pts.length-1].value)-10)+'" fill="#fff" font-size="20" font-weight="800" text-anchor="end">'+fmt(pts[pts.length-1].value)+'</text></svg>';
- var last=pts[pts.length-1];
- act.innerHTML='<div class="card"><div class="label">ACTIVE RECORD · '+esc(c)+' '+kind.toUpperCase()+'</div>'+
-  '<div class="big">'+fmt(last.value)+'</div><div class="who">'+esc(last.name)+' · '+esc(last.competition)+
-  ' · first seen '+new Date(last.t).toLocaleTimeString()+'</div></div>';
-}
-document.getElementById('country').onchange=renderCurve;
-document.getElementById('kind').onchange=renderCurve;
-
-var crawling=false, compsCache=null, compsAt=0;
-var HAS_LIVE=false, FAIL_STREAK=0, BACKOFF_UNTIL=0, crawlTimer=null;
-var PERCOMP={}, LAST_SHARED_T=0;
-function competitionList(){
- if(compsCache&&Date.now()-compsAt<6e5)return Promise.resolve(compsCache);
- var stored=storeGet(COMPS_KEY);
- if(stored&&stored.comps&&stored.comps.length&&Date.now()-stored.t<216e5){
-  compsCache=stored.comps;compsAt=stored.t;return Promise.resolve(compsCache)}
- var comps=[],page=1;
- function next(){
-  return getJSON(API+'/competitions?start='+DATE+'&end='+DATE+'&page='+page).then(function(batch){
-   comps=comps.concat(batch.filter(function(c){return (c.event_ids||[]).indexOf('fto')>=0}));
-   if(batch.length>=25){page++;return next()}
-   compsCache=comps;compsAt=Date.now();
-   storeSet(COMPS_KEY,{t:compsAt,comps:comps});return comps;
-  });
- }
- return next().catch(function(e){
-  if(stored&&stored.comps&&stored.comps.length)return stored.comps;
-  throw e});
-}
-function fmtDelay(ms){var s=Math.ceil(ms/1000);
- return s<90?s+'s':Math.ceil(s/60)+' min'}
-function scheduleNext(delay){
- if(crawlTimer)clearTimeout(crawlTimer);
- crawlTimer=setTimeout(function(){crawl(false)},delay);
-}
-function applyRaw(raw,meta){
- STATE=compute(raw);
- observe(STATE,new Date(meta&&meta.t?meta.t:Date.now()).toISOString());
- render(); HAS_LIVE=true;
- if(meta&&meta.t)LAST_SHARED_T=Math.max(LAST_SHARED_T,meta.t);
-}
-function statusComputed(r,tStart,shared){
- var st=document.getElementById('status');
- st.textContent='Computed '+new Date().toLocaleTimeString()+
-  (shared?' (shared crawl from another tab)':' in '+((Date.now()-tStart)/1000).toFixed(1)+'s')+
-  ' · '+r.withResults+'/'+r.total+' competitions with FTO results · '+
-  STATE.results.length+' competitors'+
-  (r.failed?' · '+r.failed+' fetch(es) failed, kept last good data for those':'')+
-  ' · next check in 60s';
- document.getElementById('updated').textContent=
-  'Source: WCA WCIF public API, fetched directly by your browser. '+
-  'WCA caches WCIF for up to 5 minutes, so a result can take that long to appear here. '+
-  'No server history — the only stored data is a short-lived crawl cache shared between your tabs.';
-}
-function crawl(force){
- var st=document.getElementById('status');
- if(crawling)return;
- if(document.hidden){scheduleNext(POLL_MS);return}
- var now=Date.now();
- if(now<BACKOFF_UNTIL){
-  st.textContent='WCA rate-limited us (HTTP 429) — showing '+(HAS_LIVE?'last good data':'snapshot')+
-   '; retrying in '+fmtDelay(BACKOFF_UNTIL-now)+'. Not hammering them.';
-  scheduleNext(BACKOFF_UNTIL-now);return}
- /* Another tab/iframe crawled moments ago: reuse it, zero network. */
- var shared=storeGet(RAW_KEY);
- if(!force&&shared&&shared.raw&&now-shared.t<45000){
-  applyRaw(shared.raw,shared);statusComputed(shared,now,true);
-  scheduleNext(POLL_MS);return}
- var lock=storeGet(LOCK_KEY);
- if(lock&&lock.id!==TAB_ID&&now-lock.t<30000){
-  if(shared&&shared.raw){applyRaw(shared.raw,shared);statusComputed(shared,now,true)}
-  scheduleNext(15000);return}
- crawling=true;
- storeSet(LOCK_KEY,{t:now,id:TAB_ID});
- var tStart=Date.now(), rateLimited=false;
- st.textContent='Crawling WCA live…';
- competitionList().then(function(comps){
-  var raw=[],done=0,withResults=0,failed=0,idx=0;
-  function reuse(comp){var old=PERCOMP[comp.id];
-   if(old&&old.length){withResults++;raw=raw.concat(old)}}
-  function worker(){
-   if(idx>=comps.length)return Promise.resolve();
-   var comp=comps[idx++];
-   if(rateLimited){failed++;reuse(comp);done++;return worker()}
-   return sleep(120).then(function(){
-    if(rateLimited){var e=new Error('HTTP 429');e.status=429;e.skipped=true;throw e}
-    return getJSON(API+'/competitions/'+comp.id+'/wcif/public',force)})
-    .then(function(w){var r=extract(w);PERCOMP[comp.id]=r;
-      if(r.length)withResults++;raw=raw.concat(r)})
-    .catch(function(e){failed++;
-      if(e&&e.status===429)rateLimited=true;
-      reuse(comp)})
-    .then(function(){done++;
-      if(!rateLimited)st.textContent='Crawling… '+done+'/'+comps.length+' competitions';
-      return worker()});
-  }
-  var pool=[];for(var i=0;i<POOL;i++)pool.push(worker());
-  return Promise.all(pool).then(function(){
-   return {raw:raw,withResults:withResults,failed:failed,total:comps.length,
-           rateLimited:rateLimited,t:Date.now()}});
- }).then(function(r){
-  if(r.rateLimited){
-   FAIL_STREAK++;
-   var delay=Math.min(480000,60000*Math.pow(2,FAIL_STREAK-1))+Math.random()*15000;
-   BACKOFF_UNTIL=Date.now()+delay;
-   if(r.raw.length)applyRaw(r.raw,r);
-   st.textContent='WCA rate-limited us (HTTP 429) — showing '+
-    (HAS_LIVE?'last good data':'snapshot')+'; retrying in '+fmtDelay(delay)+
-    '. Not hammering them.';
-   scheduleNext(delay);return}
-  FAIL_STREAK=0;
-  applyRaw(r.raw,r);
-  storeSet(RAW_KEY,r);
-  statusComputed(r,tStart,false);
-  scheduleNext(POLL_MS);
- }).catch(function(e){
-  if(e&&e.status===429){
-   FAIL_STREAK++;
-   var delay=Math.min(480000,60000*Math.pow(2,FAIL_STREAK-1))+Math.random()*15000;
-   BACKOFF_UNTIL=Date.now()+delay;
-   st.textContent='WCA rate-limited us (HTTP 429) — showing '+
-    (HAS_LIVE?'last good data':'snapshot')+'; retrying in '+fmtDelay(delay)+
-    '. Not hammering them.';
-   scheduleNext(delay);return}
-  st.textContent='Live crawl failed ('+e.message+') — showing '+
-   (HAS_LIVE?'last good data':'snapshot')+'; retrying in 60s';
-  scheduleNext(POLL_MS);
- }).then(function(){
-  crawling=false;
-  var lk=storeGet(LOCK_KEY);
-  if(lk&&lk.id===TAB_ID)storeDel(LOCK_KEY);
- });
-}
-document.getElementById('refresh').onclick=function(){crawl(true)};
-document.addEventListener('visibilitychange',function(){if(!document.hidden)crawl(false)});
-window.addEventListener('storage',function(e){
- if(e.key!==RAW_KEY||!e.newValue)return;
- try{var shared=JSON.parse(e.newValue)}catch(err){return}
- if(shared&&shared.raw&&shared.t>LAST_SHARED_T){
-  applyRaw(shared.raw,shared);statusComputed(shared,Date.now(),true);
-  scheduleNext(POLL_MS)}
-});
-(function(){var t=new Date('2027-01-02T10:30:00-08:00'),el=document.getElementById('countdown');
- function tick(){var ms=t-Date.now();
-  if(ms<=0){el.textContent='Davis FTO R1 is on / done — watch the fastest times above.';return}
-  el.innerHTML='⏳ Davis FTO R1 starts in <b>'+Math.floor(ms/36e5)+'h '+Math.floor(ms%36e5/6e4)+'m</b>.'}
- tick();setInterval(tick,60000)})();
-
-/* Static first paint / fallback snapshot (2027-01-01 ~19:00 PT, from the
-   live results aggregator; WCIF sync can lag it). AJAX crawl replaces this
-   immediately when network is allowed; if fetch is blocked or WCA
-   rate-limits us, the page is never empty and never stale-by-hours. */
-STATE=compute([
+/* Baked snapshot (2027-01-01 ~19:00 PT) for first paint only. */
+var SNAPSHOT=[
  {name:'\u5218\u70e8\u5b81',country:'CN',competition:'Quanzhou Double FMC 2027',single:12.79,average:null},
  {name:'Kang Chen (\u9648\u5eb7)',country:'CN',competition:'Canton New Year 2027',single:14.18,average:15.57},
  {name:'\u6e6f\u6fa4\u4eae\u592a',country:'JP',competition:'Tokyo FTO 2027',single:13.52,average:16.25},
@@ -388,20 +153,120 @@ STATE=compute([
  {name:'Sangyoon Park',country:'KR',competition:'Face Turning Auckland 2027',single:59.39,average:70.20},
  {name:'Rhodri Mativo',country:'CA',competition:'',single:70.73,average:76.53},
  {name:'Methuka Sasiru Wijenayaka',country:'LK',competition:'FTOpen Sydney 2027',single:74.64,average:92.55}
-]);
-observe(STATE,new Date().toISOString()); render();
-document.getElementById('status').textContent='Snapshot shown · crawling live WCA…';
+];
 
+var STATE=null;
+function table(rows,kind){
+ if(!rows.length)return '<div class="empty">No results yet.</div>';
+ var h='<table><tr><th>#</th><th>'+kind+'</th><th>Who</th><th>Country</th><th>Competition</th></tr>';
+ rows.slice(0,5).forEach(function(r,i){
+  h+='<tr><td>'+(i+1)+'</td><td><b>'+fmt(r[kind.toLowerCase()])+'</b>'+(i===0?' <span class="badge">WR</span>':'')+
+     '</td><td>'+esc(r.name)+'</td><td>'+esc(r.country)+'</td><td>'+esc(r.competition)+'</td></tr>'});
+ return h+'</table>';
+}
+function render(){
+ var fs=STATE.singles[0],fa=STATE.averages[0];
+ document.getElementById('fs').textContent=fs?fmt(fs.single):'—';
+ document.getElementById('fsw').textContent=fs?fs.name+' · '+fs.country+' · '+fs.competition:'';
+ document.getElementById('fa').textContent=fa?fmt(fa.average):'—';
+ document.getElementById('faw').textContent=fa?fa.name+' · '+fa.country+' · '+fa.competition:'';
+ document.getElementById('singles').innerHTML=table(STATE.singles,'Single');
+ document.getElementById('averages').innerHTML=table(STATE.averages,'Average');
+ var h='<table><tr><th>#</th><th>Country</th><th>Single</th><th>Who</th><th>Average</th><th>Who</th></tr>';
+ STATE.nrs.forEach(function(c,i){
+  h+='<tr><td>'+(i+1)+'</td><td><b>'+esc(c.country)+'</b></td><td><b>'+fmt(c.single)+'</b></td><td>'+
+     esc(c.singleWho?c.singleWho.name:'')+'</td><td><b>'+fmt(c.average)+'</b></td><td>'+
+     esc(c.averageWho?c.averageWho.name:'')+'</td></tr>'});
+ document.getElementById('nrs').innerHTML=STATE.nrs.length?h+'</table>':'<div class="empty">No results yet.</div>';
+ if(typeof renderRecords==='function')renderRecords();
+}
+function applyCache(cache){
+ var fetchedNames={},raw=[];
+ Object.keys(cache.per||{}).forEach(function(id){
+  (cache.per[id].rows||[]).forEach(function(r){fetchedNames[r.competition]=1;raw.push(r)});
+ });
+ SNAPSHOT.forEach(function(r){if(!fetchedNames[r.competition])raw.push(r)});
+ STATE=compute(raw); render();
+}
 
-/* WR / CR / NR popover (right-side button) */
-var COUNTRIES=null, COUNTRIES_TRIED=0;
+var checking=false, timer=null, failStreak=0, backoffUntil=0;
+function schedule(delay){if(timer)clearTimeout(timer);timer=setTimeout(check,delay)}
+function activeComps(nowMin){
+ return COMPS.filter(function(c){
+  for(var i=1;i<c.length;i++)
+   if(c[i][0]-15<=nowMin&&nowMin<=c[i][1]+60)return true;
+  return false;
+ });
+}
+function check(){
+ var st=document.getElementById('status'), now=Date.now();
+ if(checking)return;
+ if(document.hidden){schedule(POLL_MS);return}
+ if(now<backoffUntil){
+  st.textContent='Rate-limited by WCA · retrying in '+Math.ceil((backoffUntil-now)/60000)+' min';
+  schedule(backoffUntil-now);return}
+ var cache=storeGet(CACHE_KEY)||{t:0,per:{}};
+ /* Shared cache is fresh: another tab (or Refresh) already checked. */
+ if(now-cache.t<POLL_MS-5000){
+  applyCache(cache);
+  var wait=POLL_MS-(now-cache.t);
+  st.textContent='Updated '+new Date(cache.t).toLocaleTimeString()+
+   ' · next check in '+Math.max(1,Math.round(wait/60000))+' min';
+  schedule(wait);return}
+ var active=activeComps(now/60000);
+ /* Round-robin: never-fetched first, then longest since fetched. Cap 10. */
+ active.sort(function(a,b){
+  var ta=cache.per[a[0]]?cache.per[a[0]].t:0, tb=cache.per[b[0]]?cache.per[b[0]].t:0;
+  return ta-tb});
+ var batch=active.slice(0,MAX_FETCH);
+ if(!batch.length){
+  cache.t=now;storeSet(CACHE_KEY,cache);applyCache(cache);
+  st.textContent='No FTO round running · next check in 5 min';
+  schedule(POLL_MS);return}
+ checking=true; st.textContent='Checking '+batch.length+' competition(s)…';
+ var idx=0,rateLimited=false,failed=0;
+ function worker(){
+  if(idx>=batch.length||rateLimited)return Promise.resolve();
+  var comp=batch[idx++];
+  return sleep(300).then(function(){
+   if(rateLimited)return;
+   return getJSON(API+'/competitions/'+comp[0]+'/wcif/public')
+    .then(function(w){cache.per[comp[0]]={t:Date.now(),rows:extract(w)}})
+    .catch(function(e){failed++;if(e&&e.status===429)rateLimited=true});
+  }).then(worker);
+ }
+ var pool=[];for(var i=0;i<POOL;i++)pool.push(worker());
+ Promise.all(pool).then(function(){
+  checking=false;
+  cache.t=Date.now();storeSet(CACHE_KEY,cache);applyCache(cache);
+  if(rateLimited){
+   failStreak++;
+   var delay=Math.min(2400000,POLL_MS*Math.pow(2,failStreak-1));
+   backoffUntil=Date.now()+delay;
+   st.textContent='Rate-limited by WCA · retrying in '+Math.round(delay/60000)+' min';
+   schedule(delay);return}
+  failStreak=0;
+  st.textContent='Updated '+new Date().toLocaleTimeString()+' · '+
+   batch.length+' of '+active.length+' active competition(s) checked'+
+   (failed?' · '+failed+' failed':'')+' · next check in 5 min';
+  schedule(POLL_MS);
+ });
+}
+document.getElementById('refresh').onclick=check;
+document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});
+window.addEventListener('storage',function(e){
+ if(e.key!==CACHE_KEY||!e.newValue)return;
+ try{applyCache(JSON.parse(e.newValue))}catch(err){}
+});
+
+/* WR / CR / NR popover (right-side button); countries fetched lazily,
+   once, only when the panel is opened. */
+var COUNTRIES=null;
 function loadCountries(){
  if(COUNTRIES)return Promise.resolve(COUNTRIES);
  var stored=storeGet(COUNTRIES_KEY);
  if(stored&&stored.map&&Date.now()-stored.t<6048e5){
   COUNTRIES=stored.map;return Promise.resolve(COUNTRIES)}
- if(Date.now()-COUNTRIES_TRIED<300000)return Promise.resolve(COUNTRIES);
- COUNTRIES_TRIED=Date.now();
  return getJSON(API+'/countries').then(function(list){
   COUNTRIES={};list.forEach(function(c){COUNTRIES[c.iso2]={name:c.name,continent:(c.continent_id||'').replace(/^_/,'')}});
   storeSet(COUNTRIES_KEY,{t:Date.now(),map:COUNTRIES});
@@ -422,8 +287,8 @@ function renderRecords(){
    .sort(function(a,b){return (a.singleWho?a.singleWho.single:1e9)-(b.singleWho?b.singleWho.single:1e9)});
  function tbl(title,rows){return '<h2>'+title+'</h2><table><tr><th></th><th>Single</th><th>Who</th><th></th></tr>'+rows+'</table>'}
  var h=tbl('🌍 WR',recRow('WR',STATE.singles[0],'single')+recRow('WR avg',STATE.averages[0],'average'));
- h+=tbl('🌐 CR · Continental',crs.map(function(c){return recRow(c.continent,c.singleWho,'single')+recRow(c.continent+' avg',c.averageWho,'average')}).join('')||'<tr><td>No results yet</td></tr>');
- h+=tbl('🚩 NR · National',STATE.nrs.map(function(c){return recRow(c.country,c.singleWho,'single')+recRow(c.country+' avg',c.averageWho,'average')}).join('')||'<tr><td>No results yet</td></tr>');
+ h+=tbl('🌐 CR',crs.map(function(c){return recRow(c.continent,c.singleWho,'single')+recRow(c.continent+' avg',c.averageWho,'average')}).join(''));
+ h+=tbl('🚩 NR',STATE.nrs.map(function(c){return recRow(c.country,c.singleWho,'single')+recRow(c.country+' avg',c.averageWho,'average')}).join(''));
  body.innerHTML=h;
 }
 (function(){
@@ -437,11 +302,10 @@ function renderRecords(){
   document.body.classList.add('embed-records');panel.hidden=false;renderRecords();loadCountries().then(renderRecords);}
 })();
 
-crawl(false);
+STATE=compute(SNAPSHOT); render();
+check();
 </script><!-- Analytics: GA4 + notrack opt-out (?notrack=1 excludes this browser,
-     ?track=1 undoes). cpTrack(name, params) sends custom events;
-     cpMarkTimerUser() tags this visitor as a timer user (user property
-     timer_user=true, re-asserted on every page from localStorage). -->
+     ?track=1 undoes). -->
 <script>
   (function () {
     var optedOut = false;
