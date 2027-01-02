@@ -207,8 +207,16 @@
     sel.value = lang;
     sel.addEventListener('change', function(){ setLang(sel.value); sel.blur(); });
     wrap.appendChild(globe); wrap.appendChild(sel);
-    var header = document.querySelector('header.site-header');
-    if (header) { header.appendChild(wrap); return; }
+    /* Reuse the page's own top banner if it has one (site-header, an
+       injected cp-top-banner, a tutorial topbar, or a plain body header/nav)
+       instead of stacking a second banner above it. */
+    var header = document.querySelector('header.site-header, #cp-top-banner, header.topbar, .topbar, body > header, body > nav');
+    if (header) {
+      /* page already shows its own language selector (homepage): don't add another */
+      var own = header.querySelector('select#lang');
+      if (own && own.getClientRects().length) return;
+      header.appendChild(wrap); return;
+    }
     /* pages without a site banner get a slim top banner */
     var banner = document.createElement('div'); banner.id = 'cp-top-banner';
     banner.setAttribute('style','position:sticky;top:0;z-index:120;display:flex;align-items:center;gap:.8em;padding:.55em 1.2em;background:#fff;border-bottom:1px solid #e9ecef;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif');
@@ -248,6 +256,69 @@
         });
       });
     }).observe(document.body, {childList:true, subtree:true, characterData:true});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+/* --- Sitewide big WCA FTO Ranking button + iframe modal --- */
+(function(){
+  function init(){
+    if (document.getElementById('siteRankOpen') ||
+        document.getElementById('homeRankOpen') ||
+        document.getElementById('rankOpen')) return;
+    var css = document.createElement('style');
+    css.textContent =
+      '#siteRankOpen{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:290;min-height:64px;border:0;border-radius:20px;background:linear-gradient(135deg,#b91c1c,#dc2626 55%,#f59e0b);color:#fff;font:900 21px/1.2 system-ui,sans-serif;box-shadow:0 14px 34px rgba(185,28,28,.45);cursor:pointer;touch-action:manipulation;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 18px;text-align:center}' +
+      '#siteRankOpen:active{transform:scale(.985)}' +
+      '#siteRankOpen .dot{flex:none;width:12px;height:12px;border-radius:50%;background:#fff;animation:siteRankPulse 1.2s infinite}' +
+      '@keyframes siteRankPulse{0%,100%{opacity:1}50%{opacity:.25}}' +
+      '#siteRankOpen small{display:block;font-size:13px;font-weight:700;opacity:.92}' +
+      '#siteRankModal[hidden]{display:none!important}' +
+      '#siteRankModal{position:fixed;inset:0;z-index:300;background:rgba(3,6,18,.8);display:flex;align-items:center;justify-content:center;padding:10px}' +
+      '.site-rank-box{width:min(1100px,100%);height:min(94vh,100%);background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 70px rgba(0,0,0,.6)}' +
+      '.site-rank-head{display:flex;gap:8px;align-items:center;padding:10px 12px;background:#121a33;color:#fff;flex-wrap:wrap}' +
+      '.site-rank-head b{font-size:17px;margin-right:auto}' +
+      '.site-rank-head button,.site-rank-head a{min-height:40px;padding:8px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-weight:800;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none;touch-action:manipulation}' +
+      '.site-rank-head button.on{background:#f59e0b;color:#111;border-color:#f59e0b}' +
+      '#siteRankFrame{flex:1;width:100%;border:0;background:#fff}';
+    document.head.appendChild(css);
+    var btn = document.createElement('button');
+    btn.id = 'siteRankOpen'; btn.type = 'button';
+    btn.setAttribute('aria-haspopup','dialog');
+    btn.innerHTML = '<span class="dot" aria-hidden="true"></span><span>🌐 WCA FTO Ranking · FTO排名 LIVE<small>Live world rankings · 实时世界排名 · 平均 / 单次</small></span><span aria-hidden="true">›</span>';
+    var modal = document.createElement('div');
+    modal.id = 'siteRankModal'; modal.hidden = true;
+    modal.setAttribute('role','dialog'); modal.setAttribute('aria-modal','true');
+    modal.setAttribute('aria-label','WCA FTO ranking');
+    modal.innerHTML =
+      '<div class="site-rank-box"><div class="site-rank-head"><b>🌐 WCA FTO Ranking</b>' +
+      '<button type="button" data-src="https://cubingnow.com/rankings/live/?event_id=fto&kind=average" class="on">Average</button>' +
+      '<button type="button" data-src="https://cubingnow.com/rankings/live/?event_id=fto&kind=single">Single</button>' +
+      '<button type="button" data-src="https://cubing.com/competition/Quanzhou-Double-FMC-2027/live?eventId=fto&roundNumber=1">泉州 Live</button>' +
+      '<a href="/fto/live/">Top 100 ↗</a>' +
+      '<button type="button" id="siteRankClose" aria-label="Close">✕</button></div>' +
+      '<iframe id="siteRankFrame" title="WCA FTO ranking — live" loading="lazy"></iframe></div>';
+    document.body.appendChild(btn);
+    document.body.appendChild(modal);
+    document.body.style.paddingBottom = '96px';
+    var frame = modal.querySelector('#siteRankFrame');
+    var tabs = modal.querySelectorAll('button[data-src]');
+    function open(){
+      modal.hidden = false;
+      if (!frame.getAttribute('src')) frame.src = tabs[0].getAttribute('data-src');
+    }
+    function close(){ modal.hidden = true; }
+    btn.addEventListener('click', open);
+    modal.querySelector('#siteRankClose').addEventListener('click', close);
+    modal.addEventListener('click', function(e){ if (e.target === modal) close(); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+    Array.prototype.forEach.call(tabs, function(t){
+      t.addEventListener('click', function(){
+        Array.prototype.forEach.call(tabs, function(x){ x.classList.remove('on'); });
+        t.classList.add('on'); frame.src = t.getAttribute('data-src');
+      });
+    });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
