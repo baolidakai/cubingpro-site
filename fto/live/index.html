@@ -28,6 +28,9 @@ th,td{padding:12px;text-align:left;border-bottom:1px solid #24305c}th{color:#93a
 .records-panel[hidden]{display:none}.records-panel h2{margin:14px 0 6px;font-size:16px}.records-panel table{font-size:13px}.records-panel th,.records-panel td{padding:7px}
 .records-head{display:flex;justify-content:space-between;align-items:center}.records-head b{font-size:18px}
 small{color:#7f8cbd}svg{width:100%;height:auto;background:#121a33;border-radius:16px}
+/* embed=records: only current WR/CR/NR, for the timer drawer */
+body.embed-records .wrap,body.embed-records .records-btn,body.embed-records .records-head{display:none}
+body.embed-records .records-panel{position:static;width:auto;max-height:none;border:0;border-radius:0;box-shadow:none}
 </style></head><body><button class="records-btn" id="recordsBtn" aria-haspopup="dialog" aria-expanded="false">🏆 WR·CR·NR</button>
 <div class="records-panel" id="recordsPanel" role="dialog" aria-label="World, continental and national records" hidden>
  <div class="records-head"><b>Records pace</b><button class="ghost" id="recordsClose" aria-label="Close">✕</button></div>
@@ -310,6 +313,8 @@ function renderRecords(){
  document.getElementById('recordsClose').onclick=function(){toggle(false)};
  document.addEventListener('keydown',function(e){if(e.key==='Escape')toggle(false)});
  loadCountries().then(renderRecords);
+ if(new URLSearchParams(location.search).get('embed')==='records'){
+  document.body.classList.add('embed-records');panel.hidden=false;renderRecords();}
 })();
 
 crawl(); setInterval(crawl,POLL_MS);
